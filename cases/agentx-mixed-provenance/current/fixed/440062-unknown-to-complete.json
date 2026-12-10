@@ -1,0 +1,177 @@
+{
+  "catalog": {
+    "A": {
+      "bmk": 9210205002,
+      "completed": 842,
+      "log": 9210206250,
+      "main_log_sha256": "04ce3a13a5baa4596bfbacee6c58452e3a4851b7a5508c5e27ee612ca9d77baf",
+      "profile_sha256": "55b7255d8fa2ac0c93a45924225815ec51725541dacf812ee163a37113345e67",
+      "raw": 9210205845,
+      "tput": 10015.67539,
+      "ttft": 0.43812,
+      "valid": false
+    },
+    "B": {
+      "bmk": 9211895828,
+      "completed": 1046,
+      "log": 9211897170,
+      "main_log_sha256": "dfb32cdca69ad9915dcbda359fa66ab6a8ab452f7271562ccdbfb2810792837d",
+      "profile_sha256": "18bafa1140a82f66a9668602a516501da29842ddf3a6918f9d12750145f0487d",
+      "raw": 9211896755,
+      "tput": 9651.09687,
+      "ttft": 0.4788,
+      "valid": true
+    }
+  },
+  "point": "440062",
+  "scenario": "unknown-to-complete",
+  "stages": [
+    {
+      "db_provenance": {
+        "ctid": "(0,1)",
+        "source_sha256": null,
+        "xmin": "1673"
+      },
+      "events": [
+        {
+          "conc": 8,
+          "new_state": {
+            "completed": 842,
+            "log_id": null,
+            "main_log_sha256": null,
+            "metrics_sha256": "626f24f90e01011922f6b3ef27265f97d9dc874aedac6f0fe4ab0cc81607940e",
+            "mixed": false,
+            "point_id": 1,
+            "profile_sha256": null,
+            "sources": [
+              "A",
+              null,
+              null
+            ],
+            "throughput": 10015.67539,
+            "trace_id": null
+          },
+          "old_state": null,
+          "op": "INSERT",
+          "point_id": 1,
+          "query": " insert into benchmark_results ( workflow_run_id, config_id, benchmark_type, offload_mode, date, isl, osl, conc, image, recipe_fingerprint, metrics, workers, power_invalid_reasons, power_audit ) select $1, unnest($2::int[]), unnest($3::text",
+          "seq": 1,
+          "tx": 1673
+        }
+      ],
+      "exit_codes": {
+        "check-writes": 0,
+        "ingest-ci-run": 0,
+        "prepare-ci-artifacts": 0
+      },
+      "implementation": "previous",
+      "input": "A-metrics",
+      "neighbors_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "receipt": {
+        "agenticSubmissions": [
+          {
+            "concurrency": 8,
+            "decision": "written",
+            "objectIndex": 0,
+            "path": "bmk_agentic_glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_08/glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_08.json",
+            "raw_summary": null,
+            "sha256": "46d6386385dfd3738ab207e005eb3fede550c8678e4d922803ebe65c1d90002e",
+            "source": "unknown",
+            "submission_invalid_reasons": [],
+            "submission_valid": null
+          }
+        ],
+        "errors": [],
+        "runAttempt": 2,
+        "runId": 31765309673,
+        "version": 1,
+        "warnings": []
+      },
+      "row_count": 1,
+      "state": {
+        "completed": 842,
+        "log_id": null,
+        "main_log_sha256": null,
+        "metrics_sha256": "626f24f90e01011922f6b3ef27265f97d9dc874aedac6f0fe4ab0cc81607940e",
+        "mixed": false,
+        "point_id": 1,
+        "profile_sha256": null,
+        "sources": [
+          "A",
+          null,
+          null
+        ],
+        "throughput": 10015.67539,
+        "trace_id": null
+      },
+      "zip_ids": [
+        9210205002
+      ]
+    },
+    {
+      "db_provenance": {
+        "ctid": "(0,1)",
+        "source_sha256": null,
+        "xmin": "1673"
+      },
+      "events": [],
+      "exit_codes": {
+        "check-writes": 0,
+        "ingest-ci-run": 0,
+        "prepare-ci-artifacts": 0
+      },
+      "implementation": "app",
+      "input": "B",
+      "neighbors_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "receipt": {
+        "agenticSubmissions": [
+          {
+            "agentx_source_sha256": "beb552faaec61abfb52485ae67ce3a7f662a2102af78b91aaa0884b88ec5f3e9",
+            "concurrency": 8,
+            "decision": "source_conflict",
+            "objectIndex": 0,
+            "path": "bmk_agentic_glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_00/glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_00.json",
+            "raw_summary": "agentic_glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_00/aiperf_artifacts/profile_export_aiperf.json",
+            "sha256": "897a220006749f4671b164a8566f2d5cff4b014c52633bd95c477ad85239f6be",
+            "source": "raw",
+            "submission_invalid_reasons": [],
+            "submission_valid": true
+          }
+        ],
+        "errors": [],
+        "runAttempt": 2,
+        "runId": 31765309673,
+        "version": 1,
+        "warnings": [
+          {
+            "kind": "benchmark",
+            "message": "AgentX source conflict at [1,\"agentic_traces\",null,null,8,\"on\",null]; current point retained. Review a separate correction.",
+            "subject": "bmk_agentic_glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_00/glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_00.json"
+          }
+        ]
+      },
+      "row_count": 1,
+      "state": {
+        "completed": 842,
+        "log_id": null,
+        "main_log_sha256": null,
+        "metrics_sha256": "626f24f90e01011922f6b3ef27265f97d9dc874aedac6f0fe4ab0cc81607940e",
+        "mixed": false,
+        "point_id": 1,
+        "profile_sha256": null,
+        "sources": [
+          "A",
+          null,
+          null
+        ],
+        "throughput": 10015.67539,
+        "trace_id": null
+      },
+      "zip_ids": [
+        9211897170,
+        9211896755,
+        9211895828
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "engine": "PGlite 0.5.16, isolated migrated database",
+  "cases": [
+    {
+      "key": "official",
+      "failed_run_skips": 0,
+      "mapped": true,
+      "inserted": 1,
+      "mapped_sha256": "75eae315ab4ce804d9b3fba6f0e9b4ef4dd0cae6b7c7bd104044382f3b48b63a",
+      "stored": 1,
+      "latest_query": 1,
+      "dated_query": 1,
+      "field_in_metrics": null,
+      "stored_has_flag": false
+    },
+    {
+      "key": "original_true",
+      "failed_run_skips": 0,
+      "mapped": true,
+      "inserted": 1,
+      "mapped_sha256": "2305c7ce85a4615da5c6571569e606ce3545b04c513aa30ac96de31b3f50dff0",
+      "stored": 1,
+      "latest_query": 1,
+      "dated_query": 1,
+      "field_in_metrics": null,
+      "stored_has_flag": false
+    },
+    {
+      "key": "false_only",
+      "failed_run_skips": 0,
+      "mapped": true,
+      "inserted": 1,
+      "mapped_sha256": "2305c7ce85a4615da5c6571569e606ce3545b04c513aa30ac96de31b3f50dff0",
+      "stored": 1,
+      "latest_query": 1,
+      "dated_query": 1,
+      "field_in_metrics": null,
+      "stored_has_flag": false
+    },
+    {
+      "key": "false_with_reason",
+      "failed_run_skips": 0,
+      "mapped": true,
+      "inserted": 1,
+      "mapped_sha256": "2305c7ce85a4615da5c6571569e606ce3545b04c513aa30ac96de31b3f50dff0",
+      "stored": 1,
+      "latest_query": 1,
+      "dated_query": 1,
+      "field_in_metrics": null,
+      "stored_has_flag": false
+    },
+    {
+      "key": "missing",
+      "failed_run_skips": 0,
+      "mapped": true,
+      "inserted": 1,
+      "mapped_sha256": "2305c7ce85a4615da5c6571569e606ce3545b04c513aa30ac96de31b3f50dff0",
+      "stored": 1,
+      "latest_query": 1,
+      "dated_query": 1,
+      "field_in_metrics": null,
+      "stored_has_flag": false
+    },
+    {
+      "key": "inject_false_into_official",
+      "failed_run_skips": 0,
+      "mapped": true,
+      "inserted": 1,
+      "mapped_sha256": "75eae315ab4ce804d9b3fba6f0e9b4ef4dd0cae6b7c7bd104044382f3b48b63a",
+      "stored": 1,
+      "latest_query": 1,
+      "dated_query": 1,
+      "field_in_metrics": null,
+      "stored_has_flag": false
+    },
+    {
+      "key": "flat_false",
+      "failed_run_skips": 0,
+      "mapped": true,
+      "inserted": 1,
+      "mapped_sha256": "1c9e5e0f1556cefafea1bb9869a21e137f17c6136807835601511885dc099ea9",
+      "stored": 1,
+      "latest_query": 1,
+      "dated_query": 1,
+      "field_in_metrics": 0,
+      "stored_has_flag": true
+    },
+    {
+      "key": "failed_outcome",
+      "failed_run_skips": 1,
+      "mapped": false,
+      "inserted": 0,
+      "mapped_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "stored": 0,
+      "latest_query": 0,
+      "dated_query": 0,
+      "field_in_metrics": null,
+      "stored_has_flag": false
+    },
+    {
+      "key": "zero_success",
+      "failed_run_skips": 1,
+      "mapped": false,
+      "inserted": 0,
+      "mapped_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "stored": 0,
+      "latest_query": 0,
+      "dated_query": 0,
+      "field_in_metrics": null,
+      "stored_has_flag": false
+    }
+  ]
+}

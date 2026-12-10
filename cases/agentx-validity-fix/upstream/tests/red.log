@@ -1,0 +1,82 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.1, pytest-9.2.0, pluggy-1.7.0
+rootdir: <PROJECT>/cases/agentx-validity-fix/worktrees/InferenceX/inferencex-e2e/infx/tests
+configfile: pytest.ini
+plugins: xdist-3.8.0, typeguard-4.6.0, anyio-4.16.0
+collected 136 items / 126 deselected / 10 selected
+
+infx/tests/results/agentic/test_process_agentic_result.py FFFFFFFFFF     [100%]
+
+=================================== FAILURES ===================================
+____ test_agentic_result_carries_harness_verdict[metadata0-False-reasons0] _____
+infx/tests/results/agentic/test_process_agentic_result.py:2542: in test_agentic_result_carries_harness_verdict
+    assert row.get("submission_valid", "absent") is valid
+E   AssertionError: assert 'absent' is False
+E    +  where 'absent' = <built-in method get of dict object at 0x107a2aa40>('submission_valid', 'absent')
+E    +    where <built-in method get of dict object at 0x107a2aa40> = {'hw': '', 'conc': 0, 'image': '', 'recipe_fingerprint': '', ...}.get
+_____ test_agentic_result_carries_harness_verdict[metadata1-True-reasons1] _____
+infx/tests/results/agentic/test_process_agentic_result.py:2542: in test_agentic_result_carries_harness_verdict
+    assert row.get("submission_valid", "absent") is valid
+E   AssertionError: assert 'absent' is True
+E    +  where 'absent' = <built-in method get of dict object at 0x10769c1c0>('submission_valid', 'absent')
+E    +    where <built-in method get of dict object at 0x10769c1c0> = {'hw': '', 'conc': 0, 'image': '', 'recipe_fingerprint': '', ...}.get
+_____ test_agentic_result_carries_harness_verdict[metadata2-None-reasons2] _____
+infx/tests/results/agentic/test_process_agentic_result.py:2542: in test_agentic_result_carries_harness_verdict
+    assert row.get("submission_valid", "absent") is valid
+E   AssertionError: assert 'absent' is None
+E    +  where 'absent' = <built-in method get of dict object at 0x1076aa440>('submission_valid', 'absent')
+E    +    where <built-in method get of dict object at 0x1076aa440> = {'hw': '', 'conc': 0, 'image': '', 'recipe_fingerprint': '', ...}.get
+_____ test_agentic_result_carries_harness_verdict[metadata3-True-reasons3] _____
+infx/tests/results/agentic/test_process_agentic_result.py:2542: in test_agentic_result_carries_harness_verdict
+    assert row.get("submission_valid", "absent") is valid
+E   AssertionError: assert 'absent' is True
+E    +  where 'absent' = <built-in method get of dict object at 0x107660140>('submission_valid', 'absent')
+E    +    where <built-in method get of dict object at 0x107660140> = {'hw': '', 'conc': 0, 'image': '', 'recipe_fingerprint': '', ...}.get
+____ test_agentic_result_carries_harness_verdict[metadata4-False-reasons4] _____
+infx/tests/results/agentic/test_process_agentic_result.py:2542: in test_agentic_result_carries_harness_verdict
+    assert row.get("submission_valid", "absent") is valid
+E   AssertionError: assert 'absent' is False
+E    +  where 'absent' = <built-in method get of dict object at 0x107662d80>('submission_valid', 'absent')
+E    +    where <built-in method get of dict object at 0x107662d80> = {'hw': '', 'conc': 0, 'image': '', 'recipe_fingerprint': '', ...}.get
+_____ test_agentic_result_carries_harness_verdict[metadata5-None-reasons5] _____
+infx/tests/results/agentic/test_process_agentic_result.py:2542: in test_agentic_result_carries_harness_verdict
+    assert row.get("submission_valid", "absent") is valid
+E   AssertionError: assert 'absent' is None
+E    +  where 'absent' = <built-in method get of dict object at 0x107663a40>('submission_valid', 'absent')
+E    +    where <built-in method get of dict object at 0x107663a40> = {'hw': '', 'conc': 0, 'image': '', 'recipe_fingerprint': '', ...}.get
+_____ test_agentic_result_carries_harness_verdict[metadata6-None-reasons6] _____
+infx/tests/results/agentic/test_process_agentic_result.py:2542: in test_agentic_result_carries_harness_verdict
+    assert row.get("submission_valid", "absent") is valid
+E   AssertionError: assert 'absent' is None
+E    +  where 'absent' = <built-in method get of dict object at 0x107669400>('submission_valid', 'absent')
+E    +    where <built-in method get of dict object at 0x107669400> = {'hw': '', 'conc': 0, 'image': '', 'recipe_fingerprint': '', ...}.get
+_____ test_agentic_result_carries_harness_verdict[metadata7-None-reasons7] _____
+infx/tests/results/agentic/test_process_agentic_result.py:2542: in test_agentic_result_carries_harness_verdict
+    assert row.get("submission_valid", "absent") is valid
+E   AssertionError: assert 'absent' is None
+E    +  where 'absent' = <built-in method get of dict object at 0x10766aa80>('submission_valid', 'absent')
+E    +    where <built-in method get of dict object at 0x10766aa80> = {'hw': '', 'conc': 0, 'image': '', 'recipe_fingerprint': '', ...}.get
+_____ test_agentic_result_carries_harness_verdict[metadata8-None-reasons8] _____
+infx/tests/results/agentic/test_process_agentic_result.py:2542: in test_agentic_result_carries_harness_verdict
+    assert row.get("submission_valid", "absent") is valid
+E   AssertionError: assert 'absent' is None
+E    +  where 'absent' = <built-in method get of dict object at 0x107678640>('submission_valid', 'absent')
+E    +    where <built-in method get of dict object at 0x107678640> = {'hw': '', 'conc': 0, 'image': '', 'recipe_fingerprint': '', ...}.get
+_______ test_agentic_result_carries_harness_verdict[None-None-reasons9] ________
+infx/tests/results/agentic/test_process_agentic_result.py:2542: in test_agentic_result_carries_harness_verdict
+    assert row.get("submission_valid", "absent") is valid
+E   AssertionError: assert 'absent' is None
+E    +  where 'absent' = <built-in method get of dict object at 0x10767a240>('submission_valid', 'absent')
+E    +    where <built-in method get of dict object at 0x10767a240> = {'hw': '', 'conc': 0, 'image': '', 'recipe_fingerprint': '', ...}.get
+=========================== short test summary info ============================
+FAILED infx/tests/results/agentic/test_process_agentic_result.py::test_agentic_result_carries_harness_verdict[metadata0-False-reasons0]
+FAILED infx/tests/results/agentic/test_process_agentic_result.py::test_agentic_result_carries_harness_verdict[metadata1-True-reasons1]
+FAILED infx/tests/results/agentic/test_process_agentic_result.py::test_agentic_result_carries_harness_verdict[metadata2-None-reasons2]
+FAILED infx/tests/results/agentic/test_process_agentic_result.py::test_agentic_result_carries_harness_verdict[metadata3-True-reasons3]
+FAILED infx/tests/results/agentic/test_process_agentic_result.py::test_agentic_result_carries_harness_verdict[metadata4-False-reasons4]
+FAILED infx/tests/results/agentic/test_process_agentic_result.py::test_agentic_result_carries_harness_verdict[metadata5-None-reasons5]
+FAILED infx/tests/results/agentic/test_process_agentic_result.py::test_agentic_result_carries_harness_verdict[metadata6-None-reasons6]
+FAILED infx/tests/results/agentic/test_process_agentic_result.py::test_agentic_result_carries_harness_verdict[metadata7-None-reasons7]
+FAILED infx/tests/results/agentic/test_process_agentic_result.py::test_agentic_result_carries_harness_verdict[metadata8-None-reasons8]
+FAILED infx/tests/results/agentic/test_process_agentic_result.py::test_agentic_result_carries_harness_verdict[None-None-reasons9]
+====================== 10 failed, 126 deselected in 0.37s ======================

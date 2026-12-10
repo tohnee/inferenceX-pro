@@ -1,0 +1,3053 @@
+{
+  "provenance": {
+    "revision": "ac2c219e0bfbecc2142d7d0841daf3e067a87179",
+    "runId": "44801847008",
+    "runAttempt": "1",
+    "browser": "chrome",
+    "kind": "component",
+    "shards": 6,
+    "sourceHash": "036d7832274e322a042a8b0bea431a91f98397c139cb3a5a0b6cbad9a2148fc1"
+  },
+  "durations": [
+    {
+      "spec": "cypress/component/autumn-leaves-gutter.cy.tsx",
+      "duration": 296,
+      "tests": [
+        {
+          "title": ["Autumn leaf gutter regression", "still hides the decoration in embeds"],
+          "duration": 52,
+          "attempts": 1
+        },
+        {
+          "title": ["Autumn leaf gutter regression", "does not paint over content at 320px"],
+          "duration": 116,
+          "attempts": 1
+        },
+        {
+          "title": ["Autumn leaf gutter regression", "does not paint over content at 1536px"],
+          "duration": 117,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/bottom-toast.cy.tsx",
+      "duration": 1114,
+      "tests": [
+        {
+          "title": [
+            "BottomToast",
+            "docks as a single compact bar on a 361px phone and keeps the page end reachable"
+          ],
+          "duration": 743,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "BottomToast",
+            "keeps the floating corner card on desktop without reserving page space"
+          ],
+          "duration": 363,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/chart-buttons.cy.tsx",
+      "duration": 2951,
+      "tests": [
+        {
+          "title": [
+            "ChartButtons",
+            "exports the light footer with scoped colors and inherited typography"
+          ],
+          "duration": 68,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartButtons",
+            "exports the dark footer with scoped colors and inherited typography"
+          ],
+          "duration": 39,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartButtons",
+            "offers PNG sizing only inside the download menu, including PNG-only charts"
+          ],
+          "duration": 538,
+          "attempts": 1
+        },
+        {
+          "title": ["ChartButtons", "does not offer PNG sizing when image export is unavailable"],
+          "duration": 109,
+          "attempts": 1
+        },
+        {
+          "title": ["ChartButtons", "renders localized accessible actions on mobile by default"],
+          "duration": 256,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartButtons",
+            "keeps wrapping actions clear of long captions at 320px without losing actions"
+          ],
+          "duration": 361,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartButtons",
+            "keeps wrapping actions clear of long captions at 1280px without losing actions"
+          ],
+          "duration": 343,
+          "attempts": 1
+        },
+        {
+          "title": ["ChartButtons", "without CSV export", "zoom reset dispatches custom event"],
+          "duration": 102,
+          "attempts": 1
+        },
+        {
+          "title": ["ChartButtons", "with CSV export", "clicking CSV calls onExportCsv"],
+          "duration": 189,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartButtons",
+            "with MP4 export",
+            "shows MP4 option in the export popover and triggers the callback"
+          ],
+          "duration": 187,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartButtons",
+            "with MP4 export",
+            "shows the popover when only MP4 export is provided (no CSV)"
+          ],
+          "duration": 191,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartButtons",
+            "analytics",
+            "sends the chart id and dashboard context with export and zoom-reset events"
+          ],
+          "duration": 261,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartButtons",
+            "analytics",
+            "sends the shared view, route and selected model with share events"
+          ],
+          "duration": 198,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartButtons",
+            "hideZoomReset",
+            "hides zoom reset button when hideZoomReset is true"
+          ],
+          "duration": 43,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/chart-legend.cy.tsx",
+      "duration": 4405,
+      "tests": [
+        {
+          "title": [
+            "ChartLegend in an enclosing controls panel",
+            "shows controls without a second toggle or changing the saved expansion state"
+          ],
+          "duration": 294,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartLegend blocked items",
+            "explains why an inactive item cannot be enabled and still reports the click"
+          ],
+          "duration": 107,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartLegend blocked items",
+            "ignores the blocked reason once the item is active"
+          ],
+          "duration": 28,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartLegend (sidebar variant)",
+            "derives long unofficial labels without a nested update"
+          ],
+          "duration": 15,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartLegend (sidebar variant)",
+            "fits the longest single-line name with a compact, aligned points-button column"
+          ],
+          "duration": 256,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartLegend (sidebar variant)",
+            "keeps long unofficial names and their points action inside the panel at 390px"
+          ],
+          "duration": 89,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartLegend (sidebar variant)",
+            "keeps the same toggle and hit area in place across collapse and reopen at 390px"
+          ],
+          "duration": 184,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartLegend (sidebar variant)",
+            "scrolls a long flat list without hiding controls at 390px"
+          ],
+          "duration": 290,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartLegend (sidebar variant)",
+            "scrolls a long grouped list without hiding controls at 390px"
+          ],
+          "duration": 287,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartLegend (sidebar variant)",
+            "keeps expanded advanced controls inside the panel at 390px"
+          ],
+          "duration": 183,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartLegend (sidebar variant)",
+            "keeps long unofficial names and their points action inside the panel at 1280px"
+          ],
+          "duration": 90,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartLegend (sidebar variant)",
+            "keeps the same toggle and hit area in place across collapse and reopen at 1280px"
+          ],
+          "duration": 177,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartLegend (sidebar variant)",
+            "scrolls a long flat list without hiding controls at 1280px"
+          ],
+          "duration": 267,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartLegend (sidebar variant)",
+            "scrolls a long grouped list without hiding controls at 1280px"
+          ],
+          "duration": 271,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartLegend (sidebar variant)",
+            "keeps expanded advanced controls inside the panel at 1280px"
+          ],
+          "duration": 185,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartLegend (sidebar variant)",
+            "keeps the column stretched but sizes a short list panel to its content at 1280px"
+          ],
+          "duration": 543,
+          "attempts": 1
+        },
+        {
+          "title": ["ChartLegend (sidebar variant)", "clicking a legend item enables Reset filter"],
+          "duration": 105,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartLegend (sidebar variant)",
+            "reset filter restores all items and stays in the header disabled"
+          ],
+          "duration": 187,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartLegend (sidebar variant)",
+            "keeps the header row above the first item with the toggle right-aligned at 390px"
+          ],
+          "duration": 13,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartLegend (sidebar variant)",
+            "keeps the header row above the first item with the toggle right-aligned at 1280px"
+          ],
+          "duration": 14,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartLegend (sidebar variant)",
+            "close button hides the panel and the reopen button restores it"
+          ],
+          "duration": 174,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartLegend (sidebar variant)",
+            "renders an exportable key explaining the agentic offload halo"
+          ],
+          "duration": 11,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartLegend points-table icon + dialog",
+            "opens the dialog with the series points sorted by concurrency, with row links"
+          ],
+          "duration": 115,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartLegend points-table icon + dialog",
+            "overlay series opens a link-free table with the metrics-only caption"
+          ],
+          "duration": 105,
+          "attempts": 1
+        },
+        {
+          "title": ["ChartLegend points-table icon + dialog", "dialog closes and can be reopened"],
+          "duration": 251,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartLegend spacing on PowerX surfaces",
+            "matches the AgentX legend row spacing at 361px"
+          ],
+          "duration": 30,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartLegend spacing on PowerX surfaces",
+            "matches the AgentX legend row spacing at 1280px"
+          ],
+          "duration": 28,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/chart-point-details.cy.tsx",
+      "duration": 90,
+      "tests": [
+        {
+          "title": [
+            "ChartPointDetails",
+            "keeps the header and action buttons visible while the details scroll"
+          ],
+          "duration": 87,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/chart-selectors.cy.tsx",
+      "duration": 7439,
+      "tests": [
+        {
+          "title": [
+            "Consistent informational help",
+            "uses the same surface for label, option and action hints (en, 390px)"
+          ],
+          "duration": 1279,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Consistent informational help",
+            "uses the same surface for label, option and action hints (zh, 1280px)"
+          ],
+          "duration": 1278,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Chart Selectors",
+            "keeps fixed and selectable values the same height when disabled and enabled at 390px"
+          ],
+          "duration": 883,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Chart Selectors",
+            "keeps fixed and selectable values the same height when disabled and enabled at 1280px"
+          ],
+          "duration": 863,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Chart Selectors",
+            "keeps single-value benchmark context readable on Chinese phones"
+          ],
+          "duration": 31,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Chart Selectors",
+            "ScenarioSelector",
+            "explains the agentic workload in its menu option, linking to /infx/agentx"
+          ],
+          "duration": 220,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Chart Selectors",
+            "ScenarioSelector",
+            "keeps the Agentic explainer in the menu on Chinese phones"
+          ],
+          "duration": 169,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Chart Selectors",
+            "ScenarioSelector",
+            "keeps retired choices selectable in one fixed-length group with inline status (en)"
+          ],
+          "duration": 792,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Chart Selectors",
+            "ScenarioSelector",
+            "keeps retired choices selectable in one fixed-length group with inline status (zh)"
+          ],
+          "duration": 770,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Chart Selectors",
+            "ScenarioSelector",
+            "keeps scenario explainers out of the closed control for every scenario"
+          ],
+          "duration": 199,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Chart Selectors",
+            "PrecisionSelector",
+            "separates the compact selection count from the minimum and keeps it accurate (en)"
+          ],
+          "duration": 404,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Chart Selectors",
+            "PrecisionSelector",
+            "separates the compact selection count from the minimum and keeps it accurate (zh)"
+          ],
+          "duration": 405,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Chart Selectors",
+            "PrecisionSelector",
+            "keeps the fixed precision visible without a one-option menu"
+          ],
+          "duration": 25,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/check-a11y.cy.tsx",
+      "duration": 208,
+      "tests": [
+        {
+          "title": ["checkA11y", "fails with the violation count and logs each violation"],
+          "duration": 85,
+          "attempts": 1
+        },
+        {
+          "title": ["checkA11y", "lets a violation callback report instead"],
+          "duration": 35,
+          "attempts": 1
+        },
+        {
+          "title": ["checkA11y", "audits only the rules runOnly selects"],
+          "duration": 30,
+          "attempts": 1
+        },
+        {
+          "title": ["checkA11y", "passes accessible content"],
+          "duration": 52,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/component-css.cy.tsx",
+      "duration": 2997,
+      "tests": [
+        {
+          "title": [
+            "component CSS harness",
+            "keeps focus undecorated without losing selection, validation, or input in light mode"
+          ],
+          "duration": 457,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "component CSS harness",
+            "aligns form controls and preserves readable labels at 390px in light mode"
+          ],
+          "duration": 124,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "component CSS harness",
+            "aligns form controls and preserves readable labels at 1280px in light mode"
+          ],
+          "duration": 114,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "component CSS harness",
+            "keeps compact controls touchable and selects a searched option with the keyboard"
+          ],
+          "duration": 566,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "component CSS harness",
+            "keeps selected segments concentric with their outlines at 390px in light mode"
+          ],
+          "duration": 204,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "component CSS harness",
+            "keeps selected segments concentric with their outlines at 1280px in light mode"
+          ],
+          "duration": 193,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "component CSS harness",
+            "exposes value filters as pressed buttons and does not submit the surrounding form"
+          ],
+          "duration": 109,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "component CSS harness",
+            "copies the complete code example while keeping a long example in a keyboard-scrollable reader"
+          ],
+          "duration": 106,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "component CSS harness",
+            "keeps code selectable and explains a clipboard failure in Chinese"
+          ],
+          "duration": 102,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "component CSS harness",
+            "makes control help keyboard accessible without submitting its form"
+          ],
+          "duration": 348,
+          "attempts": 1
+        },
+        {
+          "title": ["component CSS harness", "keeps tapped help readable inside a narrow viewport"],
+          "duration": 315,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "component CSS harness",
+            "wraps a long multi-option metric control inside a narrow panel"
+          ],
+          "duration": 113,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "component CSS harness",
+            "aligns comparison names and vs without splitting hardware names at 375px"
+          ],
+          "duration": 32,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "component CSS harness",
+            "keeps dashboard heading actions clear of long descriptions at 375px"
+          ],
+          "duration": 29,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "component CSS harness",
+            "aligns compound card sections with directly rendered content at 375px"
+          ],
+          "duration": 25,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "component CSS harness",
+            "aligns comparison names and vs without splitting hardware names at 1280px"
+          ],
+          "duration": 34,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "component CSS harness",
+            "keeps dashboard heading actions clear of long descriptions at 1280px"
+          ],
+          "duration": 24,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "component CSS harness",
+            "aligns compound card sections with directly rendered content at 1280px"
+          ],
+          "duration": 29,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/cost-tier-selector.cy.tsx",
+      "duration": 169,
+      "tests": [
+        {
+          "title": [
+            "CostTierSelector",
+            "on a hyperscaler-tier cost metric",
+            "has no detectable a11y violations"
+          ],
+          "duration": 134,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/data-table.cy.tsx",
+      "duration": 1525,
+      "tests": [
+        {
+          "title": [
+            "DataTable presets",
+            "keeps search readable and its clear action touchable on phones"
+          ],
+          "duration": 474,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "DataTable presets",
+            "switches to all data, searches hidden columns, clears search, and keeps sort state"
+          ],
+          "duration": 982,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "DataTable presets",
+            "pins the explicit configuration identifier inside the horizontal scroller"
+          ],
+          "duration": 53,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/dataset-list.cy.tsx",
+      "duration": 311,
+      "tests": [
+        {
+          "title": [
+            "DatasetList",
+            "describes the 256K dataset with missing metadata in en at 1280px"
+          ],
+          "duration": 128,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "DatasetList",
+            "describes the 256K dataset with missing metadata in en at 390px"
+          ],
+          "duration": 71,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "DatasetList",
+            "describes the 256K dataset with missing metadata in zh at 1280px"
+          ],
+          "duration": 50,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "DatasetList",
+            "describes the 256K dataset with missing metadata in zh at 390px"
+          ],
+          "duration": 43,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/date-picker.cy.tsx",
+      "duration": 1959,
+      "tests": [
+        {
+          "title": ["DatePicker", "unavailable dates have visual indicator"],
+          "duration": 156,
+          "attempts": 1
+        },
+        {
+          "title": ["DatePicker", "\"Go to Latest\" button navigates to latest available date"],
+          "duration": 415,
+          "attempts": 1
+        },
+        {
+          "title": ["DatePicker", "Previous/Next date arrows work"],
+          "duration": 183,
+          "attempts": 1
+        },
+        {
+          "title": ["DatePicker", "Apply button submits selected date"],
+          "duration": 574,
+          "attempts": 1
+        },
+        {
+          "title": ["DatePicker", "Cancel reverts selection"],
+          "duration": 397,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "DatePicker",
+            "keeps the full date readable and adjacent actions touch-sized in a narrow en panel"
+          ],
+          "duration": 98,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "DatePicker",
+            "keeps the full date readable and adjacent actions touch-sized in a narrow zh panel"
+          ],
+          "duration": 105,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/error-boundary.cy.tsx",
+      "duration": 256,
+      "tests": [
+        {
+          "title": [
+            "App error boundary localization",
+            "keeps the localized Chinese recovery flow usable on mobile"
+          ],
+          "duration": 128,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Not-found recovery analytics",
+            "tracks the locale when returning from a Chinese 404"
+          ],
+          "duration": 116,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/eval-bar-chart.cy.tsx",
+      "duration": 896,
+      "tests": [
+        {
+          "title": [
+            "EvalBarChartD3",
+            "omits default DP in table cells while preserving DP8 and physical chip counts"
+          ],
+          "duration": 184,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "EvalBarChartD3",
+            "shows an error message when the evaluation-data query fails"
+          ],
+          "duration": 32,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "EvalBarChartD3",
+            "shows empty state when chartData is empty and selections are made"
+          ],
+          "duration": 27,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "EvalBarChartD3",
+            "renders interactive unofficial markers with a portaled tooltip (without official rows)"
+          ],
+          "duration": 312,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "EvalBarChartD3",
+            "renders interactive unofficial markers with a portaled tooltip (with official rows)"
+          ],
+          "duration": 281,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "EvalBarChartD3",
+            "shows the unofficial card for an overlay marker drawn on an official point"
+          ],
+          "duration": 42,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/eval-chart-controls.cy.tsx",
+      "duration": 1004,
+      "tests": [
+        {
+          "title": [
+            "Evaluation ChartControls",
+            "calls setSelectedBenchmark when a benchmark is chosen"
+          ],
+          "duration": 233,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Evaluation ChartControls",
+            "keeps benchmark controls aligned beside the secondary run context on desktop"
+          ],
+          "duration": 41,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Evaluation ChartControls",
+            "stacks the control groups on a narrow viewport and keeps precision selectable"
+          ],
+          "duration": 285,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Evaluation ChartControls",
+            "keeps primary controls visible while run context collapses on mobile"
+          ],
+          "duration": 173,
+          "attempts": 1
+        },
+        {
+          "title": ["Evaluation ChartControls", "shows run context by default on desktop"],
+          "duration": 22,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Evaluation ChartControls",
+            "localizes the mobile secondary changed-count label"
+          ],
+          "duration": 22,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Evaluation ChartControls",
+            "keeps a long changelog configuration inside the viewport"
+          ],
+          "duration": 180,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Evaluation ChartControls",
+            "keeps fixed precision visible beside the selected benchmark"
+          ],
+          "duration": 21,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/footer.cy.tsx",
+      "duration": 272,
+      "tests": [
+        {
+          "title": [
+            "Footer",
+            "keeps every footer destination readable and inside the page at 390px"
+          ],
+          "duration": 93,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Footer",
+            "keeps every footer destination readable and inside the page at 768px"
+          ],
+          "duration": 80,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Footer",
+            "keeps every footer destination readable and inside the page at 1280px"
+          ],
+          "duration": 83,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/gpu-graph.cy.tsx",
+      "duration": 1777,
+      "tests": [
+        {
+          "title": [
+            "GPUGraph",
+            "places and clears perf rulers across chip history comparison curves"
+          ],
+          "duration": 356,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "GPU comparison power envelopes",
+            "measures power boundaries by comparison date and resets rulers when the metric changes"
+          ],
+          "duration": 817,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "GPU comparison with unofficial runs",
+            "keeps unofficial warnings and run colors when hovering and pinning history overlays"
+          ],
+          "duration": 131,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "GPU comparison with unofficial runs",
+            "shows the unofficial card for an overlay point drawn on an official point"
+          ],
+          "duration": 32,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "GPU comparison with unofficial runs",
+            "measures an unofficial curve from its point and removes the ruler when hidden"
+          ],
+          "duration": 363,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/header.cy.tsx",
+      "duration": 2136,
+      "tests": [
+        {
+          "title": [
+            "Header",
+            "keeps the sticky header opaque enough that content cannot show through"
+          ],
+          "duration": 118,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Header",
+            "pushes the desktop Overview link exactly once — no timer-based re-push"
+          ],
+          "duration": 220,
+          "attempts": 1
+        },
+        {
+          "title": ["Header", "pushes locale navigation exactly once outside Overview"],
+          "duration": 115,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Header",
+            "reports whether a nav link was clicked in the desktop nav or the mobile menu"
+          ],
+          "duration": 319,
+          "attempts": 1
+        },
+        {
+          "title": ["Header", "makes a click on the tab already showing a no-op"],
+          "duration": 131,
+          "attempts": 1
+        },
+        {
+          "title": ["Header", "still navigates to Dashboard from a sibling dashboard tab"],
+          "duration": 127,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Header",
+            "shows AgentX as a top-level nav link and highlights AgentX child pages"
+          ],
+          "duration": 60,
+          "attempts": 1
+        },
+        {
+          "title": ["Header", "keeps AgentX in the Chinese navigation tree"],
+          "duration": 28,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Header",
+            "localizes the mobile navigation accessible name without changing English"
+          ],
+          "duration": 47,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Header",
+            "orders the nav as Home, Overview, Dashboard, AgentX, uBenchX, About"
+          ],
+          "duration": 27,
+          "attempts": 1
+        },
+        {
+          "title": ["Header", "shows the GitHub stars button linking to the correct repo"],
+          "duration": 31,
+          "attempts": 1
+        },
+        {
+          "title": ["Header", "shows mobile hamburger menu on small viewports"],
+          "duration": 134,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Header",
+            "uses the same resting icon color and shape for all three header utilities in light and dark"
+          ],
+          "duration": 119,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Header",
+            "fits a 320px phone that shows a classic 15px scrollbar (305px content width)"
+          ],
+          "duration": 31,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Header",
+            "pushes the mobile Overview link exactly once — no timer-based re-push"
+          ],
+          "duration": 193,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Header",
+            "uses the hamburger without horizontal overflow from 1009 through 1024 CSS pixels"
+          ],
+          "duration": 57,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Header",
+            "keeps every primary link inside the header at the desktop nav breakpoint"
+          ],
+          "duration": 52,
+          "attempts": 1
+        },
+        {
+          "title": ["Header", "at 320x700", "hides the GitHub star control"],
+          "duration": 25,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Header",
+            "at 320x700",
+            "keeps the remaining controls inside the header bounds"
+          ],
+          "duration": 29,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Header",
+            "at 320x700",
+            "gives the brand and language controls a 44px touch height"
+          ],
+          "duration": 22,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Header",
+            "at 320x700",
+            "gives the icon controls a 44px touch target in both dimensions"
+          ],
+          "duration": 25,
+          "attempts": 1
+        },
+        {
+          "title": ["Header", "at 320x700", "still opens the menu and exposes its links"],
+          "duration": 139,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/inference-chart-controls.cy.tsx",
+      "duration": 3782,
+      "tests": [
+        {
+          "title": [
+            "Inference ChartControls",
+            "gives benchmark config its own row above chart config and compare history on desktop"
+          ],
+          "duration": 64,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Inference ChartControls",
+            "aligns the X and Y fields with equal desktop heights"
+          ],
+          "duration": 59,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Inference ChartControls",
+            "wraps the semantic groups into a single column on narrow screens"
+          ],
+          "duration": 134,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Inference ChartControls",
+            "gives benchmark and chart settings full-width rows when history comparison is omitted"
+          ],
+          "duration": 67,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Inference ChartControls",
+            "keeps primary controls visible while secondary controls collapse on mobile"
+          ],
+          "duration": 223,
+          "attempts": 1
+        },
+        {
+          "title": ["Inference ChartControls", "shows secondary controls by default on desktop"],
+          "duration": 29,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Inference ChartControls cost metrics",
+            "sizes the TCO basis toggle to its buttons on desktop and mobile"
+          ],
+          "duration": 110,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Axis option help",
+            "lets Tab leave the help grid in both directions (searchable=true)"
+          ],
+          "duration": 593,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Axis option help",
+            "aligns help with the first line of wrapped options at 390px"
+          ],
+          "duration": 108,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Axis option help",
+            "aligns help with the first line of wrapped options at 1280px"
+          ],
+          "duration": 113,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Axis option help",
+            "keeps long help readable on phones without horizontal overflow"
+          ],
+          "duration": 368,
+          "attempts": 1
+        },
+        {
+          "title": ["Axis option help", "exposes separate accessible selection and help actions"],
+          "duration": 423,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Workflow run dropdown",
+            "folds run context into mobile controls without duplicating desktop controls (en)"
+          ],
+          "duration": 621,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Workflow run dropdown",
+            "folds run context into mobile controls without duplicating desktop controls (zh)"
+          ],
+          "duration": 598,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Workflow run dropdown",
+            "lays the run context out as aligned, equal-height stepper rows on a 361px phone (en)"
+          ],
+          "duration": 47,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Workflow run dropdown",
+            "lays the run context out as aligned, equal-height stepper rows on a 361px phone (zh)"
+          ],
+          "duration": 39,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/inference-tco-badges.cy.tsx",
+      "duration": 4217,
+      "tests": [
+        {
+          "title": [
+            "InferenceTcoBadges",
+            "exports all 2 prices without scrollbars in every PNG layout"
+          ],
+          "duration": 1341,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "InferenceTcoBadges",
+            "exports all 12 prices without scrollbars in every PNG layout"
+          ],
+          "duration": 1247,
+          "attempts": 1
+        },
+        {
+          "title": ["InferenceTcoBadges", "quotes the published prices on a tiered metric"],
+          "duration": 39,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "InferenceTcoBadges",
+            "moves onto the custom tier on the first keystroke, carrying the other prices"
+          ],
+          "duration": 174,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "InferenceTcoBadges",
+            "seeds every chip from the hyperscaler prices on a deep link to the custom metric"
+          ],
+          "duration": 30,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "InferenceTcoBadges",
+            "edits custom costs in place and drops a blanked chip instead of pricing it at zero"
+          ],
+          "duration": 244,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "InferenceTcoBadges",
+            "keeps an empty badge for a chip blanked from the other figure"
+          ],
+          "duration": 170,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "InferenceTcoBadges",
+            "drops a typed draft once the shared costs are reseeded or edited elsewhere"
+          ],
+          "duration": 575,
+          "attempts": 1
+        },
+        {
+          "title": ["InferenceTcoBadges", "gives each mounted set of badges its own input ids"],
+          "duration": 29,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "InferenceTcoBadges",
+            "marks overridden prices and resets to the published tier they came from"
+          ],
+          "duration": 103,
+          "attempts": 1
+        },
+        {
+          "title": ["InferenceTcoBadges", "quotes read-only prices without inputs"],
+          "duration": 28,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "InferenceTcoBadges",
+            "puts the cost tier in the price table row and the source under it at 375px"
+          ],
+          "duration": 48,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "InferenceTcoBadges",
+            "puts the cost tier in the price table row and the source under it at 768px"
+          ],
+          "duration": 45,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "InferenceTcoBadges",
+            "puts the cost tier in the price table row and the source under it at 1440px"
+          ],
+          "duration": 59,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "InferenceTcoBadges",
+            "keeps the tier cell the same width whichever tier is selected"
+          ],
+          "duration": 47,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/inferencex-wordmark.cy.tsx",
+      "duration": 551,
+      "tests": [
+        {
+          "title": [
+            "Blue wave wordmark",
+            "keeps the animated home link readable at 320px in light mode"
+          ],
+          "duration": 147,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Blue wave wordmark",
+            "keeps the animated home link readable at 1440px in dark mode"
+          ],
+          "duration": 121,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Blue wave wordmark",
+            "keeps a static, readable label with prefers-reduced-motion"
+          ],
+          "duration": 141,
+          "attempts": 1
+        },
+        {
+          "title": ["Blue wave wordmark", "keeps a static, readable label with forced-colors"],
+          "duration": 137,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/measured-metric-controls.cy.tsx",
+      "duration": 668,
+      "tests": [
+        {
+          "title": ["Power boundary labels", "keeps boundary selection clear (en)"],
+          "duration": 663,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/multi-select.cy.tsx",
+      "duration": 2950,
+      "tests": [
+        {
+          "title": [
+            "MultiSelect",
+            "selects with the keyboard, skips unavailable values, and restores trigger focus"
+          ],
+          "duration": 517,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "MultiSelect",
+            "closes after each selection and deselection, preserving the other selected values"
+          ],
+          "duration": 696,
+          "attempts": 1
+        },
+        {
+          "title": ["MultiSelect", "keeps single-value selectors a one-click replacement"],
+          "duration": 221,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "MultiSelect",
+            "still closes with Escape when the open menu has lost element focus"
+          ],
+          "duration": 180,
+          "attempts": 1
+        },
+        {
+          "title": ["MultiSelect", "keeps disabled choices in grouped menus unavailable"],
+          "duration": 190,
+          "attempts": 1
+        },
+        {
+          "title": ["MultiSelect", "renders placeholder when no selections"],
+          "duration": 43,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "MultiSelect",
+            "keeps long selected labels contained in the shared trigger density"
+          ],
+          "duration": 112,
+          "attempts": 1
+        },
+        {
+          "title": ["MultiSelect", "search filters options"],
+          "duration": 228,
+          "attempts": 1
+        },
+        {
+          "title": ["MultiSelect", "maxSelections prevents selecting more items"],
+          "duration": 108,
+          "attempts": 1
+        },
+        {
+          "title": ["MultiSelect", "minSelections prevents deselecting below minimum"],
+          "duration": 108,
+          "attempts": 1
+        },
+        {
+          "title": ["MultiSelect", "clear all removes all selections"],
+          "duration": 107,
+          "attempts": 1
+        },
+        {
+          "title": ["MultiSelect", "localizes visible and accessible defaults on Chinese routes"],
+          "duration": 213,
+          "attempts": 1
+        },
+        {
+          "title": ["MultiSelect", "click outside closes dropdown"],
+          "duration": 163,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/power-compare.cy.tsx",
+      "duration": 1044,
+      "tests": [
+        {
+          "title": [
+            "ScatterGraph power comparison series",
+            "draws role siblings for ?unofficialrun= overlays in the run colour with the role dash"
+          ],
+          "duration": 322,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ScatterGraph power comparison series",
+            "keeps the base series lit when its legend row is hovered"
+          ],
+          "duration": 462,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Modeled power source links",
+            "links to the pinned power model from a en desktop official tooltip"
+          ],
+          "duration": 114,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Modeled power source links",
+            "links to the pinned power model from a en mobile overlay tooltip"
+          ],
+          "duration": 127,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/power-telemetry.cy.tsx",
+      "duration": 2147,
+      "tests": [
+        {
+          "title": ["PowerX telemetry interactions", "renders Celsius gaps on the en point chart"],
+          "duration": 512,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "PowerX telemetry interactions",
+            "changes display, window and chip aggregation independently and tracks each action"
+          ],
+          "duration": 426,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "PowerX telemetry interactions",
+            "shows loading, distinguishes an initial failure from missing data, and retries"
+          ],
+          "duration": 280,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "PowerX telemetry interactions",
+            "draws the all-in provisioned line only when switched on"
+          ],
+          "duration": 135,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "PowerX telemetry interactions",
+            "keeps point tooltips on the samples while the all-in line is drawn"
+          ],
+          "duration": 89,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "PowerX telemetry interactions",
+            "shows a genuine missing point without offering an error retry"
+          ],
+          "duration": 25,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "PowerX telemetry interactions",
+            "preserves a rendered chart when a background refetch fails"
+          ],
+          "duration": 73,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "PowerX telemetry interactions",
+            "keeps chip filters scoped to a host and renders en at 1280px"
+          ],
+          "duration": 582,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/power-timeline.cy.tsx",
+      "duration": 3152,
+      "tests": [
+        {
+          "title": [
+            "PowerTimeline",
+            "colours overlay-run traces by run and honours the overlay hardware filter"
+          ],
+          "duration": 269,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "PowerTimeline",
+            "joins a run that arrives after mount without a hook-shape warning"
+          ],
+          "duration": 165,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "PowerTimeline",
+            "marks overlay traces in the same-load summary with their run colour"
+          ],
+          "duration": 77,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "PowerTimeline",
+            "follows the date comparison series: colours, legend toggles and labels"
+          ],
+          "duration": 213,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "PowerTimeline",
+            "follows dates-only range comparison (i_dstart/i_dend, no ~r runs)"
+          ],
+          "duration": 175,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "PowerTimeline",
+            "layout and status states",
+            "stacks the toolbar on a phone with the time axis as one select inside the card"
+          ],
+          "duration": 215,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "PowerTimeline",
+            "layout and status states",
+            "keeps the time axis segments on one row on desktop"
+          ],
+          "duration": 51,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "PowerTimeline",
+            "layout and status states",
+            "names the y axis for the drawn line mode"
+          ],
+          "duration": 123,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "PowerTimeline",
+            "layout and status states",
+            "replaces the placeholder axes with a loading panel until telemetry arrives"
+          ],
+          "duration": 62,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "PowerTimeline",
+            "layout and status states",
+            "keeps drawn runs visible while another run is still loading"
+          ],
+          "duration": 80,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "PowerTimeline",
+            "layout and status states",
+            "shows a failure panel, not the empty-legend hint, when every run fails"
+          ],
+          "duration": 1077,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "PowerTimeline",
+            "layout and status states",
+            "explains points without telemetry artifacts in the same panel"
+          ],
+          "duration": 28,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "PowerTimeline",
+            "layout and status states",
+            "gives the plot the card width on a phone and names traces in a key above it"
+          ],
+          "duration": 55,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "PowerTimeline",
+            "layout and status states",
+            "enables the shared Reset filter legend action while hardware is filtered out"
+          ],
+          "duration": 115,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "PowerTimeline",
+            "layout and status states",
+            "restores hidden overlay hardware and the page selection on Reset filter"
+          ],
+          "duration": 137,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "PowerTimeline",
+            "layout and status states",
+            "keeps Reset filter in the legend header but disabled when every hardware type is shown"
+          ],
+          "duration": 40,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "PowerTimeline",
+            "layout and status states",
+            "keeps the end-of-line labels in the gutter on desktop"
+          ],
+          "duration": 49,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "PowerTimeline",
+            "layout and status states",
+            "lays the PowerX stats out as cards on a phone, below the chart, without clipping"
+          ],
+          "duration": 63,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "PowerTimeline",
+            "layout and status states",
+            "keeps the PowerX stats table on desktop with single-line values"
+          ],
+          "duration": 65,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/powerx-facility-switch.cy.tsx",
+      "duration": 220,
+      "tests": [
+        {
+          "title": [
+            "PowerX Include facility switch (mobile)",
+            "starts on, shows the facility layer and labels the PUE range of the chips"
+          ],
+          "duration": 218,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/powerx-point-details.cy.tsx",
+      "duration": 643,
+      "tests": [
+        {
+          "title": [
+            "PowerX point details",
+            "opens Over time on the point with the GPU role and focus from View power trace"
+          ],
+          "duration": 257,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "PowerX point details",
+            "keeps the pinned point and its details in the legend slot under Strict Mode until closed"
+          ],
+          "duration": 361,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/powerx-tutorial-layout.cy.tsx",
+      "duration": 5641,
+      "tests": [
+        {
+          "title": [
+            "PowerX tutorial layout stability",
+            "keeps every widget box in place while the views API loads"
+          ],
+          "duration": 2889,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "PowerX tutorial layout stability",
+            "reserves the same box for any GPU draw, at most one label row taller than drawn"
+          ],
+          "duration": 2244,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "PowerX tutorial layout stability",
+            "holds the flow diagram and caption still while hovering at 390px"
+          ],
+          "duration": 232,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "PowerX tutorial layout stability",
+            "holds the flow diagram and caption still while hovering at 1280px"
+          ],
+          "duration": 233,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/profit-estimator-chart.cy.tsx",
+      "duration": 390,
+      "tests": [
+        {
+          "title": [
+            "ProfitEstimatorChart revenue labels",
+            "preserves the rendered SVG at the exact scrolling threshold"
+          ],
+          "duration": 198,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ProfitEstimatorChart revenue labels",
+            "lays one row per chip across the phone card without a scroll window"
+          ],
+          "duration": 42,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ProfitEstimatorChart revenue labels",
+            "never lets neighbouring revenue figures overlap on a phone"
+          ],
+          "duration": 37,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ProfitEstimatorChart revenue labels",
+            "keeps every loss figure inside its own row on a phone"
+          ],
+          "duration": 37,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ProfitEstimatorChart revenue labels",
+            "keeps the word and the decimal on a desktop-width loss figure"
+          ],
+          "duration": 26,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ProfitEstimatorChart revenue labels",
+            "keeps full precision on a desktop-width chart"
+          ],
+          "duration": 38,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/quick-filters-dialog.cy.tsx",
+      "duration": 3206,
+      "tests": [
+        {
+          "title": [
+            "QuickFiltersDialog",
+            "explains every filter on hover without changing selections (en, 390px)"
+          ],
+          "duration": 1588,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "QuickFiltersDialog",
+            "explains every filter on hover without changing selections (zh, 1280px)"
+          ],
+          "duration": 1566,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/quotes-content.cy.tsx",
+      "duration": 4707,
+      "tests": [
+        {
+          "title": ["QuotesContent", "shows supporter logos in full color in light mode"],
+          "duration": 212,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "QuotesContent",
+            "keeps colored wall logos untouched and lifts black artwork in dark mode"
+          ],
+          "duration": 79,
+          "attempts": 1
+        },
+        {
+          "title": ["QuotesContent", "scrolls to the matching quote when a logo is clicked"],
+          "duration": 129,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "QuotesContent supporter logo wall",
+            "shows supporter logos in full color and loads each image"
+          ],
+          "duration": 191,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "QuotesContent supporter logo wall",
+            "shows logos bare, with square marks taller than wordmarks"
+          ],
+          "duration": 118,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "QuotesContent supporter logo wall",
+            "stacks the group label above a wrapping row on phones"
+          ],
+          "duration": 76,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "QuotesContent supporter logo wall",
+            "links the managed providers to their quotes in both locales"
+          ],
+          "duration": 3142,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "QuotesContent supporter logo wall",
+            "uses the official Morph wordmark without effects (en, light)"
+          ],
+          "duration": 210,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "QuotesContent supporter logo wall",
+            "preserves the purple Fireworks mark in both locations (en, light)"
+          ],
+          "duration": 103,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "QuotesContent supporter logo wall",
+            "preserves the purple Fireworks mark in both locations (en, dark)"
+          ],
+          "duration": 115,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "QuotesContent supporter logo wall",
+            "preserves the purple Fireworks mark in both locations (zh, light)"
+          ],
+          "duration": 117,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "QuotesContent supporter logo wall",
+            "preserves the purple Fireworks mark in both locations (zh, dark)"
+          ],
+          "duration": 104,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "SupporterLogoWall rows",
+            "balances uneven groups across rows and centers the shorter row"
+          ],
+          "duration": 53,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/scale-up-topology.cy.tsx",
+      "duration": 1516,
+      "tests": [
+        {
+          "title": ["ScaleUpTopologyDiagram", "click opens dialog with expanded view"],
+          "duration": 157,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ScaleUpTopologyDiagram",
+            "tracks the dialog closing with how long it was open"
+          ],
+          "duration": 330,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ScaleUpTopologyDiagram",
+            "tracks the closing with the GPU shown after Prev/Next, not the card that opened it"
+          ],
+          "duration": 530,
+          "attempts": 1
+        },
+        {
+          "title": ["ScaleUpTopologyDiagram", "Prev/Next navigation works"],
+          "duration": 483,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/scatter-graph.cy.tsx",
+      "duration": 16700,
+      "tests": [
+        {
+          "title": [
+            "ScatterGraph",
+            "dismisses pinned official details outside the chart and on Escape"
+          ],
+          "duration": 584,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ScatterGraph",
+            "dismisses pinned unofficial details outside the chart and on Escape"
+          ],
+          "duration": 483,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ScatterGraph",
+            "shows the zoom hint above the plot corner until the first zoom"
+          ],
+          "duration": 1061,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ScatterGraph",
+            "shows the unofficial card for an overlay point drawn on an official point"
+          ],
+          "duration": 81,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ScatterGraph",
+            "keeps compact hover and pins full cache and role details in the UI font"
+          ],
+          "duration": 221,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ScatterGraph",
+            "keeps the frontier modes and overlay winners without exposing the retired hinterland"
+          ],
+          "duration": 1426,
+          "attempts": 1
+        },
+        {
+          "title": ["ScatterGraph", "shows the refresh changelog for a matching run series"],
+          "duration": 103,
+          "attempts": 1
+        },
+        {
+          "title": ["ScatterGraph", "hides the refresh changelog for a mixed run series"],
+          "duration": 75,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ScatterGraph",
+            "offers the complete table when matching official points are all clipped"
+          ],
+          "duration": 117,
+          "attempts": 1
+        },
+        {
+          "title": ["ScatterGraph", "explains when the selected dataset lacks role-local energy"],
+          "duration": 55,
+          "attempts": 1
+        },
+        {
+          "title": ["ScatterGraph", "explains why All in Measured has no points"],
+          "duration": 43,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ScatterGraph",
+            "offers targeted quick-filter recovery on y_tpPerGpu without changing model, precision or date"
+          ],
+          "duration": 128,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ScatterGraph",
+            "offers targeted quick-filter recovery on y_measuredPrefillJPerInputToken without changing model, precision or date"
+          ],
+          "duration": 125,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ScatterGraph",
+            "restores hidden matching official and unofficial chip series together"
+          ],
+          "duration": 134,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ScatterGraph",
+            "keeps official-only legend toggles active after a scope change"
+          ],
+          "duration": 273,
+          "attempts": 1
+        },
+        {
+          "title": ["ScatterGraph", "keeps a preview scope pending until official data arrives"],
+          "duration": 241,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ScatterGraph",
+            "aligns the desktop legend with the top guideline without changing the mobile gap"
+          ],
+          "duration": 92,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ScatterGraph",
+            "keeps pinned details inside the plot-height legend slot and scrolls them"
+          ],
+          "duration": 177,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ScatterGraph",
+            "renders line labels for both official and overlay (unofficial) rooflines"
+          ],
+          "duration": 98,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ScatterGraph",
+            "places precision between the GPU and engine in multi-precision labels"
+          ],
+          "duration": 100,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ScatterGraph",
+            "renders a line label for a singleton unofficial overlay series"
+          ],
+          "duration": 69,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ScatterGraph",
+            "renders a line label for a singleton ingested hardware series"
+          ],
+          "duration": 350,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ScatterGraph",
+            "renders cross-engine official and unofficial AgentX STP series together in preview mode"
+          ],
+          "duration": 141,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ScatterGraph",
+            "keeps the unofficial overlay active when soloing an official hardware series"
+          ],
+          "duration": 128,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ScatterGraph",
+            "renders both official and overlay AgentX STP series from the same engine family"
+          ],
+          "duration": 47,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ScatterGraph",
+            "removes unofficial marks when the last preview run is dismissed"
+          ],
+          "duration": 148,
+          "attempts": 1
+        },
+        {
+          "title": ["ScatterGraph", "clears perf rulers when the y-axis or x-axis metric changes"],
+          "duration": 708,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartDisplay modeled power disclosures",
+            "states the chassis and NVL72 PUEs and the NVL72 Grace input without overflow (en)"
+          ],
+          "duration": 207,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartDisplay modeled power disclosures",
+            "states the chassis and NVL72 PUEs and the NVL72 Grace input without overflow (zh)"
+          ],
+          "duration": 189,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartDisplay responsive status notes",
+            "uses available width and preserves complete notices (en, 390px)"
+          ],
+          "duration": 81,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartDisplay responsive status notes",
+            "uses available width and preserves complete notices (en, 1440px)"
+          ],
+          "duration": 98,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartDisplay responsive status notes",
+            "uses available width and preserves complete notices (zh, 390px)"
+          ],
+          "duration": 94,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartDisplay responsive status notes",
+            "uses available width and preserves complete notices (zh, 1440px)"
+          ],
+          "duration": 86,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartDisplay responsive status notes",
+            "includes offload and ATOM notices when only the unofficial overlay uses them"
+          ],
+          "duration": 831,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartDisplay responsive status notes",
+            "includes the complete selected ATOM disclaimer in auto PNG exports"
+          ],
+          "duration": 645,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartDisplay responsive status notes",
+            "omits the ATOM disclaimer when its series is not selected"
+          ],
+          "duration": 104,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartDisplay responsive status notes",
+            "shows one ATOM disclaimer in PowerX Where chip comparison"
+          ],
+          "duration": 113,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartDisplay responsive status notes",
+            "shows one ATOM disclaimer in PowerX Where history comparison"
+          ],
+          "duration": 573,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartDisplay engine comparison guard",
+            "includes explicitly clipped official and unofficial points in table mode"
+          ],
+          "duration": 280,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartDisplay engine comparison guard",
+            "keeps official table rows synchronized with legend state after a scope change"
+          ],
+          "duration": 394,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartDisplay engine comparison guard",
+            "renders the table columns without the median interactivity or TTFT columns"
+          ],
+          "duration": 171,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartDisplay engine comparison guard",
+            "keeps same-hardware cross-engine AgentX STP rows out of table mode"
+          ],
+          "duration": 134,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartDisplay engine comparison guard",
+            "keeps cross-engine official and unofficial rows together in preview table mode"
+          ],
+          "duration": 144,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartDisplay engine comparison guard",
+            "keeps an explicitly empty official legend out of table mode"
+          ],
+          "duration": 180,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "ChartDisplay engine comparison guard",
+            "commits a new table overlay scope and preserves an explicit empty selection"
+          ],
+          "duration": 800,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Power envelopes",
+            "suppresses power-envelope clipping continuations with Optimal Only off"
+          ],
+          "duration": 50,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Power envelopes",
+            "suppresses power-envelope clipping continuations with Optimal Only on"
+          ],
+          "duration": 41,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Power envelopes",
+            "measures displayed power boundaries across official and dated overlay runs"
+          ],
+          "duration": 1066,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Power envelopes",
+            "colors measured-power boundaries by configuration without changing their geometry"
+          ],
+          "duration": 1168,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Power envelopes",
+            "keeps a single-configuration power boundary solid with its configuration label"
+          ],
+          "duration": 105,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Power envelopes",
+            "starts the power boundary at the high E2E Normalized Interactivity end"
+          ],
+          "duration": 46,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Power envelopes",
+            "keeps a fixed measured-power boundary while Optimal Only changes measurement visibility"
+          ],
+          "duration": 926,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Power envelopes",
+            "smooths measuredAvgPower across configurations and preserves overlay runs through zoom"
+          ],
+          "duration": 366,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Power envelopes",
+            "smooths measuredP75Power across configurations and preserves overlay runs through zoom"
+          ],
+          "duration": 319,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/scatter-label-overlap.cy.tsx",
+      "duration": 250,
+      "tests": [
+        {
+          "title": [
+            "Scatter label overlap",
+            "draws both label kinds (guards the overlap assertions below)"
+          ],
+          "duration": 143,
+          "attempts": 1
+        },
+        {
+          "title": ["Scatter label overlap", "keeps point labels clear of the run-name pills"],
+          "duration": 53,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Scatter label overlap",
+            "keeps the wider parallelism labels clear of the run-name pills"
+          ],
+          "duration": 48,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/tab-nav.cy.tsx",
+      "duration": 1725,
+      "tests": [
+        {
+          "title": [
+            "TabNav retained inference model",
+            "preserves the selected model and unofficial run from /zh/infx/evaluation at 375px"
+          ],
+          "duration": 92,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "TabNav — attached unofficial-run banner",
+            "keeps long branches and all actions inside the navigation at 320px"
+          ],
+          "duration": 203,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "TabNav — attached unofficial-run banner",
+            "keeps long branches and all actions inside the navigation at 390px"
+          ],
+          "duration": 194,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "TabNav — attached unofficial-run banner",
+            "keeps long branches and all actions inside the navigation at 768px"
+          ],
+          "duration": 191,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "TabNav — attached unofficial-run banner",
+            "keeps long branches and all actions inside the navigation at 1440px"
+          ],
+          "duration": 196,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "TabNav — attached unofficial-run banner",
+            "does not leave an empty status strip when there are no unofficial runs"
+          ],
+          "duration": 33,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "TabNav — unofficialrun URL preservation (issue #319)",
+            "renders bare hrefs when the URL has no unofficialrun param"
+          ],
+          "duration": 31,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "TabNav — unofficialrun URL preservation (issue #319)",
+            "appends unofficialruns to every tab href when the URL has the param"
+          ],
+          "duration": 32,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "TabNav — unofficialrun URL preservation (issue #319)",
+            "carries route-owned runs from /zh/infx/profit-estimator to desktop and mobile tabs"
+          ],
+          "duration": 52,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "TabNav — unofficialrun URL preservation (issue #319)",
+            "marks the one profit estimator tab active on the per-gigawatt page"
+          ],
+          "duration": 29,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "TabNav — unofficialrun URL preservation (issue #319)",
+            "surfaces a footer-only page as the active tab on desktop and mobile"
+          ],
+          "duration": 29,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "TabNav — unofficialrun URL preservation (issue #319)",
+            "preserves a comma-separated list of run ids verbatim"
+          ],
+          "duration": 25,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "TabNav — unofficialrun URL preservation (issue #319)",
+            "accepts the singular alias `unofficialrun` and forwards it under `unofficialruns`"
+          ],
+          "duration": 28,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "TabNav — Hidden popover for gated tabs",
+            "omits the Hidden trigger and gated links when the feature gate is locked"
+          ],
+          "duration": 34,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "TabNav — Hidden popover for gated tabs",
+            "shows every primary chart as a one-tap mobile pill with the current one marked"
+          ],
+          "duration": 39,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "TabNav — Hidden popover for gated tabs",
+            "still names the current gated page in the locked mobile selector"
+          ],
+          "duration": 28,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "TabNav — Hidden popover for gated tabs",
+            "gives the unlocked mobile strip the same Hidden dropdown as desktop"
+          ],
+          "duration": 115,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "TabNav — Hidden popover for gated tabs",
+            "renders the Hidden trigger when unlocked; popover reveals gated links"
+          ],
+          "duration": 124,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "TabNav — Hidden popover for gated tabs",
+            "forwards the unofficialruns param onto every gated link in the popover"
+          ],
+          "duration": 112,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "TabNav — Hidden popover for gated tabs",
+            "highlights the Hidden trigger when the current path is one of the gated tabs"
+          ],
+          "duration": 26,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "TabNav — Hidden popover for gated tabs",
+            "does NOT highlight the Hidden trigger on a non-gated path"
+          ],
+          "duration": 35,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/unofficial-banner.cy.tsx",
+      "duration": 390,
+      "tests": [
+        {
+          "title": [
+            "Standalone unofficial-run banner",
+            "aligns with compare and model page content at 390px"
+          ],
+          "duration": 151,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Standalone unofficial-run banner",
+            "aligns with compare and model page content at 1440px"
+          ],
+          "duration": 112,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Standalone unofficial-run banner",
+            "aligns with compare and model page content at 1920px"
+          ],
+          "duration": 108,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/video-compare.cy.tsx",
+      "duration": 6740,
+      "tests": [
+        {
+          "title": [
+            "Video results clip stage",
+            "keeps one audible side, also across a prompt switch"
+          ],
+          "duration": 826,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Video results clip stage",
+            "restores mute when the audible hardware is hidden or fails, and stacks Side by side on a phone"
+          ],
+          "duration": 734,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Video results clip stage",
+            "keeps native rerun media and PSNR separate from the original CI performance"
+          ],
+          "duration": 254,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Video results clip stage",
+            "requests media only on Play, then plays, seeks, wipes and draws real pixel differences"
+          ],
+          "duration": 1225,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Video results clip stage",
+            "names a take only when another take shares the prompt and seed"
+          ],
+          "duration": 81,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Video results clip stage",
+            "shows first frames on the strip and the stage before Play, and a text tile without one"
+          ],
+          "duration": 274,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Video results clip stage",
+            "fits the stage in a short window, also with two frames Side by side"
+          ],
+          "duration": 120,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Video results clip stage",
+            "loops a tile’s preview while the mouse rests on it, and fetches nothing before"
+          ],
+          "duration": 326,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Video results clip stage",
+            "keeps Play on the stage while a first frame fails to load"
+          ],
+          "duration": 54,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Video results clip stage",
+            "cannot draw a difference after the reference decoder fails"
+          ],
+          "duration": 289,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Video results clip stage",
+            "plays web renditions in every view, Difference included, also for an overlay"
+          ],
+          "duration": 753,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Video results clip stage",
+            "steps, slows, zooms, pans, swaps and loops both sides together, also for an overlay"
+          ],
+          "duration": 1064,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Video results clip stage",
+            "shows PSNR without media for an unpublished named run"
+          ],
+          "duration": 46,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Video results clip stage",
+            "reads out both sides against another GPU and names the unofficial one"
+          ],
+          "duration": 196,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Video results clip stage",
+            "shows a dash, not a pending score or stray times, where a lossy pair has nothing to compare"
+          ],
+          "duration": 82,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Video results clip stage",
+            "leads a lossy pair with its speed and never shows a score it has not measured"
+          ],
+          "duration": 72,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "Video results clip stage",
+            "falls back to the sealed original when a web rendition cannot be played"
+          ],
+          "duration": 281,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/video-dashboard.cy.tsx",
+      "duration": 13195,
+      "tests": [
+        {
+          "title": [
+            "VideoGenX Results",
+            "opens deployment telemetry from chart points, switches tabs and returns"
+          ],
+          "duration": 833,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "VideoGenX Results",
+            "plays a clicked point on the clip stage, keeping its details pinned"
+          ],
+          "duration": 858,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "VideoGenX Results",
+            "plays the B200 lead against its reference and a lossy cell against its twin, in view"
+          ],
+          "duration": 1505,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "VideoGenX Results",
+            "keeps the pair on screen, dimmed, while a clicked point’s clips are read"
+          ],
+          "duration": 4840,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "VideoGenX Results",
+            "glides points to new data, with the playing badge on its point every frame"
+          ],
+          "duration": 1936,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "VideoGenX Results",
+            "names each drawn line with one pill at its end, apart and in the line colour"
+          ],
+          "duration": 122,
+          "attempts": 1
+        },
+        {
+          "title": ["VideoGenX Results", "names only the focus overlay lines on a narrow plot"],
+          "duration": 182,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "VideoGenX Results",
+            "gives H100 and H200 distinct VideoGenX colours in light and dark themes"
+          ],
+          "duration": 251,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "VideoGenX Results",
+            "labels deployments only on the playing, baseline and hovered lines"
+          ],
+          "duration": 389,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "VideoGenX Results",
+            "shows power and the telemetry action without scrolling the details panel"
+          ],
+          "duration": 121,
+          "attempts": 1
+        },
+        {
+          "title": ["VideoGenX Results", "keeps /vgx and its workload line readable at 1440 px"],
+          "duration": 458,
+          "attempts": 1
+        },
+        {
+          "title": ["VideoGenX Results", "keeps /vgx and its workload line readable at 390 px"],
+          "duration": 522,
+          "attempts": 1
+        },
+        {
+          "title": ["VideoGenX Results", "keeps /zh/vgx and its workload line readable at 1440 px"],
+          "duration": 468,
+          "attempts": 1
+        },
+        {
+          "title": ["VideoGenX Results", "keeps /zh/vgx and its workload line readable at 320 px"],
+          "duration": 526,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "spec": "cypress/component/video-quality-guide.cy.tsx",
+      "duration": 1917,
+      "tests": [
+        {
+          "title": [
+            "VideoGenX quality guide widgets",
+            "never move the page while hovering clips or switching scores at 390px"
+          ],
+          "duration": 999,
+          "attempts": 1
+        },
+        {
+          "title": [
+            "VideoGenX quality guide widgets",
+            "never move the page while hovering clips or switching scores at 1280px"
+          ],
+          "duration": 908,
+          "attempts": 1
+        }
+      ]
+    }
+  ]
+}

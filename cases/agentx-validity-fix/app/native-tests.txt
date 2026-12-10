@@ -1,0 +1,17 @@
+Standalone DB tsc diagnostics, identical before and after
+src/etl/telemetry-receipt.ts(429,46): error TS2304: Cannot find name 'HeadersInit'.
+src/etl/telemetry-receipt.ts(443,20): error TS2339: Property 'benchmarkResultId' does not exist on type '{}'.
+src/etl/telemetry-receipt.ts(443,92): error TS2339: Property 'series' does not exist on type '{}'.
+src/etl/telemetry-receipt.ts(445,48): error TS2339: Property 'series' does not exist on type '{}'.
+src/etl/telemetry-receipt.ts(448,32): error TS2339: Property 'series' does not exist on type '{}'.
+DB tsc with workspace libraries passed
+Base code plus new behavioral tests
+ 32 pass
+ 15 fail
+ 75 expect() calls
+Ran 47 tests across 3 files. [169.00ms]
+Patched DB project suite
+ 1856 pass
+ 0 fail
+ 9794 expect() calls
+Ran 1856 tests across 140 files. [45.68s]

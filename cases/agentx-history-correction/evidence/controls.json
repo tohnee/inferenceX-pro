@@ -1,0 +1,94 @@
+{
+  "after": {
+    "batch": null,
+    "benchmark_rows_sha256": "b508bd607d30a3a1bef429cd448d2a1b6c07c9cd5621305a49b088a7dc2e7265",
+    "candidates": "1f09bc37b6cc7ca2495e797697541c558d0e1943c07202689b8db3312e80fed0",
+    "events": null,
+    "plan_sha256": "d5fbcea4f1fea8d81c171430f63bacb5aa9fbd70b0ecc9ef12c72f77f3989f44"
+  },
+  "before": {
+    "batch": null,
+    "benchmark_rows_sha256": "b508bd607d30a3a1bef429cd448d2a1b6c07c9cd5621305a49b088a7dc2e7265",
+    "candidates": "1f09bc37b6cc7ca2495e797697541c558d0e1943c07202689b8db3312e80fed0",
+    "events": null,
+    "plan_sha256": "d5fbcea4f1fea8d81c171430f63bacb5aa9fbd70b0ecc9ef12c72f77f3989f44"
+  },
+  "passed": 15,
+  "trials": [
+    {
+      "error": "arguments outside disposable lab",
+      "name": "non_lab_host",
+      "status": "refused"
+    },
+    {
+      "error": "bad raw artifact ID",
+      "name": "artifact_binding_changed",
+      "status": "refused"
+    },
+    {
+      "error": "ERROR:  plan or dependencies drift",
+      "name": "plan_tampered",
+      "status": "refused"
+    },
+    {
+      "error": "ERROR:  plan or dependencies drift",
+      "name": "candidate_tampered",
+      "status": "refused"
+    },
+    {
+      "error": "ERROR:  live row or GPU links drift at 439301",
+      "name": "current_metrics_changed",
+      "status": "refused"
+    },
+    {
+      "error": "ERROR:  live row or GPU links drift at 439301",
+      "name": "original_missing",
+      "status": "refused"
+    },
+    {
+      "error": "ERROR:  live row or GPU links drift at 445010",
+      "name": "original_trace_relinked",
+      "status": "refused"
+    },
+    {
+      "error": "ERROR:  plan or dependencies drift",
+      "name": "replacement_trace_changed",
+      "status": "refused"
+    },
+    {
+      "error": "ERROR:  unexpected active ID 9445010",
+      "name": "replacement_id_taken",
+      "status": "refused"
+    },
+    {
+      "error": "ERROR:  intentional fault after deleting active points",
+      "name": "abort_after_delete",
+      "status": "refused"
+    },
+    {
+      "error": "ERROR:  live row or GPU links drift at 9445010",
+      "name": "repeat_drift",
+      "status": "refused"
+    },
+    {
+      "error": "ERROR:  live row or GPU links drift at 9445010",
+      "name": "rollback_drift",
+      "status": "refused"
+    },
+    {
+      "error": "ERROR:  journal mismatch",
+      "name": "journal_drift",
+      "status": "refused"
+    },
+    {
+      "error": "ERROR:  unexpected row occupies a target slot",
+      "name": "withdrawn_slot_reused",
+      "status": "refused"
+    },
+    {
+      "error": "ERROR:  intentional fault after deleting active points",
+      "name": "rollback_abort_after_delete",
+      "status": "refused"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "point": 448824,
+  "source": 47192298516,
+  "merge": 47223955139,
+  "app": 47224036656,
+  "app_commit": "6537736218358ea9a08d83cf951d5e4d5896fbf2",
+  "identity": {
+    "hardware": "b300",
+    "framework": "sglang",
+    "model": "glm5.3",
+    "precision": "fp4",
+    "spec_method": "mtp",
+    "disagg": false,
+    "is_multinode": false,
+    "prefill_tp": 8,
+    "prefill_ep": 1,
+    "prefill_dp_attention": false,
+    "prefill_num_workers": 0,
+    "decode_tp": 8,
+    "decode_ep": 1,
+    "decode_dp_attention": false,
+    "decode_num_workers": 0,
+    "num_prefill_gpu": 8,
+    "num_decode_gpu": 8,
+    "benchmark_type": "agentic_traces",
+    "isl": null,
+    "osl": null,
+    "conc": 1,
+    "offload_mode": "off",
+    "recipe_fingerprint": "d3b9d9d2f3df536745229d016d0d9c400b4858be62490fe92d3b09c77ada3070",
+    "image": "lmsysorg/sglang:v0.5.22-cu130@sha256:e3a4f06001a29542fc4a8638536d9ffc5eb9c9942b08603c09b19a56eae4a1ae",
+    "run_url": ""
+  },
+  "telemetry": [
+    7236
+  ],
+  "status": "matched",
+  "storage": "complete",
+  "api": "readable",
+  "digest": "sha256:084dcb946705e870ffb4fa0f280134e35225fbd2e9ac84ab2371f4b5951a4816"
+}

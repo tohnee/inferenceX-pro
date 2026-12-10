@@ -1,0 +1,1 @@
+/tmp/inferencex-agentic-16763/venv/bin/agentx profile --url http://10.0.5.103:8000 --model nvidia/GLM-5.3-NVFP4 --tokenizer nvidia/GLM-5.3-NVFP4 --concurrency 1 --benchmark-duration 3600 --tokenizer-trust-remote-code --server-metrics http://10.0.5.103:8000/metrics --output-artifact-dir /logs/agentic/aiperf_artifacts --public-dataset semianalysis_cc_traces_weka_062126

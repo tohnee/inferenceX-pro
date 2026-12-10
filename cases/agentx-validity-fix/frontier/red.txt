@@ -1,0 +1,48 @@
+Resolving dependencies
+Resolved, downloaded and extracted [1]
+baseline verified 30 routes; 6 distinct projections
+AssertionError: 
+#439301 database/false historical-rows expected False, got True
+#439301 database/false historical-all expected False, got True
+#439301 database/false historical-front expected False, got True
+#439301 database/false historical-model-throughput expected False, got True
+#439301 database/false historical-api-defaults expected False, got True
+#439301 database/false run-rows expected False, got True
+#439301 database/false run-front expected False, got True
+#439301 database/false unexpected change to the dual-filter front
+#439301 database/false original was written
+#439301 regenerated/false historical-rows expected False, got True
+#439301 regenerated/false historical-all expected False, got True
+#439301 regenerated/false historical-front expected False, got True
+#439301 regenerated/false historical-model-throughput expected False, got True
+#439301 regenerated/false historical-api-defaults expected False, got True
+#439301 regenerated/false run-rows expected False, got True
+#439301 regenerated/false run-front expected False, got True
+#439301 regenerated/false unexpected change to the dual-filter front
+#439301 regenerated/false original was written
+#439301 selectedRuns/false historical-rows expected False, got True
+#439301 selectedRuns/false historical-all expected False, got True
+#439301 selectedRuns/false historical-front expected False, got True
+#439301 selectedRuns/false historical-model-throughput expected False, got True
+#439301 selectedRuns/false historical-api-defaults expected False, got True
+#439301 selectedRuns/false run-rows expected False, got True
+#439301 selectedRuns/false run-front expected False, got True
+#439301 selectedRuns/false unexpected change to the dual-filter front
+#440062 database/false historical-rows expected False, got True
+#440062 database/false historical-all expected False, got True
+#440062 database/false historical-front expected False, got True
+#440062 database/false historical-model-throughput expected False, got True
+#440062 database/false historical-api-defaults expected False, got True
+#440062 database/false run-rows expected False, got True
+#440062 database/false run-front expected False, got True
+#440062 database/false unexpected change to the dual-filter front
+#440062 database/false original was written
+#440062 regenerated/false historical-rows expected False, got True
+#440062 regenerated/false historical-all expected False, got True
+#440062 regenerated/false historical-front expected False, got True
+#440062 regenerated/false historical-model-throughput expected False, got True
+#440062 regenerated/false historical-api-defaults expected False, got True
+#440062 regenerated/false run-rows expected False, got True
+#440062 regenerated/false run-front expected False, got True
+#440062 regenerated/false unexpected change to the dual-filter front
+#440062 regenerated/false original was written

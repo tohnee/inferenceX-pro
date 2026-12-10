@@ -1,0 +1,25 @@
+bun test v1.4.4 (38afee6c8)
+
+etl/agentx-source.test.ts:
+(pass) AgentX source identity > is stable across extraction roots and binds one specific row [48.02ms]
+(pass) AgentX source identity > rejects a same-name changed profile.jsonl even under identical metrics [20.26ms]
+(pass) AgentX source identity > rejects a same-name changed server.log even under identical metrics [10.26ms]
+(pass) AgentX source identity > rejects a same-name changed router.log even under identical metrics [6.60ms]
+(pass) AgentX source identity > rejects a same-name changed metrics.json even under identical metrics [6.69ms]
+(pass) AgentX source identity > rejects a same-name changed csv even under identical metrics [8.92ms]
+(pass) AgentX source identity > rejects a same-name changed summary.json even under identical metrics [10.30ms]
+(pass) AgentX source identity > distinguishes a rollup or a changed payload from the original file [16.29ms]
+(pass) AgentX source identity > binds absence of attachments and fails to trust a file that vanished [15.75ms]
+
+ingest-ci-run-pglite.test.ts:
+(pass) ingest-ci-run writes a tiny bundle to the database > succeeds, and its receipt lists only the unreadable server metrics as a warning [4.83ms]
+(pass) ingest-ci-run writes a tiny bundle to the database > links the trace with profile stats and leaves the server-derived stats empty [2.24ms]
+(pass) ingest-ci-run writes a tiny bundle to the database > writes the workflow run from the GitHub run [0.67ms]
+(pass) ingest-ci-run writes a tiny bundle to the database > writes one config and every benchmark point under it [0.82ms]
+(pass) ingest-ci-run writes a tiny bundle to the database > writes availability, run stats, the eval and the changelog [5.39ms]
+(pass) binds the database row to the same complete candidate as its write receipt [1.45ms]
+
+ 15 pass
+ 0 fail
+ 26 expect() calls
+Ran 15 tests across 2 files. [1.76s]

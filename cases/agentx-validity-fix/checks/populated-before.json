@@ -1,0 +1,35 @@
+{
+  "first": {
+    "completed": 130,
+    "local_id": 1,
+    "metrics_hash": "a9b64e816f6a409967c70579d9cf1cff",
+    "throughput": 778.46172,
+    "trace": 1,
+    "transaction": "774",
+    "tuple": "(0,4)"
+  },
+  "id": 439301,
+  "inputs": {
+    "aggregate_zip_id": 9014448604,
+    "summary_except_flag_sha256": "257cbdae09eca33c9fb4d99763cd995194622b1f7294a337e1ffe48ab5dee852",
+    "summary_sha256": "ae67a97c1544b993fe60cc4b49881509128fda6724cf1fef0a0f2415bc6a92cf"
+  },
+  "second": {
+    "completed": 130,
+    "local_id": 1,
+    "metrics_hash": "5074751d23e546f3e378d31e9847f4af",
+    "throughput": 778.46172,
+    "trace": 1,
+    "transaction": "779",
+    "tuple": "(0,5)"
+  },
+  "second_receipt": {
+    "errors": [],
+    "runAttempt": 1,
+    "runId": 31229823255,
+    "version": 1,
+    "warnings": []
+  },
+  "tuple_updated": true,
+  "version": "before"
+}

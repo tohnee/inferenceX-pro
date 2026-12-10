@@ -1,0 +1,166 @@
+diff --git a/packages/db/src/etl/gcs-agentx-submission.test.ts b/packages/db/src/etl/gcs-agentx-submission.test.ts
+new file mode 100644
+index 0000000..ef2b492
+--- /dev/null
++++ b/packages/db/src/etl/gcs-agentx-submission.test.ts
+@@ -0,0 +1,42 @@
++import { afterEach, beforeEach, expect, test } from 'bun:test';
++import fs from 'node:fs';
++import os from 'node:os';
++import path from 'node:path';
++import AdmZip from 'adm-zip';
++import { findGcsSummary } from './gcs-agentx-submission';
++
++const member = 'aiperf_artifacts/profile_export_aiperf.json';
++let dir: string;
++beforeEach(() => {
++  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agentx-submission-'));
++});
++afterEach(() => fs.rmSync(dir, { recursive: true, force: true }));
++const doc = (valid: boolean, conc = 8) => ({
++  input_config: { phases: [{ concurrency: conc }] },
++  metadata: { submission_valid: valid, submission_invalid_reasons: valid ? [] : ['run_cancelled'] },
++});
++function raw(name: string, valid: boolean, conc = 8) {
++  const zip = new AdmZip();
++  zip.addFile(member, Buffer.from(JSON.stringify(doc(valid, conc))));
++  zip.writeZip(path.join(dir, name));
++}
++test('a backed-up legacy aggregate can recover a negative raw verdict and its reasons', () => {
++  raw('agentic_fixture_00_1234567890.zip', false);
++  const resolve = findGcsSummary(dir, fs.readdirSync(dir));
++  expect(resolve('bmk_agentic_fixture_00_1234567891.zip', { conc: 8 })?.data).toEqual(doc(false));
++});
++test('a raw sibling belongs only to one producer suffix and concurrency', () => {
++  raw('agentic_fixture_00_1234567890.zip', true);
++  raw('agentic_fixture_01_1234567990.zip', false);
++  const resolve = findGcsSummary(dir, fs.readdirSync(dir));
++  expect(resolve('bmk_agentic_fixture_00_1234567891.zip', { conc: 8 })?.data).toEqual(doc(true));
++  expect(resolve('bmk_agentic_fixture_00_1234567891.zip', { conc: 3 })).toBeNull();
++  expect(resolve('results_bmk_1234567891.zip', { conc: 8 })).toBeNull();
++});
++test('missing or ambiguous uploaded siblings leave the verdict unknown', () => {
++  raw('agentic_fixture_00_1234567890.zip', true);
++  raw('agentic_fixture_00_1234567891.zip', false);
++  const resolve = findGcsSummary(dir, fs.readdirSync(dir));
++  expect(resolve('bmk_agentic_fixture_00_1234567892.zip', { conc: 8 })).toBeNull();
++  expect(resolve('bmk_agentic_missing_1234567892.zip', { conc: 8 })).toBeNull();
++});
+diff --git a/packages/db/src/etl/gcs-agentx-submission.ts b/packages/db/src/etl/gcs-agentx-submission.ts
+new file mode 100644
+index 0000000..c596b84
+--- /dev/null
++++ b/packages/db/src/etl/gcs-agentx-submission.ts
+@@ -0,0 +1,59 @@
++import path from 'node:path';
++
++import AdmZip from 'adm-zip';
++
++import { summaryConcurrency } from './agentx-submission';
++
++type Summary = { path: string; data: unknown };
++
++// GCS archives end with the GitHub artifact ID. Keep the runner suffix
++// because two retries can have the same configuration and concurrency.
++function nameOf(zip: string): string {
++  return zip.replace(/(?:_\d{10,})?\.zip$/u, '');
++}
++
++function summaries(dir: string, zip: string): Summary[] {
++  return new AdmZip(path.join(dir, zip))
++    .getEntries()
++    .filter((entry) => entry.name === 'profile_export_aiperf.json' && !entry.isDirectory)
++    .map((entry) => ({
++      path: zip + '/' + entry.entryName,
++      data: JSON.parse(entry.getData().toString('utf8')) as unknown,
++    }));
++}
++
++/** Corresponding raw archive for a backed-up per-job AgentX aggregate.
++ * Only reuse metadata when the association is unambiguous. If a same-name
++ * upload has multiple attempts, no summary is assigned to the wrong attempt.
++ */
++export function findGcsSummary(dir: string, files: string[]) {
++  const index = new Map<string, string | null>();
++  for (const file of files) {
++    const name = nameOf(file);
++    if (name.startsWith('agentic_') || name.startsWith('bmk_agentic_'))
++      index.set(name, index.has(name) ? null : file);
++  }
++  const cached = new Map<string, Summary[]>();
++  return (file: string, row: Record<string, unknown>): Summary | null => {
++    const name = nameOf(file);
++    if (!name.startsWith('bmk_agentic_') || index.get(name) === null) return null;
++    const raw = index.get(name.slice(4));
++    if (!raw) return null;
++    let entries = cached.get(raw);
++    if (!entries) {
++      entries = summaries(dir, raw);
++      cached.set(raw, entries);
++    }
++    const target = Number(row.users ?? row.conc);
++    const matches = entries.filter(({ path: p, data }) => {
++      const declared = summaryConcurrency(data);
++      const segment = p.match(/(?:^|\/)conc_(\d+)(?:\/|$)/u);
++      if (segment && Number(segment[1]) !== target) return false;
++      if (declared !== null) return declared === target;
++      return (
++        Boolean(segment) || (entries.length === 1 && name.split('_').includes('conc' + target))
++      );
++    });
++    return matches.length === 1 ? matches[0]! : null;
++  };
++}
+diff --git a/packages/db/src/ingest-gcs-backup.ts b/packages/db/src/ingest-gcs-backup.ts
+index b1db81e..377ce87 100644
+--- a/packages/db/src/ingest-gcs-backup.ts
++++ b/packages/db/src/ingest-gcs-backup.ts
+@@ -15,7 +15,9 @@ import { printIngestSummaryFooter } from './etl/ingest-summary';
+ import { GPU_KEYS, parseIslOsl } from './etl/normalizers';
+ import { createConfigCache } from './etl/config-cache';
+ import { createWorkflowRunServices, type GithubRunInfo } from './etl/workflow-run';
+-import { mapBenchmarkRow, type BenchmarkParams } from './etl/benchmark-mapper';
++import { findGcsSummary } from './etl/gcs-agentx-submission';
++import { resolveSubmission } from './etl/agentx-submission';
++import { mapBenchmarkRow, isAgenticRow, type BenchmarkParams } from './etl/benchmark-mapper';
+ import {
+   bulkIngestBenchmarkRows,
+   bulkIngestRunStats,
+@@ -216,6 +218,7 @@ async function mapWorkflowDir(
+     return tsA.localeCompare(tsB);
+   });
+ 
++  const lookupSummary = findGcsSummary(artifactsPath, zipFiles);
+   const bmkSources = sortedBmkZips.length > 0 ? sortedBmkZips : resultZips;
+ 
+   const bmkZips: WorkflowMapResult['bmkZips'] = [];
+@@ -238,6 +241,29 @@ async function mapWorkflowDir(
+         local.skips.badZip++;
+         continue;
+       }
++      if (isAgenticRow(row)) {
++        try {
++          const decision = resolveSubmission(row, lookupSummary(zipFile, row));
++          console.log(
++            JSON.stringify({
++              event: 'agentx_submission',
++              runId: githubRunId,
++              file: zipFile,
++              conc: row.users ?? row.conc,
++              ...decision,
++            }),
++          );
++          if (decision.submission_valid === false) {
++            local.skips.failedRun++;
++            continue;
++          }
++        } catch (error) {
++          // Present but unreadable is distinct from a missing legacy summary.
++          local.skips.badZip++;
++          warnings.push('Cannot verify ' + zipFile + ': ' + String(error));
++          continue;
++        }
++      }
+       const mapped = mapBenchmarkRow(row, local, islOslFallback, githubRunId);
+       if (mapped) rows.push(mapped);
+     }

@@ -1,0 +1,42 @@
+{
+  "sha": "1ab14727142865d5b1315fc278fdbed1f7d5dae6",
+  "html_url": "https://github.com/SemiAnalysisAI/InferenceX/commit/1ab14727142865d5b1315fc278fdbed1f7d5dae6",
+  "parents": [
+    {
+      "sha": "5b9b85642c431c757b10b1f85b75519c4e8fe0af",
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/commits/5b9b85642c431c757b10b1f85b75519c4e8fe0af",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/commit/5b9b85642c431c757b10b1f85b75519c4e8fe0af"
+    },
+    {
+      "sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b",
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/commits/c652792a995dd59b9b6b5dbbf63e28dceaffab6b",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/commit/c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+    }
+  ],
+  "commit": {
+    "author": {
+      "name": "Cameron Quilici",
+      "email": "cjquilici@gmail.com",
+      "date": "2026-12-03T20:06:09Z"
+    },
+    "committer": {
+      "name": "GitHub",
+      "email": "noreply@github.com",
+      "date": "2026-12-03T20:06:09Z"
+    },
+    "message": "Merge c652792a995dd59b9b6b5dbbf63e28dceaffab6b into 5b9b85642c431c757b10b1f85b75519c4e8fe0af",
+    "tree": {
+      "sha": "84b5a165c00327186982716f1ba99b5e9ddb010e",
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/git/trees/84b5a165c00327186982716f1ba99b5e9ddb010e"
+    },
+    "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/git/commits/1ab14727142865d5b1315fc278fdbed1f7d5dae6",
+    "comment_count": 0,
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrEcuxCRC1aQ7uu5UhlAAAOpwQAFr/OSJwpc4At1Z30KjxuNMl\nEMbV7bzYFOqyvTcWstPMw+vb8KTjRmudQQwi6QdKrmgK+eAdKczJ3+o036iyTifC\nXzrFWl1tFqClfmoay1UkM2N+X/CGIBkqhRomRPyYeRG3m+13MH/4K9O9ODMsdU4t\nWNylhvFkZj+gkVQJDmOMuJJHMgvo0O131PyiY3JunATnh9koxUrkNWtDR3eR2zDQ\nV+Z8elYKwgEKXjQjzkA2izyfb4lCBXRId/BpLtHg1RiEBFqr4ZWCmCgMaUj6xhlv\nXEJu5WngPcmTgeTFojY4ybvAIv3C6BAYQC3wTge9g2xCWBhiJ9ao07GWmN2iXVKU\nfXPzysDFnu6EmeN90oLBknea7b7ovi1r1ekjYZc8CtPhnKuApdGk9F79atId7jdK\nqD/G0T/QUnLIf0Gee4fJdCyuO3h5bhY0RhQLnA36nXKlEiUjGIW6zqRIbhvdPhU6\nzdkAXkBHWNDmIWqx+8C9LFl31qD3wqrucGkcXUhHJp7o4XzZmucQL+GXzvOsKd6K\nxnhGBU+t1Uqt2yezJvgBjBXtgP8JTEPgI2YuISFQW6mqwmifSVLrrENSDZvISIG3\n48MA0VlW13BdWY5z8x7l2RCUHbWqje7Swl8L7T7CLfwRoYxUaAz/uAm9Zj4g/ls6\neLCF8B0Q/5HYNREWh1ks\n=h3hf\n-----END PGP SIGNATURE-----\n",
+      "payload": "tree 84b5a165c00327186982716f1ba99b5e9ddb010e\nparent 5b9b85642c431c757b10b1f85b75519c4e8fe0af\nparent c652792a995dd59b9b6b5dbbf63e28dceaffab6b\nauthor Cameron Quilici <cjquilici@gmail.com> 1796328369 +0000\ncommitter GitHub <noreply@github.com> 1796328369 +0000\n\nMerge c652792a995dd59b9b6b5dbbf63e28dceaffab6b into 5b9b85642c431c757b10b1f85b75519c4e8fe0af\n",
+      "verified_at": "2026-12-03T20:06:10Z"
+    }
+  }
+}

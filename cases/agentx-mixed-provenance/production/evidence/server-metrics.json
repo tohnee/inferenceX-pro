@@ -1,0 +1,26 @@
+{
+  "439242": {
+    "linux_gzip_bytes": 15226754,
+    "linux_gzip_md5": "2aba80ec64f79fc69383bcaf11cebf8f",
+    "member": "aiperf_artifacts/server_metrics_export.json",
+    "member_bytes": 668098692,
+    "member_sha256": "49f8200d4c8b9270c7e4bdbc1bf0d1081aa6ae77b4bd98b5d5ee3275b1a27eb2",
+    "raw_id": 9012457399
+  },
+  "440062": {
+    "linux_gzip_bytes": 1290431,
+    "linux_gzip_md5": "93b43cad37ee1d01c9dbe1b7ee7e0fdf",
+    "member": "aiperf_artifacts/server_metrics_export.json",
+    "member_bytes": 33818173,
+    "member_sha256": "6ee3f2cc6c15aacff689f784e4d36a1a0405d768e88bb38698fe06dffbea7fdf",
+    "raw_id": 9211896755
+  },
+  "445010": {
+    "linux_gzip_bytes": 1674465,
+    "linux_gzip_md5": "d01afbb3cb9ad53a863e8d51ca4e7387",
+    "member": "aiperf_artifacts/server_metrics_export.json",
+    "member_bytes": 66547316,
+    "member_sha256": "74848fcd93dd0e21d4bf929bbc2eea15b6e889b83f8a55e27d65a19180eb4823",
+    "raw_id": 11868038479
+  }
+}

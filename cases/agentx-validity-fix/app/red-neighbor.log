@@ -1,0 +1,51 @@
+bun test v1.4.4 (38afee6c8)
+
+etl/retry-copies.test.ts:
+(pass) dropSupersededJobCopies > keeps the latest attempt of a point and every sibling of that copy [15.15ms]
+(pass) dropSupersededJobCopies > leaves single copies, other points and eval artifacts alone [3.49ms]
+(pass) dropSupersededJobCopies > prefers the producer run_attempt over artifact timestamps [2.32ms]
+(pass) dropSupersededJobCopies > does not store run_attempt as a metric [1.77ms]
+(pass) dropSupersededJobCopies > breaks equal timestamps by artifact id [3.40ms]
+(pass) dropSupersededJobCopies > keeps a passing copy when a failed copy of the point exists [1.95ms]
+(pass) dropSupersededJobCopies > fails when an older copy loses only some of its points [3.22ms]
+(pass) dropSupersededJobCopies > keeps every copy and reports the point when artifact metadata is missing [4.32ms]
+(pass) perJobPointKeys > lists points held by per-job files, not by the aggregate [2.77ms]
+(pass) AgentX submission selection > rejects an explicit false on the newer attempt before retry selection [3.21ms]
+(pass) AgentX submission selection > uses same-suffix legacy profiles and prevents an unmarked batch from restoring a rejected point [2.59ms]
+(pass) AgentX submission selection > rejects only explicit false among rows available solely in a batch [0.55ms]
+(pass) AgentX submission selection > preserves missing or malformed booleans as unknown and keeps the latest eligible retry [3.08ms]
+(pass) AgentX submission selection > fails closed on conflicting booleans and preserves both lists of reasons [1.59ms]
+(pass) AgentX submission selection > does not borrow a false flag across suffixes or mismatched concurrency [2.06ms]
+(pass) AgentX submission selection > retains each concurrency from the newest eligible attempt of a mixed file [4.87ms]
+(pass) AgentX submission selection > does not reuse an unscoped profile for multiple candidate rows [2.04ms]
+(pass) protects other mapper callers from explicitly invalid AgentX aggregates [0.02ms]
+(pass) blocks unmarked batch rows at a false slot even when an independent failure would hide the identity ({"num_requests_successful":0,"num_requests_total":24}) [1.32ms]
+(pass) blocks unmarked batch rows at a false slot even when an independent failure would hide the identity ({"benchmark_outcome":{"status":"failed"}}) [1.62ms]
+(pass) retains direct raw validity when a trace_replay copy also exists [3.74ms]
+350 |     {...goldenRow,run_attempt:1},
+351 |     {...goldenRow,run_attempt:5,conc:2,users:2,submission_valid:false},
+352 |   ]));
+353 |   writeCopy(dir,'new',{...goldenRow,run_attempt:2});
+354 |   dropSupersededJobCopies(dir,attempts());
+355 |   expect(cut(dir).filter(r=>r.mapped).map(r=>r.raw.run_attempt)).toEqual([2]);
+                                                                       ^
+error: expect(received).toEqual(expected)
+
+  [
+-   2,
++   1,
+  ]
+
+- Expected  - 1
++ Received  + 1
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-validity-fix/worktrees/InferenceX-app/packages/db/src/etl/retry-copies.test.ts:355:66)
+(fail) does not let an invalid neighbor promote a lower-attempt mixed file [10.00ms]
+
+1 tests failed:
+(fail) does not let an invalid neighbor promote a lower-attempt mixed file [10.00ms]
+
+ 21 pass
+ 1 fail
+ 44 expect() calls
+Ran 22 tests across 1 file. [172.00ms]

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "inferencex": {
+      "command": "bun",
+      "args": ["run", "mcp"]
+    }
+  }
+}

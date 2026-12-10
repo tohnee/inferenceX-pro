@@ -1,0 +1,69 @@
+{
+  "439242": {
+    "after_drift": 0,
+    "lost": 20,
+    "not_recomputed": [
+      "allocated_cpu_dram_gb",
+      "dcp_size",
+      "kv_offload_backend",
+      "kv_offloading",
+      "mean_output_tokens_expected",
+      "median_output_tokens_expected",
+      "offload_mode",
+      "p75_output_tokens_expected",
+      "p90_output_tokens_expected",
+      "p95_output_tokens_expected",
+      "pcp_size",
+      "pp",
+      "std_output_tokens_expected"
+    ],
+    "shifted": 14,
+    "total": 97,
+    "verified": 84
+  },
+  "440062": {
+    "after_drift": 0,
+    "lost": 0,
+    "not_recomputed": [
+      "allocated_cpu_dram_gb",
+      "dcp_size",
+      "kv_offload_backend",
+      "kv_offload_backend_version",
+      "kv_offloading",
+      "mean_output_tokens_expected",
+      "median_output_tokens_expected",
+      "offload_mode",
+      "p75_output_tokens_expected",
+      "p90_output_tokens_expected",
+      "p95_output_tokens_expected",
+      "pcp_size",
+      "pp",
+      "std_output_tokens_expected"
+    ],
+    "shifted": 1,
+    "total": 90,
+    "verified": 76
+  },
+  "445010": {
+    "after_drift": 0,
+    "lost": 0,
+    "not_recomputed": [
+      "allocated_cpu_dram_gb",
+      "dcp_size",
+      "kv_offload_backend",
+      "kv_offloading",
+      "mean_output_tokens_expected",
+      "median_output_tokens_expected",
+      "offload_mode",
+      "p75_output_tokens_expected",
+      "p90_output_tokens_expected",
+      "p95_output_tokens_expected",
+      "pcp_size",
+      "pp",
+      "std_output_tokens_expected"
+    ],
+    "shifted": 2,
+    "total": 94,
+    "verified": 81
+  }
+}

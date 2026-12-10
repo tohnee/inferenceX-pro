@@ -1,0 +1,26 @@
+{
+  "snapshot_assembled_utc": "2026-12-05T13:13:59.016774+00:00",
+  "public_api": "https://inferencex.semianalysis.com/api/v1/benchmarks?model=glm5.3",
+  "api_sha256": "df1a8df72099f9b7ff8f84d16e06f5e52f0017e70435c446bc8370335e4b7777",
+  "job_log_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/jobs/144562129702/logs",
+  "job_log_sha256": "ab58bf09b6a0f8d93a3aa65a3121e32b9e1c24632be76542a4893644bca8aa52",
+  "github_api": {
+    "run": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/runs/47192298516/attempts/1",
+    "commit": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/commits/1ab14727142865d5b1315fc278fdbed1f7d5dae6",
+    "artifacts": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/runs/47192298516/artifacts?per_page=100",
+    "job": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/jobs/144562129702"
+  },
+  "archives": [
+    15774731626,
+    15774796380,
+    15775578673,
+    15776120695,
+    15776205621,
+    15776674279,
+    15776675691,
+    15781777656,
+    15782761887,
+    15783052658,
+    13016875583
+  ]
+}

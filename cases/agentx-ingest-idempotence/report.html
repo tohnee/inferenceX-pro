@@ -1,0 +1,427 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AgentX 同源重入 · 三个历史测点</title><style>*{box-sizing:border-box}body{--ink:#183632;--green:#0d6056;--muted:#476761;color:var(--ink);margin:0;background:#fafaf4;font:16px/1.8 system-ui,-apple-system,'PingFang SC',sans-serif}header{background:#173c38;color:#fff}header>div,main{max-width:1260px;margin:auto;padding:0 26px}header>div{padding-block:13px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}header b{margin-right:auto;font-size:15px;letter-spacing:.025em}header a{color:#d7f7e7;font-size:14px}header .explore{padding:4px 13px;border:1px solid #98c3b2;border-radius:5px;text-decoration:none}main{display:grid;grid-template-columns:190px minmax(0,1fr);gap:32px;padding-block:32px}article{min-width:0;overflow-wrap:anywhere}a{color:var(--green);text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible{outline:3px solid #bd6629;outline-offset:3px}nav{font-size:14px;align-self:start;position:sticky;top:20px}nav a{display:block;padding:6px 10px;text-decoration:none}nav a:hover,nav a[aria-current]{background:#e1eee4;border-radius:4px}nav span{display:inline-block;margin-right:8px;font:12px ui-monospace,monospace;opacity:.75}nav b,nav small{display:block;margin:4px 9px 9px}nav small{color:var(--muted);margin-top:16px}h1,h2,h3,h4{line-height:1.42}h1{font-size:clamp(27px,3.25vw,40px);letter-spacing:-.025em;margin:0 0 .55em}h2{font-size:24px;margin:32px 0 14px;border-top:2px solid #318275;padding-top:15px}h3{font-size:20px;margin:28px 0 12px}section+section{margin-top:3.2em}section+section>h2:first-child{font-size:28px}li{margin:.42em 0}img{max-width:100%;height:auto}code,pre{background:#edf0e8;font: .86em/1.65 ui-monospace,SFMono-Regular,monospace}code{padding:1px 2px}pre{padding:13px;overflow-x:auto;border-radius:4px}pre>code{font-size:1em}blockquote{margin:1.4em 0;padding:2px 17px;background:#e7f1e9;border-left:3px solid var(--green)}.tablewrap{max-width:100%;overflow-x:auto;border:1px solid #bdcbc4;border-radius:5px}table{width:100%;background:white;border-collapse:collapse;font-size:14px;line-height:1.65;font-variant-numeric:tabular-nums}th,td{min-width:76px;text-align:left;padding:8px 10px;border:1px solid #d2ddd7}th{background:#e0ece4}tr:nth-child(2n) td{background:#f6f9f6}dialog{width:min(900px,94vw);border:0;border-radius:8px;background:#fafbf4;color:var(--ink)}dialog strong{display:block;overflow-wrap:anywhere;line-height:1.5;font-size:14px}dialog::backdrop{background:rgba(10,28,31,.78)}dialog button{cursor:pointer;float:right;margin-left:12px;padding:5px 12px;border:1px solid #a9bdb3;border-radius:4px;background:#fff}dialog pre{max-height:59vh;font-size:13px}footer{margin-top:3em;border-top:1px solid #91ab9f;padding:15px 0;font-size:14px}@media(max-width:780px){main{display:block;padding:15px}header>div{padding-inline:15px;gap:10px}nav{position:static;padding-bottom:18px}nav b,nav small{display:none}nav a{display:inline-block;padding:4px 8px}h2{font-size:21px}.tablewrap th{white-space:nowrap}}@media print{nav,header,footer,dialog{display:none}body{font-size:11px;background:#fff}main{display:block;max-width:none}.tablewrap{overflow:visible}td,th{min-width:0;padding:3px}table{font-size:10px}pre{white-space:pre-wrap}}</style></head><body><header><div><b>InferenceX　/　同源重入</b><a class="explore" href="app/explore.html">比较三轮图表与字段 →</a><a href="report.md">Markdown</a><a href="verify.sh">复现脚本</a></div></header><main><nav aria-label="报告章节"><b>报告章节</b><a href="#README"><span>01</span>结论与证据</a><a href="#replay"><span>02</span>连续入库与写入步骤</a><a href="#oracle"><span>03</span>原始轨迹独立复算</a><a href="#app"><span>04</span>API 与图表前沿</a><a href="#fix"><span>05</span>最小修复与回归</a><small>点击带行号的引用，可离线核对相应代码。</small></nav><article><section id="README"><h1 id="README-0">同一份 AgentX 工件为何在第二次入库时改变了指标</h1>
+<p>2026 年 12 月 6 日 · 三份有效重试 · 本地 PostgreSQL 连续入库与正式 API 路由对照</p>
+<p><a href="app/explore.html">切换测点与入库轮次查看图表</a> · <a href="replay/fields.csv">281 项逐字段对照</a> · <a href="patches/InferenceX-app.patch">增量补丁</a> · <a href="verify.sh">复现脚本</a></p>
+<h2 id="README-1">核心结论</h2>
+<p><strong>【已证实事实】首次退化发生在第二轮的第一条冲突更新。</strong> 来源指纹确认三轮使用了相同输入。第一轮先把聚合 JSON 写入数据库，再由轨迹任务补上更完整的统计和缓存率。第二轮的 <code>ON CONFLICT DO UPDATE</code> 再次用聚合值替换 <code>metrics</code>，抹掉了回填结果。轨迹外键仍然有效，附件任务直接跳过，导致退化值进入 API。第三轮重复第二轮的值。前一版补丁解决了跨测量混用，同一测量内不同计算步骤的写入优先级仍有缺口。 <a href="replay/events.csv">逐次 SQL</a> · <a href="#replay">写入机制与事务</a></p>
+<p><strong>本地修复后三个点三轮的完整数据库主行逐字段相等，同一查询的 API 响应与图表坐标也一致。</strong> 三个有效重试分别代表三种结果，旧版第二轮共丢失 20 个键、改写 17 个值。以第一次完整入库的应用口径为检验目标，从原始请求、服务器计数及日志独立复算 241 项，全部 37 个漂移项都包括在内。各点修复后的三轮均与复算值精确相等。 <a href="oracle/drift.csv">37 项首次得到正确值及首次偏离的位置</a> · <a href="#oracle">复算方法</a></p>
+<h2 id="README-2">三个测点的数据库与图表结果</h2>
+<p>以下“第几次写入”在每点的独立库里从第一次 INSERT 起计。每个点使用已核实 <code>submission_valid=true</code> 的重试，各轮对应相同聚合成员、轨迹、主日志和同一来源指纹。前沿按测量日期、同 GPU 和精度、P90 用户速度与每 GPU 总吞吐筛选。 <a href="app/points.csv">逐点读数</a> · <a href="app/changes.csv">API 变化字段</a></p>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>有效重试</th>
+<th>旧版第 1 轮 → 第 2 轮，第 3 轮同第 2 轮</th>
+<th>可见影响与修复后的三轮</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#439242 · GLM-5.2 / B200 · 尝试 3</td>
+<td>第 6 次写入使 34 项发生变化。20 项消失，12 项 ITL 或速度统计与 2 项缓存率被覆盖。P90 ITL 从 98.474453 ms 变为 98.470000 ms</td>
+<td>全候选图横坐标从 10.154918 变为 10.155377 tok/s/user，纵坐标为 2,977.17510 tok/s/GPU。详情 GPU 命中率从 17.76% 变为 17.77%。该点受同群其他点支配，始终未进入 4 点前沿。修复后 97 项指标和横坐标均与首轮一致</td>
+</tr>
+<tr>
+<td>#440062 · GLM-5.2 / MI355X · 尝试 2</td>
+<td>第 6 次写入仅改 GPU 缓存命中率。相同命中数 150,956,688，首轮除以 156,309,841 个提示词 token，第二轮回到聚合的分母 157,853,156 并舍入</td>
+<td>详情显示从 96.58% 降至 95.63%。该点始终在 6 点前沿，坐标 (74.294205, 9651.09687)。修复后始终显示 96.58%</td>
+</tr>
+<tr>
+<td>#445010 · Kimi K3 / MI355X · 尝试 2</td>
+<td>第 5 次写入将 CPU 命中率 0.008650960957… 写成 0.00865，GPU 命中率 0.928593068728… 写成 0.92859</td>
+<td>详情页的 CPU 命中率从 0.87% 变为 0.86%。该点始终在 8 点前沿，坐标 (33.852404, 11984.78628)。修复后三轮均保留服务器计数的比值</td>
+</tr>
+</tbody>
+</table></div>
+<p>三个点的 TTFT 和每 GPU 吞吐在各轮相等。#439242 的 P90 前沿名单也相等，但列表 API 少了字段，全候选图横坐标发生变化。对每个阶段分别读取单点库和补入公开同群的库，共调用正式 GET 处理器 972 次，其中 612 次为图表视图。旧版有 43 个响应在第二轮发生变化，修复后为 0。轨迹时间线与请求图表可按独立响应核验。 <a href="#app">API 与前沿逐点报告</a> · <a href="app/views.csv">图表查询清单</a></p>
+<h2 id="README-3">修复与回归</h2>
+<p>本地提交 <code>8318b1968</code> 基于来源指纹补丁 <code>22bb3c013</code>，沿用迁移 030。本轮生产逻辑只改共享入库 SQL。在指纹相等的 AgentX 冲突更新中，把已存的 CPU、GPU 缓存率带回新指标对象。当已有 <code>median_full_response_itl</code> 而聚合缺该字段时，同时带回完整响应 ITL、用户速度及其展示别名。其余普通指标继续接受映射更新。这样的条件也允许已丢失附件引用的行保有派生值，后续用原 ID 正常补挂。 <a href="#fix">修复设计</a> · <a href="patches/InferenceX-app.patch">补丁与测试</a> · <a href="versions.json">版本和校验和</a></p>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>回归</th>
+<th>实测结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同源连续三轮</td>
+<td>旧版 34 / 1 / 2 项漂移，修复后 0 / 0 / 0。三个点的第一轮在两个版本上一致</td>
+</tr>
+<tr>
+<td>分别清空轨迹、主日志、两个引用后重入</td>
+<td>修复版九组均补挂成功，第三轮引用稳定。按内容摘要确认附件属于有效重试</td>
+</tr>
+<tr>
+<td>跨来源补传聚合、再传完整无效原件</td>
+<td>前者回执 <code>source_conflict</code>，后者 <code>submission_invalid</code>，目标行写入数均为 0</td>
+</tr>
+<tr>
+<td>同源双进程竞争</td>
+<td>#439242 第二个进程在 upsert 等待第一个进程提交轨迹回填。修复后保住首轮 97 项指标</td>
+</tr>
+<tr>
+<td>原生数据库测试</td>
+<td>四项新断言在旧版失败。修复后 141 个文件、1,879 项测试全通过，DB 类型检查通过</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="replay/scenarios.csv">36 组对照与 108 次串行入库</a> · <a href="replay/after/race.json">双进程写入</a> · <a href="fix/native-tests.txt">原生测试记录</a></p>
+<h2 id="README-4">证据边界与复核</h2>
+<ul>
+<li>以现行首次完整入库的口径定义规范值。#439242 的旧格式需要从纳秒时间戳复算，应用使用 JavaScript 双精度数。若先做整数相减，个别极短请求的倒数及其标准差会不同。报告保留两套数值。本轮处理重复写入的一致性。281 个指标中其余 40 项涉及外部语料或配置，仅做逐字段对照。 <a href="#oracle">精度说明</a> · <a href="oracle/coverage.json">覆盖清单</a></li>
+<li>升级实验先用旧版写两轮，再用新版写第三轮。已经退化的三行仍保有退化值。需要纠正此类存量行时，应先核对工件并显式重算。补挂实验模拟引用缺失、同一套文件仍可读的情况。输入文件集合变化仍按来源冲突处理。 <a href="#replay">升级与补挂实验</a></li>
+<li>本地重放验证了给定版本和输入下的机制。三个编号对应历史案例，本轮研究各自的有效重试。前沿竞争集来自 2026 年 12 月的公开归档，查询使用历史日期过滤。结果适用于所列查询，生产当年的入库次数及缓存状态超出证据范围。所有写入都在临时本地实例中进行，代码提交留在独立工作树。 <a href="#app">背景快照与过滤条件</a></li>
+</ul>
+<p>在本目录执行 <code>bash verify.sh</code> 可从归档重算并核对 SQL、API 和补丁。<code>bash verify.sh --browser</code> 另检验离线图表与报告。<code>bash verify.sh --full</code> 从固定 Git 对象叠加三轮补丁，新建临时库、逐轮导出并还原快照，运行 API、并发和原生回归。完整复现依赖此前案例归档、Bun 1.4.4 与离线依赖缓存、Python 3.11+、PostgreSQL 17、jq、unzip、tar 和 Playwright 浏览器。可设 <code>JOBS=1</code> 顺序处理不同点，每个点自身始终串行。 <a href="verify.sh">一键脚本</a> · <a href="replay/run.sh">数据库重放</a> · <a href="oracle/recompute.py">原始复算</a> · <a href="app/run.sh">API 重建</a> · <a href="fix/test.sh">原生回归</a></p>
+</section><section id="replay"><h2 id="replay-0">哪一次 SQL 写入让指标偏离了复算值</h2>
+<p>三个点各有两个可定位的时刻。<strong>第一轮 INSERT 写入的是聚合映射值</strong>，其中部分数值与最终展示口径已有差异。<strong>第二轮冲突 UPDATE 将已经正确的值改回聚合映射值</strong>，这一步构成重复入库引起的退化。以下序号来自本地触发器，按每个独立数据库的目标行计数。三个公开编号用于定位原始案例，重放输入取对应的有效重试，本地先分配 ID 1。 <a href="replay/fields.csv">逐字段对照</a> · <a href="replay/events.csv">逐次写入 SQL</a></p>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>目标</th>
+<th>首轮写入 1–3</th>
+<th>首轮写入 4–5</th>
+<th>第二轮唯一一次写入</th>
+<th>第三轮</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#439242</td>
+<td>插入聚合、挂日志、挂轨迹</td>
+<td>第 4 次将 CPU、GPU 命中率更新为服务器计数之比。第 5 次补 32 个完整响应 ITL、用户速度及其别名，其中新增 20 个键</td>
+<td>第 6 次删去 20 键，另改 14 值。97 键变 77 键</td>
+<td>第 7 次重复第二轮结果</td>
+</tr>
+<tr>
+<td>#440062</td>
+<td>插入聚合、挂日志、挂轨迹</td>
+<td>第 4 次改 GPU 命中率分母。第 5 次补 ATOM KV 池容量</td>
+<td>第 6 次只覆盖 GPU 命中率，已有的 KV 容量保留，仍为 90 键</td>
+<td>第 7 次重复第二轮结果</td>
+</tr>
+<tr>
+<td>#445010</td>
+<td>插入聚合、挂日志、挂轨迹</td>
+<td>第 4 次将 CPU、GPU 命中率更新为全精度比值</td>
+<td>第 5 次将二者写回五位小数，仍为 94 键</td>
+<td>第 6 次重复第二轮结果</td>
+</tr>
+</tbody>
+</table></div>
+<p>三点第 3 次至首轮末次写入属于<strong>同一事务</strong>。SQL 触发器逐条记录事务内的状态，外部读者在该事务提交后看到整组回填。此前聚合行与日志关联分别提交，因此首轮完成前确实有只含聚合口径的可见阶段。第二、三轮的目标行均只有一次冲突更新，各自提交。用阶段结束后的数据库快照测量 API，避开了事务内部状态。 <a href="replay/before/439242-repeat.json">#439242 行与事务号</a> · <a href="replay/before/440062-repeat.json">#440062</a> · <a href="replay/before/445010-repeat.json">#445010</a></p>
+<h3 id="replay-1">聚合、主行与附件任务的职责</h3>
+<ol>
+<li>CI 准备阶段从工件解压相同成员，逐轮以成员 SHA-256 对照发布回执中的文件摘要和归档。入库映射把嵌套统计展开，例如 <code>request_metrics.latency.itl.p50</code> 映射成 <code>median_itl</code>。若聚合提供完整响应 ITL，应用据其设置 ITL 与速度别名。#439242 的旧聚合缺这组字段。CSV 中 <code>aggregate_path</code> 指向聚合中同名口径，<code>first_sql</code> 展示实际映射结果，二者可因别名选择及归一化而不同。 <a data-src="0" href="https://github.com/SemiAnalysisAI/InferenceX-app/blob/3aa13aded9b8636c8c1ef3594f8a75303415ee7f/packages/db/src/etl/agentic-v3-flatten.ts#L67-L86" title="查看固定提交的源码">展平规则</a> · <a data-src="1" href="https://github.com/SemiAnalysisAI/InferenceX-app/blob/3aa13aded9b8636c8c1ef3594f8a75303415ee7f/packages/db/src/etl/benchmark-mapper.ts#L224-L229" title="查看固定提交的源码">入库映射</a> · <a data-src="2" href="https://github.com/SemiAnalysisAI/InferenceX-app/blob/3aa13aded9b8636c8c1ef3594f8a75303415ee7f/packages/db/src/etl/full-response-interactivity.ts#L154-L177" title="查看固定提交的源码">别名选择</a></li>
+<li>上一版来源校验对同源冲突允许更新。旧 SQL 将 <code>excluded.metrics</code> 写入目标行，仅显式带回 <code>kv_cache_pool_tokens</code>。JSONB 整体赋值会删除新对象缺少的键，并覆盖同名字段。指纹比较验证输入身份，整行的最终值还取决于后续附件任务。 <a data-src="3" href="https://github.com/SemiAnalysisAI/InferenceX-app/blob/3aa13aded9b8636c8c1ef3594f8a75303415ee7f/packages/db/src/etl/benchmark-ingest.ts#L108-L127" title="查看固定提交的源码">上游冲突更新</a> · <a href="../agentx-mixed-provenance/patches/InferenceX-app.patch">本地基线的指纹条件</a></li>
+<li>首轮轨迹任务从 profile 计算完整响应统计，从服务器导出计算缓存命中率。写入轨迹与缓存率，若原行缺 <code>median_full_response_itl</code> 再写完整响应统计。#440062、#445010 的聚合已经带它，所以仅缓存率发生重入漂移。 <a data-src="4" href="https://github.com/SemiAnalysisAI/InferenceX-app/blob/3aa13aded9b8636c8c1ef3594f8a75303415ee7f/packages/db/src/etl/trace-replay-ingest.ts#L200-L228" title="查看固定提交的源码">计算</a> · <a data-src="5" href="https://github.com/SemiAnalysisAI/InferenceX-app/blob/3aa13aded9b8636c8c1ef3594f8a75303415ee7f/packages/db/src/etl/trace-replay-ingest.ts#L411-L443" title="查看固定提交的源码">写入</a></li>
+<li>同源重入时，轨迹引用仍在。预检筛选空引用，事务内上锁后也复查。已挂接的行跳过上传及其回填。<strong>基线第二轮的唯一事件已经包含全部 37 项差异</strong>，其后 API 从该行读取。各轮累计 CLI 回执均能显示成功，因此仅检查作业退出码无法发现退化。 <a data-src="6" href="https://github.com/SemiAnalysisAI/InferenceX-app/blob/3aa13aded9b8636c8c1ef3594f8a75303415ee7f/packages/db/src/etl/trace-replay-ingest.ts#L461-L475" title="查看固定提交的源码">预检</a> · <a data-src="7" href="https://github.com/SemiAnalysisAI/InferenceX-app/blob/3aa13aded9b8636c8c1ef3594f8a75303415ee7f/packages/db/src/etl/trace-replay-ingest.ts#L289-L300" title="查看固定提交的源码">事务复检</a></li>
+</ol>
+<h3 id="replay-2">六组对照与并发</h3>
+<p>每个版本、每个点各跑六组，每组连续执行三次正常入库入口，共 36 组、108 次。每组从独立迁移库开始。主实验保持三个 ZIP 不变，另五组改变初始状态或后续输入。检查目标主行、主键、指纹、原始轨迹与主日志的解压摘要、引用及行数，使用真实写入回执。 <a href="replay/scenarios.csv">场景与引用 ID</a> · <a href="replay/check.py">断言脚本</a></p>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>结果与判别意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>连续三次相同有效 ZIP</td>
+<td>基线第二次发生漂移，第三次稳定在漂移值。修复后三轮主行及附件引用完全相等</td>
+</tr>
+<tr>
+<td>第一轮后仅清空轨迹引用</td>
+<td>基线第二轮重建轨迹并回填，第三轮再退化。修复后第二轮补挂成功，第三轮复用</td>
+</tr>
+<tr>
+<td>仅清空主日志引用</td>
+<td>基线第二轮补挂日志，但仍退化。修复后补挂成功且指标一致</td>
+</tr>
+<tr>
+<td>同时清空两个引用</td>
+<td>基线第二轮恢复，第三轮退化。修复后两种附件都补挂且保持指标。清空操作仅改外键，旧附件记录仍在，重新链接会分配新 ID，第三轮附件总数稳定</td>
+</tr>
+<tr>
+<td>第二轮换成原件的聚合文件，第三轮换成完整无效原件</td>
+<td>第二轮缺原始有效性判定，由指纹条件拒绝并回执 <code>source_conflict</code>，第三轮由 <code>submission_invalid</code> 拒绝。两轮均零目标行写入，事务版本 <code>xmin</code> 相同</td>
+</tr>
+<tr>
+<td>先用旧版入库两次，再用新版入库</td>
+<td>已退化的值仍在。此补丁是写入时的预防措施。核实并修正既有退化需要重算或显式纠正</td>
+</tr>
+</tbody>
+</table></div>
+<p>另以 #439242 两个真实 CI 进程写入同一有效件。用 PostgreSQL advisory lock 暂停第一次轨迹关联事务，观察另一个进程的 upsert 实际等待该事务，随后放行。基线最终指标摘要等于串行第二轮，修复后等于独立复算通过的第一轮。两边附件均来自有效件。并发实验覆盖这一具体交错。 <a href="replay/race.py">并发脚本</a> · <a href="replay/before/race.json">基线记录</a> · <a href="replay/after/race.json">修复记录</a></p>
+<h3 id="replay-3">复现条件</h3>
+<p>在前一案例的固定源码上叠加本轮补丁，调用 <code>prepare-ci-artifacts</code>、<code>ingest-ci-run</code> 与 <code>check-database-writes.sh</code>。使用 Bun 1.4.4、PostgreSQL 17.11、隔离环境与本机回环连接，离线 GitHub 适配器提供已封存的 ZIP 和元数据。单点重放将轨迹工作线程数定为 1，每点三轮串行。临时 SQL 观察器记录每次目标行写入，把 SQL 文本上限扩为 16 KiB，并存储事务号、前后指标与附件摘要。每轮 pg_dump 导出实际业务库供 API 恢复，观察器在导出时移除。已封存的 JSON 记录保留完整指标，完整数据库快照由脚本按需生成。 <a href="replay/stages.py">重放脚本</a> · <a href="replay/run.sh">隔离数据库启动脚本</a> · <a href="../agentx-mixed-provenance/current/replay.py">CI 适配器</a> · <a href="../agentx-mixed-provenance/history/observe.sql">观察器</a></p>
+<p>逐字段表按三个点的 97、90、94 个数据库指标键排列，覆盖 281 个“点 × 指标”。<code>&lt;absent&gt;</code> 表示缺键，空白 <code>oracle</code> 表示独立复算范围以外。聚合文件不参与修改，原始嵌套对象保存在每份重放 JSON 的 <code>aggregate</code> 中。全行判等使用 <code>to_jsonb(benchmark_results)</code>，包括外键和来源指纹。数据库仍执行正常 UPDATE，并产生事务版本、序列和回执。这里的幂等性对应用户可读数据，以及正常重复时附件数量和引用的稳定性。</p>
+</section><section id="oracle"><h2 id="oracle-0">从原始轨迹确定重入后应保留的值</h2>
+<p><strong>【已证实事实】三份工件的首次完整入库值有独立依据。</strong> 从原始请求、服务器计数、日志和汇总复算了 241 个数据库指标，包含全部 37 个漂移字段。第一次完整入库后，241 个值与复算结果逐项精确相等。修复前，第二次写入使 20 个键消失、17 个值改变，第三次沿用偏离后的结果。修复后，三次完整入库均与复算值相同，第二、三次的每条行级 SQL 写入也保持这些值。仅比较第二次和第三次是否相等，会把已经失去派生指标的状态判为通过。</p>
+<p><a href="oracle/drift.csv">37 项逐字段核验</a>列出每个键最早获得规范值的 SQL 序号、首次重入覆盖序号、复算值和修复前后实测值。<code>[missing]</code> 表示 JSON 对象里没有这个键。<a href="oracle/values.json">全部规范值</a>和<a href="oracle/coverage.json">覆盖范围</a>可用于独立复核。下文的点 ID 作为定位槽位的标签，使用的是这些点的有效重试。</p>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>槽位</th>
+<th>有效原始 / 聚合工件</th>
+<th style="text-align:right">全部请求 / 测量成功</th>
+<th style="text-align:right">内容 ITL / 全响应 ITL 样本</th>
+<th style="text-align:right">独立复算 / 首次 DB 字段</th>
+<th style="text-align:right">键消失 / 值变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#439242</td>
+<td>9012457399 / 9012455535</td>
+<td style="text-align:right">832 / 655</td>
+<td style="text-align:right">653 / 653</td>
+<td style="text-align:right">84 / 97</td>
+<td style="text-align:right">20 / 14</td>
+</tr>
+<tr>
+<td>#440062</td>
+<td>9211896755 / 9211895828</td>
+<td style="text-align:right">1,133 / 1,046</td>
+<td style="text-align:right">1,045 / 1,045</td>
+<td style="text-align:right">76 / 90</td>
+<td style="text-align:right">0 / 1</td>
+</tr>
+<tr>
+<td>#445010</td>
+<td>11874120780 / 11874035970</td>
+<td style="text-align:right">2,816 / 2,543</td>
+<td style="text-align:right">2,517 / 2,542</td>
+<td style="text-align:right">81 / 94</td>
+<td style="text-align:right">0 / 2</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="oracle-1">#439242 的 32 个延迟与交互速度字段</h3>
+<p>旧版聚合只含内容 ITL，原始记录没有显式的 <code>full_response_inter_token_latency</code>。<strong>首次入库在第 5 次目标行写入时，利用 profile 填出全响应 ITL；第二次入库的第 6 次写入移除了这次计算的结果。</strong> 数据库里原本有四组字段，分别为 <code>full_response_itl</code>、<code>full_response_intvty</code>、<code>itl</code>、<code>intvty</code>。每组含平均数、中位数、P75、P90、P95、P99、P99.9 和总体标准差。前两组的 16 个键全部消失。后两组丢失 P99、P99.9 共四个键，余下 12 个值回到聚合映射的精度和口径。加上两项缓存率，合计 34 项漂移。</p>
+<p>复算时从 832 条记录中过滤 177 条预热，保留 655 条成功测量。对可计算的 653 条，每条取 <code>((end_ns − start_ns) / 10⁹ − TTFT秒) / (输出token数 − 1)</code>。先按 App 的 JavaScript 数值语义处理绝对纳秒时间，再计算差值。按 ITL 排序，在 <code>(n−1)q</code> 位置线性插值。交互速度的分位值是相应 ITL 分位值的倒数。其标准差是逐请求 ITL 的倒数的总体标准差。参照<a data-src="8" href="../agentx-mixed-provenance/worktrees/InferenceX-app/packages/db/src/etl/full-response-interactivity.ts#L66-L133" title="查看固定提交的源码">App 采样与优先级</a>和<a data-src="9" href="../agentx-mixed-provenance/worktrees/InferenceX-app/packages/db/src/queries/agentic-shared.ts#L85-L100" title="查看固定提交的源码">统计实现</a>。这批数据的 P90 ITL 首次为 0.09847445300707797 秒，重入变为 0.09847 秒。P90 交互速度从 10.154918046898151 变为 10.155377272265664 token/s。每 GPU 吞吐始终为 2,977.17510 token/s。</p>
+<p><strong>精度界限。</strong> 本报告的规范值指当前首次完整入库算法的结果。另以整数纳秒先相减计算数学参考值。对于 #439242，单条 ITL 的最大绝对差为 146 纳秒。第 233 行仅有两个输出 token，按整数相减得到约 117.799 微秒，先转双精度再相减得到约 117.870 微秒。取倒数后分别约为 8,489.04 和 8,483.92 token/s。整组交互速度的标准差相应为 343.46577548637936 与 343.2749979705701。字段幂等性以 App 的既有口径为准，迁移到更高精度的时间戳算法需另做指标版本管理。</p>
+<p>另两份有效重试的聚合均已有显式全响应 ITL。App 保留其五位小数并优先用于图表别名，交互速度别名由该舍入后 ITL 取倒数。这两个点未发生 ITL 漂移。#445010 的内容与全响应有效样本数相差 25，分别按自身有效记录计算分位数。<a href="oracle/check.py">三组聚合对照</a>核对内容 ITL、显式全响应 ITL 和内容交互速度与工件中的统计量一致。</p>
+<h3 id="oracle-2">五个缓存率来自服务器计数</h3>
+<p>逐请求 JSONL 本身不能区分服务器从 GPU、主机读出的缓存 token。另读同一 ZIP 里的 <code>server_metrics_export.json</code>，排除预热指标区，将每个相关计数器正式测量的时间片总计相加，再核对每条序列的 <code>stats.total</code>。三个工件对每个所需标签只有一条序列，时间戳无重复。<a href="oracle/inputs.json">输入与计数明细</a>保留完整分子、分母和成员 SHA-256。App <a data-src="10" href="../agentx-mixed-provenance/worktrees/InferenceX-app/packages/db/src/etl/compute-chart-series.ts#L830-L854" title="查看固定提交的源码">汇总时间片</a>后<a data-src="11" href="../agentx-mixed-provenance/worktrees/InferenceX-app/packages/db/src/etl/trace-replay-ingest.ts#L96-L115" title="查看固定提交的源码">计算缓存率</a>。</p>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>点与字段</th>
+<th>计数相除，首次入库</th>
+<th style="text-align:right">第二、三次入库，修复前</th>
+<th>首次偏离</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#439242 GPU</td>
+<td>22,375,616 / 125,953,429 = 0.1776499153508556</td>
+<td style="text-align:right">0.17765</td>
+<td>序号 6</td>
+</tr>
+<tr>
+<td>#439242 CPU</td>
+<td>18,669,248 / 125,953,429 = 0.14822341994357296</td>
+<td style="text-align:right">0.14822</td>
+<td>序号 6</td>
+</tr>
+<tr>
+<td>#440062 GPU</td>
+<td>150,956,688 / 156,309,841 = 0.9657529368224487</td>
+<td style="text-align:right">0.95631</td>
+<td>序号 6</td>
+</tr>
+<tr>
+<td>#445010 GPU</td>
+<td>369,647,616 / 398,072,771 = 0.9285930687281296</td>
+<td style="text-align:right">0.92859</td>
+<td>序号 5</td>
+</tr>
+<tr>
+<td>#445010 CPU</td>
+<td>3,443,712 / 398,072,771 = 0.00865096095708591</td>
+<td style="text-align:right">0.00865</td>
+<td>序号 5</td>
+</tr>
+</tbody>
+</table></div>
+<p>四个 SGLang 和 vLLM 数值回到五位小数。<strong>ATOM #440062 的差异涉及分母</strong>。其<a data-src="12" href="https://github.com/SemiAnalysisAI/InferenceX/blob/86b4838bee9107d22b839914aee3bf01a3b823d7/inferencex-e2e/infx/results/agentic/backends/atom.py#L52-L74" title="查看固定提交的源码">生产聚合代码</a>使用 <code>prefix_cache_full_tokens</code> 的 157,853,156，得到 0.95631。App 将同一分子除以 <code>prompt_tokens</code> 的 156,309,841，得到 0.9657529368。两者约差 0.9443 个百分点。原聚合与 App 使用不同指标定义，现有数据足以复现两种比率，无法证明哪种分母更能描述全部请求。幂等修复保留 App 已对外提供的首次值。五个缓存率都是首次运行的第 4 次目标行更新得到规范值，第二遍的冲突 upsert 将它们覆盖。<a href="replay/before/440062-repeat.json">逐事件实验</a>保留每次写入前后的完整 JSON。</p>
+<h3 id="oracle-3">复算范围和操作</h3>
+<p><a href="oracle/recompute.py">独立脚本</a>仅使用 Python 标准库和<a href="../agentx-history-correction/seed/expected.json">十份工件清单中的三份有效重试</a>。生成规范值时不读取任何被测数据库、API 响应或 App 函数。核对 ZIP、汇总、聚合及 profile 身份后，按成功的 profiling 请求计算 TTFT、端到端延迟、输入和输出长度、ITL、交互速度、完成数及 QPS。吞吐的时间窗为最早一个成功请求开始至最后一个成功请求结束的跨度，用成功请求的 token 总数除以跨度与 GPU 数。服务器 token 计数独立保留，不能代替这一分子。其他字段按服务器计数、KV 容量日志或原始汇总复算。理论缓存命中率只核验原始汇总的百分数到数据库比率的转换，未重建外部语料的理论缓存上限。40 个未独立复算字段包括 18 个依赖外部语料的预期输出长度统计与 22 个运行配置字段，名单见<a href="oracle/coverage.json">覆盖说明</a>。</p>
+<p><code>values.json</code> 的 <code>raw</code> 保存未舍入的参考值，<code>value</code> 保存本次应维持的入库值。<code>policy</code> 以 <code>round5</code> 结尾时保留五位小数，<code>profile_binary64</code> 使用 App 的时间戳精度，<code>inverse_rounded_itl</code> 在舍入延迟后取倒数，<code>server_profile</code> 为服务器时间片计数相除。实际比对用数值精确相等，区分缺键与 null。在案例目录执行以下命令可离线复核。</p>
+<pre><code class="language-bash">python3 -B oracle/recompute.py --check
+python3 -B oracle/check.py
+</code></pre>
+<p>第一条重新解压真实原件并验证独立输出。第二条对照聚合、两版数据库各三次完整写入，以及后两次每条 SQL 的即时结果。传入新的 replay 目录可验证重新运行的数据库实验。本节验证的是相同工件重入时的指标语义，未执行新 GPU 测量，也没有重新定义既有指标。</p>
+</section><section id="app"><h2 id="app-0">第二次入库改变了哪些 API 读数</h2>
+<p><a href="app/explore.html">交互比较三轮的坐标与字段</a> · <a href="app/points.csv">逐点汇总</a> · <a href="app/changes.csv">逐响应逐字段差分</a> · <a href="app/views.csv">全部图表查询及入选 ID</a> · <a href="app/summary.json">响应核验摘要</a></p>
+<p><strong>【已证实事实】修复前，三个测点在第二轮均向用户返回了变化的指标，第三轮保留第二轮的结果。</strong> #439242 的变化影响图上横坐标，#440062 的变化直接体现在详情页的 GPU 缓存命中率，#445010 的 CPU 命中率落在百分比舍入边界附近。三个点的同日前沿成员均不变。修复后，三个点的首轮输出与原版本首轮相同，第二轮、第三轮所有受测响应均与首轮相同。完整流程见<a href="#replay">写入实验</a>，正确值的依据见<a href="#oracle">独立复算</a>。</p>
+<h3 id="app-1">完整点查询与历史查询返回不同数目的字段</h3>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>历史槽位</th>
+<th style="text-align:right">按运行查询，首轮 → 第二轮指标键总数</th>
+<th style="text-align:right">完整点 / 历史查询变动字段数</th>
+<th>服务器详情中的变化</th>
+<th style="text-align:right">同群 27 条 URL 中响应变化数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#439242</td>
+<td style="text-align:right">97 → 77</td>
+<td style="text-align:right">34 / 30</td>
+<td>GPU 和 CPU 两项命中率精度受损</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>#440062</td>
+<td style="text-align:right">90 → 90</td>
+<td style="text-align:right">1 / 1</td>
+<td>GPU 命中率从 0.9657529368224487 降至 0.95631</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>#445010</td>
+<td style="text-align:right">94 → 94</td>
+<td style="text-align:right">2 / 2</td>
+<td>GPU 从 0.9285930687281296 变为 0.92859，CPU 从 0.00865096095708591 变为 0.00865</td>
+<td style="text-align:right">4</td>
+</tr>
+</tbody>
+</table></div>
+<p>按运行和按日期查到的目标点，完整 <code>metrics</code> 均逐键等于该轮数据库记录。#439242 有 <strong>20 个键消失，14 个键数值变化</strong>。消失的包括 16 个完整响应 ITL 或其倒数字段，以及常规 P99、P99.9 的 ITL 和倒数。其余 12 个常规 ITL 或速度字段及两项缓存率仍存在。差分 CSV 用 <code>&lt;absent&gt;</code> 区分缺键与 JSON 空值。<a data-src="13" href="../../InferenceX-app/packages/db/src/queries/benchmarks.ts#L343-L357" title="查看固定提交的源码">历史查询</a>为缩小响应移除十个均值或标准差，其中包含四个受影响的字段，因此只显示 30 项变化。</p>
+<p><a data-src="14" href="../../InferenceX-app/packages/db/src/queries/trace-server-metrics.ts#L216-L237" title="查看固定提交的源码">服务器指标接口</a>从性能行读取命中率放入 <code>meta</code>，本实验的服务器时间序列原样保留。按<a data-src="15" href="../../InferenceX-app/packages/app/src/components/inference/agentic-point/point-summary.tsx#L53-L55" title="查看固定提交的源码">详情页百分比格式</a>，#440062 的 <a data-src="16" href="../../InferenceX-app/packages/app/src/components/inference/agentic-point/point-summary.tsx#L117-L125" title="查看固定提交的源码">GPU 命中率</a>从 <strong>96.58% 降至 95.63%</strong>，原值相差约 0.9443 个百分点。另两点的精度变化恰好跨越显示边界。#439242 的 GPU 命中率由 17.76% 变成 17.77%，#445010 的 CPU 命中率由 0.87% 变成 0.86%。这里用返回值执行相同的 JavaScript 格式化表达式，已在<a href="app/check_browser.py">浏览器检查</a>中复核。三个点的请求时间线、请求图紧凑元组、轨迹可用性、轨迹聚合、归一化速度响应、同配置详情列表均保持一致。时间线与请求图各含 832、1,133、2,816 条请求。由此可在同一次查询实验里区分性能行的变化与附件内容。</p>
+<h3 id="app-2">曲线发生位移，入选名单是否也会变</h3>
+<p>下表限定各自发布日、模型组、同 GPU 和 FP4，包含所有框架。横轴取 P90 用户速度（tok/s/user），纵轴取每 GPU 总吞吐（tok/s/GPU）。候选数取自不设最优筛选的视图，前沿数取自同时启用 <code>optimal=true</code> 和 <code>best=true</code> 的视图。</p>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>测点、日期及 GPU</th>
+<th>修复前首轮坐标</th>
+<th>修复前第二、三轮坐标</th>
+<th>修复后三轮</th>
+<th>候选 / 前沿，全部轮次</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#439242，08-08，B200</td>
+<td>(10.154918047, 2977.17510)</td>
+<td>(10.155377272, 2977.17510)</td>
+<td>均保持首轮</td>
+<td>5 / 4，目标未入选</td>
+</tr>
+<tr>
+<td>#440062，08-19，MI355X</td>
+<td>(74.294205052, 9651.09687)</td>
+<td>同首轮</td>
+<td>均保持首轮</td>
+<td>17 / 6，目标入选</td>
+</tr>
+<tr>
+<td>#445010，10-15，MI355X</td>
+<td>(33.852403521, 11984.78628)</td>
+<td>同首轮</td>
+<td>均保持首轮</td>
+<td>22 / 8，目标入选</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>#439242 的横轴由完整响应口径退回旧值。</strong> <a data-src="17" href="../../InferenceX-app/packages/app/src/lib/benchmarks/benchmark-transform.ts#L74-L139" title="查看固定提交的源码">视图变换</a>优先选择完整响应 ITL，再取所选分位数的倒数。首轮 P90 为 0.09847445300707797 秒，第二轮完整响应字段消失，常规 P90 为 0.09847 秒。P75 的横坐标也从 19.491382385 变为 19.493177388。以同组 #439243 为例，其 P90 坐标 (72.244311547, 6561.50642) 两轴均更优，因此目标始终在前沿之外。只在单点库查询时，它是唯一候选，位移直接体现在前沿上。加入同群后，位移仍可在未筛选图中观测，前沿响应保持完全相同。<a data-src="18" href="../../InferenceX-app/packages/app/src/lib/views-api/series.ts#L374-L450" title="查看固定提交的源码">正式筛选</a>还考虑硬件与框架所属系列，表中使用最终入选结果。</p>
+<p>#440062、#445010 的变化只涉及缓存率，所选吞吐图的两个坐标未使用这些字段。指定运行下的前沿结论与历史日期一致。归档最新截面内三个目标均已被其他运行取代，最新图不受影响。按当日查询 TTFT 或端到端延迟横轴也未见变化。所有情况下，同群其他点的历史 API 字段与所测曲线中的坐标、筛选标志均保持一致。结论针对<a href="app/views.csv">所列视图</a>，未推及使用缓存率的其他计算器或任意价格假设。</p>
+<h3 id="app-3">如何从实际数据库状态重建读数</h3>
+<ol>
+<li>每个版本、每点连续入库三次，每轮提交后导出 PostgreSQL 自定义格式快照，共 18 份。<a href="app/restore.py">还原器</a>在独立临时实例依次读取每轮的实际状态，先查原单点库，然后在同库加入同群邻点。三种槽位分开实验，临时目标 ID 均为 1，图中用原发布 ID 标记其来源。邻点补入前后校验目标整行未发生变化，配置和来源运行按真实键对齐。GLM-5.2/5.3 使用<a href="../agentx-current-replay/frontier/public/http.json">公开快照</a>中的 549 点和 75 个运行，Kimi K3 使用<a href="../agentx-validity-history/population/points.jsonl">历史清单</a>中的 431 点和 44 个运行。每次仅替换研究中的那个槽位，邻点保留公开值。竞争集按 2026 年 12 月归档重建，邻点仅有公开字段，未恢复其私有列或全部附件。</li>
+<li><a href="app/capture.ts">采集器</a>以只读数据库角色调用正式 Next.js GET，每种状态使用独立 Bun 进程和 Next 临时缓存。单点与同群共 36 种状态，每种查 27 条 URL，其中 17 条为图表。读路径固定于 <code>3aa13aded9</code>，入库版本差异由数据库快照承载。全程 <strong>972 次 GET 均为 200</strong>，含 612 次图表查询。采集在本地直接调用处理器，未经过公网 HTTP、CDN 或 Blob 缓存。归档的是规范化 JSON，对象按键排序，基准列表按 ID 排序，请求与曲线数组保留原序。</li>
+<li><a href="app/evidence/before-439242-2-cohort.json">完整响应清单示例</a>按 URL 指向 SHA-256 命名的压缩对象，全部响应去重后共 175 个。<a href="app/check.py">校验器</a>核对对象哈希、每轮 SQL 与 API 的完整指标、候选和前沿 ID，并比较所有 JSON 叶字段。修复前仅第二轮有差异，单点与同群合计 43 个响应变化，累计 243 项叶字段变化，同一指标可在多处出现。修复后全部归零，且两个版本的首轮响应完全一致。相同 URL 本地重复查询检验的是入库结果在 API 上是否稳定。网页中的坐标来自正式图表 GET，未复测生产页面的缓存或发布过程。</li>
+</ol>
+<pre><code class="language-bash">python3 -B app/check.py
+python3 -B app/strict.py app/evidence before   # 预期退出码 1
+python3 -B app/strict.py app/evidence after    # 预期退出码 0
+# 如有 replay 逐轮产生的快照目录，可独立重建全部路由响应
+bash app/run.sh "$dumps" "$fresh_output"
+python3 -B app/check.py "$fresh_output"
+</code></pre>
+<p><a href="verify.sh">完整复现</a>会重新生成所需的临时快照。建议将完整响应逐键相等、首轮与独立复算相符分别纳入验收。仅检查重复后的第二、三轮，或仅检查前沿名单，都无法识别本次第二轮回退。</p>
+</section><section id="fix"><h2 id="fix-0">同源重入时保留已回填的指标</h2>
+<p>【已证实事实】来源指纹约束哪些工件有权更新同一测点。指标最终取值还取决于写入顺序。第一次入库时，聚合先写，随后轨迹任务更新缓存命中率，并在需要时回填完整响应的 ITL 与交互速度。第二次入库时，同一份聚合获准更新，原 SQL 覆盖这些派生字段。已有轨迹链接又使回填任务跳过。<strong>首次偏离发生在第二次聚合 upsert 本身。第三次重复保留第二次的偏差。</strong> <a href="oracle/drift.csv">三点逐字段差异</a>覆盖 37 项，第一轮的值均与按原始来源复算的结果一致。</p>
+<p><a href="patches/InferenceX-app.patch">本次增量补丁</a>只修改一个生产函数 <code>bulkIngestBenchmarkRows</code>，另外修改其测试和操作文档。基线为带有效性和来源检查的本地提交 <code>22bb3c0139f816011f32d4cec3c4546b7d615e22</code>，修复提交为 <code>8318b1968eb6304d5a97f857ecec5fc66206eaaa</code>。无新增迁移，无生产写入，无推送。<a href="versions.json">版本清单</a>记录提交、树对象和补丁 SHA-256。</p>
+<h3 id="fix-1">为什么在聚合写入时修复</h3>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>写入步骤</th>
+<th>基线的实际行为</th>
+<th>本次处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>绑定输入</td>
+<td><a data-src="19" href="worktrees/InferenceX-app/packages/db/src/ingest-ci-run.ts#L723-L755" title="查看固定提交的源码">CI 确定附件并绑定来源</a>。数据库在唯一键冲突的行锁内校验 64 位十六进制指纹相等，缺失或不同均拒绝。</td>
+<td><a data-src="20" href="worktrees/InferenceX-app/packages/db/src/etl/benchmark-ingest.ts#L162-L173" title="查看固定提交的源码">来源条件与返回 ID 的 SQL</a>不变，跨来源写入得不到后续挂附件的 ID。</td>
+</tr>
+<tr>
+<td>更新测点</td>
+<td><a data-src="21" href="../agentx-mixed-provenance/worktrees/InferenceX-app/packages/db/src/etl/benchmark-ingest.ts#L116-L130" title="查看固定提交的源码">基线 SQL</a>使用传入的 <code>metrics</code>，只额外保留已有的 <code>kv_cache_pool_tokens</code>。整份聚合并不包含完整的轨迹回填结果。</td>
+<td><a data-src="22" href="worktrees/InferenceX-app/packages/db/src/etl/benchmark-ingest.ts#L123-L147" title="查看固定提交的源码">修复 SQL</a>在同一条 UPDATE 内，将已知的派生字段合回新 JSONB，避免事后补写期间出现错误值。</td>
+</tr>
+<tr>
+<td>挂载轨迹</td>
+<td><a data-src="23" href="worktrees/InferenceX-app/packages/db/src/ingest-ci-run.ts#L916-L932" title="查看固定提交的源码">CI 查询未挂载的 ID</a>，<a data-src="24" href="worktrees/InferenceX-app/packages/db/src/etl/trace-replay-ingest.ts#L161-L172" title="查看固定提交的源码">查询只返回空链接</a>。首次挂载在<a data-src="25" href="worktrees/InferenceX-app/packages/db/src/etl/trace-replay-ingest.ts#L408-L444" title="查看固定提交的源码">同一事务</a>中链接并回填。</td>
+<td>保留跳过已挂载轨迹的优化。同源更新仍返回原 ID，缺失链接可以完成，已存在的附件无需重复上传。</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="fix-2">字段选择</h4>
+<ul>
+<li>对 AgentX 仅保留旧 JSONB 中实际存在的 <code>server_cpu_cache_hit_rate</code> 和 <code>server_gpu_cache_hit_rate</code>。<a data-src="26" href="worktrees/InferenceX-app/packages/db/src/etl/trace-replay-ingest.ts#L233-L253" title="查看固定提交的源码">原回填器</a>按服务器计数写 GPU 值，CPU 值可用时才写。这里直接保留数据库数值，无再次舍入。#440062 的 GPU 比率曾从 <code>0.9657529368224487</code> 切到 <code>0.95631</code>，#445010 的两项变化体现精度损失。</li>
+<li>对延迟和交互速度，沿用首次回填的判断条件。<strong>已有 <code>median_full_response_itl</code> 且传入聚合缺此键</strong>时，保留 <code>full_response_itl</code>、<code>full_response_intvty</code>、<code>itl</code>、<code>intvty</code> 四组字段。每组覆盖 <code>mean</code>、<code>median</code>、<code>p75</code>、<code>p90</code>、<code>p95</code>、<code>p99</code>、<code>p99.9</code> 和 <code>std</code>，最多 32 项。字段名采用<a data-src="27" href="worktrees/InferenceX-app/packages/db/src/etl/full-response-interactivity.ts#L5-L13" title="查看固定提交的源码">已有统计量定义</a>，对应<a data-src="28" href="worktrees/InferenceX-app/packages/db/src/etl/full-response-interactivity.ts#L116-L129" title="查看固定提交的源码">生成器</a>和<a data-src="29" href="worktrees/InferenceX-app/packages/db/src/etl/full-response-interactivity.ts#L154-L177" title="查看固定提交的源码">公共别名</a>。#439242 同时涉及这 32 项和两个缓存字段，其中 20 个键消失、14 个值变化。若传入聚合已带完整响应中位数，沿用原有的聚合优先规则。</li>
+<li>保留逻辑<strong>不依赖 <code>trace_replay_id</code> 当前是否为空</strong>。已回填的行若被清空链接，修复后的聚合 upsert 仍保留其指标，随后可用同一组输入补挂轨迹。即使补挂中断，也不会先丢失这些值。对从未挂载过轨迹的行，原挂载流程仍负责第一次回填。</li>
+<li><code>metrics</code> 内其他字段使用新输入，外部功耗审计可按原规则刷新，过期键也可以移除。非 AgentX 的 SQL 结果保持原语义。无需读取原始大附件来重建每次重入的指标。</li>
+</ul>
+<h3 id="fix-3">原生回归与复现</h3>
+<p>原生测试使用 PGlite 实际执行 SQL，以三条合成请求的 10、20、30 毫秒完整响应 ITL 调用轨迹准备函数，缓存比率在测试中作为预先准备好的任务输出传入。测试重点是各次写入前后的状态，真实工件计算见<a href="#oracle">独立复算</a>，完整 CLI 的数据库实测见<a href="#replay">逐次写入</a>。</p>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>验证项</th>
+<th>断言</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a data-src="30" href="worktrees/InferenceX-app/packages/db/src/etl/benchmark-ingest-upsert.test.ts#L181-L227" title="查看固定提交的源码">连续三次</a></td>
+<td>第一遍挂载后有精确指标。第二、三遍在聚合 SQL 返回时及附件任务结束后分别比较整行，包含全部键、值和链接。</td>
+</tr>
+<tr>
+<td><a data-src="31" href="worktrees/InferenceX-app/packages/db/src/etl/benchmark-ingest-upsert.test.ts#L229-L262" title="查看固定提交的源码">链接丢失与独立字段</a></td>
+<td>清空轨迹链接后，补挂前的指标也稳定。另用同源输入模拟外部字段变化，功耗字段可更新，过期键可删除，无完整响应回填时普通 ITL 可刷新。</td>
+</tr>
+<tr>
+<td><a data-src="32" href="worktrees/InferenceX-app/packages/db/src/etl/benchmark-ingest-upsert.test.ts#L264-L283" title="查看固定提交的源码">中断再试</a></td>
+<td>分别只缺主日志、只缺轨迹、两者均缺。重入返回同一测点 ID，结尾两类附件均存在，原有链接不变。</td>
+</tr>
+<tr>
+<td><a data-src="33" href="worktrees/InferenceX-app/packages/db/src/etl/benchmark-ingest-upsert.test.ts#L130-L179" title="查看固定提交的源码">跨来源对照</a></td>
+<td>保留原有冲突、未知来源、延迟挂载和同批其他测点的测试。被拒行不会获得可供挂载的 ID。</td>
+</tr>
+</tbody>
+</table></div>
+<p>在本案例目录运行以下命令。第二条从固定公开提交导出到临时目录，依次应用前两份本地补丁和本次增量，先在前版执行新测试并检查四个预期失败，再运行修复版类型检查和数据库包全量测试。默认离线，需要 Bun 1.4.4 和已缓存的锁定依赖。仅当需要下载锁定依赖时可设置 <code>ONLINE_INSTALL=1</code>。命令不连接生产库。</p>
+<pre><code class="language-bash">python3 patches/verify.py
+bash fix/test.sh
+</code></pre>
+<p><a href="fix/red.log">修复前的局部测试</a>为 13 通过、4 失败，<a href="fix/green.log">修复后</a>为 17 通过、0 失败。额外<a href="fix/link-red.log">中间版本负对照</a>展示仅保护已挂载行时，清空链接的测试仍失败。<a href="fix/native-tests.txt">从补丁重建的结果</a>为类型检查通过，141 个文件共 <strong>1,879 项通过、0 项失败</strong>。<a href="patches/verify.py">校验脚本</a>以隔离的 Git 索引重建并验证最终树对象。</p>
+<h3 id="fix-4">适用边界</h3>
+<p><strong>保证覆盖同版本计算规则下、输入完整且指纹相同的测点。</strong> 补挂指本次输入一直包含该附件，数据库之前未完成挂载或链接后来丢失。若后来在工件目录新增文件，来源指纹会变化，仍按跨来源冲突拒绝。保护的是逻辑指标和可访问的附件，SQL 仍可执行 UPDATE、生成回执和推进序列。</p>
+<p>这项修复不校正已漂移的历史值。指纹本身不能证明每个旧字段计算正确，也不记录派生算法版本。独立复算是这三个点采用首次结果作为基准的依据。存量疑点和未来有意更改口径的场景需要另行核验并显式纠正。新增轨迹派生字段时应同时更新字段清单和整行重入测试。当前三点覆盖的框架和工件不能证明其他写入器或所有配置都具备同样的幂等性。</p>
+</section><footer><a href="#README">返回结论</a></footer></article></main><dialog aria-labelledby="source-title"><button>关闭</button><strong id="source-title"></strong><pre></pre><a>打开完整文件</a></dialog><script type="application/json" id="sources">[["InferenceX-app · 3aa13aded9 · packages/db/src/etl/agentic-v3-flatten.ts · L67–L86", "   67  export function flattenAgenticAggRow(row: Record\u003cstring, any>): Record\u003cstring, any> {\n   68    const rm = row.request_metrics;\n   69    if (!rm || typeof rm !== 'object' || Array.isArray(rm)) return row;\n   70  \n   71    const flat: Record\u003cstring, number> = {};\n   72  \n   73    for (const [metric, suffix] of Object.entries(V3_LATENCY_METRICS)) {\n   74      flattenStatBlock(atPath(row, ['request_metrics', 'latency', metric]), suffix, flat);\n   75    }\n   76    flattenStatBlock(atPath(row, ['request_metrics', 'qps']), 'qps', flat);\n   77    for (const [src, suffix] of Object.entries(V3_TOKEN_METRICS)) {\n   78      flattenStatBlock(atPath(row, ['request_metrics', 'tokens', src]), suffix, flat);\n   79    }\n   80    for (const [path, key] of V3_SCALAR_PATHS) {\n   81      const n = parseNum(atPath(row, path));\n   82      if (n !== undefined) flat[key] = n;\n   83    }\n   84  \n   85    return { ...row, ...flat };\n   86  }"], ["InferenceX-app · 3aa13aded9 · packages/db/src/etl/benchmark-mapper.ts · L224–L229", "  224      hasRealPoolSplit({\n  225        disagg: topology.disagg,\n  226        num_prefill_gpu: topology.numPrefillGpu,\n  227        num_decode_gpu: topology.numDecodeGpu,\n  228        prefill_num_workers: topology.prefillNumWorkers,\n  229        decode_num_workers: topology.decodeNumWorkers,"], ["InferenceX-app · 3aa13aded9 · packages/db/src/etl/full-response-interactivity.ts · L154–L177", "  154  export function preferFullResponseMetrics(metrics: Record\u003cstring, number>): Record\u003cstring, number> {\n  155    const out = { ...metrics };\n  156    const hasFullResponse = FULL_RESPONSE_STAT_KEYS.some(\n  157      (stat) => typeof out[`${stat}_full_response_itl`] === 'number',\n  158    );\n  159    if (!hasFullResponse) return out;\n  160  \n  161    for (const stat of FULL_RESPONSE_STAT_KEYS) {\n  162      delete out[`${stat}_itl`];\n  163      delete out[`${stat}_intvty`];\n  164      const itl = out[`${stat}_full_response_itl`];\n  165      if (typeof itl === 'number' && Number.isFinite(itl) && itl > 0) {\n  166        out[`${stat}_itl`] = itl;\n  167        out[`${stat}_intvty`] = 1 / itl;\n  168      }\n  169    }\n  170    delete out.std_itl;\n  171    delete out.std_intvty;\n  172    const stdItl = out.std_full_response_itl;\n  173    const stdIntvty = out.std_full_response_intvty;\n  174    if (typeof stdItl === 'number' && Number.isFinite(stdItl)) out.std_itl = stdItl;\n  175    if (typeof stdIntvty === 'number' && Number.isFinite(stdIntvty)) out.std_intvty = stdIntvty;\n  176    return out;\n  177  }"], ["InferenceX-app · 3aa13aded9 · packages/db/src/etl/benchmark-ingest.ts · L108–L127", "  108      on conflict (\n  109        workflow_run_id, config_id, benchmark_type, isl, osl, conc, offload_mode,\n  110        recipe_fingerprint\n  111      )\n  112      do update set\n  113        -- Replace metrics with the fresh artifact values, but carry over\n  114        -- kv_cache_pool_tokens: it is derived from the server log at\n  115        -- insertServerLog time (not present in any artifact JSON), so a later\n  116        -- upsert from the aggregated results_bmk artifact would silently wipe it.\n  117        metrics = excluded.metrics || jsonb_strip_nulls(\n  118          jsonb_build_object('kv_cache_pool_tokens', benchmark_results.metrics->'kv_cache_pool_tokens')\n  119        ),\n  120        image = excluded.image,\n  121        workers = excluded.workers,\n  122        -- Like workers, the fresh artifact is authoritative for provenance: a\n  123        -- re-ingest from an artifact without the fields deliberately nulls them.\n  124        power_invalid_reasons = excluded.power_invalid_reasons,\n  125        -- Except AgentX provenance, which no result row carries: it is derived\n  126        -- from the telemetry bundle and attached to the per-job sibling before\n  127        -- insert, so an aggregate copy or a re-ingest without it must not clear it."], ["InferenceX-app · 3aa13aded9 · packages/db/src/etl/trace-replay-ingest.ts · L200–L228", "  200      : null;\n  201    const chartSeriesJson = jsonBuffer(chartSeries);\n  202    const chartSeriesSummaryGz = chartSeriesJson\n  203      ? encodeChartSeriesSummary(chartSeriesJson.toString('utf8'))\n  204      : null;\n  205    const computeMs = Date.now() - computeStart;\n  206    const fullResponseMetrics = fullResponseMetricsFromGzip(profile.data);\n  207  \n  208    return {\n  209      profileGz: profile.data,\n  210      profileSize: profile.sourceSize,\n  211      serverMetricsCsv: csv.data,\n  212      serverMetricsCsvSize: csv.sourceSize,\n  213      serverMetricsJsonGz: metricsJson.data,\n  214      serverMetricsJsonSize: metricsJson.sourceSize,\n  215      aggregateStatsJson: jsonBuffer(aggregateStats),\n  216      sequenceLengthSketches: sequenceLengthSketchColumns(aggregateStats).sketches,\n  217      chartSeriesJson,\n  218      chartSeriesSummaryGz,\n  219      requestTimelineGz,\n  220      requestChartDataGz,\n  221      chartWindows: chartSeries?.timeslicesCount ?? 0,\n  222      timelineRequests: requestTimeline?.requests.length ?? 0,\n  223      compressionMs,\n  224      computeMs,\n  225      cacheHitRates: cacheHitRatesFromPromptTokenTotals(promptTokenTotals),\n  226      fullResponseMetrics,\n  227      atomKvCacheBlocks,\n  228      warnings,"], ["InferenceX-app · 3aa13aded9 · packages/db/src/etl/trace-replay-ingest.ts · L411–L443", "  411      const updateStart = Date.now();\n  412      log(`linking trace_replay_id=${traceReplayId} to ${unlinked.length} benchmark row(s)`);\n  413      await tx`\n  414        update benchmark_results\n  415        set trace_replay_id = ${traceReplayId}\n  416        where id = any(${unlinked.map((row) => row.id)}::bigint[])\n  417      `;\n  418      log(`linked benchmark rows (${elapsed(updateStart)})`);\n  419  \n  420      if (cacheHitRates) {\n  421        await writeCacheHitMetrics(\n  422          tx,\n  423          unlinked.map((row) => row.id),\n  424          cacheHitRates,\n  425        );\n  426        log('updated cache-hit metrics from chart series');\n  427      }\n  428      if (Object.keys(fullResponseMetrics).length > 0) {\n  429        await tx`\n  430          update benchmark_results\n  431          set metrics = metrics || ${tx.json(fullResponseMetrics)}\n  432          where id = any(${unlinked.map((row) => row.id)}::bigint[])\n  433            and not (metrics ? 'median_full_response_itl')\n  434        `;\n  435        log('filled full-response ITL and interactivity from the AIPerf profile');\n  436      }\n  437      linkedCount = unlinked.length;\n  438      await updateAtomKvCachePoolTokens(\n  439        tx,\n  440        unlinked.map((row) => row.id),\n  441        prepared.atomKvCacheBlocks ?? null,\n  442      );\n  443    });"], ["InferenceX-app · 3aa13aded9 · packages/db/src/etl/trace-replay-ingest.ts · L461–L475", "  461    if (benchmarkResultIds.length === 0) return;\n  462    if (!profileExportJsonl && !serverMetricsCsv && !serverMetricsJson) return;\n  463  \n  464    const linkStart = Date.now();\n  465    log(`checking ${benchmarkResultIds.length} benchmark row(s) for existing links`);\n  466    const unlinkedIds = await findUnlinkedTraceReplayIds(sql, benchmarkResultIds);\n  467    log(`found ${unlinkedIds.length} unlinked row(s) (${elapsed(linkStart)})`);\n  468    if (unlinkedIds.length === 0) {\n  469      log('skipping blob insert; all benchmark rows already linked');\n  470      return;\n  471    }\n  472  \n  473    log('reading and compressing trace inputs');\n  474    const prepared = await prepareTraceReplay(\n  475      profileExportJsonl,"], ["InferenceX-app · 3aa13aded9 · packages/db/src/etl/trace-replay-ingest.ts · L289–L300", "  289    log(`uploading trace_replay payloads in ${formatBytes(TRACE_REPLAY_UPLOAD_CHUNK_BYTES)} chunks`);\n  290    await sql.begin(async (tx) => {\n  291      const unlinked = await tx\u003c{ id: number }[]>`\n  292        select id from benchmark_results\n  293        where id = any(${benchmarkResultIds}::bigint[])\n  294          and trace_replay_id is null\n  295        for update\n  296      `;\n  297      if (unlinked.length === 0) {\n  298        log('skipping blob insert; rows were linked by another ingest');\n  299        return;\n  300      }"], ["../agentx-mixed-provenance/worktrees/InferenceX-app/packages/db/src/etl/full-response-interactivity.ts · L66–L133", "   66    if (record.metadata?.benchmark_phase && record.metadata.benchmark_phase !== 'profiling') {\n   67      return undefined;\n   68    }\n   69  \n   70    const metrics = record.metrics ?? {};\n   71    const explicit = secondsFromMetric(metrics.full_response_inter_token_latency);\n   72    if (explicit !== undefined && explicit > 0) return explicit;\n   73  \n   74    const osl = readNum(metrics.output_sequence_length);\n   75    if (osl === undefined || osl \u003c 2) return undefined;\n   76  \n   77    const explicitDuration = secondsFromMetric(metrics.full_decode_duration);\n   78    let decodeDuration = explicitDuration;\n   79    if (decodeDuration === undefined) {\n   80      const ttft = secondsFromMetric(metrics.time_to_first_token);\n   81      if (ttft === undefined) return undefined;\n   82  \n   83      const startNs = record.metadata?.request_start_ns;\n   84      const endNs = record.metadata?.request_end_ns;\n   85      if (\n   86        typeof startNs === 'number' &&\n   87        Number.isFinite(startNs) &&\n   88        typeof endNs === 'number' &&\n   89        Number.isFinite(endNs)\n   90      ) {\n   91        decodeDuration = (endNs - startNs) / 1e9 - ttft;\n   92      } else {\n   93        const httpDuration = secondsFromMetric(metrics.http_req_duration);\n   94        if (httpDuration !== undefined) decodeDuration = httpDuration - ttft;\n   95      }\n   96    }\n   97  \n   98    if (decodeDuration === undefined || !Number.isFinite(decodeDuration) || decodeDuration \u003c= 0) {\n   99      return undefined;\n  100    }\n  101    return decodeDuration / (osl - 1);\n  102  }\n  103  \n  104  export function fullResponseMetricsFromProfile(jsonl: string): Record\u003cstring, number> {\n  105    const samples: number[] = [];\n  106    for (const line of jsonl.split('\\n')) {\n  107      if (!line.trim()) continue;\n  108      try {\n  109        const sample = fullResponseItlSample(JSON.parse(line) as ProfileRecord);\n  110        if (sample !== undefined && Number.isFinite(sample) && sample > 0) samples.push(sample);\n  111      } catch {}\n  112    }\n  113    return fullResponseMetricsFromSamples(samples);\n  114  }\n  115  \n  116  function fullResponseMetricsFromSamples(samples: number[]): Record\u003cstring, number> {\n  117    if (samples.length === 0) return {};\n  118  \n  119    const stats = percentileStats(samples);\n  120    const patch: Record\u003cstring, number> = {};\n  121    for (const stat of FULL_RESPONSE_STAT_KEYS) {\n  122      const itl = stats[stat];\n  123      patch[`${stat}_full_response_itl`] = itl;\n  124      patch[`${stat}_full_response_intvty`] = 1 / itl;\n  125    }\n  126    patch.std_full_response_itl = populationStd(samples);\n  127    patch.std_full_response_intvty = populationStd(samples.map((value) => 1 / value));\n  128    return preferFullResponseMetrics(patch);\n  129  }\n  130  \n  131  export async function fullResponseMetricsFromLines(\n  132    lines: AsyncIterable\u003cstring>,\n  133  ): Promise\u003cRecord\u003cstring, number>> {"], ["../agentx-mixed-provenance/worktrees/InferenceX-app/packages/db/src/queries/agentic-shared.ts · L85–L100", "   85  export function quantile(sortedAsc: number[], q: number): number {\n   86    if (sortedAsc.length === 0) return Number.NaN;\n   87    if (sortedAsc.length === 1) return sortedAsc[0]!;\n   88    const pos = (sortedAsc.length - 1) * q;\n   89    const lo = Math.floor(pos);\n   90    const hi = Math.ceil(pos);\n   91    if (lo === hi) return sortedAsc[lo]!;\n   92    return sortedAsc[lo]! + (sortedAsc[hi]! - sortedAsc[lo]!) * (pos - lo);\n   93  }\n   94  \n   95  export function meanOf(xs: number[]): number {\n   96    if (xs.length === 0) return Number.NaN;\n   97    let s = 0;\n   98    for (const x of xs) s += x;\n   99    return s / xs.length;\n  100  }"], ["../agentx-mixed-provenance/worktrees/InferenceX-app/packages/db/src/etl/compute-chart-series.ts · L830–L854", "  830      summedSeries(pickSeries(...names), tOf, 'rate', tickS);\n  831    const countTotal = (\n  832      series: readonly RawSeries[] | undefined,\n  833      field: 'total' | 'sum' = 'total',\n  834    ): number =>\n  835      resolveComponents(\n  836        series?.filter((s) => !s.warmup),\n  837        tOf,\n  838        field,\n  839      ).reduce((sum, component) => sum + component.points.reduce((s, p) => s + p.value, 0), 0);\n  840    const promptCounters = [\n  841      'vllm:prompt_tokens',\n  842      'sglang:prompt_tokens',\n  843      'atom:prompt_tokens',\n  844      'trtllm_prompt_tokens',\n  845      'trtllm_prompt_tokens_total',\n  846    ];\n  847    const prefixHitCounters = [\n  848      'vllm:prefix_cache_hits',\n  849      'sglang:cached_tokens',\n  850      'atom:prefix_cache_cached_tokens',\n  851      'trtllm_prompt_cached_tokens',\n  852      'trtllm_prompt_cached_tokens_total',\n  853    ];\n  854    const promptCounterTps = counterRate(...promptCounters);"], ["../agentx-mixed-provenance/worktrees/InferenceX-app/packages/db/src/etl/trace-replay-ingest.ts · L96–L115", "   96  export function cacheHitRatesFromPromptTokenTotals(\n   97    totals: PromptTokenTotals | null,\n   98  ): PreparedTraceReplay['cacheHitRates'] {\n   99    if (!totals || !(totals.prompt > 0)) return null;\n  100    // Totals over unidentified disaggregated endpoints count prompts twice; keep the run's own rate.\n  101    if (totals.rolesUnidentified) return null;\n  102    const sumPrompts = totals.prompt;\n  103    const sumOf = (name: string): number => totals.bySource[name] ?? 0;\n  104    const cpuHits = sumOf('cache hit (CPU offload)') + sumOf('external_kv_transfer');\n  105    const hbmFromBreakdown = sumOf('cache hit (HBM)') + sumOf('cache hit') + sumOf('local_cache_hit');\n  106    const gpuHits = hbmFromBreakdown > 0 ? hbmFromBreakdown : totals.prefixCacheHits;\n  107    // Counters disagreeing (hits > prompts) leave the run's own reported rate in place.\n  108    if (gpuHits + cpuHits > sumPrompts * (1 + 1e-9)) return null;\n  109  \n  110    return {\n  111      gpu: gpuHits / sumPrompts,\n  112      cpu: cpuHits > 0 ? cpuHits / sumPrompts : null,\n  113    };\n  114  }\n  115  "], ["InferenceX · 86b4838bee · inferencex-e2e/infx/results/agentic/backends/atom.py · L52–L74", "   52          cached_tokens = sum_stat(\n   53              metrics,\n   54              _atom_counter_names(\"prefix_cache_cached_tokens\"),\n   55              preferred_keys=(\"total\", \"sum\", \"max\", \"avg\"),\n   56          )\n   57          full_tokens = sum_stat(\n   58              metrics,\n   59              _atom_counter_names(\"prefix_cache_full_tokens\"),\n   60              preferred_keys=(\"total\", \"sum\", \"max\", \"avg\"),\n   61          )\n   62          cache_hit_rate = rate(cached_tokens, full_tokens)\n   63          external_tokens = sum_stat(\n   64              metrics,\n   65              _atom_counter_names(\"lmcache_loaded_tokens\"),\n   66              preferred_keys=(\"total\", \"sum\", \"max\", \"avg\"),\n   67          )\n   68          external_hit_rate = rate(external_tokens, full_tokens)\n   69          overall_hit_rate = cache_hit_rate\n   70  \n   71          flat[\"server_gpu_cache_hit_rate\"] = cache_hit_rate\n   72          flat[\"server_cpu_cache_hit_rate\"] = external_hit_rate\n   73          flat[\"server_external_cache_hit_rate\"] = external_hit_rate\n   74          flat[\"server_overall_cache_hit_rate\"] = overall_hit_rate"], ["../../InferenceX-app/packages/db/src/queries/benchmarks.ts · L343–L357", "  343          pointIdentity: sqlPiece`\n  344            cr.snapshot_workflow_run_id,\n  345            br.config_id, br.benchmark_type, br.isl, br.osl, br.offload_mode,\n  346            br.recipe_fingerprint, br.conc`,\n  347          pointOrder: sqlPiece`\n  348            cr.snapshot_workflow_run_id,\n  349            br.config_id, br.benchmark_type, br.isl, br.osl, br.offload_mode,\n  350            br.recipe_fingerprint, br.conc, cr.run_rank`,\n  351          metricsExpression: sqlPiece`br.metrics - '{std_ttft,std_tpot,std_e2el,std_intvty,std_itl,mean_ttft,mean_tpot,mean_e2el,mean_intvty,mean_itl}'::text[] AS metrics`,\n  352          resultOrder: sqlPiece`sp.snapshot_date, c.id, br.conc, sp.snapshot_workflow_run_id,\n  353            br.benchmark_type, br.isl, br.osl, br.offload_mode, br.recipe_fingerprint`,\n  354        });\n  355      }\n  356    }\n  357  }"], ["../../InferenceX-app/packages/db/src/queries/trace-server-metrics.ts · L216–L237", "  216        c.decode_tp, c.decode_ep, c.decode_dp_attention, c.decode_num_workers,\n  217        c.num_prefill_gpu, c.num_decode_gpu,\n  218        br.recipe_fingerprint,\n  219        br.conc, br.offload_mode, br.isl, br.osl, br.benchmark_type,\n  220        br.date::text,\n  221        case when wr.html_url is not null then wr.html_url || '/attempts/' || wr.run_attempt else null end as run_url,\n  222        nullif(br.metrics ->> 'kv_offloading', '') as kv_offloading,\n  223        nullif(br.metrics ->> 'kv_offload_backend', '') as kv_offload_backend,\n  224        nullif(br.metrics ->> 'kv_offload_backend_version', '') as kv_offload_backend_version,\n  225        nullif(br.metrics ->> 'kv_p2p_transfer', '') as kv_p2p_transfer,\n  226        nullif(br.metrics ->> 'router_name', '') as router_name,\n  227        nullif(br.metrics ->> 'router_version', '') as router_version,\n  228        (br.metrics ->> 'server_gpu_cache_hit_rate')::numeric as server_gpu_cache_hit_rate,\n  229        (br.metrics ->> 'server_cpu_cache_hit_rate')::numeric as server_cpu_cache_hit_rate,\n  230        (br.metrics ->> 'kv_cache_pool_tokens')::numeric as kv_cache_pool_tokens\n  231      from benchmark_results br\n  232      join configs c on c.id = br.config_id\n  233      join workflow_runs wr on wr.id = br.workflow_run_id\n  234      left join agentic_trace_replay atr on atr.id = br.trace_replay_id\n  235      cross join lateral (\n  236        select coalesce(\n  237          atr.chart_series_summary_version = ${CHART_SERIES_SUMMARY_VERSION}"], ["../../InferenceX-app/packages/app/src/components/inference/agentic-point/point-summary.tsx · L53–L55", "   53  const fmtPct = (v: number | null | undefined): string =>\n   54    v === null || v === undefined || Number.isNaN(v) ? '—' : `${(v * 100).toFixed(2)}%`;\n   55  "], ["../../InferenceX-app/packages/app/src/components/inference/agentic-point/point-summary.tsx · L117–L125", "  117          {router && \u003cMetaLine label={t.router} value={router} />}\n  118          \u003cMetaLine label={t.concurrency} value={meta.conc} />\n  119          \u003cMetaLine\n  120            label={showCombinedCacheHit ? t.combinedCacheHit : t.gpuCacheHit}\n  121            value={fmtPct(meta.server_gpu_cache_hit_rate)}\n  122          />\n  123          {showCpuCacheHit && !showCombinedCacheHit && (\n  124            \u003cMetaLine label={t.cpuCacheHit} value={fmtPct(meta.server_cpu_cache_hit_rate)} />\n  125          )}"], ["../../InferenceX-app/packages/app/src/lib/benchmarks/benchmark-transform.ts · L74–L139", "   74    median: agenticKeys('median'),\n   75    [Percentile.P75]: agenticKeys(Percentile.P75),\n   76    [Percentile.P90]: agenticKeys(Percentile.P90),\n   77    p95: agenticKeys('p95'),\n   78    p99: agenticKeys('p99'),\n   79    'p99.9': agenticKeys('p99.9'),\n   80  };\n   81  const AGENTIC_PERCENTILE_KEYS = Object.values(AGENTIC_KEYS_BY_PERCENTILE);\n   82  \n   83  function hasFullResponseItl(raw: Record\u003cstring, number>): boolean {\n   84    return AGENTIC_PERCENTILE_KEYS.some((keys) => typeof raw[keys.fullResponseItl] === 'number');\n   85  }\n   86  \n   87  function aliasedItl(\n   88    raw: Record\u003cstring, number>,\n   89    keys: AgenticPercentileKeys,\n   90    fullResponse: boolean,\n   91  ): number | undefined {\n   92    const fullResponseItl = raw[keys.fullResponseItl];\n   93    const itl =\n   94      typeof fullResponseItl === 'number' && fullResponseItl > 0\n   95        ? fullResponseItl\n   96        : fullResponse\n   97          ? undefined\n   98          : raw[keys.itl];\n   99    return typeof itl === 'number' && itl > 0 ? itl : undefined;\n  100  }\n  101  \n  102  /**\n  103   * Agentic trace-replay runs (`benchmark_type === 'agentic_traces'`) emit ttft/ttlt/itl\n  104   * but not the intvty/e2el/tpot keys the chart pipeline expects. Bridge them here:\n  105   *   e2el   ≡ ttlt   (time-to-last-token == end-to-end latency)\n  106   *   tpot   ≡ itl    (time-per-output-token == inter-token-latency for single-output)\n  107   *   intvty ≡ 1/itl  (tok/s from the user's perspective)\n  108   *\n  109   * e2el/tpot only fill gaps (existing fields win). `intvty` is ALWAYS 1/itl:\n  110   * derived where itl is valid, overriding any artifact-supplied value, AND any\n  111   * artifact `*_intvty` is DROPPED where itl is absent/zero/invalid rather than\n  112   * passed through. The harness definition of `*_intvty` has drifted (some versions\n  113   * emit `p(1/ITL)`, which inverts percentile order), so for a slow-tail selector\n  114   * interactivity must be `1/p(ITL)`. This matches the ingest mapper for official\n  115   * rows; doing it here keeps overlay / `?unofficialrun=` rows (transformed live\n  116   * from raw artifacts, never through the DB) on the same single definition.\n  117   */\n  118  function applyAgenticMetricAliases(raw: Record\u003cstring, number>): Record\u003cstring, number> {\n  119    const m: Record\u003cstring, number> = { ...raw };\n  120    const fullResponse = hasFullResponseItl(raw);\n  121    for (const keys of AGENTIC_PERCENTILE_KEYS) {\n  122      const itl = aliasedItl(raw, keys, fullResponse);\n  123      const ttlt = raw[keys.ttlt];\n  124      if (m[keys.e2el] === undefined && ttlt !== undefined) m[keys.e2el] = ttlt;\n  125      if (itl === undefined) {\n  126        delete m[keys.itl];\n  127        delete m[keys.intvty];\n  128      } else {\n  129        m[keys.itl] = itl;\n  130        if (m[keys.tpot] === undefined) m[keys.tpot] = itl;\n  131        m[keys.intvty] = 1 / itl;\n  132      }\n  133    }\n  134    if (typeof raw.std_full_response_itl === 'number') {\n  135      m.std_itl = raw.std_full_response_itl;\n  136    }\n  137    if (typeof raw.std_full_response_intvty === 'number') {\n  138      m.std_intvty = raw.std_full_response_intvty;\n  139    }"], ["../../InferenceX-app/packages/app/src/lib/views-api/series.ts · L374–L450", "  374    // Measured power represents load demand, so retain its upper boundary.\n  375    const isMeasuredPower = isPowerCurveMetric(metricConfigKey);\n  376    const maximizePowerX = direction !== null && paretoMaximizesX(direction);\n  377    const frontierDirection = isMeasuredPower\n  378      ? maximizePowerX\n  379        ? 'upper_right'\n  380        : 'upper_left'\n  381      : direction;\n  382    const frontierPoints = new Set\u003cInferenceData>();\n  383    if (direction) {\n  384      const frontierFn = paretoFrontForDirection(direction);\n  385      const byHwDate = new Map\u003cstring, InferenceData[]>();\n  386      let openBucket: InferenceData[] | undefined;\n  387      let openBucketPoint: InferenceData | undefined;\n  388      for (const point of mapped) {\n  389        if (\n  390          !openBucket ||\n  391          point.hwKey !== openBucketPoint!.hwKey ||\n  392          point.precision !== openBucketPoint!.precision ||\n  393          point.date !== openBucketPoint!.date ||\n  394          pointPowerRole(point) !== pointPowerRole(openBucketPoint!)\n  395        ) {\n  396          const key = `${point.hwKey}|${point.precision}|${point.date}|${pointPowerRole(point) ?? ''}`;\n  397          openBucket = byHwDate.get(key);\n  398          if (!openBucket) {\n  399            openBucket = [];\n  400            byHwDate.set(key, openBucket);\n  401          }\n  402          openBucketPoint = point;\n  403        }\n  404        openBucket.push(point);\n  405      }\n  406      for (const bucket of byHwDate.values()) {\n  407        const frontier = isMeasuredPower\n  408          ? upperPowerEnvelope(bucket, direction)\n  409          : frontierFn(bucket.filter(isFrontierEligible));\n  410        for (const point of frontier) {\n  411          frontierPoints.add(point);\n  412        }\n  413      }\n  414    }\n  415  \n  416    // 8. Best series per SKU over the full mapped point set.\n  417    const bestHwKeys = direction ? bestSeriesPerSkuOnce(mapped, direction) : new Set\u003cstring>();\n  418  \n  419    // 9. Group into series by hwKey (and GPU pool under a role: prefill before decode).\n  420    const byHwKey = new Map\u003cstring, Map\u003c'prefill' | 'decode' | null, InferenceData[]>>();\n  421    for (const point of mapped) {\n  422      let pools = byHwKey.get(point.hwKey);\n  423      if (!pools) {\n  424        pools = new Map();\n  425        byHwKey.set(point.hwKey, pools);\n  426      }\n  427      const pool = pointPowerRole(point);\n  428      const bucket = pools.get(pool);\n  429      if (bucket) bucket.push(point);\n  430      else pools.set(pool, [point]);\n  431    }\n  432  \n  433    const hwKeys = [...byHwKey.keys()].toSorted(\n  434      (a, b) => getModelSortIndex(a) - getModelSortIndex(b) || a.localeCompare(b),\n  435    );\n  436    const POOL_ORDER = [null, 'prefill', 'decode'] as const;\n  437    const groups = hwKeys.flatMap((hwKey) =>\n  438      POOL_ORDER.flatMap((pool) => {\n  439        const points = byHwKey.get(hwKey)!.get(pool);\n  440        return points ? [{ hwKey, pool, points }] : [];\n  441      }),\n  442    );\n  443  \n  444    const series: InferenceSeriesEntry[] = [];\n  445    for (const { hwKey, pool, points: allPoints } of groups) {\n  446      const seriesIsBest = bestHwKeys.has(hwKey);\n  447      if (best && bestHwKeys.size > 0 && !seriesIsBest) continue;\n  448  \n  449      const kept = optimal ? allPoints.filter((point) => frontierPoints.has(point)) : allPoints;\n  450      if (kept.length === 0) continue;"], ["worktrees/InferenceX-app/packages/db/src/ingest-ci-run.ts · L723–L755", "  723            const trace = !parentDir.startsWith('bmk_agentic_')\n  724              ? undefined\n  725              : ((concMatch?.groups?.conc\n  726                  ? traceReplayPaths.get(`${suffix}|${concMatch.groups.conc}`)\n  727                  : undefined) ?? traceReplayPaths.get(suffix));\n  728  \n  729            const logArtifact = !parentDir.startsWith('bmk_')\n  730              ? undefined\n  731              : (serverLogArtifacts.get(configKey) ?? serverLogArtifacts.get(suffix));\n  732            const locateLogs = async () => {\n  733              if (!logArtifact) return [];\n  734              const logRoot = await serverLogArtifactRoot(\n  735                logArtifact.artifactDir,\n  736                logArtifact.artifactName,\n  737              );\n  738              return logRoot ? listServerLogFilePaths(logRoot) : [];\n  739            };\n  740            const boundLogs = pending.size ? await locateLogs() : undefined;\n  741            if (boundLogs) {\n  742              const fingerprint = await bindAgentxSource(artifactsDir, file, trace, boundLogs);\n  743              for (const decision of pending.values()) {\n  744                decision.agentx_source_sha256 = await fingerprint(\n  745                  decision.objectIndex,\n  746                  decision.raw_summary,\n  747                );\n  748              }\n  749            }\n  750            const {\n  751              newCount,\n  752              dupCount,\n  753              insertedIds,\n  754              sourceConflicts = [],\n  755            } = await bulkIngestBenchmarkRows("], ["worktrees/InferenceX-app/packages/db/src/etl/benchmark-ingest.ts · L162–L173", "  162      -- Compare under the conflict row lock. Never return IDs for refused\n  163      -- sources: asynchronous linkers use the IDs returned by this statement.\n  164      where excluded.benchmark_type \u003c> 'agentic_traces'\n  165         or (excluded.agentx_source_sha256 ~ '^[a-f0-9]{64}$'\n  166             and benchmark_results.agentx_source_sha256 = excluded.agentx_source_sha256)\n  167      returning (xmax = 0) as inserted, id, config_id as \"configId\",\n  168        benchmark_type as \"benchmarkType\", isl, osl, conc, offload_mode as \"offloadMode\",\n  169        recipe_fingerprint as \"recipeFingerprint\"\n  170    `;\n  171  \n  172    const newCount = result.filter((r) => r.inserted).length;\n  173    const accepted = new Set(result.map(benchmarkPointIngestKey));"], ["../agentx-mixed-provenance/worktrees/InferenceX-app/packages/db/src/etl/benchmark-ingest.ts · L116–L130", "  116      on conflict (\n  117        workflow_run_id, config_id, benchmark_type, isl, osl, conc, offload_mode,\n  118        recipe_fingerprint\n  119      )\n  120      do update set\n  121        -- Replace metrics with the fresh artifact values, but carry over\n  122        -- kv_cache_pool_tokens: it is derived from the server log at\n  123        -- insertServerLog time (not present in any artifact JSON), so a later\n  124        -- upsert from the aggregated results_bmk artifact would silently wipe it.\n  125        metrics = excluded.metrics || jsonb_strip_nulls(\n  126          jsonb_build_object('kv_cache_pool_tokens', benchmark_results.metrics->'kv_cache_pool_tokens')\n  127        ),\n  128        image = excluded.image,\n  129        workers = excluded.workers,\n  130        -- Like workers, the fresh artifact is authoritative for provenance: a"], ["worktrees/InferenceX-app/packages/db/src/etl/benchmark-ingest.ts · L123–L147", "  123      on conflict (\n  124        workflow_run_id, config_id, benchmark_type, isl, osl, conc, offload_mode,\n  125        recipe_fingerprint\n  126      )\n  127      do update set\n  128        -- Replace metrics with the fresh artifact values, but carry over\n  129        -- kv_cache_pool_tokens: it is derived from the server log at\n  130        -- insertServerLog time (not present in any artifact JSON), so a later\n  131        -- upsert from the aggregated results_bmk artifact would silently wipe it.\n  132        metrics = excluded.metrics || jsonb_strip_nulls(\n  133          jsonb_build_object('kv_cache_pool_tokens', benchmark_results.metrics->'kv_cache_pool_tokens')\n  134        ) || case\n  135          -- The source guard below checks the same fingerprint. Linked traces\n  136          -- skip their metric writers. Keep their values in this update, even\n  137          -- while a missing link awaits repair by the normal linker.\n  138          when excluded.benchmark_type = 'agentic_traces'\n  139          then coalesce((\n  140            select jsonb_object_agg(k, v) from jsonb_each(benchmark_results.metrics) as metric(k, v)\n  141            where k in ('server_cpu_cache_hit_rate', 'server_gpu_cache_hit_rate')\n  142               or (benchmark_results.metrics ? 'median_full_response_itl'\n  143                   and not (excluded.metrics ? 'median_full_response_itl')\n  144                   and k = any(${fullResponseOverlayKeys}::text[]))\n  145          ), '{}'::jsonb)\n  146          else '{}'::jsonb\n  147        end,"], ["worktrees/InferenceX-app/packages/db/src/ingest-ci-run.ts · L916–L932", "  916                  const linkStart = Date.now();\n  917                  console.log(\n  918                    `    trace_replay ${suffix}: checking ${insertedIds.length} benchmark row(s) for existing links`,\n  919                  );\n  920                  const unlinkedIds = await withTransientDbRetry(\n  921                    `trace_replay link check for ${suffix}`,\n  922                    () => findUnlinkedTraceReplayIds(sql, insertedIds),\n  923                  );\n  924                  console.log(\n  925                    `    trace_replay ${suffix}: found ${unlinkedIds.length} unlinked row(s) (${elapsed(linkStart)})`,\n  926                  );\n  927                  report.counts.trace.duplicate += insertedIds.length - unlinkedIds.length;\n  928                  if (unlinkedIds.length === 0) {\n  929                    console.log(\n  930                      `    trace_replay ${suffix}: skipping blob insert; all benchmark rows already linked`,\n  931                    );\n  932                    console.log(`    trace_replay ${suffix}: done (${elapsed(traceStart)})`);"], ["worktrees/InferenceX-app/packages/db/src/etl/trace-replay-ingest.ts · L161–L172", "  161  export async function findUnlinkedTraceReplayIds(\n  162    sql: Sql,\n  163    benchmarkResultIds: number[],\n  164  ): Promise\u003cnumber[]> {\n  165    if (benchmarkResultIds.length === 0) return [];\n  166    const rows = await sql\u003c{ id: number }[]>`\n  167      select id from benchmark_results\n  168      where id = any(${benchmarkResultIds}::bigint[])\n  169        and trace_replay_id is null\n  170    `;\n  171    return rows.map((row) => row.id);\n  172  }"], ["worktrees/InferenceX-app/packages/db/src/etl/trace-replay-ingest.ts · L408–L444", "  408        log(`stored profile=${formatBytes(profileGz.length)} in permanent chunks`);\n  409      }\n  410  \n  411      const updateStart = Date.now();\n  412      log(`linking trace_replay_id=${traceReplayId} to ${unlinked.length} benchmark row(s)`);\n  413      await tx`\n  414        update benchmark_results\n  415        set trace_replay_id = ${traceReplayId}\n  416        where id = any(${unlinked.map((row) => row.id)}::bigint[])\n  417      `;\n  418      log(`linked benchmark rows (${elapsed(updateStart)})`);\n  419  \n  420      if (cacheHitRates) {\n  421        await writeCacheHitMetrics(\n  422          tx,\n  423          unlinked.map((row) => row.id),\n  424          cacheHitRates,\n  425        );\n  426        log('updated cache-hit metrics from chart series');\n  427      }\n  428      if (Object.keys(fullResponseMetrics).length > 0) {\n  429        await tx`\n  430          update benchmark_results\n  431          set metrics = metrics || ${tx.json(fullResponseMetrics)}\n  432          where id = any(${unlinked.map((row) => row.id)}::bigint[])\n  433            and not (metrics ? 'median_full_response_itl')\n  434        `;\n  435        log('filled full-response ITL and interactivity from the AIPerf profile');\n  436      }\n  437      linkedCount = unlinked.length;\n  438      await updateAtomKvCachePoolTokens(\n  439        tx,\n  440        unlinked.map((row) => row.id),\n  441        prepared.atomKvCacheBlocks ?? null,\n  442      );\n  443    });\n  444    if (linkedCount > 0) log(`inserted trace_replay payload (${elapsed(insertStart)})`);"], ["worktrees/InferenceX-app/packages/db/src/etl/trace-replay-ingest.ts · L233–L253", "  233  export async function writeCacheHitMetrics(\n  234    sql: postgres.Sql | postgres.TransactionSql,\n  235    benchmarkIds: readonly (number | string)[],\n  236    rates: NonNullable\u003cPreparedTraceReplay['cacheHitRates']>,\n  237  ): Promise\u003cvoid> {\n  238    await sql`\n  239      update benchmark_results\n  240      set metrics = jsonb_set(\n  241        case when ${rates.cpu}::numeric is not null\n  242          then jsonb_set(\n  243            metrics,\n  244            '{server_cpu_cache_hit_rate}',\n  245            to_jsonb(${rates.cpu}::numeric)\n  246          )\n  247          else metrics\n  248        end,\n  249        '{server_gpu_cache_hit_rate}',\n  250        to_jsonb(${rates.gpu}::numeric)\n  251      )\n  252      where id = any(${[...benchmarkIds]}::bigint[])\n  253    `;"], ["worktrees/InferenceX-app/packages/db/src/etl/full-response-interactivity.ts · L5–L13", "    5  export const FULL_RESPONSE_STAT_KEYS = [\n    6    'mean',\n    7    'median',\n    8    'p75',\n    9    'p90',\n   10    'p95',\n   11    'p99',\n   12    'p99.9',\n   13  ] as const;"], ["worktrees/InferenceX-app/packages/db/src/etl/full-response-interactivity.ts · L116–L129", "  116  function fullResponseMetricsFromSamples(samples: number[]): Record\u003cstring, number> {\n  117    if (samples.length === 0) return {};\n  118  \n  119    const stats = percentileStats(samples);\n  120    const patch: Record\u003cstring, number> = {};\n  121    for (const stat of FULL_RESPONSE_STAT_KEYS) {\n  122      const itl = stats[stat];\n  123      patch[`${stat}_full_response_itl`] = itl;\n  124      patch[`${stat}_full_response_intvty`] = 1 / itl;\n  125    }\n  126    patch.std_full_response_itl = populationStd(samples);\n  127    patch.std_full_response_intvty = populationStd(samples.map((value) => 1 / value));\n  128    return preferFullResponseMetrics(patch);\n  129  }"], ["worktrees/InferenceX-app/packages/db/src/etl/full-response-interactivity.ts · L154–L177", "  154  export function preferFullResponseMetrics(metrics: Record\u003cstring, number>): Record\u003cstring, number> {\n  155    const out = { ...metrics };\n  156    const hasFullResponse = FULL_RESPONSE_STAT_KEYS.some(\n  157      (stat) => typeof out[`${stat}_full_response_itl`] === 'number',\n  158    );\n  159    if (!hasFullResponse) return out;\n  160  \n  161    for (const stat of FULL_RESPONSE_STAT_KEYS) {\n  162      delete out[`${stat}_itl`];\n  163      delete out[`${stat}_intvty`];\n  164      const itl = out[`${stat}_full_response_itl`];\n  165      if (typeof itl === 'number' && Number.isFinite(itl) && itl > 0) {\n  166        out[`${stat}_itl`] = itl;\n  167        out[`${stat}_intvty`] = 1 / itl;\n  168      }\n  169    }\n  170    delete out.std_itl;\n  171    delete out.std_intvty;\n  172    const stdItl = out.std_full_response_itl;\n  173    const stdIntvty = out.std_full_response_intvty;\n  174    if (typeof stdItl === 'number' && Number.isFinite(stdItl)) out.std_itl = stdItl;\n  175    if (typeof stdIntvty === 'number' && Number.isFinite(stdIntvty)) out.std_intvty = stdIntvty;\n  176    return out;\n  177  }"], ["worktrees/InferenceX-app/packages/db/src/etl/benchmark-ingest-upsert.test.ts · L181–L227", "  181  describe('same-source AgentX re-ingest', () => {\n  182    const original = {\n  183      median_itl: 0.03,\n  184      median_intvty: 33.33,\n  185      server_cpu_cache_hit_rate: 0.11111,\n  186      server_gpu_cache_hit_rate: 0.95631,\n  187      tput_per_gpu: 123,\n  188    };\n  189    const save = (input: BenchmarkPersistenceInput = row({ metrics: original })) =>\n  190      bulkIngestBenchmarkRows(sql, [input], 1, '2026-09-11');\n  191    const read = async () => (await sql`select * from benchmark_results`)[0]!;\n  192    const prepare = async () => ({\n  193      ...(await prepareTraceReplay(\n  194        Buffer.from(\n  195          [10, 20, 30]\n  196            .map((ms) =>\n  197              JSON.stringify({\n  198                metrics: { full_response_inter_token_latency: { unit: 'ms', value: ms } },\n  199              }),\n  200            )\n  201            .join('\\n'),\n  202        ),\n  203        null,\n  204      )),\n  205      cacheHitRates: { gpu: 0.9657529368224487, cpu: 1 / 9 },\n  206    });\n  207    it('keeps all trace-derived keys and exact values at the second and third SQL upserts', async () => {\n  208      const prepared = await prepare();\n  209      const first = await save();\n  210      await insertServerLog(sql, first.insertedIds, 'server log');\n  211      await persistPreparedTraceReplay(sql, first.insertedIds, prepared);\n  212      const expected = await read();\n  213      expect(expected.metrics).toMatchObject({\n  214        median_full_response_itl: 0.02,\n  215        median_itl: 0.02,\n  216        median_intvty: 50,\n  217        server_gpu_cache_hit_rate: 0.9657529368224487,\n  218        server_cpu_cache_hit_rate: 1 / 9,\n  219      });\n  220      for (let i = 0; i \u003c 2; i++) {\n  221        const next = await save();\n  222        expect(await read()).toEqual(expected);\n  223        await insertServerLog(sql, next.insertedIds, 'server log');\n  224        await persistPreparedTraceReplay(sql, next.insertedIds, prepared);\n  225        expect(await read()).toEqual(expected);\n  226      }\n  227    });"], ["worktrees/InferenceX-app/packages/db/src/etl/benchmark-ingest-upsert.test.ts · L229–L262", "  229    it('keeps previously derived metrics while a lost trace link awaits repair', async () => {\n  230      const prepared = await prepare();\n  231      const first = await save();\n  232      await persistPreparedTraceReplay(sql, first.insertedIds, prepared);\n  233      const expected = await read();\n  234      await sql`update benchmark_results set trace_replay_id = null`;\n  235  \n  236      const retry = await save();\n  237      expect(retry.insertedIds).toEqual(first.insertedIds);\n  238      // If the worker stops after the upsert, these metrics remain visible.\n  239      expect(await read()).toEqual({ ...expected, trace_replay_id: null });\n  240      await persistPreparedTraceReplay(sql, retry.insertedIds, prepared);\n  241      const repaired = await read();\n  242      expect(repaired.trace_replay_id).not.toBeNull();\n  243      expect(repaired.metrics).toEqual(expected.metrics);\n  244    });\n  245  \n  246    it('refreshes independent aggregate fields while retaining trace cache precision', async () => {\n  247      const rates = {\n  248        ...(await prepare()),\n  249        fullResponseMetrics: {},\n  250        cacheHitRates: { cpu: null, gpu: 0.9285930687281296 },\n  251      };\n  252      const first = await save(row({ metrics: { ...original, obsolete: 42 } }));\n  253      await persistPreparedTraceReplay(sql, first.insertedIds, rates);\n  254      await save(row({ metrics: { ...original, power_valid: 0, median_itl: 0.05 } }));\n  255      const got = (await read()).metrics;\n  256      expect(got).toMatchObject({\n  257        power_valid: 0,\n  258        median_itl: 0.05,\n  259        server_gpu_cache_hit_rate: 0.9285930687281296,\n  260      });\n  261      expect(got).not.toHaveProperty('obsolete');\n  262    });"], ["worktrees/InferenceX-app/packages/db/src/etl/benchmark-ingest-upsert.test.ts · L264–L283", "  264    it.each(['log', 'trace', 'both'])(\n  265      'finishes a same-source interrupted %s attachment',\n  266      async (missing) => {\n  267        const prepared = await prepare();\n  268        const first = await save();\n  269        if (missing === 'trace') await insertServerLog(sql, first.insertedIds, 'server log');\n  270        if (missing === 'log') await persistPreparedTraceReplay(sql, first.insertedIds, prepared);\n  271        const before = await read();\n  272        const next = await save();\n  273        expect(next.insertedIds).toEqual(first.insertedIds);\n  274        await insertServerLog(sql, next.insertedIds, 'server log');\n  275        await persistPreparedTraceReplay(sql, next.insertedIds, prepared);\n  276        const got = await read();\n  277        expect(got.metrics).toMatchObject({ median_itl: 0.02, server_cpu_cache_hit_rate: 1 / 9 });\n  278        for (const k of ['server_log_id', 'trace_replay_id']) {\n  279          expect(got[k]).not.toBeNull();\n  280          if (before[k] !== null) expect(got[k]).toBe(before[k]);\n  281        }\n  282      },\n  283    );"], ["worktrees/InferenceX-app/packages/db/src/etl/benchmark-ingest-upsert.test.ts · L130–L179", "  130  describe('AgentX source conflicts', () => {\n  131    const A = 'a'.repeat(64);\n  132    const B = 'b'.repeat(64);\n  133    function candidate(source: string | null, throughput = 1, conc = 48) {\n  134      return { ...row({ metrics: { tput_per_gpu: throughput }, conc }), agentxSourceSha256: source };\n  135    }\n  136    const save = (...rows: BenchmarkPersistenceInput[]) =>\n  137      bulkIngestBenchmarkRows(sql, rows, 1, '2026-09-11');\n  138    it.each([\n  139      [A, B],\n  140      [A, null],\n  141      [null, A],\n  142      [null, null],\n  143    ])(\n  144      'does not mix fresh metrics into a different or unknown source (%s, %s)',\n  145      async (old, incoming) => {\n  146        const first = await save(candidate(old));\n  147        await insertServerLog(sql, first.insertedIds, 'log from A');\n  148        const trace =\n  149          await sql`insert into agentic_trace_replay(request_count) values (3) returning id`;\n  150        await sql`update benchmark_results set trace_replay_id=${trace[0].id}`;\n  151        const before = await sql`select * from benchmark_results`;\n  152        const result = await save(candidate(incoming, 2));\n  153        expect(await sql`select * from benchmark_results`).toEqual(before);\n  154        expect(result.insertedIds).toEqual([]);\n  155        expect(result.sourceConflicts).toHaveLength(1);\n  156        expect(result.dupCount).toBe(0);\n  157      },\n  158    );\n  159    it('will not authorize late linkers for a different source even before the first linker runs', async () => {\n  160      await save(candidate(A));\n  161      expect((await save(candidate(B))).insertedIds).toEqual([]);\n  162    });\n  163    it('returns the same ID when the complete source is unchanged', async () => {\n  164      const first = await save(candidate(A));\n  165      const repeat = await save(candidate(A));\n  166      expect(repeat.insertedIds).toEqual(first.insertedIds);\n  167      expect(repeat.dupCount).toBe(1);\n  168    });\n  169    it('refuses only the conflicting key in a two-row batch', async () => {\n  170      const first = await save(candidate(A));\n  171      const result = await save(candidate(B, 2), candidate(B, 3, 56));\n  172      expect(result.insertedIds).toHaveLength(1);\n  173      expect(result.insertedIds).not.toContain(first.insertedIds[0]!);\n  174      expect(result.sourceConflicts).toHaveLength(1);\n  175      expect(\n  176        await sql`select (metrics->>'tput_per_gpu')::int as t from benchmark_results order by conc`,\n  177      ).toEqual([{ t: 1 }, { t: 3 }]);\n  178    });\n  179  });"]]</script><script>const d=document.querySelector('dialog'),source=JSON.parse(document.querySelector('#sources').textContent);
+d.querySelector('button').onclick=()=>d.close();
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-src]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();const [label,body]=source[a.dataset.src];d.querySelector('strong').textContent=label;const pre=d.querySelector('pre');pre.textContent=body;d.querySelector('a').href=a.href;d.showModal();pre.scrollTop=0;pre.scrollLeft=0});
+const list=[...document.querySelectorAll('article section')];function change(){const visible=list.filter(x=>x.getBoundingClientRect().top<window.innerHeight*.3).pop()||list[0];document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+visible.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
+window.addEventListener('scroll',change,{passive:true});change();</script></body></html>

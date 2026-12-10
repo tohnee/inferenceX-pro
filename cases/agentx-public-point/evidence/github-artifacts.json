@@ -1,0 +1,1265 @@
+{
+  "total_count": 63,
+  "artifacts": [
+    {
+      "id": 15783175310,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc4MzE3NTMxMA==",
+      "name": "run-stats",
+      "size_in_bytes": 293,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15783175310",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15783175310/zip",
+      "expired": false,
+      "digest": "sha256:80b645594adde10c31d000c63e297852ec3029cc3b775490dffadb1db8f0701a",
+      "created_at": "2026-12-03T22:59:15Z",
+      "updated_at": "2026-12-03T22:59:15Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15783155171,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc4MzE1NTE3MQ==",
+      "name": "job_event_glm5.3_tp8_conc22_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-1a58d055aed72f7fdd20",
+      "size_in_bytes": 1539,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15783155171",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15783155171/zip",
+      "expired": false,
+      "digest": "sha256:ca375114f0eeb75ff3b648399f8f0d788248b9c776f57e671cd24b7957300d46",
+      "created_at": "2026-12-03T22:58:22Z",
+      "updated_at": "2026-12-03T22:58:22Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15783052658,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc4MzA1MjY1OA==",
+      "name": "results_bmk",
+      "size_in_bytes": 11687,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15783052658",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15783052658/zip",
+      "expired": false,
+      "digest": "sha256:16daee2891220f0131a975c869e84a96df4c4bdadea6b25c0eeb15c747097908",
+      "created_at": "2026-12-03T22:58:49Z",
+      "updated_at": "2026-12-03T22:58:49Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15782761887,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc4Mjc2MTg4Nw==",
+      "name": "job_events",
+      "size_in_bytes": 3725,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15782761887",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15782761887/zip",
+      "expired": false,
+      "digest": "sha256:d6f17ca3c43b47251d3935ed269e9ddfae8428383e4a92130049860fb272ff6a",
+      "created_at": "2026-12-03T22:58:38Z",
+      "updated_at": "2026-12-03T22:58:38Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15782284438,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc4MjI4NDQzOA==",
+      "name": "power_audit_glm5.3_tp8_conc22_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-1a58d055aed72f7fdd20",
+      "size_in_bytes": 860039,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15782284438",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15782284438/zip",
+      "expired": false,
+      "digest": "sha256:a76ccc55d63fb2e82d5f0dec555eda37bd63c9d898f49296bf495fc5e17b054b",
+      "created_at": "2026-12-03T22:58:20Z",
+      "updated_at": "2026-12-03T22:58:20Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15781777656,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc4MTc3NzY1Ng==",
+      "name": "changelog-metadata",
+      "size_in_bytes": 598,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15781777656",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15781777656/zip",
+      "expired": false,
+      "digest": "sha256:979584f69f1aadb66b8ae2120965a78c2d3ff6c18e914aae0b6b764b4aea238f",
+      "created_at": "2026-12-03T22:58:59Z",
+      "updated_at": "2026-12-03T22:58:59Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15781418570,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc4MTQxODU3MA==",
+      "name": "bmk_agentic_glm5.3_tp8_conc22_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-1a58d055aed72f7fdd20",
+      "size_in_bytes": 2840,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15781418570",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15781418570/zip",
+      "expired": false,
+      "digest": "sha256:0320a8fba3fa8895a70a7632d1b895ee17459aa61e9dddd67d58c71bf7081b51",
+      "created_at": "2026-12-03T22:58:06Z",
+      "updated_at": "2026-12-03T22:58:06Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15781204080,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc4MTIwNDA4MA==",
+      "name": "server_logs_glm5.3_tp8_conc22_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-1a58d055aed72f7fdd20",
+      "size_in_bytes": 30604203,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15781204080",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15781204080/zip",
+      "expired": false,
+      "digest": "sha256:b750efcac775ed524ee7f99c8fb600309ec06b1e5e707a38625f1ef1af09b6f7",
+      "created_at": "2026-12-03T22:58:18Z",
+      "updated_at": "2026-12-03T22:58:18Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15780858967,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc4MDg1ODk2Nw==",
+      "name": "agentic_glm5.3_tp8_conc22_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-1a58d055aed72f7fdd20",
+      "size_in_bytes": 41512927,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15780858967",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15780858967/zip",
+      "expired": false,
+      "digest": "sha256:ec8665519d86f6aa4740e097e4b8f8df2712c50176b256578cd9263b377922b6",
+      "created_at": "2026-12-03T22:58:14Z",
+      "updated_at": "2026-12-03T22:58:14Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15780594312,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc4MDU5NDMxMg==",
+      "name": "eval_results_all",
+      "size_in_bytes": 804,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15780594312",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15780594312/zip",
+      "expired": false,
+      "digest": "sha256:97b7079477e201aaa600bc06b6b99745e09f4b59b12a8045033b10444af35212",
+      "created_at": "2026-12-03T22:58:43Z",
+      "updated_at": "2026-12-03T22:58:43Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15778246022,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3ODI0NjAyMg==",
+      "name": "power_audit_glm5.3_tp8_conc4_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-cfbf9cf3ccd785929c94",
+      "size_in_bytes": 707577,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15778246022",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15778246022/zip",
+      "expired": false,
+      "digest": "sha256:8d9383642ba28553d8c91c6a91b879b3fd221930dc91f960edea124594c0f6ad",
+      "created_at": "2026-12-03T21:57:11Z",
+      "updated_at": "2026-12-03T21:57:11Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15778185408,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3ODE4NTQwOA==",
+      "name": "server_logs_glm5.3_tp8_conc4_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-cfbf9cf3ccd785929c94",
+      "size_in_bytes": 11440708,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15778185408",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15778185408/zip",
+      "expired": false,
+      "digest": "sha256:f0d6bad8242154594c8915a5adc95801e4ffef304fbf20e3bfc214d1cfd97d84",
+      "created_at": "2026-12-03T21:57:08Z",
+      "updated_at": "2026-12-03T21:57:08Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15778175350,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3ODE3NTM1MA==",
+      "name": "agentic_glm5.3_tp8_conc4_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-cfbf9cf3ccd785929c94",
+      "size_in_bytes": 19479123,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15778175350",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15778175350/zip",
+      "expired": false,
+      "digest": "sha256:b0261dd14d430fdbdbbf2a78debac56233bc87e0c5f692dd3c1f89fa64c50e91",
+      "created_at": "2026-12-03T21:57:06Z",
+      "updated_at": "2026-12-03T21:57:06Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15777781319,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3Nzc4MTMxOQ==",
+      "name": "bmk_agentic_glm5.3_tp8_conc4_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-cfbf9cf3ccd785929c94",
+      "size_in_bytes": 2790,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15777781319",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15777781319/zip",
+      "expired": false,
+      "digest": "sha256:c6c30013ade047d6b6f644e73a1532c6de878d82505a56d2dd01e5f7f7fb2e65",
+      "created_at": "2026-12-03T21:57:01Z",
+      "updated_at": "2026-12-03T21:57:01Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15777240790,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NzI0MDc5MA==",
+      "name": "job_event_glm5.3_tp8_conc28_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-3f4a769a52fc334236c1",
+      "size_in_bytes": 1530,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15777240790",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15777240790/zip",
+      "expired": false,
+      "digest": "sha256:56060dfcd5e729a3c8e83f73ccd01dc978cac9fb582ef60a30f181d942529431",
+      "created_at": "2026-12-03T21:45:28Z",
+      "updated_at": "2026-12-03T21:45:28Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15777161000,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NzE2MTAwMA==",
+      "name": "eval_glm5.3_tp8_conc28_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-7686213d91364e95ca07_lm-eval__1",
+      "size_in_bytes": 3730268,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15777161000",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15777161000/zip",
+      "expired": false,
+      "digest": "sha256:bcf6c4370e6432a36341f82a79028401acfe06ecd39f7a32dbd1ede0e1df35e4",
+      "created_at": "2026-12-03T21:50:02Z",
+      "updated_at": "2026-12-03T21:50:02Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15777056394,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NzA1NjM5NA==",
+      "name": "server_logs_glm5.3_tp8_conc28_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-3f4a769a52fc334236c1",
+      "size_in_bytes": 34948744,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15777056394",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15777056394/zip",
+      "expired": false,
+      "digest": "sha256:3907f4899919582a494f9c62e47e86eb8bde61aab1ea22b68dedbb9838b7b3fe",
+      "created_at": "2026-12-03T21:45:24Z",
+      "updated_at": "2026-12-03T21:45:24Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15776997872,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3Njk5Nzg3Mg==",
+      "name": "job_event_glm5.3_tp8_conc28_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-7686213d91364e95ca07_lm-eval_",
+      "size_in_bytes": 1365,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776997872",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776997872/zip",
+      "expired": false,
+      "digest": "sha256:66de48fc3332bfddabf6cba5cb5cb41d1a7581db1f470d07c0e6bd639cb2a8c6",
+      "created_at": "2026-12-03T21:49:59Z",
+      "updated_at": "2026-12-03T21:49:59Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15776966667,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3Njk2NjY2Nw==",
+      "name": "server_logs_glm5.3_tp8_conc13_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-a8a3da17bf839fb7f006",
+      "size_in_bytes": 20845606,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776966667",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776966667/zip",
+      "expired": false,
+      "digest": "sha256:cc0a5697fafa90666f5688df3f70f94f351b1e041f25d3d1fe6c3a64af0d1415",
+      "created_at": "2026-12-03T21:37:32Z",
+      "updated_at": "2026-12-03T21:37:32Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15776946886,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3Njk0Njg4Ng==",
+      "name": "job_event_glm5.3_tp8_conc13_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-a8a3da17bf839fb7f006",
+      "size_in_bytes": 1518,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776946886",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776946886/zip",
+      "expired": false,
+      "digest": "sha256:f27caee480786c3dafae7af6406ac91c5b3f78e5bdc4dbf22d8e65f9a8e91b2b",
+      "created_at": "2026-12-03T21:37:36Z",
+      "updated_at": "2026-12-03T21:37:36Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15776873668,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3Njg3MzY2OA==",
+      "name": "job_event_glm5.3_tp8_conc25_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-fdb7804d9a2da1534432",
+      "size_in_bytes": 1533,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776873668",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776873668/zip",
+      "expired": false,
+      "digest": "sha256:5249265e2c625d332e23c16919cf331cd06c78b7130d79320d094ccb9b366c63",
+      "created_at": "2026-12-03T21:45:13Z",
+      "updated_at": "2026-12-03T21:45:13Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15776873569,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3Njg3MzU2OQ==",
+      "name": "job_event_glm5.3_tp8_conc24_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-cfc14bc8f86ac0531731",
+      "size_in_bytes": 1530,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776873569",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776873569/zip",
+      "expired": false,
+      "digest": "sha256:b5a2a8411a8822f96a3b78475946576faa48b92abd8fcf000a703bff642f8017",
+      "created_at": "2026-12-03T21:44:46Z",
+      "updated_at": "2026-12-03T21:44:46Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15776847240,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3Njg0NzI0MA==",
+      "name": "agentic_glm5.3_tp8_conc13_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-a8a3da17bf839fb7f006",
+      "size_in_bytes": 30135127,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776847240",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776847240/zip",
+      "expired": false,
+      "digest": "sha256:bf34bea1091a84bed3e4becbf4e7aed7aa7567cb45d22a6dbc69c4ecacbb3ef2",
+      "created_at": "2026-12-03T21:37:28Z",
+      "updated_at": "2026-12-03T21:37:28Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15776709211,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NjcwOTIxMQ==",
+      "name": "agentic_glm5.3_tp8_conc24_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-cfc14bc8f86ac0531731",
+      "size_in_bytes": 43235896,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776709211",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776709211/zip",
+      "expired": false,
+      "digest": "sha256:22473c3ef3f5186c8f128e19876a2f613a129726e19bfd3fbe54dd8adbd3eb0b",
+      "created_at": "2026-12-03T21:44:38Z",
+      "updated_at": "2026-12-03T21:44:38Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15776675691,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NjY3NTY5MQ==",
+      "name": "bmk_agentic_glm5.3_tp8_conc1_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-c96d145d3f8a6d9beb59",
+      "size_in_bytes": 2785,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776675691",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776675691/zip",
+      "expired": false,
+      "digest": "sha256:1bc31c35cb68f396312d09005c797e37629609f31393242fe7ffaf64ea8eb629",
+      "created_at": "2026-12-03T21:27:59Z",
+      "updated_at": "2026-12-03T21:27:59Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15776674279,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NjY3NDI3OQ==",
+      "name": "agentic_glm5.3_tp8_conc25_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-fdb7804d9a2da1534432",
+      "size_in_bytes": 44227724,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776674279",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776674279/zip",
+      "expired": false,
+      "digest": "sha256:3f321075e382fc3c09d48bf9439ec4de5fb2dccf3601a896583429cc3608c663",
+      "created_at": "2026-12-03T21:45:05Z",
+      "updated_at": "2026-12-03T21:45:05Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15776634538,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NjYzNDUzOA==",
+      "name": "bmk_agentic_glm5.3_tp8_conc28_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-3f4a769a52fc334236c1",
+      "size_in_bytes": 2815,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776634538",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776634538/zip",
+      "expired": false,
+      "digest": "sha256:7623909bfc18e7320f2238521ccdb7a77baf11fd1df4beae3cdc7ebfda4b55b1",
+      "created_at": "2026-12-03T21:45:12Z",
+      "updated_at": "2026-12-03T21:45:12Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15776592660,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NjU5MjY2MA==",
+      "name": "eval_glm5.3_tp8_conc14_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc14_a1_b300-dsxe_00_lm-eval__1",
+      "size_in_bytes": 3709236,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776592660",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776592660/zip",
+      "expired": false,
+      "digest": "sha256:14209e76bcdaac09994e6279f89362f2913d6902e6929718bca47b5c636c4028",
+      "created_at": "2026-12-03T21:46:56Z",
+      "updated_at": "2026-12-03T21:46:56Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15776527921,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NjUyNzkyMQ==",
+      "name": "power_audit_glm5.3_tp8_conc28_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-3f4a769a52fc334236c1",
+      "size_in_bytes": 875563,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776527921",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776527921/zip",
+      "expired": false,
+      "digest": "sha256:011c679270e59d60616ed1fbfd27fc4057a781103b61b203c534b623721d28a9",
+      "created_at": "2026-12-03T21:45:27Z",
+      "updated_at": "2026-12-03T21:45:27Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15776483059,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NjQ4MzA1OQ==",
+      "name": "power_audit_glm5.3_tp8_conc25_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-fdb7804d9a2da1534432",
+      "size_in_bytes": 859861,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776483059",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776483059/zip",
+      "expired": false,
+      "digest": "sha256:e9c6c93f378d4fb2ff418dad33835738cd54f30d57948df9b6807f4696166e28",
+      "created_at": "2026-12-03T21:45:11Z",
+      "updated_at": "2026-12-03T21:45:11Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15776461269,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NjQ2MTI2OQ==",
+      "name": "bmk_agentic_glm5.3_tp8_conc10_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-4889f93ab5b3ae026296",
+      "size_in_bytes": 2797,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776461269",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776461269/zip",
+      "expired": false,
+      "digest": "sha256:65e1698c4568c7814a570300574a9247619be550149a73495fd12968e21f6f40",
+      "created_at": "2026-12-03T21:33:55Z",
+      "updated_at": "2026-12-03T21:33:55Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15776452993,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NjQ1Mjk5Mw==",
+      "name": "power_audit_glm5.3_tp8_conc24_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-cfc14bc8f86ac0531731",
+      "size_in_bytes": 864826,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776452993",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776452993/zip",
+      "expired": false,
+      "digest": "sha256:0530477bf6af5409599289bfcd6591bc3713d950cc934767dc4cd08a957281ce",
+      "created_at": "2026-12-03T21:44:44Z",
+      "updated_at": "2026-12-03T21:44:44Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15776416452,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NjQxNjQ1Mg==",
+      "name": "bmk_agentic_glm5.3_tp8_conc8_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-5c36bf86071828d23a47",
+      "size_in_bytes": 2796,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776416452",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776416452/zip",
+      "expired": false,
+      "digest": "sha256:920318f4da519337a02ffa6a9c7d7aa4f352294c88e9f8faf6b506627b5fffdc",
+      "created_at": "2026-12-03T21:33:45Z",
+      "updated_at": "2026-12-03T21:33:45Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15776205621,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NjIwNTYyMQ==",
+      "name": "power_audit_glm5.3_tp8_conc1_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-c96d145d3f8a6d9beb59",
+      "size_in_bytes": 675485,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776205621",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776205621/zip",
+      "expired": false,
+      "digest": "sha256:77eca1d4cca708df848c7d8ed5488275259b1ea6998f2a2a1b95f80b1f99fc4d",
+      "created_at": "2026-12-03T21:28:09Z",
+      "updated_at": "2026-12-03T21:28:09Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15776198265,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NjE5ODI2NQ==",
+      "name": "bmk_agentic_glm5.3_tp8_conc24_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-cfc14bc8f86ac0531731",
+      "size_in_bytes": 2851,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776198265",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776198265/zip",
+      "expired": false,
+      "digest": "sha256:3fb05ae7b54239500bc1ba956753cb372a210c99dd017cc9480e40e2e69a8702",
+      "created_at": "2026-12-03T21:44:28Z",
+      "updated_at": "2026-12-03T21:44:28Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15776120695,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NjEyMDY5NQ==",
+      "name": "job_event_glm5.3_tp8_conc1_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-c96d145d3f8a6d9beb59",
+      "size_in_bytes": 1514,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776120695",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15776120695/zip",
+      "expired": false,
+      "digest": "sha256:cb12fb3f6654b27d022357fd4f79027830b1d264a9057372fbc9ab8e1ae67bd7",
+      "created_at": "2026-12-03T21:28:11Z",
+      "updated_at": "2026-12-03T21:28:11Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15775997064,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NTk5NzA2NA==",
+      "name": "bmk_agentic_glm5.3_tp8_conc14_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-1be2cf1b32807213e92f",
+      "size_in_bytes": 2782,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15775997064",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15775997064/zip",
+      "expired": false,
+      "digest": "sha256:5991b83428c78aa044a538597ee0a7f6d98b28664adfc4e97a2b4d02e2ad27c8",
+      "created_at": "2026-12-03T21:38:25Z",
+      "updated_at": "2026-12-03T21:38:25Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15775993386,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NTk5MzM4Ng==",
+      "name": "server_logs_glm5.3_tp8_conc25_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-fdb7804d9a2da1534432",
+      "size_in_bytes": 33308781,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15775993386",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15775993386/zip",
+      "expired": false,
+      "digest": "sha256:d3372fb47fb22d2c9a7faece37004b91408b5a489b12b4083e66d3ebb44c1f51",
+      "created_at": "2026-12-03T21:45:09Z",
+      "updated_at": "2026-12-03T21:45:09Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15775984967,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NTk4NDk2Nw==",
+      "name": "job_event_glm5.3_tp8_conc4_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-cfbf9cf3ccd785929c94",
+      "size_in_bytes": 1527,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15775984967",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15775984967/zip",
+      "expired": false,
+      "digest": "sha256:c3ba3c12cca93dba804fdee1f5820dcf584723e333cd3803e661b6456cbb1364",
+      "created_at": "2026-12-03T21:57:12Z",
+      "updated_at": "2026-12-03T21:57:12Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15775851516,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NTg1MTUxNg==",
+      "name": "power_audit_glm5.3_tp8_conc8_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-5c36bf86071828d23a47",
+      "size_in_bytes": 765707,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15775851516",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15775851516/zip",
+      "expired": false,
+      "digest": "sha256:ffe6d85e33119560b4773b492748bb024b4610cd224719ed601e1af9c470f417",
+      "created_at": "2026-12-03T21:33:56Z",
+      "updated_at": "2026-12-03T21:33:56Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15775786539,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NTc4NjUzOQ==",
+      "name": "server_logs_glm5.3_tp8_conc10_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-4889f93ab5b3ae026296",
+      "size_in_bytes": 18227296,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15775786539",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15775786539/zip",
+      "expired": false,
+      "digest": "sha256:5c5ddae2501c6db2baf2c8f65b0f1a8898fe63b4d715ee30c23253840b7909c4",
+      "created_at": "2026-12-03T21:34:04Z",
+      "updated_at": "2026-12-03T21:34:04Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15775662532,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NTY2MjUzMg==",
+      "name": "power_audit_glm5.3_tp8_conc13_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-a8a3da17bf839fb7f006",
+      "size_in_bytes": 796958,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15775662532",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15775662532/zip",
+      "expired": false,
+      "digest": "sha256:29af8b08a9b308df3a574c8609d080877b2dcdf372ff0db076fc33de9a894a70",
+      "created_at": "2026-12-03T21:37:35Z",
+      "updated_at": "2026-12-03T21:37:35Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15775578673,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NTU3ODY3Mw==",
+      "name": "bmk_agentic_glm5.3_tp8_conc25_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-fdb7804d9a2da1534432",
+      "size_in_bytes": 2837,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15775578673",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15775578673/zip",
+      "expired": false,
+      "digest": "sha256:9009ad1d025e752c01ba489c2cb4df60167aa4e0361bbd71b701efe122df86e2",
+      "created_at": "2026-12-03T21:44:56Z",
+      "updated_at": "2026-12-03T21:44:56Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15775578646,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NTU3ODY0Ng==",
+      "name": "server_logs_glm5.3_tp8_conc24_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-cfc14bc8f86ac0531731",
+      "size_in_bytes": 32353774,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15775578646",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15775578646/zip",
+      "expired": false,
+      "digest": "sha256:f6a366e8fa9f88d6813c505df29e3d205e46c98711e3669ef974a8f7b5a59e70",
+      "created_at": "2026-12-03T21:44:42Z",
+      "updated_at": "2026-12-03T21:44:42Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15775456737,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NTQ1NjczNw==",
+      "name": "job_event_glm5.3_tp8_conc10_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-4889f93ab5b3ae026296",
+      "size_in_bytes": 1522,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15775456737",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15775456737/zip",
+      "expired": false,
+      "digest": "sha256:d44684055a491b46b8c08390a35ece48096eabc2eb0cffd2fdd6c3e64d352df7",
+      "created_at": "2026-12-03T21:34:08Z",
+      "updated_at": "2026-12-03T21:34:08Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15775311728,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NTMxMTcyOA==",
+      "name": "agentic_glm5.3_tp8_conc8_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-5c36bf86071828d23a47",
+      "size_in_bytes": 25177590,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15775311728",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15775311728/zip",
+      "expired": false,
+      "digest": "sha256:912a61486479dfda76565bc64a14e892c437e9980a66e4ad6f1e0c9346510df4",
+      "created_at": "2026-12-03T21:33:51Z",
+      "updated_at": "2026-12-03T21:33:51Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15775082707,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NTA4MjcwNw==",
+      "name": "bmk_agentic_glm5.3_tp8_conc13_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-a8a3da17bf839fb7f006",
+      "size_in_bytes": 2791,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15775082707",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15775082707/zip",
+      "expired": false,
+      "digest": "sha256:5f37d71e659595af716acab0a83139277c2671aaefcdfc6ad4f6d2a6472fb387",
+      "created_at": "2026-12-03T21:37:21Z",
+      "updated_at": "2026-12-03T21:37:21Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15775022607,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NTAyMjYwNw==",
+      "name": "server_logs_glm5.3_tp8_conc14_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-1be2cf1b32807213e92f",
+      "size_in_bytes": 22881875,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15775022607",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15775022607/zip",
+      "expired": false,
+      "digest": "sha256:2775cd6956e075384890aa3578f29c42a83cd53eff95b0d843bd5721290ee6f1",
+      "created_at": "2026-12-03T21:38:36Z",
+      "updated_at": "2026-12-03T21:38:36Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15775021980,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NTAyMTk4MA==",
+      "name": "agentic_glm5.3_tp8_conc10_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-4889f93ab5b3ae026296",
+      "size_in_bytes": 26824073,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15775021980",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15775021980/zip",
+      "expired": false,
+      "digest": "sha256:3c49744fdc32706edc88f197621b9f80a28aa4db7c52ce1e2b2dbafdea2c0ebd",
+      "created_at": "2026-12-03T21:34:01Z",
+      "updated_at": "2026-12-03T21:34:01Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15774944649,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NDk0NDY0OQ==",
+      "name": "eval_server_logs_glm5.3_tp8_conc28_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-7686213d91364e95ca07_lm-eval_",
+      "size_in_bytes": 77123,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15774944649",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15774944649/zip",
+      "expired": false,
+      "digest": "sha256:8b56d5a32ae17cf321242214ac7b4c40e9bb480330ca138c30c74e1be71ac627",
+      "created_at": "2026-12-03T21:49:57Z",
+      "updated_at": "2026-12-03T21:49:57Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15774943995,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NDk0Mzk5NQ==",
+      "name": "agentic_glm5.3_tp8_conc28_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-3f4a769a52fc334236c1",
+      "size_in_bytes": 45894334,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15774943995",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15774943995/zip",
+      "expired": false,
+      "digest": "sha256:286359eb83377704186cd49a31e15ccd143e5b1f4ecb29c93615b120be4b46b0",
+      "created_at": "2026-12-03T21:45:21Z",
+      "updated_at": "2026-12-03T21:45:21Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15774842088,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NDg0MjA4OA==",
+      "name": "server_logs_glm5.3_tp8_conc8_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-5c36bf86071828d23a47",
+      "size_in_bytes": 16813770,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15774842088",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15774842088/zip",
+      "expired": false,
+      "digest": "sha256:f5d244b3497266be9954d96da0fdbb6c2fe47d5c53899cbe0ebe9c08a2f55a93",
+      "created_at": "2026-12-03T21:33:54Z",
+      "updated_at": "2026-12-03T21:33:54Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15774833603,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NDgzMzYwMw==",
+      "name": "job_event_glm5.3_tp8_conc14_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc14_a1_b300-dsxe_00_lm-eval_",
+      "size_in_bytes": 1350,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15774833603",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15774833603/zip",
+      "expired": false,
+      "digest": "sha256:34bd64a50cae3302950629956373f7d56d0aa4f8f99989952a3a4f255954baf5",
+      "created_at": "2026-12-03T21:46:53Z",
+      "updated_at": "2026-12-03T21:46:53Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15774796380,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NDc5NjM4MA==",
+      "name": "server_logs_glm5.3_tp8_conc1_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-c96d145d3f8a6d9beb59",
+      "size_in_bytes": 8717987,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15774796380",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15774796380/zip",
+      "expired": false,
+      "digest": "sha256:1c0ba94187508d0823404055579ea043ae1fcc71d9ea933619f49b80fd0223f4",
+      "created_at": "2026-12-03T21:28:07Z",
+      "updated_at": "2026-12-03T21:28:07Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15774792674,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NDc5MjY3NA==",
+      "name": "agentic_glm5.3_tp8_conc14_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-1be2cf1b32807213e92f",
+      "size_in_bytes": 32204480,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15774792674",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15774792674/zip",
+      "expired": false,
+      "digest": "sha256:0c55f78b6b2438244c3eec1ea4e0589fe102173b4269002f8d71c5fdd2ced2c5",
+      "created_at": "2026-12-03T21:38:32Z",
+      "updated_at": "2026-12-03T21:38:32Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15774782158,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NDc4MjE1OA==",
+      "name": "job_event_glm5.3_tp8_conc8_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-5c36bf86071828d23a47",
+      "size_in_bytes": 1520,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15774782158",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15774782158/zip",
+      "expired": false,
+      "digest": "sha256:3d12f6f69eb701f0aa267e268cae79de669812c97e55d37bfe33e4b3eede1ba8",
+      "created_at": "2026-12-03T21:33:58Z",
+      "updated_at": "2026-12-03T21:33:58Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15774731626,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NDczMTYyNg==",
+      "name": "agentic_glm5.3_tp8_conc1_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-c96d145d3f8a6d9beb59",
+      "size_in_bytes": 16642293,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15774731626",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15774731626/zip",
+      "expired": false,
+      "digest": "sha256:c4e480b2eebc7de74135060b563cba39719e9fbeb1a56e7688685776b560639a",
+      "created_at": "2026-12-03T21:28:04Z",
+      "updated_at": "2026-12-03T21:28:04Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15774528204,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NDUyODIwNA==",
+      "name": "power_audit_glm5.3_tp8_conc14_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-1be2cf1b32807213e92f",
+      "size_in_bytes": 806605,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15774528204",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15774528204/zip",
+      "expired": false,
+      "digest": "sha256:b54da62ecc76e77e43a7de754f40a8cfa3d58cf535171ac21ecd1e6f321de96b",
+      "created_at": "2026-12-03T21:38:38Z",
+      "updated_at": "2026-12-03T21:38:38Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15774014976,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NDAxNDk3Ng==",
+      "name": "eval_server_logs_glm5.3_tp8_conc14_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc14_a1_b300-dsxe_00_lm-eval_",
+      "size_in_bytes": 81309,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15774014976",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15774014976/zip",
+      "expired": false,
+      "digest": "sha256:05a0d934a77777b6b4b2778f7b42301907bc5cb8468f8acce30a553bcae7a8be",
+      "created_at": "2026-12-03T21:46:52Z",
+      "updated_at": "2026-12-03T21:46:52Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15774004056,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NDAwNDA1Ng==",
+      "name": "job_event_glm5.3_tp8_conc14_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-1be2cf1b32807213e92f",
+      "size_in_bytes": 1520,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15774004056",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15774004056/zip",
+      "expired": false,
+      "digest": "sha256:3ac98c4e2873b7be8c4c0aa4c63db196f941e0199536d113c5191181236e5a65",
+      "created_at": "2026-12-03T21:38:40Z",
+      "updated_at": "2026-12-03T21:38:40Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15774003479,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NDAwMzQ3OQ==",
+      "name": "power_audit_glm5.3_tp8_conc10_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-4889f93ab5b3ae026296",
+      "size_in_bytes": 765088,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15774003479",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15774003479/zip",
+      "expired": false,
+      "digest": "sha256:8dc6c0cfa9b8054b6e8ada3ea150fa0189b52f230831df297cb3ae914ea79d21",
+      "created_at": "2026-12-03T21:34:06Z",
+      "updated_at": "2026-12-03T21:34:06Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15768538642,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc2ODUzODY0Mg==",
+      "name": "scheduling-facts.json",
+      "size_in_bytes": 2358,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15768538642",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15768538642/zip",
+      "expired": false,
+      "digest": "sha256:f545de020df7ff8a2c0f7bc959ed56a3cb2c651c7d31a3b91fe778a6d2e3f595",
+      "created_at": "2026-12-03T20:08:14Z",
+      "updated_at": "2026-12-03T20:08:14Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    },
+    {
+      "id": 15767722609,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc2NzcyMjYwOQ==",
+      "name": "al_gate_dataset",
+      "size_in_bytes": 21698,
+      "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15767722609",
+      "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/15767722609/zip",
+      "expired": false,
+      "digest": "sha256:8b42b507229847c609c8f029c0a052ebb6a11f033841bdcfaf0c1dc2de0b184f",
+      "created_at": "2026-12-03T20:08:31Z",
+      "updated_at": "2026-12-03T20:08:31Z",
+      "expires_at": "2027-03-03T20:06:17Z",
+      "workflow_run": {
+        "id": 47192298516,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+        "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b"
+      }
+    }
+  ]
+}

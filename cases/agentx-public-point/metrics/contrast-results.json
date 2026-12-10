@@ -1,0 +1,1774 @@
+{
+  "nonpositive_or_missing_itl": [
+    {
+      "line": 1646,
+      "osl": 1,
+      "content_s": null,
+      "full_s": null
+    },
+    {
+      "line": 2933,
+      "osl": 2,
+      "content_s": 0.0,
+      "full_s": 3.2869999999999995e-05
+    }
+  ],
+  "errors": [
+    {
+      "line": 1,
+      "phase": "warmup",
+      "id": "5ff4158d-035c-40dc-935a-6551216a6ad2",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796329700259739272",
+      "end_ns": "1796329766712523231",
+      "error_isl": 688429
+    },
+    {
+      "line": 9,
+      "phase": "warmup",
+      "id": "23ef82da-7486-4868-bc41-80c2d3eb6e44",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796329700202125336",
+      "end_ns": "1796329787075388653",
+      "error_isl": 88990
+    },
+    {
+      "line": 16,
+      "phase": "warmup",
+      "id": "46d44d26-8eba-4b9c-801b-748c9b5ad93c",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796329700207392624",
+      "end_ns": "1796329822146800108",
+      "error_isl": 172210
+    },
+    {
+      "line": 17,
+      "phase": "warmup",
+      "id": "e90147a5-65cc-4a03-bbc7-f2b3480658d8",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796329700199634949",
+      "end_ns": "1796329830830215437",
+      "error_isl": 190524
+    },
+    {
+      "line": 18,
+      "phase": "warmup",
+      "id": "6a13b145-8e80-4111-b5fd-c535b7bc5209",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796329700204604294",
+      "end_ns": "1796329838077349859",
+      "error_isl": 165198
+    },
+    {
+      "line": 19,
+      "phase": "warmup",
+      "id": "54939a9e-a2ae-4392-81d3-20c69ca7b83e",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796329700201570142",
+      "end_ns": "1796329846143012472",
+      "error_isl": 175681
+    },
+    {
+      "line": 22,
+      "phase": "warmup",
+      "id": "8e1b3f41-5126-4456-94af-076a8cb23f6d",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796329700275992435",
+      "end_ns": "1796329883020927740",
+      "error_isl": 314721
+    },
+    {
+      "line": 24,
+      "phase": "warmup",
+      "id": "3271e2b3-0be0-48c0-9361-0266b5a46811",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796329700316707384",
+      "end_ns": "1796329971697865112",
+      "error_isl": 638852
+    },
+    {
+      "line": 26,
+      "phase": "warmup",
+      "id": "6b654445-0066-4935-a73b-1f295a203dae",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796329708976835671",
+      "end_ns": "1796329979158975676",
+      "error_isl": 100491
+    },
+    {
+      "line": 36,
+      "phase": "warmup",
+      "id": "72e0b4d3-fb7a-4531-a075-94d984d81bee",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796329979168760534",
+      "end_ns": "1796329983448773298",
+      "error_isl": 96764
+    },
+    {
+      "line": 37,
+      "phase": "warmup",
+      "id": "086132f3-7537-4cce-b530-e360f7d579bf",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796329979168556679",
+      "end_ns": "1796329983448974754",
+      "error_isl": 102414
+    },
+    {
+      "line": 42,
+      "phase": "warmup",
+      "id": "0449ea69-0796-4f1c-8449-4cbb6eaed374",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796329979167221903",
+      "end_ns": "1796329985237475720",
+      "error_isl": 202871
+    },
+    {
+      "line": 46,
+      "phase": "warmup",
+      "id": "0bc87aa7-4055-41cf-84dd-2ee3236a8223",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796329979168813501",
+      "end_ns": "1796329988186485802",
+      "error_isl": 175454
+    },
+    {
+      "line": 54,
+      "phase": "warmup",
+      "id": "f3049a8b-e4d2-4484-9db5-3cc6f6987825",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796329979170746968",
+      "end_ns": "1796329991220725270",
+      "error_isl": 645955
+    },
+    {
+      "line": 65,
+      "phase": "warmup",
+      "id": "8965b76d-ca38-4ca9-84f4-8340435fbf91",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796329979170690381",
+      "end_ns": "1796330088454952504",
+      "error_isl": 690480
+    },
+    {
+      "line": 79,
+      "phase": "warmup",
+      "id": "8893f5d9-d975-4463-a576-95925902a5bc",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796329988188748208",
+      "end_ns": "1796330092833750615",
+      "error_isl": 174394
+    },
+    {
+      "line": 84,
+      "phase": "warmup",
+      "id": "479bfe42-31ec-476d-9fd1-4861b96ec9a3",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796329990761319395",
+      "end_ns": "1796330093336291926",
+      "error_isl": 180552
+    },
+    {
+      "line": 85,
+      "phase": "warmup",
+      "id": "4fff2899-ed5d-4a5f-bed7-feee53f4972c",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796329990762380583",
+      "end_ns": "1796330093650688782",
+      "error_isl": 437716
+    },
+    {
+      "line": 95,
+      "phase": "warmup",
+      "id": "4facfd84-36ba-4d3f-9abc-40c6ce15793f",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330088459176132",
+      "end_ns": "1796330102903910674",
+      "error_isl": 693680
+    },
+    {
+      "line": 96,
+      "phase": "warmup",
+      "id": "87b5cf07-9864-4dc7-af33-2fd36bfd8988",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330089314066568",
+      "end_ns": "1796330102904648356",
+      "error_isl": 104064
+    },
+    {
+      "line": 99,
+      "phase": "warmup",
+      "id": "80e18de0-a2eb-4f18-8adc-6f9b1bdc90a0",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330089315372260",
+      "end_ns": "1796330103839964712",
+      "error_isl": 100723
+    },
+    {
+      "line": 108,
+      "phase": "warmup",
+      "id": "a0171e18-e6b0-437a-8f10-55493b853412",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330092837426801",
+      "end_ns": "1796330106100764826",
+      "error_isl": 226997
+    },
+    {
+      "line": 112,
+      "phase": "warmup",
+      "id": "44fbd7f8-9fcb-43b1-980a-7ad1d711f9b8",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330093653728506",
+      "end_ns": "1796330109543022941",
+      "error_isl": 439258
+    },
+    {
+      "line": 120,
+      "phase": "warmup",
+      "id": "9886c821-569c-473f-9d0e-764b2cb0b258",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330100967365278",
+      "end_ns": "1796330112685729472",
+      "error_isl": 654148
+    },
+    {
+      "line": 122,
+      "phase": "warmup",
+      "id": "1060ec09-48e3-46c4-ad68-860b7842b60b",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330102908055465",
+      "end_ns": "1796330113022356025",
+      "error_isl": 696244
+    },
+    {
+      "line": 126,
+      "phase": "warmup",
+      "id": "07e141e0-9e25-4927-86f4-d15aa06c6ec2",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330103842631346",
+      "end_ns": "1796330114583570259",
+      "error_isl": 103603
+    },
+    {
+      "line": 127,
+      "phase": "warmup",
+      "id": "d61bc8e7-8798-45c3-9143-2736ba2cb794",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330103843381299",
+      "end_ns": "1796330115179613347",
+      "error_isl": 168406
+    },
+    {
+      "line": 128,
+      "phase": "warmup",
+      "id": "a1de2ad1-cbfb-471c-acf0-f31bc01bb852",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330105069313419",
+      "end_ns": "1796330116478067050",
+      "error_isl": 146320
+    },
+    {
+      "line": 130,
+      "phase": "warmup",
+      "id": "2543df83-9141-4126-b39c-b2100a020d4d",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330105794668439",
+      "end_ns": "1796330117684124302",
+      "error_isl": 177727
+    },
+    {
+      "line": 131,
+      "phase": "warmup",
+      "id": "9bc01301-eb36-4969-adf8-8be105126241",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330105793697579",
+      "end_ns": "1796330117684325122",
+      "error_isl": 213123
+    },
+    {
+      "line": 132,
+      "phase": "warmup",
+      "id": "d3b4b44b-1a87-4fc9-a1ce-3b77c3909a00",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330106103586853",
+      "end_ns": "1796330118968916433",
+      "error_isl": 189858
+    },
+    {
+      "line": 135,
+      "phase": "warmup",
+      "id": "fef686cb-a440-47e1-b38e-7642fae93b85",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330106104460419",
+      "end_ns": "1796330118969845387",
+      "error_isl": 227000
+    },
+    {
+      "line": 136,
+      "phase": "warmup",
+      "id": "59e70a17-ef2a-4cda-8ac6-41fa975c31f2",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330109178491700",
+      "end_ns": "1796330119359890509",
+      "error_isl": 325035
+    },
+    {
+      "line": 139,
+      "phase": "warmup",
+      "id": "f47fa390-39a2-40d6-8a65-2569888fe385",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330111986144484",
+      "end_ns": "1796330120114290672",
+      "error_isl": 86812
+    },
+    {
+      "line": 140,
+      "phase": "warmup",
+      "id": "e23a7d28-d0c5-4b14-bf91-da5ab25070eb",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330111986452621",
+      "end_ns": "1796330120114860322",
+      "error_isl": 106969
+    },
+    {
+      "line": 142,
+      "phase": "warmup",
+      "id": "5945ac16-870f-464f-a92a-0bb43facfeb5",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330112688823239",
+      "end_ns": "1796330124928441134",
+      "error_isl": 106306
+    },
+    {
+      "line": 145,
+      "phase": "warmup",
+      "id": "0fe32ebe-42da-4f53-9bf0-3e27f0e40db8",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330113026653171",
+      "end_ns": "1796330127119730166",
+      "error_isl": 699702
+    },
+    {
+      "line": 146,
+      "phase": "warmup",
+      "id": "96b66928-c531-4e46-b9f6-581784dfc7e4",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330114584757472",
+      "end_ns": "1796330127120361814",
+      "error_isl": 119380
+    },
+    {
+      "line": 147,
+      "phase": "warmup",
+      "id": "7931c82d-29ac-41b0-b735-4e144daa5627",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330114585058358",
+      "end_ns": "1796330127120725548",
+      "error_isl": 104030
+    },
+    {
+      "line": 148,
+      "phase": "warmup",
+      "id": "15235467-9b47-4d78-bfcf-85e335d7ff3f",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330114586240284",
+      "end_ns": "1796330127121283941",
+      "error_isl": 106684
+    },
+    {
+      "line": 153,
+      "phase": "warmup",
+      "id": "d262695f-ab04-4c41-a971-dff8ce78d266",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330117686816998",
+      "end_ns": "1796330128453119573",
+      "error_isl": 177728
+    },
+    {
+      "line": 158,
+      "phase": "warmup",
+      "id": "b3f4a0e9-d0ff-4a63-8180-5e3ac7524f29",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330118973035843",
+      "end_ns": "1796330130560562199",
+      "error_isl": 227324
+    },
+    {
+      "line": 171,
+      "phase": "warmup",
+      "id": "b27aa537-1842-4697-be14-fd088c4bda70",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330127124579993",
+      "end_ns": "1796330134995349478",
+      "error_isl": 699639
+    },
+    {
+      "line": 183,
+      "phase": "warmup",
+      "id": "431e1432-7dd6-42dd-8095-73f8d4e7ef0b",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330130563605208",
+      "end_ns": "1796330140914834509",
+      "error_isl": 71700
+    },
+    {
+      "line": 186,
+      "phase": "warmup",
+      "id": "d140aabe-da27-47ea-bbfd-18e79f90e063",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330130563891222",
+      "end_ns": "1796330144175465752",
+      "error_isl": 227327
+    },
+    {
+      "line": 187,
+      "phase": "warmup",
+      "id": "cf7787ec-a8dd-4b83-bf68-2a2d3300ffce",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330131068764659",
+      "end_ns": "1796330144175673973",
+      "error_isl": 445350
+    },
+    {
+      "line": 194,
+      "phase": "warmup",
+      "id": "5acf57d6-3143-4b19-87df-e554308d8899",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330134641419603",
+      "end_ns": "1796330148460594010",
+      "error_isl": 516259
+    },
+    {
+      "line": 195,
+      "phase": "warmup",
+      "id": "072aa4a6-bd98-491d-a596-c20b2db2367b",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330134640226927",
+      "end_ns": "1796330148460343422",
+      "error_isl": 108490
+    },
+    {
+      "line": 197,
+      "phase": "warmup",
+      "id": "5490d4eb-ba9c-4c7d-ae8c-bdcf81b4b819",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330134997358197",
+      "end_ns": "1796330148864426457",
+      "error_isl": 105380
+    },
+    {
+      "line": 198,
+      "phase": "warmup",
+      "id": "fab028f1-ca59-43c3-be71-a108b9f8a58d",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330134999563811",
+      "end_ns": "1796330148864745839",
+      "error_isl": 702525
+    },
+    {
+      "line": 202,
+      "phase": "warmup",
+      "id": "547b6f19-bf16-48d7-80ed-bec070ba6374",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330136133407391",
+      "end_ns": "1796330152765807267",
+      "error_isl": 148567
+    },
+    {
+      "line": 207,
+      "phase": "warmup",
+      "id": "9b92a6d8-bb80-45b6-94d9-c922df62c901",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330140917107112",
+      "end_ns": "1796330153541481488",
+      "error_isl": 233407
+    },
+    {
+      "line": 210,
+      "phase": "warmup",
+      "id": "1da42f2d-b751-476a-9e4a-3a58689b4229",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330144178338824",
+      "end_ns": "1796330153880674770",
+      "error_isl": 227651
+    },
+    {
+      "line": 222,
+      "phase": "warmup",
+      "id": "0c2d58f4-d31e-4aa7-8912-b0b0d3b4fb4a",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330148868927197",
+      "end_ns": "1796330158819933328",
+      "error_isl": 705152
+    },
+    {
+      "line": 232,
+      "phase": "warmup",
+      "id": "6c77d778-f648-4cd8-a90e-123fe68e82f4",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330153544546032",
+      "end_ns": "1796330224136514911",
+      "error_isl": 233731
+    },
+    {
+      "line": 241,
+      "phase": "warmup",
+      "id": "8f746f54-c3a1-4298-8fff-eeaacba9041a",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330157916257961",
+      "end_ns": "1796330227677852739",
+      "error_isl": 109841
+    },
+    {
+      "line": 245,
+      "phase": "warmup",
+      "id": "ddbcc47a-94dd-4004-8910-bb51697f4eb4",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330221048559253",
+      "end_ns": "1796330234357717343",
+      "error_isl": 705152
+    },
+    {
+      "line": 248,
+      "phase": "warmup",
+      "id": "3a06a432-1156-421e-99b3-124eb32e4160",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330221433862114",
+      "end_ns": "1796330235307534702",
+      "error_isl": 154715
+    },
+    {
+      "line": 251,
+      "phase": "warmup",
+      "id": "3b6fa5d2-f4c1-437c-b43d-0f90365bc9a1",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330222566603281",
+      "end_ns": "1796330236330941962",
+      "error_isl": 182854
+    },
+    {
+      "line": 253,
+      "phase": "warmup",
+      "id": "fa0ac1b3-4226-4b57-bfdc-b8373d38c3e4",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330224139064890",
+      "end_ns": "1796330241942747945",
+      "error_isl": 246720
+    },
+    {
+      "line": 257,
+      "phase": "warmup",
+      "id": "fefaee80-cc9c-485c-9ce1-92630eb2db54",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330225004203535",
+      "end_ns": "1796330241944710626",
+      "error_isl": 231046
+    },
+    {
+      "line": 269,
+      "phase": "warmup",
+      "id": "39f2638a-bdeb-410c-acec-b16c52f27942",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330241945477265",
+      "end_ns": "1796330243921360884",
+      "error_isl": 104804
+    },
+    {
+      "line": 270,
+      "phase": "warmup",
+      "id": "38a31dac-e359-40bb-8d4a-1f5223f4341b",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796330241946708150",
+      "end_ns": "1796330243921015376",
+      "error_isl": 231370
+    },
+    {
+      "line": 3168,
+      "phase": "profiling",
+      "id": "a63e0799-b347-42f8-a950-d707658d9d4d",
+      "error": {
+        "type": "InvalidInferenceResultError",
+        "message": "InvalidInferenceResultError('Invalid inference result: No responses with actual content were received from the server (only usage/metadata, null/empty data, or [DONE] markers)')",
+        "cause_chain": [
+          "InvalidInferenceResultError"
+        ]
+      },
+      "start_ns": "1796332976453422008",
+      "end_ns": "1796332977690768746",
+      "error_isl": 380808,
+      "left_gap_s": 2.236526646,
+      "right_gap_s": 5.067228977,
+      "overlapping_requests": 7
+    }
+  ],
+  "source_level": "profile_export.jsonl",
+  "counts": {
+    "all": 3957,
+    "included": 3680,
+    "nonprofiling": 276,
+    "errors": 64,
+    "nonprofiling_and_error": 63,
+    "dropped_union": 277,
+    "missing_phase": 0,
+    "retained_cancelled": 0,
+    "retained_subagent": 1891,
+    "retained_osl_lt_2": 1,
+    "missing_start_or_end": 0,
+    "invalid_chronology": 0,
+    "missing_isl": 0,
+    "missing_osl": 0,
+    "duplicate_request_id": 0,
+    "unique_source_trace_ids": 49
+  },
+  "phases": {
+    "warmup": 276,
+    "profiling": 3681
+  },
+  "units": {
+    "time_to_first_token:ms": 3680,
+    "request_latency:ms": 3680,
+    "inter_token_latency:ms": 3679,
+    "full_response_inter_token_latency:ms": 3679,
+    "decode_duration:ms": 3680,
+    "full_decode_duration:ms": 3680,
+    "http_req_duration:ms": 3680
+  },
+  "app_backfill_source": {
+    "explicit": 3679,
+    "unavailable": 1
+  },
+  "samples": {
+    "first": {
+      "line": 277,
+      "request_id": "ac6dbe8f-22a4-4f3c-b764-72e5ff5e4a7f",
+      "start_ns": "1796330249869584613",
+      "end_ns": "1796330266106247875",
+      "osl": 17,
+      "isl": 470,
+      "full_decode_s": 15.952277247,
+      "decode_s": 15.95210456,
+      "abs_gap_s": 1.0792937499948252e-05,
+      "timings_s": {
+        "ttft": 0.28441058199999997,
+        "e2el": 16.236515142,
+        "itl": 0.997006535,
+        "full_response_itl": 0.9970173279375,
+        "ttft_from_e2el_minus_decode": 0.2844105819999978,
+        "ttft_from_e2el_minus_sum_icl": 0.2844105819999978,
+        "content_formula_first_chunk_one": 0.9970065349999999,
+        "full_formula": 0.9970173279375,
+        "metadata_itl": 0.9970157925,
+        "http_itl": 0.997010440875,
+        "app_backfill_itl": 0.9970173279375
+      }
+    },
+    "largest_gap": {
+      "line": 1076,
+      "request_id": "1f10139e-4d6f-4bd7-863e-540512f15a5f",
+      "start_ns": "1796330832912126373",
+      "end_ns": "1796330833020948487",
+      "osl": 2,
+      "isl": 47895,
+      "full_decode_s": 0.019098108,
+      "decode_s": 0.018660504,
+      "abs_gap_s": 0.0004376039999999977,
+      "timings_s": {
+        "ttft": 0.089751914,
+        "e2el": 0.108412418,
+        "itl": 0.018660504,
+        "full_response_itl": 0.019098108,
+        "ttft_from_e2el_minus_decode": 0.08975191399999999,
+        "ttft_from_e2el_minus_sum_icl": 0.08975191399999999,
+        "content_formula_first_chunk_one": 0.018660503999999994,
+        "full_formula": 0.019098108,
+        "metadata_itl": 0.019070199999999995,
+        "http_itl": 0.018951588000000005,
+        "app_backfill_itl": 0.019098108
+      }
+    }
+  },
+  "distribution": {
+    "input_tokens": {
+      "n": 3680,
+      "min": 151,
+      "max": 798793,
+      "mean": 152830.2902173913,
+      "std": 133113.5724671814,
+      "median": 110711.0,
+      "p75": 200973.0,
+      "p90": 306303.39999999997,
+      "p95": 378883.0,
+      "p99": 736980.3700000001,
+      "p99.9": 791911.2459999998
+    },
+    "output_tokens_actual": {
+      "n": 3680,
+      "min": 1,
+      "max": 25200,
+      "mean": 985.2016304347826,
+      "std": 1752.6583340673112,
+      "median": 363.5,
+      "p75": 1009.25,
+      "p90": 2487.4999999999986,
+      "p95": 4043.0999999999995,
+      "p99": 8536.830000000013,
+      "p99.9": 14863.154999999864
+    },
+    "harness_ttft": {
+      "n": 3680,
+      "min": 0.06869883,
+      "max": 23.56310774,
+      "mean": 0.6745054169209239,
+      "std": 1.5551016257925974,
+      "median": 0.266369629,
+      "p75": 0.5472973085,
+      "p90": 1.2883599090999995,
+      "p95": 2.183364494799998,
+      "p99": 8.555163377890008,
+      "p99.9": 15.708796084470999
+    },
+    "harness_itl": {
+      "n": 3679,
+      "min": 0.0,
+      "max": 0.997006535,
+      "mean": 0.00925640233599195,
+      "std": 0.0303926072953424,
+      "median": 0.006656211267175572,
+      "p75": 0.008596364371523075,
+      "p90": 0.011393603999696971,
+      "p95": 0.014858380729545453,
+      "p99": 0.043583316525292834,
+      "p99.9": 0.5043810483177559
+    },
+    "harness_full_response_itl": {
+      "n": 3679,
+      "min": 3.2869999999999995e-05,
+      "max": 0.9970173279375,
+      "mean": 0.009257724603675332,
+      "std": 0.03039321828567407,
+      "median": 0.006659949029644269,
+      "p75": 0.008596422390670991,
+      "p90": 0.011403605217169191,
+      "p95": 0.014859350287418829,
+      "p99": 0.04358391240872028,
+      "p99.9": 0.5043955524025092
+    },
+    "full_on_matched_positive": {
+      "n": 3678,
+      "min": 0.0009460045833333334,
+      "max": 0.9970173279375,
+      "mean": 0.009260232720750829,
+      "std": 0.03039696908169339,
+      "median": 0.0066603756471453664,
+      "p75": 0.008596925825194151,
+      "p90": 0.011404208105345622,
+      "p95": 0.014860917383509187,
+      "p99": 0.04359255231285383,
+      "p99.9": 0.5047528922244324
+    },
+    "ttft": {
+      "n": 3680,
+      "min": 0.06869883,
+      "max": 23.56310774,
+      "mean": 0.6745054169209239,
+      "std": 1.5551016257925974,
+      "median": 0.266369629,
+      "p75": 0.5472973085,
+      "p90": 1.2883599090999995,
+      "p95": 2.183364494799998,
+      "p99": 8.555163377890008,
+      "p99.9": 15.708796084470999
+    },
+    "e2el": {
+      "n": 3680,
+      "min": 0.108412418,
+      "max": 199.049828548,
+      "mean": 8.350161528596466,
+      "std": 14.675694431500421,
+      "median": 3.2716771265,
+      "p75": 8.80099848025,
+      "p90": 20.523711585799994,
+      "p95": 33.10322920369998,
+      "p99": 70.62956455678001,
+      "p99.9": 152.70331950247186
+    },
+    "itl": {
+      "n": 3678,
+      "min": 0.0009392449166666666,
+      "max": 0.997006535,
+      "mean": 0.009258919030482432,
+      "std": 0.03039635539237268,
+      "median": 0.006657989849990948,
+      "p75": 0.008596858952545989,
+      "p90": 0.011394675036341992,
+      "p95": 0.014859967677651504,
+      "p99": 0.04359194814313333,
+      "p99.9": 0.5047384061593804
+    },
+    "full_response_itl": {
+      "n": 3679,
+      "min": 3.2869999999999995e-05,
+      "max": 0.9970173279375,
+      "mean": 0.009257724603675332,
+      "std": 0.03039321828567407,
+      "median": 0.006659949029644269,
+      "p75": 0.008596422390670991,
+      "p90": 0.011403605217169191,
+      "p95": 0.014859350287418829,
+      "p99": 0.04358391240872028,
+      "p99.9": 0.5043955524025092
+    },
+    "ttft_from_e2el_minus_decode": {
+      "n": 3680,
+      "min": 0.06869883000000002,
+      "max": 23.56310774,
+      "mean": 0.6745054169209239,
+      "std": 1.5551016257925974,
+      "median": 0.26636962900000005,
+      "p75": 0.5472973085000008,
+      "p90": 1.2883599090999995,
+      "p95": 2.1833644948,
+      "p99": 8.555163377890008,
+      "p99.9": 15.708796084471
+    },
+    "ttft_from_e2el_minus_sum_icl": {
+      "n": 3678,
+      "min": 0.06869883000000002,
+      "max": 23.56310774,
+      "mean": 0.6747016853708537,
+      "std": 1.5555013884973823,
+      "median": 0.2663362090000001,
+      "p75": 0.5482176434999999,
+      "p90": 1.2896699593000012,
+      "p95": 2.1840793403999994,
+      "p99": 8.558521532070003,
+      "p99.9": 15.708812602773001
+    },
+    "content_formula_first_chunk_one": {
+      "n": 3678,
+      "min": 0.000939244916666665,
+      "max": 0.9970065349999999,
+      "mean": 0.009258919030482432,
+      "std": 0.030396355392372676,
+      "median": 0.006657989849990949,
+      "p75": 0.008596858952545992,
+      "p90": 0.011394675036341994,
+      "p95": 0.014859967677651503,
+      "p99": 0.043591948143133344,
+      "p99.9": 0.5047384061593805
+    },
+    "full_formula": {
+      "n": 3679,
+      "min": 3.2869999999999995e-05,
+      "max": 0.9970173279375,
+      "mean": 0.009257724603675332,
+      "std": 0.03039321828567407,
+      "median": 0.006659949029644269,
+      "p75": 0.008596422390670991,
+      "p90": 0.011403605217169193,
+      "p95": 0.014859350287418829,
+      "p99": 0.04358391240872028,
+      "p99.9": 0.5043955524025092
+    },
+    "metadata_itl": {
+      "n": 3678,
+      "min": 0.000939244916666665,
+      "max": 0.9970157925,
+      "mean": 0.009259478525585322,
+      "std": 0.030396735457084517,
+      "median": 0.006660273882059729,
+      "p75": 0.008596858952545989,
+      "p90": 0.011404012380583717,
+      "p95": 0.01486072930390962,
+      "p99": 0.043591988380225176,
+      "p99.9": 0.5047435766985233
+    },
+    "http_itl": {
+      "n": 3678,
+      "min": 0.0009333433333333316,
+      "max": 0.997010440875,
+      "mean": 0.009258864835649128,
+      "std": 0.03039621822594003,
+      "median": 0.006660183447057532,
+      "p75": 0.008596757097041583,
+      "p90": 0.011394471222427337,
+      "p95": 0.014860150035678196,
+      "p99": 0.04359174704673804,
+      "p99.9": 0.504734887577348
+    },
+    "app_backfill_itl": {
+      "n": 3679,
+      "min": 3.2869999999999995e-05,
+      "max": 0.9970173279375,
+      "mean": 0.009257724603675332,
+      "std": 0.03039321828567407,
+      "median": 0.006659949029644269,
+      "p75": 0.008596422390670991,
+      "p90": 0.011403605217169191,
+      "p95": 0.014859350287418829,
+      "p99": 0.04358391240872028,
+      "p99.9": 0.5043955524025092
+    },
+    "intvty": {
+      "mean": 108.00396857427702,
+      "median": 150.19548280046712,
+      "p75": 116.32155482833025,
+      "p90": 87.76029125978724,
+      "p95": 67.29489738419416,
+      "p99": 22.940016278155753,
+      "p99.9": 1.9812243090616564,
+      "std": 57.29534333464369
+    },
+    "full_response_intvty": {
+      "mean": 108.01790319005583,
+      "median": 150.1512992890598,
+      "p75": 116.32746211787125,
+      "p90": 87.69156604039631,
+      "p95": 67.29769341575343,
+      "p99": 22.944245817636137,
+      "p99.9": 1.982571010463623,
+      "std": 502.24107656226903
+    }
+  },
+  "pairwise": {
+    "ttft_vs_e2el_minus_sum_inter_chunk_latency": {
+      "n": 3678,
+      "min_s": -2.681188604469753e-14,
+      "max_s": 2.6645352591003757e-14,
+      "mean_s": -1.5643640090048597e-17,
+      "max_abs_s": 2.681188604469753e-14,
+      "abs_diff_over_1ns": 0
+    },
+    "content_vs_osl_minus_one": {
+      "n": 3679,
+      "min_s": -1.1102230246251565e-16,
+      "max_s": 1.1102230246251565e-16,
+      "mean_s": 7.364558926450871e-20,
+      "max_abs_s": 1.1102230246251565e-16,
+      "abs_diff_over_1ns": 0
+    },
+    "full_vs_decode": {
+      "n": 3679,
+      "min_s": -1.1102230246251565e-16,
+      "max_s": 1.1102230246251565e-16,
+      "mean_s": 4.447026578637201e-20,
+      "max_abs_s": 1.1102230246251565e-16,
+      "abs_diff_over_1ns": 0
+    },
+    "full_vs_metadata": {
+      "n": 3679,
+      "min_s": 2.8357748649288084e-09,
+      "max_s": 0.0003423030000000108,
+      "mean_s": 7.629246585313136e-07,
+      "max_abs_s": 0.0003423030000000108,
+      "abs_diff_over_1ns": 3679
+    },
+    "ttft_vs_e2el_minus_decode": {
+      "n": 3680,
+      "min_s": -2.681188604469753e-14,
+      "max_s": 2.6645352591003757e-14,
+      "mean_s": -2.1680272311718835e-17,
+      "max_abs_s": 2.681188604469753e-14,
+      "abs_diff_over_1ns": 0
+    },
+    "full_minus_content": {
+      "n": 3679,
+      "min_s": 9.429425286595905e-09,
+      "max_s": 0.0004376039999999977,
+      "mean_s": 1.3222676833820777e-06,
+      "max_abs_s": 0.0004376039999999977,
+      "abs_diff_over_1ns": 3679
+    }
+  },
+  "window": {
+    "content_span_s": 3614.296462224,
+    "min_start_ns": "1796330249869584613",
+    "max_end_ns": "1796333864166120777",
+    "duration_seconds": 3614.296536164,
+    "input_sum": 562415468,
+    "output_sum": 3625542,
+    "total_sum": 566041010
+  },
+  "source_files": {
+    "raw": {
+      "name": "15776674279.zip",
+      "bytes": 44227724,
+      "sha256": "3f321075e382fc3c09d48bf9439ec4de5fb2dccf3601a896583429cc3608c663"
+    },
+    "aggregate": {
+      "name": "15775578673.zip",
+      "bytes": 2837,
+      "sha256": "9009ad1d025e752c01ba489c2cb4df60167aa4e0361bbd71b701efe122df86e2"
+    },
+    "point": {
+      "name": "contrast-point.json",
+      "bytes": 6181,
+      "sha256": "8da35d3e7743d39b30dddd1613d2c63e271db0d8c0ecb880c39e680e0837b9d2"
+    }
+  },
+  "harness_metadata": {
+    "dataset": {
+      "source_type": "public_dataset",
+      "loader": "semianalysis_cc_traces_weka_062126",
+      "hf_dataset_name": "semianalysisai/cc-traces-weka-062126",
+      "hf_split": "train",
+      "num_dataset_entries": 393
+    },
+    "metric_duration_coverage": [
+      {
+        "phase_name": "profiling",
+        "expected_duration_seconds": 3600.0,
+        "required_ratio": 0.95,
+        "ttft_ratio": 0.9995903090488889,
+        "inter_token_latency_ratio": 1.0
+      }
+    ],
+    "scenario": "agentx",
+    "submission_valid": true
+  },
+  "harness_version": "1.0.14",
+  "gpu_count": 8,
+  "api_id": "448827",
+  "fields": {
+    "mean_ttft": {
+      "raw": 0.6745054169209239,
+      "producer": 0.67451,
+      "api": 0.67451
+    },
+    "median_ttft": {
+      "raw": 0.266369629,
+      "producer": 0.26637,
+      "api": 0.26637
+    },
+    "p75_ttft": {
+      "raw": 0.5472973085,
+      "producer": 0.5473,
+      "api": 0.5473
+    },
+    "p90_ttft": {
+      "raw": 1.2883599090999995,
+      "producer": 1.28836,
+      "api": 1.28836
+    },
+    "p95_ttft": {
+      "raw": 2.183364494799998,
+      "producer": 2.18336,
+      "api": 2.18336
+    },
+    "std_ttft": {
+      "raw": 1.5551016257925974,
+      "producer": 1.5551,
+      "api": 1.5551
+    },
+    "mean_itl": {
+      "raw": 0.009258919030482432,
+      "producer": 0.00926,
+      "api": 0.00926
+    },
+    "median_itl": {
+      "raw": 0.006657989849990948,
+      "producer": 0.00666,
+      "api": 0.00666
+    },
+    "p75_itl": {
+      "raw": 0.008596858952545989,
+      "producer": 0.0086,
+      "api": 0.0086
+    },
+    "p90_itl": {
+      "raw": 0.011394675036341992,
+      "producer": 0.01139,
+      "api": 0.0114
+    },
+    "p95_itl": {
+      "raw": 0.014859967677651504,
+      "producer": 0.01486,
+      "api": 0.01486
+    },
+    "std_itl": {
+      "raw": 0.03039635539237268,
+      "producer": 0.0304,
+      "api": 0.03039
+    },
+    "mean_intvty": {
+      "raw": 108.00396857427702,
+      "producer": 108.00397,
+      "api": 107.99136069114472
+    },
+    "median_intvty": {
+      "raw": 150.19548280046712,
+      "producer": 150.19548,
+      "api": 150.15015015015015
+    },
+    "p75_intvty": {
+      "raw": 116.32155482833025,
+      "producer": 116.32155,
+      "api": 116.27906976744185
+    },
+    "p90_intvty": {
+      "raw": 87.76029125978724,
+      "producer": 87.76029,
+      "api": 87.71929824561403
+    },
+    "p95_intvty": {
+      "raw": 67.29489738419416,
+      "producer": 67.2949,
+      "api": 67.29475100942126
+    },
+    "std_intvty": {
+      "raw": 57.29534333464369,
+      "producer": 57.29534,
+      "api": 502.24108
+    },
+    "mean_full_response_itl": {
+      "raw": 0.009257724603675332,
+      "producer": 0.00926,
+      "api": 0.00926
+    },
+    "median_full_response_itl": {
+      "raw": 0.006659949029644269,
+      "producer": 0.00666,
+      "api": 0.00666
+    },
+    "p75_full_response_itl": {
+      "raw": 0.008596422390670991,
+      "producer": 0.0086,
+      "api": 0.0086
+    },
+    "p90_full_response_itl": {
+      "raw": 0.011403605217169191,
+      "producer": 0.0114,
+      "api": 0.0114
+    },
+    "p95_full_response_itl": {
+      "raw": 0.014859350287418829,
+      "producer": 0.01486,
+      "api": 0.01486
+    },
+    "std_full_response_itl": {
+      "raw": 0.03039321828567407,
+      "producer": 0.03039,
+      "api": 0.03039
+    },
+    "mean_full_response_intvty": {
+      "raw": 108.01790319005583,
+      "producer": 108.0179,
+      "api": 108.0179
+    },
+    "median_full_response_intvty": {
+      "raw": 150.1512992890598,
+      "producer": 150.1513,
+      "api": 150.1513
+    },
+    "p75_full_response_intvty": {
+      "raw": 116.32746211787125,
+      "producer": 116.32746,
+      "api": 116.32746
+    },
+    "p90_full_response_intvty": {
+      "raw": 87.69156604039631,
+      "producer": 87.69157,
+      "api": 87.69157
+    },
+    "p95_full_response_intvty": {
+      "raw": 67.29769341575343,
+      "producer": 67.29769,
+      "api": 67.29769
+    },
+    "std_full_response_intvty": {
+      "raw": 502.24107656226903,
+      "producer": 502.24108,
+      "api": 502.24108
+    },
+    "mean_e2el": {
+      "raw": 8.350161528596466,
+      "producer": 8.35016,
+      "api": 8.35016
+    },
+    "median_e2el": {
+      "raw": 3.2716771265,
+      "producer": 3.27168,
+      "api": 3.27168
+    },
+    "p75_e2el": {
+      "raw": 8.80099848025,
+      "producer": 8.801,
+      "api": 8.801
+    },
+    "p90_e2el": {
+      "raw": 20.523711585799994,
+      "producer": 20.52371,
+      "api": 20.52371
+    },
+    "p95_e2el": {
+      "raw": 33.10322920369998,
+      "producer": 33.10323,
+      "api": 33.10323
+    },
+    "std_e2el": {
+      "raw": 14.675694431500421,
+      "producer": 14.67569,
+      "api": 14.67569
+    },
+    "mean_input_tokens": {
+      "raw": 152830.2902173913,
+      "producer": 152830.29022,
+      "api": 152830.29022
+    },
+    "median_input_tokens": {
+      "raw": 110711.0,
+      "producer": 110711,
+      "api": 110711
+    },
+    "p75_input_tokens": {
+      "raw": 200973.0,
+      "producer": 200973,
+      "api": 200973
+    },
+    "p90_input_tokens": {
+      "raw": 306303.39999999997,
+      "producer": 306303.4,
+      "api": 306303.4
+    },
+    "p95_input_tokens": {
+      "raw": 378883.0,
+      "producer": 378883,
+      "api": 378883
+    },
+    "std_input_tokens": {
+      "raw": 133113.5724671814,
+      "producer": 133113.57247,
+      "api": 133113.57247
+    },
+    "mean_output_tokens_actual": {
+      "raw": 985.2016304347826,
+      "producer": 985.20163,
+      "api": 985.20163
+    },
+    "median_output_tokens_actual": {
+      "raw": 363.5,
+      "producer": 363.5,
+      "api": 363.5
+    },
+    "p75_output_tokens_actual": {
+      "raw": 1009.25,
+      "producer": 1009.25,
+      "api": 1009.25
+    },
+    "p90_output_tokens_actual": {
+      "raw": 2487.4999999999986,
+      "producer": 2487.5,
+      "api": 2487.5
+    },
+    "p95_output_tokens_actual": {
+      "raw": 4043.0999999999995,
+      "producer": 4043.1,
+      "api": 4043.1
+    },
+    "std_output_tokens_actual": {
+      "raw": 1752.6583340673112,
+      "producer": 1752.65833,
+      "api": 1752.65833
+    },
+    "duration_seconds": {
+      "raw": 3614.296536164,
+      "producer": 3614.29654,
+      "api": 3614.29654
+    },
+    "input_tput_tps": {
+      "raw": 155608.55684434637,
+      "producer": 155608.55684,
+      "api": 155608.55684
+    },
+    "input_tput_per_gpu": {
+      "raw": 19451.069605543296,
+      "producer": 19451.06961,
+      "api": 19451.06961
+    },
+    "output_tput_tps": {
+      "raw": 1003.1113838401138,
+      "producer": 1003.11138,
+      "api": 1003.11138
+    },
+    "output_tput_per_gpu": {
+      "raw": 125.38892298001423,
+      "producer": 125.38892,
+      "api": 125.38892
+    },
+    "total_tput_tps": {
+      "raw": 156611.6682281865,
+      "producer": 156611.66823,
+      "api": 156611.66823
+    },
+    "tput_per_gpu": {
+      "raw": 19576.45852852331,
+      "producer": 19576.45853,
+      "api": 19576.45853
+    }
+  },
+  "harness_latency_check": {
+    "ttft": {
+      "count": 3680,
+      "max_abs_delta_s": 1.7763568394002505e-15
+    },
+    "itl": {
+      "count": 3679,
+      "max_abs_delta_s": 3.469446951953614e-18
+    },
+    "full_response_itl": {
+      "count": 3679,
+      "max_abs_delta_s": 3.469446951953614e-18
+    }
+  },
+  "discriminator": {
+    "rounded_itl_groups_identical": false,
+    "rounded_content_speed_std": 57.29534,
+    "rounded_full_speed_std": 502.24108,
+    "observed_api_speed_std": 502.24108,
+    "p90_content_minus_full_s": -8.930180827199444e-06,
+    "x_from_raw_full": 87.69156604039631,
+    "x_from_rounded_full": 87.71929824561403,
+    "x_from_rounded_content": 87.79631255487269,
+    "x_api": 87.71929824561403
+  },
+  "checks": {
+    "identity": {
+      "checked": 6,
+      "exact_matches": 6,
+      "missing": [],
+      "different": {}
+    },
+    "gpu_count": {
+      "checked": 1,
+      "exact_matches": 1,
+      "missing": [],
+      "different": {}
+    },
+    "accounting": {
+      "checked": 5,
+      "exact_matches": 5,
+      "missing": [],
+      "different": {}
+    },
+    "aggregate_round5": {
+      "checked": 55,
+      "exact_matches": 55,
+      "missing": [],
+      "different": {}
+    },
+    "app_exact": {
+      "checked": 61,
+      "exact_matches": 61,
+      "missing": [],
+      "different": {}
+    },
+    "harness_latency_maxerr_1ps": {
+      "checked": 3,
+      "exact_matches": 3,
+      "missing": [],
+      "different": {}
+    },
+    "arithmetic_maxerr_1ps": {
+      "checked": 4,
+      "exact_matches": 4,
+      "missing": [],
+      "different": {}
+    },
+    "arithmetic_full_coverage": {
+      "checked": 3,
+      "exact_matches": 3,
+      "missing": [],
+      "different": {}
+    },
+    "full_response_selected": {
+      "checked": 3,
+      "exact_matches": 3,
+      "missing": [],
+      "different": {}
+    },
+    "contrast_excludes_content": {
+      "checked": 1,
+      "exact_matches": 1,
+      "missing": [],
+      "different": {}
+    }
+  },
+  "ok": true
+}

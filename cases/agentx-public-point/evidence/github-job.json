@@ -1,0 +1,296 @@
+{
+  "id": 144562129702,
+  "run_id": 47192298516,
+  "workflow_name": "Run Sweep - fix(nvidia): update GLM-5.3 FP4 B300 SGLang AgentX image to v0.5.22",
+  "head_branch": "cam/glm53-fp4-b300-sglang-v0522",
+  "run_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/runs/47192298516",
+  "run_attempt": 1,
+  "node_id": "CR_kwDOPLfvps8AAAAhqJMLJg",
+  "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b",
+  "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/jobs/144562129702",
+  "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/47192298516/job/144562129702",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-03T20:08:20Z",
+  "started_at": "2026-12-03T20:08:33Z",
+  "completed_at": "2026-12-03T21:28:18Z",
+  "name": "agentic / (8, lmsysorg/sglang:v0.5.22-cu130@sha256:e3a4f06001a29542fc4a8638536d9ffc5eb9c9942b0860... / glm5.3 fp4 cluster:b300-dsxe sgl TP8 mtp   c1",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-03T20:08:35Z",
+      "completed_at": "2026-12-03T20:09:14Z"
+    },
+    {
+      "name": "Repair root-owned artifacts (pre-run)",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 2,
+      "started_at": "2026-12-03T20:09:14Z",
+      "completed_at": "2026-12-03T20:09:14Z"
+    },
+    {
+      "name": "Slurm cleanup (pre-run)",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-03T20:09:14Z",
+      "completed_at": "2026-12-03T20:09:14Z"
+    },
+    {
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-12-03T20:09:14Z",
+      "completed_at": "2026-12-03T20:09:45Z"
+    },
+    {
+      "name": "Wipe workspace after failed checkout",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 5,
+      "started_at": "2026-12-03T20:09:45Z",
+      "completed_at": "2026-12-03T20:09:45Z"
+    },
+    {
+      "name": "Retry checkout",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 6,
+      "started_at": "2026-12-03T20:09:45Z",
+      "completed_at": "2026-12-03T20:09:45Z"
+    },
+    {
+      "name": "Checkout result tooling",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-12-03T20:09:45Z",
+      "completed_at": "2026-12-03T20:09:52Z"
+    },
+    {
+      "name": "Set up uv",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8,
+      "started_at": "2026-12-03T20:09:52Z",
+      "completed_at": "2026-12-03T20:09:53Z"
+    },
+    {
+      "name": "Prepare result-processing Python",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9,
+      "started_at": "2026-12-03T20:09:53Z",
+      "completed_at": "2026-12-03T20:09:53Z"
+    },
+    {
+      "name": "Prepare launcher Python",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10,
+      "started_at": "2026-12-03T20:09:53Z",
+      "completed_at": "2026-12-03T20:09:54Z"
+    },
+    {
+      "name": "Launcher cleanup (pre-run)",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11,
+      "started_at": "2026-12-03T20:09:54Z",
+      "completed_at": "2026-12-03T20:09:56Z"
+    },
+    {
+      "name": "Download acceptance gate prompts",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 12,
+      "started_at": "2026-12-03T20:09:56Z",
+      "completed_at": "2026-12-03T20:09:56Z"
+    },
+    {
+      "name": "Launch job script",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 13,
+      "started_at": "2026-12-03T20:09:56Z",
+      "completed_at": "2026-12-03T21:26:15Z"
+    },
+    {
+      "name": "Validate agentic result",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 14,
+      "started_at": "2026-12-03T21:26:15Z",
+      "completed_at": "2026-12-03T21:26:16Z"
+    },
+    {
+      "name": "Process result",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 15,
+      "started_at": "2026-12-03T21:26:16Z",
+      "completed_at": "2026-12-03T21:26:16Z"
+    },
+    {
+      "name": "Redact stored artifacts",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 16,
+      "started_at": "2026-12-03T21:26:16Z",
+      "completed_at": "2026-12-03T21:27:57Z"
+    },
+    {
+      "name": "Upload video results",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 17,
+      "started_at": "2026-12-03T21:27:57Z",
+      "completed_at": "2026-12-03T21:27:57Z"
+    },
+    {
+      "name": "Upload result",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 18,
+      "started_at": "2026-12-03T21:27:57Z",
+      "completed_at": "2026-12-03T21:27:57Z"
+    },
+    {
+      "name": "Upload agentic aggregated result",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 19,
+      "started_at": "2026-12-03T21:27:57Z",
+      "completed_at": "2026-12-03T21:28:00Z"
+    },
+    {
+      "name": "Upload agentic raw results",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 20,
+      "started_at": "2026-12-03T21:28:00Z",
+      "completed_at": "2026-12-03T21:28:04Z"
+    },
+    {
+      "name": "Upload server logs",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 21,
+      "started_at": "2026-12-03T21:28:04Z",
+      "completed_at": "2026-12-03T21:28:07Z"
+    },
+    {
+      "name": "Upload power audit bundle",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 22,
+      "started_at": "2026-12-03T21:28:07Z",
+      "completed_at": "2026-12-03T21:28:09Z"
+    },
+    {
+      "name": "Upload job event",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 23,
+      "started_at": "2026-12-03T21:28:09Z",
+      "completed_at": "2026-12-03T21:28:11Z"
+    },
+    {
+      "name": "Upload eval results (if any)",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 24,
+      "started_at": "2026-12-03T21:28:11Z",
+      "completed_at": "2026-12-03T21:28:11Z"
+    },
+    {
+      "name": "Verify eval scores",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 25,
+      "started_at": "2026-12-03T21:28:11Z",
+      "completed_at": "2026-12-03T21:28:11Z"
+    },
+    {
+      "name": "Cleanup eval outputs (post-upload)",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 26,
+      "started_at": "2026-12-03T21:28:11Z",
+      "completed_at": "2026-12-03T21:28:11Z"
+    },
+    {
+      "name": "Repair root-owned artifacts (post-run)",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 27,
+      "started_at": "2026-12-03T21:28:11Z",
+      "completed_at": "2026-12-03T21:28:11Z"
+    },
+    {
+      "name": "Slurm cleanup (post-run)",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 28,
+      "started_at": "2026-12-03T21:28:11Z",
+      "completed_at": "2026-12-03T21:28:11Z"
+    },
+    {
+      "name": "Launcher cleanup (post-run)",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 29,
+      "started_at": "2026-12-03T21:28:11Z",
+      "completed_at": "2026-12-03T21:28:12Z"
+    },
+    {
+      "name": "Post Set up uv",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 56,
+      "started_at": "2026-12-03T21:28:12Z",
+      "completed_at": "2026-12-03T21:28:12Z"
+    },
+    {
+      "name": "Post Checkout result tooling",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 57,
+      "started_at": "2026-12-03T21:28:12Z",
+      "completed_at": "2026-12-03T21:28:13Z"
+    },
+    {
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 58,
+      "started_at": "2026-12-03T21:28:13Z",
+      "completed_at": "2026-12-03T21:28:13Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 59,
+      "started_at": "2026-12-03T21:28:13Z",
+      "completed_at": "2026-12-03T21:28:13Z"
+    }
+  ],
+  "check_run_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/check-runs/144562129702",
+  "labels": [
+    "self-hosted",
+    "cluster:b300-dsxe",
+    "nodes:1",
+    "ci-job-11db66260243f8b771587978d6cb8e61",
+    "ci-attempt-1"
+  ],
+  "runner_id": 494,
+  "runner_name": "b300-dsxe_02",
+  "runner_group_id": 1,
+  "runner_group_name": "Default"
+}

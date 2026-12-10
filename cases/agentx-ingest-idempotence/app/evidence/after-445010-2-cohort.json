@@ -1,0 +1,160 @@
+{
+  "stage": "after-445010-2-cohort",
+  "spec": {
+    "point": "445010",
+    "id": "1",
+    "version": "after",
+    "n": 2,
+    "scope": "cohort",
+    "date": "2026-10-15",
+    "hardware": "mi355x",
+    "precision": "fp4",
+    "model": "kimik3",
+    "run": 38451594384
+  },
+  "context": {
+    "database": "round_after_445010_2",
+    "reader": "lab_reader",
+    "rows": 431,
+    "can_write": false
+  },
+  "paths": {
+    "run": "/api/v1/benchmarks?model=kimik3&runId=38451594384&exactRun=true",
+    "date": "/api/v1/benchmarks?model=kimik3&date=2026-10-15",
+    "history": "/api/v1/benchmarks/history?model=kimik3&benchmarkType=agentic_traces",
+    "siblings": "/api/v1/benchmark-siblings?id=1",
+    "timeline": "/api/v1/request-timeline?id=1",
+    "chart": "/api/v1/request-chart-data?id=1",
+    "availability": "/api/v1/trace-availability?ids=1",
+    "server": "/api/v1/trace-server-metrics?id=1",
+    "stats": "/api/v1/agentic-aggregates?ids=1",
+    "normalized": "/api/v1/derived-agentic-metrics?ids=1",
+    "date-default": "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&date=2026-10-15",
+    "date-p75-all": "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&date=2026-10-15&percentile=p75&best=false&optimal=false",
+    "date-p75-front": "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&date=2026-10-15&percentile=p75&best=true&optimal=true",
+    "date-p90-all": "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&date=2026-10-15&percentile=p90&best=false&optimal=false",
+    "date-p90-front": "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&date=2026-10-15&percentile=p90&best=true&optimal=true",
+    "run-default": "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&runId=38451594384",
+    "run-p75-all": "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&runId=38451594384&percentile=p75&best=false&optimal=false",
+    "run-p75-front": "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&runId=38451594384&percentile=p75&best=true&optimal=true",
+    "run-p90-all": "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&runId=38451594384&percentile=p90&best=false&optimal=false",
+    "run-p90-front": "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&runId=38451594384&percentile=p90&best=true&optimal=true",
+    "latest-default": "/api/v1/views/inference?model=kimik3&scenario=agentic-traces",
+    "latest-p75-all": "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&percentile=p75&best=false&optimal=false",
+    "latest-p75-front": "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&percentile=p75&best=true&optimal=true",
+    "latest-p90-all": "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&percentile=p90&best=false&optimal=false",
+    "latest-p90-front": "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&percentile=p90&best=true&optimal=true",
+    "date-ttft-all": "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&date=2026-10-15&xmode=ttft&best=false&optimal=false",
+    "date-e2e-all": "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&date=2026-10-15&xmode=e2e&best=false&optimal=false"
+  },
+  "responses": {
+    "/api/v1/agentic-aggregates?ids=1": {
+      "status": 200,
+      "sha256": "8e5baf303be32533d649be05fcfca990c2f0b23df3efbd22e7365f2f31a2fd79"
+    },
+    "/api/v1/benchmark-siblings?id=1": {
+      "status": 200,
+      "sha256": "02a66346093ff1ef74352fc5512e7f38d476d4225f6e0024e0ed3689174a207c"
+    },
+    "/api/v1/benchmarks/history?model=kimik3&benchmarkType=agentic_traces": {
+      "status": 200,
+      "sha256": "d4ecad9810e76cd8b69728a1eedda74632727dbde866af77c804a0929a46b4e2"
+    },
+    "/api/v1/benchmarks?model=kimik3&date=2026-10-15": {
+      "status": 200,
+      "sha256": "99a653414be13a1ed09cac05f499cf63ab46237f8852d15585915a488f56832b"
+    },
+    "/api/v1/benchmarks?model=kimik3&runId=38451594384&exactRun=true": {
+      "status": 200,
+      "sha256": "1b62b00de981e97aff39c089b3ea774359371c0a1d351c4a5123688ec56e5702"
+    },
+    "/api/v1/derived-agentic-metrics?ids=1": {
+      "status": 200,
+      "sha256": "285e4928d595548e8efdda3538d4fa1ea6ec380d386c4f7ff8c40e98a3992320"
+    },
+    "/api/v1/request-chart-data?id=1": {
+      "status": 200,
+      "sha256": "2f6082ad09cfbc8b163c7ff457077e8b79ee925407b8743b55655e823f27b990"
+    },
+    "/api/v1/request-timeline?id=1": {
+      "status": 200,
+      "sha256": "d2f330356dc7a3aa192b2cffc505ed660513ffebb9e27df430c01635ecfbcf46"
+    },
+    "/api/v1/trace-availability?ids=1": {
+      "status": 200,
+      "sha256": "fb09890ecc37ed14a9fa72c5b1e2774ef465c635b206d2dcfaf956514924aa45"
+    },
+    "/api/v1/trace-server-metrics?id=1": {
+      "status": 200,
+      "sha256": "7a98d1f948451101b5e3ab5eb2b65dd33e73097b8c1b8f37d3fa4064b2b2da8e"
+    },
+    "/api/v1/views/inference?model=kimik3&scenario=agentic-traces": {
+      "status": 200,
+      "sha256": "91a81e3e14981140040fc743e0a6b45b86a63ba11835a6e5c62ab4296e3c92b5"
+    },
+    "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&date=2026-10-15": {
+      "status": 200,
+      "sha256": "ebcb1d543d85b97e7c62bf86a2486e4044f2e5fd1c1e746fe2ea5076eaf0fd96"
+    },
+    "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&date=2026-10-15&percentile=p75&best=false&optimal=false": {
+      "status": 200,
+      "sha256": "d938ef457e74ffc155b341a85c65721fdc881bf8397a2afce5f4ed4d08777685"
+    },
+    "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&date=2026-10-15&percentile=p75&best=true&optimal=true": {
+      "status": 200,
+      "sha256": "f192607b62ae650e3cc7e17e2a82f54b6f32a4c86c15a4bd85ee4623c94e58f7"
+    },
+    "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&date=2026-10-15&percentile=p90&best=false&optimal=false": {
+      "status": 200,
+      "sha256": "38a8f1d60aa3ebdbabded468fdf882113447eeca9822923ec40eee3c6bdf04d8"
+    },
+    "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&date=2026-10-15&percentile=p90&best=true&optimal=true": {
+      "status": 200,
+      "sha256": "4de3995075a506ed17f042ca271145d3fb01fcd683ca76547b007dd73cd50bbc"
+    },
+    "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&date=2026-10-15&xmode=e2e&best=false&optimal=false": {
+      "status": 200,
+      "sha256": "746e36864416c1613d821944d807c25a3587d594a576cd717981da6b68db8361"
+    },
+    "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&date=2026-10-15&xmode=ttft&best=false&optimal=false": {
+      "status": 200,
+      "sha256": "f18548eccff84713c11d9f20dd571ec4d813c5196d327871fdcb834bbecf60f6"
+    },
+    "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&percentile=p75&best=false&optimal=false": {
+      "status": 200,
+      "sha256": "b9a18752cdfd104563e6fd4a781c0cfcd23ac1a2913747aeb77ee437c3e85836"
+    },
+    "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&percentile=p75&best=true&optimal=true": {
+      "status": 200,
+      "sha256": "243acc0ac6ab5b91b83b2fea6942f28dd72bbecaaaded41bd925e9141e3857cf"
+    },
+    "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&percentile=p90&best=false&optimal=false": {
+      "status": 200,
+      "sha256": "9ec93db2d3cdd8346682072913f37b3217200d78fdb032046bc7eee557882bc9"
+    },
+    "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&percentile=p90&best=true&optimal=true": {
+      "status": 200,
+      "sha256": "e9ec27dfbd963d3cc8806a7bd1d0580b3d2a87945038d0967bc7c88b7eef6b7e"
+    },
+    "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&runId=38451594384&percentile=p75&best=false&optimal=false": {
+      "status": 200,
+      "sha256": "35f65a3fae786ca90050a694f6745be012a4038e78a707c3903a513cb0d58103"
+    },
+    "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&runId=38451594384&percentile=p75&best=true&optimal=true": {
+      "status": 200,
+      "sha256": "e3ff1e724b8c62e23baae487a7c98ce7bcfa304ef778f0b62a380bbe1eb6c830"
+    },
+    "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&runId=38451594384&percentile=p90&best=false&optimal=false": {
+      "status": 200,
+      "sha256": "d15f8a17f1d067076ab447033dab8425dc64b26c2274fe52c5228b0cfcb1a8cb"
+    },
+    "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&runId=38451594384&percentile=p90&best=true&optimal=true": {
+      "status": 200,
+      "sha256": "5fa2a96a7f8964764bea4c137f1d53a6b3917d9edc4a64be938603e30341464d"
+    },
+    "/api/v1/views/inference?model=kimik3&scenario=agentic-traces&runId=38451594384": {
+      "status": 200,
+      "sha256": "7fa972ee330b14fd08761ce5be52ca9ecc062799ebf6d6b8487a29f014f89ada"
+    }
+  }
+}

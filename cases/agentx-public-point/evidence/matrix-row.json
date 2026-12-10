@@ -1,0 +1,23 @@
+{
+  "image": "lmsysorg/sglang:v0.5.22-cu130@sha256:e3a4f06001a29542fc4a8638536d9ffc5eb9c9942b08603c09b19a56eae4a1ae",
+  "model": "nvidia/GLM-5.3-NVFP4",
+  "model-prefix": "glm5.3",
+  "precision": "fp4",
+  "framework": "sglang",
+  "runner": "cluster:b300-dsxe",
+  "gpus-per-worker": 8,
+  "tp": 8,
+  "pp": 1,
+  "dcp-size": 1,
+  "pcp-size": 1,
+  "ep": 1,
+  "dp-attn": false,
+  "spec-decoding": "mtp",
+  "conc": 1,
+  "srt-recipe": "benchmarks/single_node/srt-slurm-recipes/glm5.3/sglang/b300-fp4-mtp/agentic.yaml",
+  "kv-offloading": "none",
+  "duration": 3600,
+  "exp-name": "glm5.3_tp8_conc1_kvnone_spec-mtp",
+  "scenario-type": "agentic-coding",
+  "recipe-fingerprint": "d3b9d9d2f3df536745229d016d0d9c400b4858be62490fe92d3b09c77ada3070"
+}

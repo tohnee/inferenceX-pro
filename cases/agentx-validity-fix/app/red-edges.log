@@ -1,0 +1,150 @@
+bun test v1.4.4 (38afee6c8)
+
+lib/ci-artifact-preparation.test.ts:
+(pass) buildArtifactPlan > keeps the source required manifest and successful artifacts on reuse [91.64ms]
+(pass) buildArtifactPlan > matches normal ingestion by keeping the newest upload for each exact name [3.68ms]
+(pass) buildArtifactPlan > uses the merge-run changelog for reused sweeps [0.08ms]
+(pass) buildArtifactPlan > rejects reuse without source artifacts or a merge changelog [51.73ms]
+(pass) buildArtifactPlan > downloads the largest artifacts first [0.17ms]
+(pass) buildArtifactPlan > skips server logs without a same-suffix benchmark and artifacts ingest never reads [7.51ms]
+(pass) buildArtifactPlan > keeps every server log when a reused bundle may hold their benchmarks [0.08ms]
+134 |     artifact(2,'bmk_agentic_same','2026-01-02'),
+135 |     artifact(3,'agentic_same','2026-01-01'),
+136 |     artifact(4,'agentic_same','2026-01-02'),
+137 |     artifact(5,'bmk_agentic_unique','2026-01-01'),
+138 |   ]);
+139 |   expect(plan.artifacts.map(a=>a.id).sort()).toEqual([1,2,3,4,5]);
+                                                   ^
+error: expect(received).toEqual(expected)
+
+  [
+-   1,
+    2,
+-   3,
+    4,
+    5,
+  ]
+
+- Expected  - 2
++ Received  + 0
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-validity-fix/worktrees/InferenceX-app/packages/db/src/lib/ci-artifact-preparation.test.ts:139:46)
+(fail) stages every AgentX bmk upload before validity is known, keeping ambiguous siblings separate [138.83ms]
+
+lib/github-artifacts.test.ts:
+(pass) RUNNER_SUFFIX_RE > strips the trailing runner-pool + attempt token [16.46ms]
+(pass) RUNNER_SUFFIX_RE > does not over-match across earlier underscore separators [0.09ms]
+(pass) dedupeArtifactsByLogicalName > keeps only the most recent artifact per logical name [0.47ms]
+(pass) dedupeArtifactsByLogicalName > passes through names without a runner suffix unchanged [0.03ms]
+(pass) rejects a run URL whose requested attempt is no longer the current one [17.22ms]
+(pass) fetchRunAttempt > returns the attempt reported by GitHub [0.07ms]
+(pass) fetchRunAttempt > throws instead of defaulting when GitHub returns "" [0.06ms]
+(pass) fetchRunAttempt > throws instead of defaulting when GitHub returns "null" [0.05ms]
+(pass) fetchRunAttempt > throws instead of defaulting when GitHub returns "abc" [0.17ms]
+(pass) fetchRunAttempt > throws instead of defaulting when GitHub returns "0"
+(pass) downloadArtifact > stages concurrent downloads in separate zips [134.24ms]
+(pass) downloadArtifact raw (archive: false) artifacts > writes a non-zip download as the named file instead of unzipping it [15.42ms]
+(pass) downloadArtifact tool failures and cleanup > closes each zip, removes its staging dir and downloads the same artifact again [123.00ms]
+(pass) downloadArtifact tool failures and cleanup > rejects with the failing download, never unzips and still cleans up [27.80ms]
+(pass) downloadArtifact tool failures and cleanup > rejects when unzip fails, naming its first argument [6.26ms]
+(pass) downloadArtifact tool failures and cleanup > rejects when a tool cannot start [5.37ms]
+251 |     art('bmk_agentic_same_host_01','2026-01-01'),
+252 |     art('bmk_agentic_same_host_02','2026-01-02'),
+253 |     art('agentic_same_host_01','2026-01-01'),
+254 |     art('agentic_same_host_02','2026-01-02'),
+255 |   ],true);
+256 |   expect(planned.size).toBe(4);
+                             ^
+error: expect(received).toBe(expected)
+
+Expected: 4
+Received: 2
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-validity-fix/worktrees/InferenceX-app/packages/db/src/lib/github-artifacts.test.ts:256:24)
+(fail) keeps runner-specific AgentX copies in manual download mode until payloads can be inspected [12.46ms]
+
+etl/retry-copies.test.ts:
+(pass) dropSupersededJobCopies > keeps the latest attempt of a point and every sibling of that copy [92.87ms]
+(pass) dropSupersededJobCopies > leaves single copies, other points and eval artifacts alone [18.95ms]
+(pass) dropSupersededJobCopies > prefers the producer run_attempt over artifact timestamps [10.80ms]
+(pass) dropSupersededJobCopies > does not store run_attempt as a metric [9.48ms]
+(pass) dropSupersededJobCopies > breaks equal timestamps by artifact id [12.92ms]
+(pass) dropSupersededJobCopies > keeps a passing copy when a failed copy of the point exists [6.42ms]
+(pass) dropSupersededJobCopies > fails when an older copy loses only some of its points [7.83ms]
+(pass) dropSupersededJobCopies > keeps every copy and reports the point when artifact metadata is missing [24.32ms]
+(pass) perJobPointKeys > lists points held by per-job files, not by the aggregate [27.56ms]
+(pass) AgentX submission selection > rejects an explicit false on the newer attempt before retry selection [22.93ms]
+(pass) AgentX submission selection > uses same-suffix legacy profiles and prevents an unmarked batch from restoring a rejected point [39.13ms]
+(pass) AgentX submission selection > rejects only explicit false among rows available solely in a batch [14.04ms]
+(pass) AgentX submission selection > preserves missing or malformed booleans as unknown and keeps the latest eligible retry [23.49ms]
+(pass) AgentX submission selection > fails closed on conflicting booleans and preserves both lists of reasons [6.71ms]
+(pass) AgentX submission selection > does not borrow a false flag across suffixes or mismatched concurrency [2.01ms]
+(pass) AgentX submission selection > retains each concurrency from the newest eligible attempt of a mixed file [24.08ms]
+(pass) AgentX submission selection > does not reuse an unscoped profile for multiple candidate rows [7.44ms]
+(pass) protects other mapper callers from explicitly invalid AgentX aggregates [0.07ms]
+329 | ])('blocks unmarked batch rows at a false slot even when an independent failure would hide the identity (%j)', (extra) => {
+330 |   const dir=tempRoot();
+331 |   writeCopy(dir,'new',{ ...goldenRow,...extra,submission_valid:false });
+332 |   batch(dir,[goldenRow]);
+333 |   const rows=cut(dir);
+334 |   expect(rows.map(r=>!!r.mapped)).toEqual([false,false]);
+                                        ^
+error: expect(received).toEqual(expected)
+
+  [
+    false,
+-   false,
++   true,
+  ]
+
+- Expected  - 1
++ Received  + 1
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-validity-fix/worktrees/InferenceX-app/packages/db/src/etl/retry-copies.test.ts:334:35)
+(fail) blocks unmarked batch rows at a false slot even when an independent failure would hide the identity ({"num_requests_successful":0,"num_requests_total":24}) [5.80ms]
+329 | ])('blocks unmarked batch rows at a false slot even when an independent failure would hide the identity (%j)', (extra) => {
+330 |   const dir=tempRoot();
+331 |   writeCopy(dir,'new',{ ...goldenRow,...extra,submission_valid:false });
+332 |   batch(dir,[goldenRow]);
+333 |   const rows=cut(dir);
+334 |   expect(rows.map(r=>!!r.mapped)).toEqual([false,false]);
+                                        ^
+error: expect(received).toEqual(expected)
+
+  [
+    false,
+-   false,
++   true,
+  ]
+
+- Expected  - 1
++ Received  + 1
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-validity-fix/worktrees/InferenceX-app/packages/db/src/etl/retry-copies.test.ts:334:35)
+(fail) blocks unmarked batch rows at a false slot even when an independent failure would hide the identity ({"benchmark_outcome":{"status":"failed"}}) [6.97ms]
+338 | it('retains direct raw validity when a trace_replay copy also exists', () => {
+339 |   const dir=tempRoot();
+340 |   writeCopy(dir,'new',goldenRow);
+341 |   summary(dir,'new',{submission_valid:false});
+342 |   fs.cpSync(path.join(dir,'agentic_new','aiperf_artifacts'),path.join(dir,'agentic_new','trace_replay'),{recursive:true});
+343 |   expect(cut(dir)[0]!.submission?.submission_valid).toBe(false);
+                                                          ^
+error: expect(received).toBe(expected)
+
+Expected: false
+Received: null
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-validity-fix/worktrees/InferenceX-app/packages/db/src/etl/retry-copies.test.ts:343:53)
+(fail) retains direct raw validity when a trace_replay copy also exists [49.31ms]
+
+5 tests failed:
+(fail) stages every AgentX bmk upload before validity is known, keeping ambiguous siblings separate [138.83ms]
+(fail) keeps runner-specific AgentX copies in manual download mode until payloads can be inspected [12.46ms]
+(fail) blocks unmarked batch rows at a false slot even when an independent failure would hide the identity ({"num_requests_successful":0,"num_requests_total":24}) [5.80ms]
+(fail) blocks unmarked batch rows at a false slot even when an independent failure would hide the identity ({"benchmark_outcome":{"status":"failed"}}) [6.97ms]
+(fail) retains direct raw validity when a trace_replay copy also exists [49.31ms]
+
+ 41 pass
+ 5 fail
+ 84 expect() calls
+Ran 46 tests across 3 files. [4.12s]

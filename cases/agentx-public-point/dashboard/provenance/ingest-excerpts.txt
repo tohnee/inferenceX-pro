@@ -1,0 +1,6 @@
+Ingest benchmark results	UNKNOWN STEP	2026-12-03T23:05:56.9013571Z Source run: 47192298516 (attempt 1)
+Ingest benchmark results	UNKNOWN STEP	2026-12-03T23:06:09.4659254Z   Run ID:      47192298516
+Ingest benchmark results	UNKNOWN STEP	2026-12-03T23:06:09.4659793Z   Reuse Meta:  /home/runner/_work/InferenceX-app/InferenceX-app/artifacts/reused-ingest-metadata/reuse_source_run.json
+Ingest benchmark results	UNKNOWN STEP	2026-12-03T23:06:09.4660132Z   Trigger Run: 47223955139
+Ingest benchmark results	UNKNOWN STEP	2026-12-03T23:06:09.4660324Z   Trigger Att: 1
+Ingest benchmark results	UNKNOWN STEP	2026-12-03T23:06:09.4661147Z   Run URL:     https://github.com/SemiAnalysisAI/InferenceX/actions/runs/47192298516/attempts/1

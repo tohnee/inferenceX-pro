@@ -1,0 +1,28 @@
+{
+  "github_runs": 613,
+  "github_catalog_all_types": 33940,
+  "github_available_raw": 5472,
+  "gcs_raw": 6323,
+  "same_artifact_ids_both_catalogs": 4605,
+  "github_only": 867,
+  "union_size": 7190,
+  "acquisition": {
+    "ids": 872,
+    "outcomes": {
+      "member_missing": 71,
+      "ok": 801
+    }
+  },
+  "backup": {
+    "ids": 6323,
+    "outcomes": {
+      "member_missing": 636,
+      "ok": 5687
+    }
+  },
+  "read_via_both": 5,
+  "unique_outcomes": {
+    "member_missing": 707,
+    "ok": 6483
+  }
+}

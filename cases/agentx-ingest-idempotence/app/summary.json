@@ -1,0 +1,96 @@
+{
+  "reads": 972,
+  "manifests": 36,
+  "views": 612,
+  "leaves_changed": 243,
+  "objects": 175,
+  "changed_requests": 43,
+  "before": [
+    [
+      "439242",
+      "direct",
+      2,
+      [
+        "run",
+        "date",
+        "history",
+        "server",
+        "date-default",
+        "date-p75-all",
+        "date-p75-front",
+        "date-p90-all",
+        "date-p90-front",
+        "run-default",
+        "run-p75-all",
+        "run-p75-front",
+        "run-p90-all",
+        "run-p90-front",
+        "latest-default",
+        "latest-p75-all",
+        "latest-p75-front",
+        "latest-p90-all",
+        "latest-p90-front"
+      ]
+    ],
+    [
+      "439242",
+      "cohort",
+      2,
+      [
+        "run",
+        "date",
+        "history",
+        "server",
+        "date-p75-all",
+        "date-p90-all",
+        "run-p75-all",
+        "run-p90-all"
+      ]
+    ],
+    [
+      "440062",
+      "direct",
+      2,
+      [
+        "run",
+        "date",
+        "history",
+        "server"
+      ]
+    ],
+    [
+      "440062",
+      "cohort",
+      2,
+      [
+        "run",
+        "date",
+        "history",
+        "server"
+      ]
+    ],
+    [
+      "445010",
+      "direct",
+      2,
+      [
+        "run",
+        "date",
+        "history",
+        "server"
+      ]
+    ],
+    [
+      "445010",
+      "cohort",
+      2,
+      [
+        "run",
+        "date",
+        "history",
+        "server"
+      ]
+    ]
+  ],
+  "after": []
+}

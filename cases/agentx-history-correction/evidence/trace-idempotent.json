@@ -1,0 +1,27 @@
+{
+  "completed": 2543,
+  "counts": {
+    "profiling_error": 8,
+    "profiling_success": 2543,
+    "warmup_error": 212,
+    "warmup_success": 53
+  },
+  "id": 9445010,
+  "ledger": "trace-requests-replacement.jsonl.gz",
+  "ledger_sha256": "da4f32ecf570f4eae7214b46faf905a35ffcc39d826e4a1e6645be6da3339aad",
+  "original_id": 445010,
+  "per_request_cancelled": 0,
+  "profile_member_sha256": "07570e229b02f4fa6dac9eb40f06ea494dadd7710e3ae6ba9ef309f3105897b0",
+  "raw_artifact_id": 11874120780,
+  "requests": 2816,
+  "role": "replacement",
+  "submission_invalid_reasons": [],
+  "submission_valid": true,
+  "timeline_canonical_sha256": "bee2fe42f9d4887c1ceaef2cb197b795fdb27317df12cb64142409b048b9a358",
+  "timeline_sha256": "3997d59ae4ce2b5d6cb2ec24f72d2d40ee6e2965f8773c8ac109683f6e703cc3",
+  "timeline_span_seconds": 4390.037213696,
+  "timeline_version": 6,
+  "tput_per_gpu": 11984.78628,
+  "trace_replay_id": 3,
+  "unique_request_ids": 2816
+}

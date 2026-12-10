@@ -1,0 +1,562 @@
+diff --git a/docs/ingesting-runs.md b/docs/ingesting-runs.md
+index f2d54b1d3..beccefc75 100644
+--- a/docs/ingesting-runs.md
++++ b/docs/ingesting-runs.md
+@@ -19,6 +19,14 @@ Per-job copies take precedence over rollups for the same mapped benchmark identi
+ 
+ Set `DATABASE_WRITE_RECEIPT` to a file path for the version 1 receipt. The ingest workflow retains it as a `database-writes-<source-run-id>` artifact when available. The optional `agenticSubmissions` array describes AgentX object rows inspected during the database ingest. It includes the relative member path, member SHA-256, zero-based index among object rows, concurrency, resolved verdict, reasons, verdict source and raw summary path when paired. Artifacts removed before the database ingest are outside this list. `written` records a successful benchmark upsert in that pass. `submission_invalid`, `superseded` and `covered_by_per_job` identify selection decisions. `not_written` covers other exclusions or errors. Inspect the run report and the receipt's existing `errors` and `warnings` alongside these decisions. A rejected submission alone does not fail a workflow. Later publication checks still apply.
+ 
++## AgentX re-ingest of an existing point
++
++Migration 030 adds a nullable `benchmark_results.agentx_source_sha256`. Run it before deploying the updated ingest. It does not assign identities to existing measurements. CI binds each accepted row to its benchmark file path, file digest, object index, paired summary, selected profile, server metrics and the selected log files. Digests use relative paths and original bytes. Keep the prepared artifact directory private and unchanged during ingest. The hash identifies the inputs the ingester selected and does not attest that an upstream bundle was assembled correctly.
++
++The database permits a conflicting AgentX update only for a matching, non-null fingerprint. The comparison runs inside the upsert and only accepted IDs reach the attachment linkers. A per-job row and a rollup have different source identities. Existing rows with an unknown origin, changed inputs and unbound writers such as direct GCS restore cannot overwrite a conflicting point. CI records a warning and a `source_conflict` decision with the attempted fingerprint. Other points in the batch continue. Repeating the exact same bundle can finish an interrupted attachment write. Adding a previously absent file changes the hash and needs a separate, audited correction. Never backfill a source hash by assuming an old point came from the latest attempt.
++
++This check is specific to the benchmark ingestion upsert. It cannot repair previously mixed points or protect an independent SQL writer. Upgrade all ingestion workers together and review administrative imports or backfills separately.
++
+ ## Set up a clean checkout
+ 
+ Run ingest from current `origin/master`. Model and hardware mappings live in `packages/constants/src/models.ts` and `gpu-keys.ts`, and a stale checkout can skip rows it cannot map.
+diff --git a/packages/db/migrations/030_agentx_source.sql b/packages/db/migrations/030_agentx_source.sql
+new file mode 100644
+index 000000000..fcef489c2
+--- /dev/null
++++ b/packages/db/migrations/030_agentx_source.sql
+@@ -0,0 +1,4 @@
++set local lock_timeout = '5s';
++
++-- No inferred backfill: legacy rows may themselves contain mixed sources.
++alter table benchmark_results add column if not exists agentx_source_sha256 text;
+diff --git a/packages/db/src/etl/agentx-source.test.ts b/packages/db/src/etl/agentx-source.test.ts
+new file mode 100644
+index 000000000..a32132bf6
+--- /dev/null
++++ b/packages/db/src/etl/agentx-source.test.ts
+@@ -0,0 +1,66 @@
++import fs from 'node:fs';
++import os from 'node:os';
++import path from 'node:path';
++import { afterEach, describe, expect, it } from 'bun:test';
++import { bindAgentxSource } from './agentx-source';
++const dirs: string[] = [];
++afterEach(() => dirs.splice(0).forEach((d) => fs.rmSync(d, { recursive: true, force: true })));
++function bundle() {
++  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'agentx-source-'));
++  dirs.push(root);
++  const names = [
++    'profile.jsonl',
++    'csv',
++    'metrics.json',
++    'server.log',
++    'router.log',
++    'summary.json',
++  ];
++  for (const name of names) fs.writeFileSync(path.join(root, name), 'A');
++  const trace = {
++    profileJsonl: path.join(root, names[0]!),
++    serverMetricsCsv: path.join(root, names[1]!),
++    serverMetricsJson: path.join(root, names[2]!),
++  };
++  const logs = names.slice(3, 5).map((fileName) => ({ fileName, path: path.join(root, fileName) }));
++  const file = { path: 'bmk_agentic_x/result.json', sha256: 'sha-of-bmk' };
++  const fingerprint = async (index = 0) =>
++    (await bindAgentxSource(root, file, trace, logs))(index, 'summary.json');
++  return { root, trace, logs, file, fingerprint };
++}
++describe('AgentX source identity', () => {
++  it('is stable across extraction roots and binds one specific row', async () => {
++    const a = bundle(),
++      b = bundle();
++    const id = await a.fingerprint();
++    expect(id).toMatch(/^[a-f0-9]{64}$/u);
++    expect(await b.fingerprint()).toBe(id);
++    expect(await a.fingerprint(1)).not.toBe(id);
++  });
++  it.each(['profile.jsonl', 'server.log', 'router.log', 'metrics.json', 'csv', 'summary.json'])(
++    'rejects a same-name changed %s even under identical metrics',
++    async (name) => {
++      const a = bundle();
++      const first = await a.fingerprint();
++      fs.writeFileSync(path.join(a.root, name), 'B');
++      expect(await a.fingerprint()).not.toBe(first);
++    },
++  );
++  it('distinguishes a rollup or a changed payload from the original file', async () => {
++    const a = bundle(),
++      first = await a.fingerprint();
++    a.file.sha256 = 'different';
++    expect(await a.fingerprint()).not.toBe(first);
++    a.file.sha256 = 'sha-of-bmk';
++    a.file.path = 'results_bmk/result.json';
++    expect(await a.fingerprint()).not.toBe(first);
++  });
++  it('binds absence of attachments and fails to trust a file that vanished', async () => {
++    const a = bundle(),
++      first = await a.fingerprint();
++    a.logs.pop();
++    expect(await a.fingerprint()).not.toBe(first);
++    fs.unlinkSync(a.trace.profileJsonl);
++    await expect(a.fingerprint()).rejects.toThrow();
++  });
++});
+diff --git a/packages/db/src/etl/agentx-source.ts b/packages/db/src/etl/agentx-source.ts
+new file mode 100644
+index 000000000..80c2fc830
+--- /dev/null
++++ b/packages/db/src/etl/agentx-source.ts
+@@ -0,0 +1,38 @@
++import { createHash } from 'node:crypto';
++import { createReadStream } from 'node:fs';
++import path from 'node:path';
++
++import type { ServerLogFilePath } from './server-log-artifacts';
++import type { TraceReplayArtifactPaths } from './trace-artifact-discovery';
++
++const digest = (v: unknown) => createHash('sha256').update(JSON.stringify(v)).digest('hex');
++
++// Inputs are the actual files selected for the later linkers. Private prepared
++// artifact directories must remain immutable for the duration of ingestion.
++export async function bindAgentxSource(
++  root: string,
++  aggregate: { path: string; sha256: string },
++  trace: TraceReplayArtifactPaths | undefined,
++  logs: readonly ServerLogFilePath[],
++) {
++  const describe = async (file: string | null | undefined) => {
++    if (!file) return null;
++    const hash = createHash('sha256');
++    for await (const bytes of createReadStream(file, { highWaterMark: 1024 * 1024 }))
++      hash.update(bytes);
++    return [path.relative(root, file).split(path.sep).join('/'), hash.digest('hex')];
++  };
++  const logDigests = [];
++  for (const log of logs) logDigests.push([log.fileName, await describe(log.path)]);
++  const bundle = digest([
++    'agentx-source-v1',
++    aggregate.path,
++    aggregate.sha256,
++    await describe(trace?.profileJsonl),
++    await describe(trace?.serverMetricsCsv),
++    await describe(trace?.serverMetricsJson),
++    logDigests,
++  ]);
++  return async (objectIndex: number, summary: string | null) =>
++    digest([bundle, objectIndex, await describe(summary ? path.join(root, summary) : null)]);
++}
+diff --git a/packages/db/src/etl/benchmark-ingest-upsert.test.ts b/packages/db/src/etl/benchmark-ingest-upsert.test.ts
+index c2da75398..c483609dc 100644
+--- a/packages/db/src/etl/benchmark-ingest-upsert.test.ts
++++ b/packages/db/src/etl/benchmark-ingest-upsert.test.ts
+@@ -57,6 +57,7 @@ function row(overrides: Partial<BenchmarkPersistenceInput> = {}): BenchmarkPersi
+     offloadMode: 'off',
+     image: 'img',
+     recipeFingerprint: 'recipe-a',
++    agentxSourceSha256: 'a'.repeat(64),
+     metrics: { power_valid: 1 },
+     ...overrides,
+   };
+@@ -71,7 +72,7 @@ async function ingest(...rows: BenchmarkPersistenceInput[]) {
+ }
+ 
+ describe('bulkIngestBenchmarkRows — power_audit on conflict', () => {
+-  it('keeps an agentic audit across a copy without one and lets a carried audit replace it', async () => {
++  it('keeps a same-source agentic audit across a copy without one and lets a carried audit replace it', async () => {
+     expect(await ingest(row({ powerAudit: AUDIT }))).toEqual([AUDIT]);
+     expect(await ingest(row())).toEqual([AUDIT]);
+     expect(await ingest(row({ powerAudit: LATER }))).toEqual([LATER]);
+@@ -124,3 +125,54 @@ describe('insertServerLogFiles sanitization', () => {
+     ]);
+   });
+ });
++
++describe('AgentX source conflicts', () => {
++  const A = 'a'.repeat(64);
++  const B = 'b'.repeat(64);
++  function candidate(source: string | null, throughput = 1, conc = 48) {
++    return { ...row({ metrics: { tput_per_gpu: throughput }, conc }), agentxSourceSha256: source };
++  }
++  const save = (...rows: BenchmarkPersistenceInput[]) =>
++    bulkIngestBenchmarkRows(sql, rows, 1, '2026-09-11');
++  it.each([
++    [A, B],
++    [A, null],
++    [null, A],
++    [null, null],
++  ])(
++    'does not mix fresh metrics into a different or unknown source (%s, %s)',
++    async (old, incoming) => {
++      const first = await save(candidate(old));
++      await insertServerLog(sql, first.insertedIds, 'log from A');
++      const trace =
++        await sql`insert into agentic_trace_replay(request_count) values (3) returning id`;
++      await sql`update benchmark_results set trace_replay_id=${trace[0].id}`;
++      const before = await sql`select * from benchmark_results`;
++      const result = await save(candidate(incoming, 2));
++      expect(await sql`select * from benchmark_results`).toEqual(before);
++      expect(result.insertedIds).toEqual([]);
++      expect(result.sourceConflicts).toHaveLength(1);
++      expect(result.dupCount).toBe(0);
++    },
++  );
++  it('will not authorize late linkers for a different source even before the first linker runs', async () => {
++    await save(candidate(A));
++    expect((await save(candidate(B))).insertedIds).toEqual([]);
++  });
++  it('returns the same ID when the complete source is unchanged', async () => {
++    const first = await save(candidate(A));
++    const repeat = await save(candidate(A));
++    expect(repeat.insertedIds).toEqual(first.insertedIds);
++    expect(repeat.dupCount).toBe(1);
++  });
++  it('refuses only the conflicting key in a two-row batch', async () => {
++    const first = await save(candidate(A));
++    const result = await save(candidate(B, 2), candidate(B, 3, 56));
++    expect(result.insertedIds).toHaveLength(1);
++    expect(result.insertedIds).not.toContain(first.insertedIds[0]!);
++    expect(result.sourceConflicts).toHaveLength(1);
++    expect(
++      await sql`select (metrics->>'tput_per_gpu')::int as t from benchmark_results order by conc`,
++    ).toEqual([{ t: 1 }, { t: 3 }]);
++  });
++});
+diff --git a/packages/db/src/etl/benchmark-ingest.test.ts b/packages/db/src/etl/benchmark-ingest.test.ts
+index 039ee9a8b..57e767c62 100644
+--- a/packages/db/src/etl/benchmark-ingest.test.ts
++++ b/packages/db/src/etl/benchmark-ingest.test.ts
+@@ -127,7 +127,7 @@ describe('bulkIngestBenchmarkRows — power audit provenance lanes', () => {
+     await bulkIngestBenchmarkRows(sql, [provenancedRow, legacyRow], 42, '2026-08-27');
+ 
+     const { text } = calls[0];
+-    expect(text).toContain('metrics, workers, power_invalid_reasons, power_audit )');
++    expect(text).toContain('metrics, workers, power_invalid_reasons, power_audit');
+     expect(text.match(/::text\[\]\)::jsonb/gu)).toHaveLength(4);
+     expect(text).toContain('power_invalid_reasons = excluded.power_invalid_reasons');
+     expect(text).toContain('coalesce(excluded.power_audit, benchmark_results.power_audit)');
+diff --git a/packages/db/src/etl/benchmark-ingest.ts b/packages/db/src/etl/benchmark-ingest.ts
+index ed0a26a2e..760887635 100644
+--- a/packages/db/src/etl/benchmark-ingest.ts
++++ b/packages/db/src/etl/benchmark-ingest.ts
+@@ -32,6 +32,7 @@ export interface BenchmarkPersistenceInput {
+   workers?: WorkerPower[];
+   powerInvalidReasons?: string[];
+   powerAudit?: PowerAudit;
++  agentxSourceSha256?: string | null;
+ }
+ 
+ type BenchmarkPointIdentity = Pick<
+@@ -56,7 +57,12 @@ export async function bulkIngestBenchmarkRows(
+   rows: BenchmarkPersistenceInput[],
+   workflowRunId: number,
+   date: string,
+-): Promise<{ newCount: number; dupCount: number; insertedIds: number[] }> {
++): Promise<{
++  newCount: number;
++  dupCount: number;
++  insertedIds: number[];
++  sourceConflicts?: string[];
++}> {
+   if (rows.length === 0) return { newCount: 0, dupCount: 0, insertedIds: [] };
+ 
+   const seen = new Map<string, BenchmarkPersistenceInput>();
+@@ -84,11 +90,12 @@ export async function bulkIngestBenchmarkRows(
+     r.powerAudit === undefined ? null : JSON.stringify(r.powerAudit),
+   );
+ 
+-  const result = await sql<{ inserted: boolean; id: number }[]>`
++  const sources = deduped.map((r) => r.agentxSourceSha256 ?? null);
++  const result = await sql<({ inserted: boolean; id: number } & BenchmarkPointIdentity)[]>`
+     insert into benchmark_results (
+       workflow_run_id, config_id, benchmark_type, offload_mode, date,
+       isl, osl, conc, image, recipe_fingerprint, metrics, workers,
+-      power_invalid_reasons, power_audit
++      power_invalid_reasons, power_audit, agentx_source_sha256
+     )
+     select
+       ${workflowRunId},
+@@ -104,7 +111,8 @@ export async function bulkIngestBenchmarkRows(
+       unnest(${metricsJsons}::text[])::jsonb,
+       unnest(${workersJsons}::text[])::jsonb,
+       unnest(${powerInvalidReasonsJsons}::text[])::jsonb,
+-      unnest(${powerAuditJsons}::text[])::jsonb
++      unnest(${powerAuditJsons}::text[])::jsonb,
++      unnest(${sources}::text[])
+     on conflict (
+       workflow_run_id, config_id, benchmark_type, isl, osl, conc, offload_mode,
+       recipe_fingerprint
+@@ -131,13 +139,23 @@ export async function bulkIngestBenchmarkRows(
+           then coalesce(excluded.power_audit, benchmark_results.power_audit)
+         else excluded.power_audit
+       end
+-    returning (xmax = 0) as inserted, id
++    -- Compare under the conflict row lock. Never return IDs for refused
++    -- sources: asynchronous linkers use the IDs returned by this statement.
++    where excluded.benchmark_type <> 'agentic_traces'
++       or (excluded.agentx_source_sha256 ~ '^[a-f0-9]{64}$'
++           and benchmark_results.agentx_source_sha256 = excluded.agentx_source_sha256)
++    returning (xmax = 0) as inserted, id, config_id as "configId",
++      benchmark_type as "benchmarkType", isl, osl, conc, offload_mode as "offloadMode",
++      recipe_fingerprint as "recipeFingerprint"
+   `;
+ 
+   const newCount = result.filter((r) => r.inserted).length;
++  const accepted = new Set(result.map(benchmarkPointIngestKey));
++  const sourceConflicts = [...seen.keys()].filter((key) => !accepted.has(key));
+   return {
++    ...(sourceConflicts.length ? { sourceConflicts } : {}),
+     newCount,
+-    dupCount: deduped.length - newCount,
++    dupCount: result.length - newCount,
+     insertedIds: result.map((r) => r.id),
+   };
+ }
+diff --git a/packages/db/src/etl/ingest-receipts.ts b/packages/db/src/etl/ingest-receipts.ts
+index 1bf9f0dec..dc39a9890 100644
+--- a/packages/db/src/etl/ingest-receipts.ts
++++ b/packages/db/src/etl/ingest-receipts.ts
+@@ -12,7 +12,14 @@ export type AgenticSubmissionDecision = NonNullable<BenchmarkArtifactRow['submis
+   sha256: string;
+   objectIndex: number;
+   concurrency: number | null;
+-  decision: 'submission_invalid' | 'superseded' | 'covered_by_per_job' | 'not_written' | 'written';
++  agentx_source_sha256?: string;
++  decision:
++    | 'source_conflict'
++    | 'submission_invalid'
++    | 'superseded'
++    | 'covered_by_per_job'
++    | 'not_written'
++    | 'written';
+ };
+ 
+ export interface DatabaseWriteReceipt {
+diff --git a/packages/db/src/ingest-ci-run-pglite.test.ts b/packages/db/src/ingest-ci-run-pglite.test.ts
+index c5bf04f67..83ca376aa 100644
+--- a/packages/db/src/ingest-ci-run-pglite.test.ts
++++ b/packages/db/src/ingest-ci-run-pglite.test.ts
+@@ -361,3 +361,16 @@ describe('ingest-ci-run writes a tiny bundle to the database', () => {
+     ]);
+   });
+ });
++
++it('binds the database row to the same complete candidate as its write receipt', async () => {
++  const [point] = await rows(
++    "select agentx_source_sha256 from benchmark_results where benchmark_type='agentic_traces'",
++  );
++  const hash = point!.agentx_source_sha256;
++  expect(hash).toMatch(/^[a-f0-9]{64}$/u);
++  expect(receipt).toMatchObject({
++    agenticSubmissions: expect.arrayContaining([
++      expect.objectContaining({ decision: 'written', agentx_source_sha256: hash }),
++    ]),
++  });
++});
+diff --git a/packages/db/src/ingest-ci-run.ts b/packages/db/src/ingest-ci-run.ts
+index 6936642a5..b85db6542 100644
+--- a/packages/db/src/ingest-ci-run.ts
++++ b/packages/db/src/ingest-ci-run.ts
+@@ -1,3 +1,4 @@
++import { bindAgentxSource } from './etl/agentx-source';
+ import fs from 'fs';
+ import {
+   powerPublicationPoint,
+@@ -709,41 +710,54 @@ async function main(): Promise<void> {
+           ),
+         );
+       }
+-      const toInsert = attached.points;
+-      for (const point of toInsert) {
+-        const publication = powerPublicationPoint(
+-          point,
+-          `https://github.com/${REPO}/actions/runs/${runIdNum}/attempts/${runAttemptNum}`,
+-          { path: relativeFile, sha256: file.sha256 },
+-        );
+-        const identity = benchmarkPublicationIdentity(point);
+-        const key = stablePowerPointIdentity(identity);
+-        const sibling = parentDir.startsWith('bmk_');
+-        if (publication) {
+-          const id = publicationIdentity(publication.identity);
+-          if (sibling || !powerPublicationPoints.has(id))
+-            powerPublicationPoints.set(id, publication);
+-        }
+-        if (sibling || !telemetryObservations.has(key)) {
+-          telemetryObservations.set(key, {
+-            identity,
+-            artifactNames: gpuMetricsArtifact
+-              ? [gpuMetricsArtifact.artifactName]
+-              : parentDir.startsWith('bmk_')
+-                ? expectedTelemetryArtifactNames(suffix)
+-                : [],
+-            produced: parentDir.startsWith('bmk_') ? Boolean(gpuMetricsArtifact) : null,
+-          });
+-        }
+-      }
++      let toInsert = attached.points;
+       console.log(`    rows with resolved configs: ${toInsert.length}`);
+ 
+       if (toInsert.length > 0) {
+         try {
+           const insertStart = Date.now();
+-          const { newCount, dupCount, insertedIds } = await bulkIngestBenchmarkRows(
++          const concMatch = path.posix.basename(file.path).match(/_conc(?<conc>\d+)\.json$/u);
++          const traceSubject = concMatch?.groups?.conc
++            ? `${suffix} conc ${concMatch.groups.conc}`
++            : suffix;
++          const trace = !parentDir.startsWith('bmk_agentic_')
++            ? undefined
++            : ((concMatch?.groups?.conc
++                ? traceReplayPaths.get(`${suffix}|${concMatch.groups.conc}`)
++                : undefined) ?? traceReplayPaths.get(suffix));
++
++          const logArtifact = !parentDir.startsWith('bmk_')
++            ? undefined
++            : (serverLogArtifacts.get(configKey) ?? serverLogArtifacts.get(suffix));
++          const locateLogs = async () => {
++            if (!logArtifact) return [];
++            const logRoot = await serverLogArtifactRoot(
++              logArtifact.artifactDir,
++              logArtifact.artifactName,
++            );
++            return logRoot ? listServerLogFilePaths(logRoot) : [];
++          };
++          const boundLogs = pending.size ? await locateLogs() : undefined;
++          if (boundLogs) {
++            const fingerprint = await bindAgentxSource(artifactsDir, file, trace, boundLogs);
++            for (const decision of pending.values()) {
++              decision.agentx_source_sha256 = await fingerprint(
++                decision.objectIndex,
++                decision.raw_summary,
++              );
++            }
++          }
++          const {
++            newCount,
++            dupCount,
++            insertedIds,
++            sourceConflicts = [],
++          } = await bulkIngestBenchmarkRows(
+             sql,
+-            toInsert,
++            toInsert.map((r) => ({
++              ...r,
++              agentxSourceSha256: pending.get(benchmarkPointIngestKey(r))?.agentx_source_sha256,
++            })),
+             workflowRunId,
+             date,
+           );
+@@ -751,7 +765,48 @@ async function main(): Promise<void> {
+             `    benchmark rows: +${newCount} new, ${dupCount} dup, ` +
+               `${insertedIds.length} id(s) (${elapsed(insertStart)})`,
+           );
+-          for (const entry of pending.values()) entry.decision = 'written';
++          for (const key of sourceConflicts) {
++            const entry = pending.get(key);
++            if (entry) entry.decision = 'source_conflict';
++            tracker.recordDbWarning(
++              'benchmark',
++              relativeFile,
++              'AgentX source conflict at ' +
++                key +
++                '; current point retained. Review a separate correction.',
++            );
++            report.counts.benchmark.skipped++;
++          }
++          for (const [key, entry] of pending)
++            if (!sourceConflicts.includes(key)) entry.decision = 'written';
++          toInsert = toInsert.filter((p) => !sourceConflicts.includes(benchmarkPointIngestKey(p)));
++          for (const point of toInsert) {
++            const publication = powerPublicationPoint(
++              point,
++              `https://github.com/${REPO}/actions/runs/${runIdNum}/attempts/${runAttemptNum}`,
++              { path: relativeFile, sha256: file.sha256 },
++            );
++            const identity = benchmarkPublicationIdentity(point);
++            const key = stablePowerPointIdentity(identity);
++            const sibling = parentDir.startsWith('bmk_');
++            if (publication) {
++              const id = publicationIdentity(publication.identity);
++              if (sibling || !powerPublicationPoints.has(id))
++                powerPublicationPoints.set(id, publication);
++            }
++            if (sibling || !telemetryObservations.has(key)) {
++              telemetryObservations.set(key, {
++                identity,
++                artifactNames: gpuMetricsArtifact
++                  ? [gpuMetricsArtifact.artifactName]
++                  : parentDir.startsWith('bmk_')
++                    ? expectedTelemetryArtifactNames(suffix)
++                    : [],
++                produced: parentDir.startsWith('bmk_') ? Boolean(gpuMetricsArtifact) : null,
++              });
++            }
++          }
++
+           totalNewBmk += newCount;
+           totalDupBmk += dupCount;
+           report.counts.benchmark.new += newCount;
+@@ -823,19 +878,12 @@ async function main(): Promise<void> {
+                 }
+               }
+             }
+-            const logArtifact =
+-              serverLogArtifacts.get(configKey) ??
+-              serverLogArtifacts.get(stripBmkAndAgenticPrefix(parentDir));
+             if (logArtifact) {
+               // Queued after gpu_metrics so the two never lock this config's rows at once.
+               serverLogLinked = serverLogLimiter
+                 .run(async () => {
+                   const serverLogStart = Date.now();
+-                  const logRoot = await serverLogArtifactRoot(
+-                    logArtifact.artifactDir,
+-                    logArtifact.artifactName,
+-                  );
+-                  const logFiles = logRoot ? listServerLogFilePaths(logRoot) : [];
++                  const logFiles = boundLogs ?? (await locateLogs());
+                   const totalBytes = logFiles.reduce(
+                     (bytes, logFile) => bytes + fs.statSync(logFile.path).size,
+                     0,
+@@ -856,14 +904,6 @@ async function main(): Promise<void> {
+           }
+ 
+           if (parentDir.startsWith('bmk_agentic_') && insertedIds.length > 0) {
+-            const concMatch = path.posix.basename(file.path).match(/_conc(?<conc>\d+)\.json$/u);
+-            const traceSubject = concMatch?.groups?.conc
+-              ? `${suffix} conc ${concMatch.groups.conc}`
+-              : suffix;
+-            const trace =
+-              (concMatch?.groups?.conc
+-                ? traceReplayPaths.get(`${suffix}|${concMatch.groups.conc}`)
+-                : undefined) ?? traceReplayPaths.get(suffix);
+             if (trace) {
+               try {
+                 const traceStart = Date.now();
+diff --git a/packages/db/src/ingest-gcs-backup.ts b/packages/db/src/ingest-gcs-backup.ts
+index b1db81e53..c5530b9b9 100644
+--- a/packages/db/src/ingest-gcs-backup.ts
++++ b/packages/db/src/ingest-gcs-backup.ts
+@@ -596,14 +596,20 @@ async function main(): Promise<void> {
+       }
+       if (toInsert.length > 0) {
+         try {
+-          const { newCount, dupCount, insertedIds } = await bulkIngestBenchmarkRows(
+-            sql,
+-            toInsert,
+-            workflowRunId,
+-            result.dateDir,
+-          );
++          const {
++            newCount,
++            dupCount,
++            insertedIds,
++            sourceConflicts = [],
++          } = await bulkIngestBenchmarkRows(sql, toInsert, workflowRunId, result.dateDir);
+           wr.newBmk += newCount;
+           wr.dupBmk += dupCount;
++          for (const key of sourceConflicts)
++            tracker.recordDbWarning(
++              'benchmark',
++              zipFile,
++              'AgentX source conflict at ' + key + '; current point retained.',
++            );
+ 
+           allInserted.push(...toInsert);
+ 

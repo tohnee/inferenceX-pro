@@ -1,0 +1,27 @@
+2026-12-06 01:52:01 +0800
+psql (PostgreSQL) 17.11 (Homebrew)
+Python 3.11.7
+Bun 1.4.4
+InferenceX 86b4838bee + InferenceX.patch => verified tree 550cfff648
+InferenceX-app 3aa13aded9 + InferenceX-app.patch => verified tree d8cb16e8be
+SHA-256 verified 381 files
+8 份原件 × 3 种标记 × 2 个生产端版本，全部通过。
+209 passed in 10.49s
+before 87 point-level comparisons, matched 20 result/receipt files
+after 87 point-level comparisons, matched 20 result/receipt files
+Nonempty database assertions passed
+All chart projections and GCS outcomes matched
+  "comparisons": 87,
+  "pg_trials_per_version": 85,
+  "independent_source_runs": 5,
+baseline verified 30 routes; 5 distinct projections
+OK 2 targets × 3 methods × 3 marker states. Checked SQL membership, chart/filter visibility, and replacement identity.
+OK offline browser at 390px and 1280px
+Receipt test on base with new assertions, 2 pass and 3 expected failures
+Receipt test on fixed, 5 pass
+before populated #439301: updated=True, remains stored
+after populated #439301: updated=False, remains stored
+Optional GCS helper tests, 3 pass
+InferenceX clean 86b4838bee9107d22b839914aee3bf01a3b823d7
+InferenceX-app clean 3aa13aded9b8636c8c1ef3594f8a75303415ee7f
+agentx-harness clean 18015a2d77a6077bee9750c6929a889d52c7df54

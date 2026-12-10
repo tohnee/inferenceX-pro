@@ -1,0 +1,123 @@
+{
+  "xAxis": {
+    "mode": "interactivity",
+    "statistic": "p90",
+    "field": "p90_intvty",
+    "label": "P90 Interactivity (tok/s/user)"
+  },
+  "params": {
+    "model": "GLM-5.2",
+    "engine": null,
+    "scenario": "agentic-traces",
+    "sequence": "agentic-traces",
+    "precisions": [
+      "fp4"
+    ],
+    "metric": "y_tpPerGpu",
+    "role": "all",
+    "xmode": "interactivity",
+    "xstat": null,
+    "xmetric": "p90_ttft",
+    "percentile": "p90",
+    "date": null,
+    "runId": "47192298516",
+    "gpus": [
+      "b300"
+    ],
+    "vendors": [],
+    "frameworks": [],
+    "deployment": [],
+    "spec": [],
+    "topologies": [],
+    "optimal": false,
+    "best": false,
+    "format": "json",
+    "tcoBasis": "internal",
+    "chipBasis": "pool",
+    "power": [],
+    "allPoints": false,
+    "userCosts": {},
+    "userPowers": {},
+    "priceSource": "normalized",
+    "dates": [],
+    "unofficialrun": null,
+    "serviceCompare": false,
+    "serviceBaseline": null,
+    "serviceComparator": null,
+    "serviceTarget": null,
+    "roleShare": false,
+    "powerFit": false,
+    "powerBreakdown": false,
+    "headroom": false,
+    "sizing": false,
+    "sizingAt": null,
+    "sizingHeadroom": null
+  },
+  "points": [
+    {
+      "id": 448824,
+      "view": {
+        "id": 448824,
+        "precision": "fp4",
+        "x": 319.4888178913738,
+        "y": 2805.97654,
+        "concurrency": 1,
+        "topologyKey": "Single|GPU=8|DP=?|TP=8|EP=1|PP=?|DCP=1|PCP=1|DPA=0|offload=off",
+        "tp": 8,
+        "date": "2026-12-03",
+        "runId": 47192298516,
+        "frontier": true,
+        "bestPerSku": true,
+        "metrics": {
+          "tpPerGpu": 2805.97654,
+          "outputTputPerGpu": 19.23981,
+          "inputTputPerGpu": 2786.73673
+        }
+      },
+      "ttftP90": 0.76524,
+      "outputPerGpu": 19.23981,
+      "itlP90": 0.00313,
+      "fullResponseSpeedStored": 319.09938,
+      "speedFromRoundedItl": 319.4888178913738,
+      "deltaSpeed": 0.38943789137380236,
+      "traceAvailable": true,
+      "logAvailable": true,
+      "submissionValidInRaw": false,
+      "current-explicit": true,
+      "current-best": false
+    },
+    {
+      "id": 448827,
+      "view": {
+        "id": 448827,
+        "precision": "fp4",
+        "x": 87.71929824561403,
+        "y": 19576.45853,
+        "concurrency": 25,
+        "topologyKey": "Single|GPU=8|DP=?|TP=8|EP=1|PP=?|DCP=1|PCP=1|DPA=0|offload=on",
+        "tp": 8,
+        "date": "2026-12-03",
+        "runId": 47192298516,
+        "frontier": true,
+        "bestPerSku": true,
+        "metrics": {
+          "tpPerGpu": 19576.45853,
+          "outputTputPerGpu": 125.38892,
+          "inputTputPerGpu": 19451.06961
+        }
+      },
+      "ttftP90": 1.28836,
+      "outputPerGpu": 125.38892,
+      "itlP90": 0.0114,
+      "fullResponseSpeedStored": 87.69157,
+      "speedFromRoundedItl": 87.71929824561403,
+      "deltaSpeed": 0.027728245614028424,
+      "traceAvailable": true,
+      "logAvailable": true,
+      "submissionValidInRaw": false,
+      "current-explicit": true,
+      "current-best": false,
+      "contentItlCounterfactual": 87.79631255487269
+    }
+  ]
+}

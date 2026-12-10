@@ -1,0 +1,20 @@
+{
+  "id": 13016875583,
+  "node_id": "MDg6QXJ0aWZhY3QxMzAxNjg3NTU4Mw==",
+  "name": "speedbench-reference-al-glm5.3",
+  "size_in_bytes": 590,
+  "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/13016875583",
+  "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/13016875583/zip",
+  "expired": false,
+  "digest": "sha256:017ec6477754559a996280d418372f83bf39f46b9ff0c4f49ed048aa7474ca63",
+  "created_at": "2026-10-30T22:02:26Z",
+  "updated_at": "2026-10-30T22:02:26Z",
+  "expires_at": "2027-01-28T20:55:47Z",
+  "workflow_run": {
+    "id": 41127067850,
+    "repository_id": 1018687398,
+    "head_repository_id": 1018687398,
+    "head_branch": "golden-al-verify-collectors",
+    "head_sha": "db4d078b91a4134e194708ce9a41e08859ef4a86"
+  }
+}

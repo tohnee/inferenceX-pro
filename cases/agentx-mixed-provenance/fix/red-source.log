@@ -1,0 +1,143 @@
+bun test v1.4.4 (38afee6c8)
+
+etl/agentx-source.test.ts:
+18 | }
+19 | describe('AgentX source identity',()=>{
+20 |   it('is stable across extraction roots and binds one specific row',async()=>{
+21 |     const a=bundle(),b=bundle();
+22 |     const id=await a.fingerprint();
+23 |     expect(id).toMatch(/^[a-f0-9]{64}$/u);
+                    ^
+error: expect(received).toMatch(expected)
+
+Expected substring or pattern: /^[a-f0-9]{64}$/u
+Received: ""
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-mixed-provenance/worktrees/InferenceX-app/packages/db/src/etl/agentx-source.test.ts:23:16)
+(fail) AgentX source identity > is stable across extraction roots and binds one specific row [8.84ms]
+26 |   });
+27 |   it.each(['profile.jsonl','server.log','router.log','metrics.json','csv','summary.json'])('rejects a same-name changed %s even under identical metrics',async name=>{
+28 |     const a=bundle();
+29 |     const first=await a.fingerprint();
+30 |     fs.writeFileSync(path.join(a.root,name),'B');
+31 |     expect(await a.fingerprint()).not.toBe(first);
+                                           ^
+error: expect(received).not.toBe(expected)
+
+Expected: not ""
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-mixed-provenance/worktrees/InferenceX-app/packages/db/src/etl/agentx-source.test.ts:31:39)
+(fail) AgentX source identity > rejects a same-name changed profile.jsonl even under identical metrics [1.71ms]
+26 |   });
+27 |   it.each(['profile.jsonl','server.log','router.log','metrics.json','csv','summary.json'])('rejects a same-name changed %s even under identical metrics',async name=>{
+28 |     const a=bundle();
+29 |     const first=await a.fingerprint();
+30 |     fs.writeFileSync(path.join(a.root,name),'B');
+31 |     expect(await a.fingerprint()).not.toBe(first);
+                                           ^
+error: expect(received).not.toBe(expected)
+
+Expected: not ""
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-mixed-provenance/worktrees/InferenceX-app/packages/db/src/etl/agentx-source.test.ts:31:39)
+(fail) AgentX source identity > rejects a same-name changed server.log even under identical metrics [1.88ms]
+26 |   });
+27 |   it.each(['profile.jsonl','server.log','router.log','metrics.json','csv','summary.json'])('rejects a same-name changed %s even under identical metrics',async name=>{
+28 |     const a=bundle();
+29 |     const first=await a.fingerprint();
+30 |     fs.writeFileSync(path.join(a.root,name),'B');
+31 |     expect(await a.fingerprint()).not.toBe(first);
+                                           ^
+error: expect(received).not.toBe(expected)
+
+Expected: not ""
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-mixed-provenance/worktrees/InferenceX-app/packages/db/src/etl/agentx-source.test.ts:31:39)
+(fail) AgentX source identity > rejects a same-name changed router.log even under identical metrics [0.96ms]
+26 |   });
+27 |   it.each(['profile.jsonl','server.log','router.log','metrics.json','csv','summary.json'])('rejects a same-name changed %s even under identical metrics',async name=>{
+28 |     const a=bundle();
+29 |     const first=await a.fingerprint();
+30 |     fs.writeFileSync(path.join(a.root,name),'B');
+31 |     expect(await a.fingerprint()).not.toBe(first);
+                                           ^
+error: expect(received).not.toBe(expected)
+
+Expected: not ""
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-mixed-provenance/worktrees/InferenceX-app/packages/db/src/etl/agentx-source.test.ts:31:39)
+(fail) AgentX source identity > rejects a same-name changed metrics.json even under identical metrics [0.88ms]
+26 |   });
+27 |   it.each(['profile.jsonl','server.log','router.log','metrics.json','csv','summary.json'])('rejects a same-name changed %s even under identical metrics',async name=>{
+28 |     const a=bundle();
+29 |     const first=await a.fingerprint();
+30 |     fs.writeFileSync(path.join(a.root,name),'B');
+31 |     expect(await a.fingerprint()).not.toBe(first);
+                                           ^
+error: expect(received).not.toBe(expected)
+
+Expected: not ""
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-mixed-provenance/worktrees/InferenceX-app/packages/db/src/etl/agentx-source.test.ts:31:39)
+(fail) AgentX source identity > rejects a same-name changed csv even under identical metrics [1.68ms]
+26 |   });
+27 |   it.each(['profile.jsonl','server.log','router.log','metrics.json','csv','summary.json'])('rejects a same-name changed %s even under identical metrics',async name=>{
+28 |     const a=bundle();
+29 |     const first=await a.fingerprint();
+30 |     fs.writeFileSync(path.join(a.root,name),'B');
+31 |     expect(await a.fingerprint()).not.toBe(first);
+                                           ^
+error: expect(received).not.toBe(expected)
+
+Expected: not ""
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-mixed-provenance/worktrees/InferenceX-app/packages/db/src/etl/agentx-source.test.ts:31:39)
+(fail) AgentX source identity > rejects a same-name changed summary.json even under identical metrics [1.10ms]
+31 |     expect(await a.fingerprint()).not.toBe(first);
+32 |   });
+33 |   it('distinguishes a rollup or a changed payload from the original file',async()=>{
+34 |     const a=bundle(),first=await a.fingerprint();
+35 |     a.file.sha256='different';
+36 |     expect(await a.fingerprint()).not.toBe(first);
+                                           ^
+error: expect(received).not.toBe(expected)
+
+Expected: not ""
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-mixed-provenance/worktrees/InferenceX-app/packages/db/src/etl/agentx-source.test.ts:36:39)
+(fail) AgentX source identity > distinguishes a rollup or a changed payload from the original file [0.96ms]
+39 |     expect(await a.fingerprint()).not.toBe(first);
+40 |   });
+41 |   it('binds absence of attachments and fails to trust a file that vanished',async()=>{
+42 |     const a=bundle(),first=await a.fingerprint();
+43 |     a.logs.pop();
+44 |     expect(await a.fingerprint()).not.toBe(first);
+                                           ^
+error: expect(received).not.toBe(expected)
+
+Expected: not ""
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-mixed-provenance/worktrees/InferenceX-app/packages/db/src/etl/agentx-source.test.ts:44:39)
+(fail) AgentX source identity > binds absence of attachments and fails to trust a file that vanished [0.88ms]
+
+ingest-ci-run-pglite.test.ts:
+(pass) ingest-ci-run writes a tiny bundle to the database > succeeds, and its receipt lists only the unreadable server metrics as a warning [1.88ms]
+(pass) ingest-ci-run writes a tiny bundle to the database > links the trace with profile stats and leaves the server-derived stats empty [1.17ms]
+(pass) ingest-ci-run writes a tiny bundle to the database > writes the workflow run from the GitHub run [0.39ms]
+(pass) ingest-ci-run writes a tiny bundle to the database > writes one config and every benchmark point under it [1.33ms]
+(pass) ingest-ci-run writes a tiny bundle to the database > writes availability, run stats, the eval and the changelog [2.65ms]
+363 | });
+364 | 
+365 | it('binds the database row to the same complete candidate as its write receipt',async()=>{
+366 |   const [point]=await rows("select agentx_source_sha256 from benchmark_results where benchmark_type='agentic_traces'");
+367 |   const hash=point!.agentx_source_sha256;
+368 |   expect(hash).toMatch(/^[a-f0-9]{64}$/u);
+                     ^
+error: Received value must be a string: null
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-mixed-provenance/worktrees/InferenceX-app/packages/db/src/ingest-ci-run-pglite.test.ts:368:16)
+(fail) binds the database row to the same complete candidate as its write receipt [1.08ms]
+
+ 5 pass
+ 10 fail
+ 21 expect() calls
+Ran 15 tests across 2 files. [738.00ms]

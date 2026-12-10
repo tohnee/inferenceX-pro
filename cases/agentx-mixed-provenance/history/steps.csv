@@ -1,0 +1,54 @@
+scope,id,order,workers,seq,tx,op,local_id,step,metrics,completed,throughput,matched_statistics,profile,profile_rows,log,mixed
+results,439242,native,4,1,774,INSERT,5,aggregate upsert,replacement,655,2977.1751,18,,,,False
+results,439242,native,4,2,776,UPDATE,5,link primary log,replacement,655,2977.1751,18,,,replacement,False
+results,439242,native,4,3,777,UPDATE,5,aggregate upsert,original,456,2602.39471,18,,,replacement,True
+results,439242,native,4,4,782,UPDATE,5,link trace,original,456,2602.39471,18,original,633,replacement,True
+results,439242,native,4,5,782,UPDATE,5,derived metrics update,original,456,2602.39471,18,original,633,replacement,True
+results,439242,native,4,6,782,UPDATE,5,derived metrics update,original,456,2602.39471,18,original,633,replacement,True
+results,439242,replacement-first,1,1,774,INSERT,5,aggregate upsert,replacement,655,2977.1751,18,,,,False
+results,439242,replacement-first,1,2,776,UPDATE,5,link primary log,replacement,655,2977.1751,18,,,replacement,False
+results,439242,replacement-first,1,3,777,UPDATE,5,aggregate upsert,original,456,2602.39471,18,,,replacement,True
+results,439242,replacement-first,1,4,798,UPDATE,5,link trace,original,456,2602.39471,18,replacement,832,replacement,True
+results,439242,replacement-first,1,5,798,UPDATE,5,derived metrics update,original,456,2602.39471,18,replacement,832,replacement,True
+results,439242,replacement-first,1,6,798,UPDATE,5,derived metrics update,original,456,2602.39471,18,replacement,832,replacement,True
+results,440062,native,4,1,819,INSERT,2,aggregate upsert,replacement,1046,9651.09687,18,,,,False
+results,440062,native,4,2,821,UPDATE,2,link primary log,replacement,1046,9651.09687,18,,,replacement,False
+results,440062,native,4,3,825,UPDATE,2,aggregate upsert,original,842,10015.67539,18,,,replacement,True
+results,440062,native,4,4,836,UPDATE,2,link trace,original,842,10015.67539,18,replacement,1133,replacement,True
+results,445010,native,4,1,902,INSERT,5,aggregate upsert,original,1,0,8,,,,False
+results,445010,native,4,2,903,UPDATE,5,link primary log,original,1,0,8,,,original,False
+results,445010,native,4,3,905,UPDATE,5,aggregate upsert,replacement,2543,11984.78628,18,,,original,True
+results,445010,native,4,4,908,UPDATE,5,link trace,replacement,2543,11984.78628,18,original,289,original,True
+results,445010,native,4,5,908,UPDATE,5,derived metrics update,replacement,2543,11984.78628,18,original,289,original,True
+results,445010,native,4,6,918,UPDATE,5,aggregate upsert,original,1,0,8,original,289,original,False
+controls,439242,original-first,1,1,797,INSERT,1,aggregate upsert,original,456,2602.39471,18,,,,False
+controls,439242,original-first,1,2,799,UPDATE,1,link primary log,original,456,2602.39471,18,,,original,False
+controls,439242,original-first,1,3,800,UPDATE,1,aggregate upsert,replacement,655,2977.1751,18,,,original,True
+controls,439242,original-first,1,4,801,UPDATE,1,link trace,replacement,655,2977.1751,18,original,633,original,True
+controls,439242,original-first,1,5,801,UPDATE,1,derived metrics update,replacement,655,2977.1751,18,original,633,original,True
+controls,439242,original-first,1,6,801,UPDATE,1,derived metrics update,replacement,655,2977.1751,18,original,633,original,True
+controls,439242,replacement-first,1,1,797,INSERT,1,aggregate upsert,replacement,655,2977.1751,18,,,,False
+controls,439242,replacement-first,1,2,799,UPDATE,1,link primary log,replacement,655,2977.1751,18,,,replacement,False
+controls,439242,replacement-first,1,3,800,UPDATE,1,aggregate upsert,original,456,2602.39471,18,,,replacement,True
+controls,439242,replacement-first,1,4,801,UPDATE,1,link trace,original,456,2602.39471,18,replacement,832,replacement,True
+controls,439242,replacement-first,1,5,801,UPDATE,1,derived metrics update,original,456,2602.39471,18,replacement,832,replacement,True
+controls,439242,replacement-first,1,6,801,UPDATE,1,derived metrics update,original,456,2602.39471,18,replacement,832,replacement,True
+controls,440062,original-first,1,1,764,INSERT,1,aggregate upsert,original,842,10015.67539,18,,,,False
+controls,440062,original-first,1,2,766,UPDATE,1,link primary log,original,842,10015.67539,18,,,original,False
+controls,440062,original-first,1,3,767,UPDATE,1,aggregate upsert,replacement,1046,9651.09687,18,,,original,True
+controls,440062,original-first,1,4,768,UPDATE,1,link trace,replacement,1046,9651.09687,18,original,929,original,True
+controls,440062,replacement-first,1,1,764,INSERT,1,aggregate upsert,replacement,1046,9651.09687,18,,,,False
+controls,440062,replacement-first,1,2,766,UPDATE,1,link primary log,replacement,1046,9651.09687,18,,,replacement,False
+controls,440062,replacement-first,1,3,767,UPDATE,1,aggregate upsert,original,842,10015.67539,18,,,replacement,True
+controls,440062,replacement-first,1,4,768,UPDATE,1,link trace,original,842,10015.67539,18,replacement,1133,replacement,True
+controls,445010,original-first,1,1,768,INSERT,1,aggregate upsert,original,1,0,8,,,,False
+controls,445010,original-first,1,2,769,UPDATE,1,link primary log,original,1,0,8,,,original,False
+controls,445010,original-first,1,3,770,UPDATE,1,aggregate upsert,replacement,2543,11984.78628,18,,,original,True
+controls,445010,original-first,1,4,772,UPDATE,1,link trace,replacement,2543,11984.78628,18,original,289,original,True
+controls,445010,original-first,1,5,772,UPDATE,1,derived metrics update,replacement,2543,11984.78628,18,original,289,original,True
+controls,445010,original-first,1,6,773,UPDATE,1,aggregate upsert,original,1,0,8,original,289,original,False
+controls,445010,original-no-bulk,1,1,808,INSERT,1,aggregate upsert,original,1,0,8,,,,False
+controls,445010,original-no-bulk,1,2,809,UPDATE,1,link primary log,original,1,0,8,,,original,False
+controls,445010,original-no-bulk,1,3,810,UPDATE,1,aggregate upsert,replacement,2543,11984.78628,18,,,original,True
+controls,445010,original-no-bulk,1,4,812,UPDATE,1,link trace,replacement,2543,11984.78628,18,original,289,original,True
+controls,445010,original-no-bulk,1,5,812,UPDATE,1,derived metrics update,replacement,2543,11984.78628,18,original,289,original,True

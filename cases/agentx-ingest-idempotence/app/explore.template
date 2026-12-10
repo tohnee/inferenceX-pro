@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三轮入库后的前沿与指标</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.6 system-ui,sans-serif;margin:auto;max-width:1050px;padding:clamp(15px,3vw,40px);background:#f7f7f2;color:#173144}a{color:#12625d}header{border-top:4px solid #176966}header p{color:#4d6670}h1{font-size:clamp(26px,4vw,40px);line-height:1.22;margin:.5em 0}nav{display:flex;flex-wrap:wrap;gap:15px;padding:18px 0}label{display:grid;gap:4px}select{padding:8px 10px;border-radius:6px;background:white;color:#183441;border:1px solid #617784;font:inherit}section{margin:12px 0;background:white;padding:clamp(13px,2vw,24px);border:1px solid #c5d3d3;border-radius:10px}h2{font-size:21px;margin:.2em 0}svg{width:100%;max-height:340px}svg text{font:14px system-ui;fill:#284752}.hint{color:#526975}.accent{color:#a94a06}.scroll{max-width:100%;overflow-x:auto}table{border-collapse:collapse;text-align:left;font-size:14px;white-space:nowrap;width:100%;font-variant-numeric:tabular-nums}td,th{padding:6px;border-bottom:1px solid #d8e1e3}td.diff{color:#8c4404;background:#fff1df}p{margin:.5em 0}
+</style>
+<header><p>INFERENCEX / 本地连续入库实验　·　<a href="../report.html#app">阅读方法与证据</a></p><h1>同一份工件，第三轮还和首轮一样吗？</h1><p>切换测点和轮次，对照真实 GET 返回的性能坐标与指标。图上很小的位移可在下表读出。</p></header>
+<nav><label>历史点<select id="point"><option>439242</option><option>440062</option><option>445010</option></select></label><label>入库版本<select id="version"><option value="before">修复前</option><option value="after">修复后</option></select></label><label>入库次数<select id="n"><option>1</option><option selected>2</option><option>3</option></select></label><label>竞争范围<select id="scope"><option value="date">历史当日</option><option value="run">指定运行</option><option value="latest">归档最新</option></select></label><label>分位数<select id="pct"><option value="p90">P90</option><option value="p75">P75</option></select></label></nav>
+<section><h2 id="group"></h2><p id="state" aria-live="polite"></p><svg id="chart" role="img" viewBox="0 0 700 292" aria-label="候选点与同 SKU 前沿"></svg><p class="hint"><b class="accent">橙圈为目标</b>，绿点通过系列前沿与同 SKU 最优筛选，灰点是其余候选。悬停查看坐标。图中目标以历史 ID 标识，实际临时库 ID 为 1。</p></section>
+<section><h2>逐轮 API 读值</h2><p id="summary"></p><div class="scroll"><table><thead><tr><th>字段</th><th>第 1 轮</th><th>第 2 轮</th><th>第 3 轮</th></tr></thead><tbody id="values"></tbody></table></div><p class="hint">列出修复前发生变化的全部基准指标，着色表示与同版本首轮值不同。指标取自该运行的完整点查询，坐标随上方视图切换。</p></section>
+<p><a href="changes.csv">逐响应字段差分</a> · <a href="views.csv">全部图表查询</a> · <a href="points.csv">逐点快照</a></p>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id), D=JSON.parse($('data').textContent)
+function render(){
+const p=$('point').value,v=$('version').value,n=+$('n').value,range=$('scope').value+'-'+$('pct').value,records=rev=>D.filter(x=>x.version===rev&&x.public_id===p),rs=records(v),old=records('before'),r=rs[n-1],pts=r.panel[range],target=z=>z.panel[range].find(x=>x.id===p),t=target(r),front=pts.filter(x=>x.selected)
+$('group').textContent=r.model.toUpperCase()+' · '+r.sku.toUpperCase()+' FP4 · 原发布日 '+r.date
+$('state').textContent=pts.length+' 个候选，'+front.length+' 点入选。#'+p+(t?(t.selected?' 在前沿。':' 未入选。'):' 已不在此截面。')
+const hi=k=>Math.max(1,...rs.flatMap(z=>z.panel[range].map(x=>x[k])))*1.05,mx=hi('x'),my=hi('y'),X=x=>67+x*590/mx,Y=y=>240-y*199/my
+let svg='<text x="40" y="20">吞吐量 tok/s/GPU</text><text x="410" y="288">用户速度 tok/s/user</text>'
+for(let i=0;i<=4;i++){let x=mx*i/4,y=my*i/4;svg+='<path d="M67 '+Y(y)+'h590" stroke="#ced7da"/><text text-anchor="end" x="57" y="'+(Y(y)+5)+'">'+y.toFixed(0)+'</text><text text-anchor="middle" x="'+X(x)+'" y="264">'+x.toFixed(0)+'</text>'}
+for(const a of pts){svg+='<circle cx="'+X(a.x)+'" cy="'+Y(a.y)+'" r="5" fill="'+(a.selected?'#167167':'#9caab8')+'"><title>#'+a.id+' ('+a.x+', '+a.y+')</title></circle>'}
+if(t)svg+='<circle cx="'+X(t.x)+'" cy="'+Y(t.y)+'" r="10" stroke-width="3" stroke="#b75510" fill="none"/>'
+$('chart').innerHTML=svg
+const cols=Object.keys(old[0].metrics).filter(k=>old[0].metrics[k]!==old[1].metrics[k]),cnt=cols.filter(k=>r.metrics[k]!==rs[0].metrics[k]).length
+$('summary').textContent='第 '+n+' 轮有 '+cnt+' 项基准指标与首轮不同。'
+let rows=[['当前图的横坐标',rs.map(z=>target(z)?.x??'不在截面')],['当前图的纵坐标',rs.map(z=>target(z)?.y??'不在截面')],...['gpu','cpu'].map(device=>[device.toUpperCase()+' 命中率（百分比）',rs.map(z=>z[device+'_hit']==null?'—':(z[device+'_hit']*100).toFixed(2)+'%')]),...cols.map(k=>[k,rs.map(x=>Object.hasOwn(x.metrics,k)?x.metrics[k]:'字段缺失')])]
+$('values').innerHTML=rows.map(([k,vals])=>'<tr><th>'+k+'</th>'+vals.map(x=>'<td class="'+(x===vals[0]?'':'diff')+'">'+x+'</td>').join('')+'</tr>').join('')
+}
+document.querySelectorAll('select').forEach(x=>x.onchange=render);render()
+</script></html>

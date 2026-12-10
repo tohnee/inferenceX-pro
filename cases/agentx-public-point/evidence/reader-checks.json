@@ -1,0 +1,13 @@
+{
+  "offline": true,
+  "sections": 4,
+  "source_excerpts": 85,
+  "images": 5,
+  "tables": 14,
+  "widths": [
+    390,
+    1280
+  ],
+  "source_dialog": true,
+  "links": true
+}

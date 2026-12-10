@@ -1,0 +1,58 @@
+bun test v1.4.4 (38afee6c8)
+
+lib/ci-artifact-preparation.test.ts:
+(pass) buildArtifactPlan > keeps the source required manifest and successful artifacts on reuse [14.52ms]
+(pass) buildArtifactPlan > matches normal ingestion by keeping the newest upload for each exact name [0.43ms]
+(pass) buildArtifactPlan > uses the merge-run changelog for reused sweeps [0.06ms]
+(pass) buildArtifactPlan > rejects reuse without source artifacts or a merge changelog [5.24ms]
+(pass) buildArtifactPlan > downloads the largest artifacts first [0.12ms]
+(pass) buildArtifactPlan > skips server logs without a same-suffix benchmark and artifacts ingest never reads [0.07ms]
+(pass) buildArtifactPlan > keeps every server log when a reused bundle may hold their benchmarks [0.02ms]
+(pass) stages every AgentX bmk upload before validity is known, keeping ambiguous siblings separate [1.23ms]
+
+lib/github-artifacts.test.ts:
+(pass) RUNNER_SUFFIX_RE > strips the trailing runner-pool + attempt token [1.78ms]
+(pass) RUNNER_SUFFIX_RE > does not over-match across earlier underscore separators [0.03ms]
+(pass) dedupeArtifactsByLogicalName > keeps only the most recent artifact per logical name [0.12ms]
+(pass) dedupeArtifactsByLogicalName > passes through names without a runner suffix unchanged [0.02ms]
+(pass) rejects a run URL whose requested attempt is no longer the current one [4.56ms]
+(pass) fetchRunAttempt > returns the attempt reported by GitHub [0.10ms]
+(pass) fetchRunAttempt > throws instead of defaulting when GitHub returns "" [0.04ms]
+(pass) fetchRunAttempt > throws instead of defaulting when GitHub returns "null" [0.19ms]
+(pass) fetchRunAttempt > throws instead of defaulting when GitHub returns "abc" [0.01ms]
+(pass) fetchRunAttempt > throws instead of defaulting when GitHub returns "0"
+(pass) downloadArtifact > stages concurrent downloads in separate zips [21.43ms]
+(pass) downloadArtifact raw (archive: false) artifacts > writes a non-zip download as the named file instead of unzipping it [2.88ms]
+(pass) downloadArtifact tool failures and cleanup > closes each zip, removes its staging dir and downloads the same artifact again [23.91ms]
+(pass) downloadArtifact tool failures and cleanup > rejects with the failing download, never unzips and still cleans up [11.40ms]
+(pass) downloadArtifact tool failures and cleanup > rejects when unzip fails, naming its first argument [5.13ms]
+(pass) downloadArtifact tool failures and cleanup > rejects when a tool cannot start [2.56ms]
+(pass) keeps runner-specific AgentX copies in manual download mode until payloads can be inspected [0.06ms]
+
+etl/retry-copies.test.ts:
+(pass) dropSupersededJobCopies > keeps the latest attempt of a point and every sibling of that copy [49.45ms]
+(pass) dropSupersededJobCopies > leaves single copies, other points and eval artifacts alone [10.57ms]
+(pass) dropSupersededJobCopies > prefers the producer run_attempt over artifact timestamps [5.54ms]
+(pass) dropSupersededJobCopies > does not store run_attempt as a metric [2.63ms]
+(pass) dropSupersededJobCopies > breaks equal timestamps by artifact id [7.80ms]
+(pass) dropSupersededJobCopies > keeps a passing copy when a failed copy of the point exists [6.84ms]
+(pass) dropSupersededJobCopies > fails when an older copy loses only some of its points [5.25ms]
+(pass) dropSupersededJobCopies > keeps every copy and reports the point when artifact metadata is missing [30.24ms]
+(pass) perJobPointKeys > lists points held by per-job files, not by the aggregate [6.08ms]
+(pass) AgentX submission selection > rejects an explicit false on the newer attempt before retry selection [10.31ms]
+(pass) AgentX submission selection > uses same-suffix legacy profiles and prevents an unmarked batch from restoring a rejected point [4.26ms]
+(pass) AgentX submission selection > rejects only explicit false among rows available solely in a batch [1.01ms]
+(pass) AgentX submission selection > preserves missing or malformed booleans as unknown and keeps the latest eligible retry [36.47ms]
+(pass) AgentX submission selection > fails closed on conflicting booleans and preserves both lists of reasons [6.38ms]
+(pass) AgentX submission selection > does not borrow a false flag across suffixes or mismatched concurrency [5.99ms]
+(pass) AgentX submission selection > retains each concurrency from the newest eligible attempt of a mixed file [8.04ms]
+(pass) AgentX submission selection > does not reuse an unscoped profile for multiple candidate rows [3.88ms]
+(pass) protects other mapper callers from explicitly invalid AgentX aggregates [0.06ms]
+(pass) blocks unmarked batch rows at a false slot even when an independent failure would hide the identity ({"num_requests_successful":0,"num_requests_total":24}) [3.02ms]
+(pass) blocks unmarked batch rows at a false slot even when an independent failure would hide the identity ({"benchmark_outcome":{"status":"failed"}}) [3.27ms]
+(pass) retains direct raw validity when a trace_replay copy also exists [4.38ms]
+
+ 46 pass
+ 0 fail
+ 90 expect() calls
+Ran 46 tests across 3 files. [544.00ms]

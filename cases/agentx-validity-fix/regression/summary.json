@@ -1,0 +1,101 @@
+{
+  "comparisons": 87,
+  "independent_source_runs": 5,
+  "isolated_false_written": 0,
+  "isolated_true_written": 7,
+  "isolated_unknown_written": 7,
+  "native_original_after": 0,
+  "native_original_before": 4,
+  "native_replacements": [
+    "439242",
+    "440062",
+    "445010"
+  ],
+  "native_rows_after": 41,
+  "native_rows_before": 45,
+  "pg_trials_per_version": 85,
+  "points": 7,
+  "receipt_counts_checked": true,
+  "retry": {
+    "both-false": {
+      "after_matches_original": false,
+      "after_rows": 8,
+      "after_tput_per_gpu": null,
+      "before_matches_original": false,
+      "before_rows": 9,
+      "before_tput_per_gpu": 11984.78628,
+      "explicit_rejections": 2,
+      "id": "445010",
+      "input_state": "pair",
+      "mode": "both-false",
+      "stale_covered": 10
+    },
+    "invert-flags": {
+      "after_matches_original": true,
+      "after_rows": 9,
+      "after_tput_per_gpu": 0,
+      "before_matches_original": false,
+      "before_rows": 9,
+      "before_tput_per_gpu": 11984.78628,
+      "explicit_rejections": 1,
+      "id": "445010",
+      "input_state": "pair",
+      "mode": "invert-flags",
+      "stale_covered": 10
+    },
+    "modern-both-false": {
+      "after_matches_original": false,
+      "after_rows": 8,
+      "after_tput_per_gpu": null,
+      "before_matches_original": false,
+      "before_rows": 9,
+      "before_tput_per_gpu": 11984.78628,
+      "explicit_rejections": 2,
+      "id": "445010",
+      "input_state": "pair",
+      "mode": "modern-both-false",
+      "stale_covered": 10
+    },
+    "modern-same-name": {
+      "after_matches_original": false,
+      "after_rows": 9,
+      "after_tput_per_gpu": 11984.78628,
+      "before_matches_original": true,
+      "before_rows": 9,
+      "before_tput_per_gpu": 0,
+      "explicit_rejections": 1,
+      "id": "445010",
+      "input_state": "pair",
+      "mode": "modern-same-name",
+      "stale_covered": 10
+    },
+    "modern-swap": {
+      "after_matches_original": false,
+      "after_rows": 9,
+      "after_tput_per_gpu": 11984.78628,
+      "before_matches_original": true,
+      "before_rows": 9,
+      "before_tput_per_gpu": 0,
+      "explicit_rejections": 1,
+      "id": "445010",
+      "input_state": "pair",
+      "mode": "modern-swap",
+      "stale_covered": 10
+    },
+    "swap-times": {
+      "after_matches_original": false,
+      "after_rows": 9,
+      "after_tput_per_gpu": 11984.78628,
+      "before_matches_original": true,
+      "before_rows": 9,
+      "before_tput_per_gpu": 0,
+      "explicit_rejections": 1,
+      "id": "445010",
+      "input_state": "pair",
+      "mode": "swap-times",
+      "stale_covered": 10
+    }
+  },
+  "versions": 2,
+  "whole_runs_unchanged_neighbors": true
+}

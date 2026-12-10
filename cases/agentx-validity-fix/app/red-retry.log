@@ -1,0 +1,259 @@
+bun test v1.4.4 (38afee6c8)
+
+etl/retry-copies.test.ts:
+(pass) dropSupersededJobCopies > keeps the latest attempt of a point and every sibling of that copy [9.28ms]
+(pass) dropSupersededJobCopies > leaves single copies, other points and eval artifacts alone [3.49ms]
+(pass) dropSupersededJobCopies > prefers the producer run_attempt over artifact timestamps [1.80ms]
+(pass) dropSupersededJobCopies > does not store run_attempt as a metric [1.26ms]
+(pass) dropSupersededJobCopies > breaks equal timestamps by artifact id [2.68ms]
+(pass) dropSupersededJobCopies > keeps a passing copy when a failed copy of the point exists [2.18ms]
+(pass) dropSupersededJobCopies > fails when an older copy loses only some of its points [2.88ms]
+(pass) dropSupersededJobCopies > keeps every copy and reports the point when artifact metadata is missing [3.09ms]
+(pass) perJobPointKeys > lists points held by per-job files, not by the aggregate [2.00ms]
+229 |     const dir = tempRoot();
+230 |     writeCopy(dir, 'old', { ...goldenRow, run_attempt: 1, submission_valid: true });
+231 |     writeCopy(dir, 'new', { ...goldenRow, run_attempt: 2, submission_valid: false, submission_invalid_reasons: ['run_cancelled'] });
+232 |     dropSupersededJobCopies(dir, attempts());
+233 |     const rows = cut(dir);
+234 |     expect(rows.filter(({ mapped }) => mapped).map(r=>r.path)).toEqual(['bmk_agentic_old/result.json']);
+                                                                     ^
+error: expect(received).toEqual(expected)
+
+  [
+-   "bmk_agentic_old/result.json",
++   "bmk_agentic_new/result.json",
+  ]
+
+- Expected  - 1
++ Received  + 1
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-validity-fix/worktrees/InferenceX-app/packages/db/src/etl/retry-copies.test.ts:234:64)
+(fail) AgentX submission selection > rejects an explicit false on the newer attempt before retry selection [8.12ms]
+245 |     writeCopy(dir,'new',goldenRow);
+246 |     summary(dir,'new',{ submission_valid:false, submission_invalid_reasons:['coverage'] });
+247 |     batch(dir,[goldenRow, {...goldenRow,users:2,conc:2}]);
+248 |     dropSupersededJobCopies(dir, attempts());
+249 |     const rows=cut(dir);
+250 |     expect(rows.filter(r=>r.mapped).map(r=>r.mapped!.conc)).toEqual([2]);
+                                                                  ^
+error: expect(received).toEqual(expected)
+
+  [
++   1,
++   1,
+    2,
+  ]
+
+- Expected  - 0
++ Received  + 2
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-validity-fix/worktrees/InferenceX-app/packages/db/src/etl/retry-copies.test.ts:250:61)
+(fail) AgentX submission selection > uses same-suffix legacy profiles and prevents an unmarked batch from restoring a rejected point [2.37ms]
+257 |   });
+258 | 
+259 |   it('rejects only explicit false among rows available solely in a batch', () => {
+260 |     const dir = tempRoot();
+261 |     batch(dir,[{...goldenRow,submission_valid:false},{...goldenRow,submission_valid:true}]);
+262 |     expect(cut(dir).map(r=>!!r.mapped)).toEqual([false,true]);
+                                              ^
+error: expect(received).toEqual(expected)
+
+  [
+-   false,
++   true,
+    true,
+  ]
+
+- Expected  - 1
++ Received  + 1
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-validity-fix/worktrees/InferenceX-app/packages/db/src/etl/retry-copies.test.ts:262:41)
+(fail) AgentX submission selection > rejects only explicit false among rows available solely in a batch [1.42ms]
+268 |     writeCopy(dir,'new',{...goldenRow,submission_valid:'false',submission_invalid_reasons:[3,'legacy']});
+269 |     summary(dir,'new',{submission_valid:0});
+270 |     dropSupersededJobCopies(dir,attempts());
+271 |     const [winner]=cut(dir).filter(r=>r.mapped);
+272 |     expect(winner!.path).toBe('bmk_agentic_new/result.json');
+273 |     expect(winner!.submission).toMatchObject({submission_valid:null,submission_invalid_reasons:['legacy'],source:'unknown'});
+                                     ^
+error: expect(received).toMatchObject(expected)
+
+Matcher error: received value must be a non-null object
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-validity-fix/worktrees/InferenceX-app/packages/db/src/etl/retry-copies.test.ts:273:32)
+(fail) AgentX submission selection > preserves missing or malformed booleans as unknown and keeps the latest eligible retry [3.60ms]
+277 |   it('fails closed on conflicting booleans and preserves both lists of reasons', () => {
+278 |     const dir=tempRoot();
+279 |     writeCopy(dir,'new',{...goldenRow,submission_valid:true,submission_invalid_reasons:['reported']});
+280 |     summary(dir,'new',{ submission_valid:false, submission_invalid_reasons:['reported','run_cancelled'] });
+281 |     const [row]=cut(dir);
+282 |     expect(row!.mapped).toBeNull();
+                              ^
+error: expect(received).toBeNull()
+
+Received: {
+  config: {
+    hardware: "h100",
+    framework: "sglang",
+    model: "qwen3.5",
+    precision: "fp8",
+    specMethod: "none",
+    disagg: false,
+    isMultinode: false,
+    prefillTp: 1,
+    prefillEp: 1,
+    prefillDpAttn: false,
+    prefillNumWorkers: 0,
+    decodeTp: 1,
+    decodeEp: 1,
+    decodeDpAttn: false,
+    decodeNumWorkers: 0,
+    numPrefillGpu: 1,
+    numDecodeGpu: 1,
+  },
+  benchmarkType: "agentic_traces",
+  isl: null,
+  osl: null,
+  conc: 1,
+  offloadMode: "off",
+  image: "example/serving:golden",
+  recipeFingerprint: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  metrics: {
+    power_valid: 1,
+    power_metric_schema_version: 2,
+    avg_power_w: 500,
+    avg_total_gpu_power_w: 500,
+    total_gpu_energy_j: 1000,
+    joules_per_output_token: 2,
+    output_tput_per_gpu: 250,
+    submission_valid: 1,
+    offload_mode: "off",
+  },
+  workers: undefined,
+  powerInvalidReasons: undefined,
+  powerAudit: undefined,
+}
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-validity-fix/worktrees/InferenceX-app/packages/db/src/etl/retry-copies.test.ts:282:25)
+(fail) AgentX submission selection > fails closed on conflicting booleans and preserves both lists of reasons [1.57ms]
+288 |     writeCopy(dir,'new',goldenRow);
+289 |     summary(dir,'old',{ submission_valid:false });
+290 |     summary(dir,'new',{ submission_valid:false },undefined,99);
+291 |     const [row]=cut(dir);
+292 |     expect(row!.mapped).toBeTruthy();
+293 |     expect(row!.submission?.submission_valid).toBeNull();
+                                                    ^
+error: expect(received).toBeNull()
+
+Received: undefined
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-validity-fix/worktrees/InferenceX-app/packages/db/src/etl/retry-copies.test.ts:293:47)
+(fail) AgentX submission selection > does not borrow a false flag across suffixes or mismatched concurrency [1.58ms]
+302 |       fs.writeFileSync(path.join(dir,'bmk_agentic_'+suffix,'result.json'),JSON.stringify(rows));
+303 |       summary(dir,suffix,{submission_valid:suffix==='old'},1);
+304 |       summary(dir,suffix,{submission_valid:true},2);
+305 |     }
+306 |     dropSupersededJobCopies(dir,attempts());
+307 |     expect(cut(dir).filter(r=>r.mapped).map(r=>[r.path,r.identity?.conc??r.mapped!.conc])).toEqual([
+                                                                                                 ^
+error: expect(received).toEqual(expected)
+
+  [
+    [
+      "bmk_agentic_new/result.json",
+-     2,
++     1,
+    ],
+    [
+-     "bmk_agentic_old/result.json",
+-     1,
++     "bmk_agentic_new/result.json",
++     2,
+    ],
+  ]
+
+- Expected  - 3
++ Received  + 3
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-validity-fix/worktrees/InferenceX-app/packages/db/src/etl/retry-copies.test.ts:307:92)
+(fail) AgentX submission selection > retains each concurrency from the newest eligible attempt of a mixed file [4.86ms]
+313 |   it('does not reuse an unscoped profile for multiple candidate rows', () => {
+314 |     const dir=tempRoot();
+315 |     writeCopy(dir,'many',goldenRow);
+316 |     fs.writeFileSync(path.join(dir,'bmk_agentic_many','other.json'),JSON.stringify({...goldenRow,users:2,conc:2}));
+317 |     summary(dir,'many',{submission_valid:false});
+318 |     expect(cut(dir).map(r=>r.submission?.submission_valid)).toEqual([null,null]);
+                                                                  ^
+error: expect(received).toEqual(expected)
+
+  [
+-   null,
+-   null,
++   undefined,
++   undefined,
+  ]
+
+- Expected  - 2
++ Received  + 2
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-validity-fix/worktrees/InferenceX-app/packages/db/src/etl/retry-copies.test.ts:318:61)
+(fail) AgentX submission selection > does not reuse an unscoped profile for multiple candidate rows [2.86ms]
+318 |     expect(cut(dir).map(r=>r.submission?.submission_valid)).toEqual([null,null]);
+319 |   });
+320 | });
+321 | 
+322 | it('protects other mapper callers from explicitly invalid AgentX aggregates', () => {
+323 |   expect(mapBenchmarkRow({...goldenRow,submission_valid:false},createSkipTracker())).toBeNull();
+                                                                                           ^
+error: expect(received).toBeNull()
+
+Received: {
+  config: {
+    hardware: "h100",
+    framework: "sglang",
+    model: "qwen3.5",
+    precision: "fp8",
+    specMethod: "none",
+    disagg: false,
+    isMultinode: false,
+    prefillTp: 1,
+    prefillEp: 1,
+    prefillDpAttn: false,
+    prefillNumWorkers: 0,
+    decodeTp: 1,
+    decodeEp: 1,
+    decodeDpAttn: false,
+    decodeNumWorkers: 0,
+    numPrefillGpu: 1,
+    numDecodeGpu: 1,
+  },
+  benchmarkType: "agentic_traces",
+  isl: null,
+  osl: null,
+  conc: 1,
+  offloadMode: "off",
+  image: "example/serving:golden",
+  recipeFingerprint: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  metrics: {
+    power_valid: 1,
+    power_metric_schema_version: 2,
+    avg_power_w: 500,
+    avg_total_gpu_power_w: 500,
+    total_gpu_energy_j: 1000,
+    joules_per_output_token: 2,
+    output_tput_per_gpu: 250,
+    submission_valid: 0,
+    offload_mode: "off",
+  },
+  workers: undefined,
+  powerInvalidReasons: undefined,
+  powerAudit: undefined,
+}
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-validity-fix/worktrees/InferenceX-app/packages/db/src/etl/retry-copies.test.ts:323:86)
+(fail) protects other mapper callers from explicitly invalid AgentX aggregates [0.17ms]
+
+ 9 pass
+ 9 fail
+ 28 expect() calls
+Ran 18 tests across 1 file. [129.00ms]

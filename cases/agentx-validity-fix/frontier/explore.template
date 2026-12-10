@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AgentX 前沿回放</title>
+<style>
+:root{font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#143242;background:#f5f5ef;--muted:#4e6472}
+*{box-sizing:border-box}body{width:min(1050px,100%);margin:0 auto;padding:clamp(15px,3vw,42px)}
+header{border-top:5px solid #0b5b55;padding:18px 0 16px}small{color:#0d6259;font:700 12px/1.5 monospace;letter-spacing:1px}h1{margin:5px 0;font-size:clamp(26px,3vw,42px);line-height:1.3}p{margin:4px 0;color:var(--muted)}
+a{color:#086560}nav{display:flex;gap:16px;font-size:14px;margin:10px 0}
+.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.controls label{color:#4b6169;font-size:13px}select{color:#162d38;font-size:15px;width:100%;display:block;padding:7px;background:#fff;border:1px solid #8ba9a7;border-radius:6px}
+section{border-radius:12px;border:1px solid #cad8d0;background:white;padding:18px;margin-top:16px}h2{margin:0;font-size:20px}
+.status{border-left:4px solid #db790c;padding-left:12px}.sub{font-size:14px}.Legend{font-size:14px;display:flex;gap:12px;flex-wrap:wrap}
+svg{width:100%;display:block}svg text{font:14px sans-serif}#tip{min-height:1.5em;display:block;color:var(--muted);font-size:13px}
+.table{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
+th,td{text-align:left;border-bottom:1px solid #dae1de;padding:6px 9px}
+tr.hi{background:#fff6e6;font-weight:600}summary{cursor:pointer;color:#0b4945}footer{color:#526777;font-size:13px;padding:14px 0}
+@media(max-width:690px){.controls{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:10px}select{font-size:14px}section{padding:12px}}@media(max-width:359px){.controls label:nth-child(-n+2){grid-column:span 2}}
+.ver{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}.ver label{background:#e2edea;border-radius:18px;padding:4px 8px;cursor:pointer}#delta{font-size:14px;color:#355765}</style>
+<header><small>INFERENCEX / AGENTX　·　回归实验</small><h1>拒绝无效测量后，哪些点留在前沿？</h1><p>切换原工件、整批重试和三态标记，比较两个版本在同一竞争集合返回的点。</p><nav><a href="../report.html#frontier">方法与范围</a><a href="outcomes.json">逐次实验结果</a><a href="comparison.csv">逐项比较</a></nav></header>
+<div class="controls">
+<label>待核查的历史点<select id="point"><option value="439301">#439301 · MI325X FP8</option><option value="440062">#440062 · MI355X FP4</option></select></label>
+<label>入库输入<select id="method"><option value="database">固定原测量工件</option><option value="selectedRuns">完整批次重新选取</option><option value="regenerated">重新聚合原测量</option></select></label>
+<label>submission_valid<select id="flag"><option>false</option><option>true</option><option value="missing">删除字段</option></select></label>
+<label>时间范围<select id="when"><option value="historical">截至历史日期</option><option value="latest">最新曲线</option><option value="run">仅该次运行</option></select></label></div>
+<section><div class="ver"><label><input type="radio" name="v" id="oldversion"> 修复前</label><label><input type="radio" name="v" id="patched" checked> 修复后</label><span id="delta"></span></div>
+<div class="status" role="status"><h2 id="result"></h2><p class="sub" id="scope"></p></div>
+<div style="margin:.8em 0"><label><input type="checkbox" id="keep"> 只看每 SKU 最佳曲线的最优点</label></div>
+<div class="Legend" id="legend"></div>
+<svg id="plot" role="img" aria-label="用户速度与每芯片总吞吐的散点图"></svg><span id="tip"></span>
+<details><summary>查看同 SKU、同精度的坐标与筛选标记</summary><div class="table"><table><thead><tr><th>ID</th><th>系列</th><th>并发</th><th>速度</th><th>吞吐</th><th>系列内前沿</th><th>SKU 最佳</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+</section><footer>连线连接系列内的最优点，外环标记原测量，方框标记同一配置下的新测量。两项筛选同时打开时，需要满足系列内前沿与 SKU 最佳。临时编号以“模拟”开头。</footer>
+<script id="data" type="application/json">@@DATA@@</script><script>
+const data=JSON.parse(document.querySelector('#data').textContent), E=id=>document.getElementById(id),P=E('point'),M=E('method'),F=E('flag'),T=E('when'),K=E('keep'),svg=E('plot');
+const el=(tag,attrs,content,node=svg)=>{const e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(content!==undefined)e.textContent=content;node.appendChild(e);return e};
+const label=id=>(Number(id)>=9000000?'模拟 ':'#')+id;
+function draw(){
+ const id=P.value,t=data.targets[id],key=ver=>ver+'/'+M.value+'/'+F.value,ver=E('oldversion').checked?'before':'after';
+ const when=T.value,time=when,exp=t.scenarios[key(ver)];if(!exp)return;
+ const views=data.curves[exp.projection];
+ const old=data.curves[t.scenarios[key('before')].projection][time+'-front'].points.map(x=>x.id);
+ const now=data.curves[t.scenarios[key('after')].projection][time+'-front'].points.map(x=>x.id);
+ const lost=old.filter(x=>!now.includes(x)).map(label),gained=now.filter(x=>!old.includes(x)).map(label);
+ E('delta').textContent='双筛变化　'+(lost.length?'退出 '+lost.join('、'):'无退出')+'　'+(gained.length?'补位 '+gained.join('、'):'无补位');
+ const all=views[time+'-all'].points,front=views[time+'-front'].points,pts=K.checked?front:all;
+ const has=all.find(pt=>pt.id===id)&&exp.sameMeasurement,visible=front.some(pt=>pt.id===id)&&exp.sameMeasurement;
+ E('result').textContent='#'+id+(when==='latest'?' 最新截面无原测量':visible?' 通过两项筛选':has?' 未通过两项筛选':!exp.selected?' 原测量已排除':!exp.sameMeasurement?' 槽位由重试接替':' 未进入该时间截面');
+ E('scope').textContent=(when==='retime'?'模拟最新':when==='latest'?'截至 '+data.snapshotDate:when==='run'?'精确运行':'截至 '+t.historicalDate)+'　模型组 '+views[time+'-rows'].length+' 点　›　SKU 与精度 '+all.length+' 点　›　双筛选 '+front.length+' 点';
+ const groups=[...new Set(all.map(p=>p.hwKey))].sort(),palette=['#03756d','#4361b4','#a23f63','#7f5710'];const col=hw=>palette[groups.indexOf(hw)%palette.length];
+ const legend=E('legend');legend.replaceChildren();
+ for(const hw of groups){const s=document.createElement('span');s.style.color=col(hw);s.textContent='● '+hw;legend.appendChild(s)}
+ const w=Math.max(285,svg.getBoundingClientRect().width),h=w<440?260:310,L=w<390?52:70,R=24,B=42,U=38;
+ const extent=max=>{let mag=10**Math.floor(Math.log10(max/4));let step=Math.ceil(max/4/mag)*mag;return step*4};
+ const mx=extent(Math.max(1,...all.map(p=>p.x))),my=extent(Math.max(1,...all.map(p=>p.y)));
+ const X=x=>L+x/mx*(w-L-R),Y=y=>h-B-y/my*(h-B-U);
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.replaceChildren();
+ for(let i=0;i<=4;i++){
+  const x=mx*i/4,y=my*i/4;
+  el('line',{x1:L,y1:Y(y),x2:w-R,y2:Y(y),stroke:'#d8e1dd'});
+  el('line',{x1:X(x),y1:Y(0),x2:X(x),y2:U,stroke:'#f1f3f1'});
+  el('text',{x:X(x),y:Y(0)+17,'text-anchor':'middle',fill:'#596d78'},x);
+  el('text',{x:L-6,y:Y(y)+4,'text-anchor':'end',fill:'#596d78'},y);
+ }
+ el('text',{x:0,y:19,fill:'#234252'},'每芯片总吞吐（tok/s/chip）');
+ el('text',{x:w-R,y:h-2,'text-anchor':'end',fill:'#234252'},'P90 用户速度（tok/s/user）');
+ for(const hw of groups){
+  const line=pts.filter(p=>p.hwKey===hw&&p.frontier).sort((a,b)=>a.x-b.x);
+  el('polyline',{points:line.map(p=>X(p.x)+','+Y(p.y)).join(' '),fill:'none',stroke:col(hw),'stroke-width':2,opacity:.7});
+ }
+ E('rows').replaceChildren();E('tip').textContent='点击任一点可读取其 ID 和坐标。';
+ for(const p of pts){
+  const replacement=!exp.sameMeasurement&&p.id===exp.selected?.[0],selected=p.id===id&&exp.sameMeasurement, color=col(p.hwKey);
+  if(replacement)el('rect',{x:X(p.x)-9,y:Y(p.y)-9,width:18,height:18,fill:'none',stroke:'#ad3e55','stroke-width':3});
+  if(selected)el('circle',{cx:X(p.x),cy:Y(p.y),r:9,fill:'none',stroke:'#d37209','stroke-width':3});
+  const values=[label(p.id),p.hwKey,p.conc,p.x.toFixed(4),p.y.toFixed(4),p.frontier?'是':'否',p.bestPerSku?'是':'否'];
+  const mark=el('circle',{cx:X(p.x),cy:Y(p.y),r:4.8,fill:p.frontier?color:'#fff',stroke:color,'stroke-width':1.6});
+  const detail=(replacement?'同槽位新测量　':'')+values[0]+' · '+p.hwKey+' · 并发 '+p.conc+' · ('+values[3]+', '+values[4]+')';el('title',{},detail,mark);
+  mark.onclick=mark.onpointerover=()=>E('tip').textContent=detail;
+  const tr=document.createElement('tr');if(selected||replacement){tr.className='hi';E('tip').textContent=detail}
+  for(const v of values){const td=document.createElement('td');td.textContent=v;tr.appendChild(td)}
+  E('rows').appendChild(tr);
+ }
+}
+for(const e of [P,M,F,T,K,E('oldversion'),E('patched')])e.addEventListener('change',draw);
+window.addEventListener('resize',draw);draw();
+</script></html>

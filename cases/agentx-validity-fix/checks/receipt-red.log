@@ -1,0 +1,150 @@
+bun test v1.4.4 (38afee6c8)
+
+packages/db/src/ingest-ci-run-pglite.test.ts:
+181 | }
+182 | 
+183 | describe('ingest-ci-run writes a tiny bundle to the database', () => {
+184 |   it('succeeds, and its receipt lists only the unreadable server metrics as a warning', () => {
+185 |     expect(exitCode).toBeUndefined();
+186 |     expect(receipt).toEqual({
+                          ^
+error: expect(received).toEqual(expected)
+
+  {
+-   "agenticSubmissions": [
+-     ObjectContaining {
+-       "concurrency": 16,
+-       "decision": "written",
+-       "objectIndex": 0,
+-       "path": "bmk_agentic_dsr1_fp8_vllm_tp8_h200/results.json",
+-       "raw_summary": null,
+-       "sha256": StringMatching /^[a-f0-9]{64}$/u,
+-       "source": "unknown",
+-       "submission_invalid_reasons": [],
+-       "submission_valid": null,
+-     },
+-     ObjectContaining {
+-       "concurrency": 32,
+-       "decision": "submission_invalid",
+-       "objectIndex": 1,
+-       "source": "aggregate",
+-       "submission_invalid_reasons": [
+-         "run_cancelled",
+-       ],
+-       "submission_valid": false,
+-     },
+-     ObjectContaining {
+-       "concurrency": 32,
+-       "decision": "covered_by_per_job",
+-       "path": "results_bmk/results.json",
+-       "submission_valid": null,
+-     },
+-   ],
+    "errors": [],
+    "runAttempt": 2,
+    "runId": 99999999001,
+    "version": 1,
+    "warnings": [
+      {
+        "kind": "trace_replay",
+-       "message": StringMatching /^server metrics unreadable \(.+\), so the chart series and KV cache and prefix cache stats are empty$/u,
++       "message": "server metrics unreadable (JSON Parse error: Unterminated string), so the chart series and KV cache and prefix cache stats are empty",
+        "subject": "dsr1_fp8_vllm_tp8_h200",
+      },
+    ],
+  }
+
+- Expected  - 30
++ Received  + 1
+
+      at <anonymous> (/private$TEMP/app/packages/db/src/ingest-ci-run-pglite.test.ts:186:21)
+(fail) ingest-ci-run writes a tiny bundle to the database > succeeds, and its receipt lists only the unreadable server metrics as a warning [23.39ms]
+242 |       await rows(
+243 |         `SELECT br.conc, atr.aggregate_stats->'isl'->>'n' AS isl_n,
+244 |                 atr.aggregate_stats->'kvCacheUtil' AS kv, atr.chart_series
+245 |          FROM benchmark_results br JOIN agentic_trace_replay atr ON atr.id = br.trace_replay_id`,
+246 |       ),
+247 |     ).toEqual([{ conc: 16, isl_n: '2', kv: null, chart_series: null }]);
+            ^
+error: expect(received).toEqual(expected)
+
+  [
+    {
+      "chart_series": null,
+      "conc": 16,
+      "isl_n": "2",
+      "kv": null,
+    },
++   {
++     "chart_series": null,
++     "conc": 32,
++     "isl_n": "2",
++     "kv": null,
++   },
+  ]
+
+- Expected  - 0
++ Received  + 6
+
+      at <anonymous> (/private$TEMP/app/packages/db/src/ingest-ci-run-pglite.test.ts:247:7)
+(fail) ingest-ci-run writes a tiny bundle to the database > links the trace with profile stats and leaves the server-derived stats empty [2.41ms]
+(pass) ingest-ci-run writes a tiny bundle to the database > writes the workflow run from the GitHub run [0.65ms]
+286 |         `SELECT br.benchmark_type, br.isl, br.osl, br.conc, br.date::text,
+287 |                 (br.metrics->>'tput_per_gpu')::float AS tput, br.error
+288 |          FROM benchmark_results br JOIN workflow_runs wr ON wr.id = br.workflow_run_id
+289 |          ORDER BY br.conc`,
+290 |       ),
+291 |     ).toEqual([
+            ^
+error: expect(received).toEqual(expected)
+
+  [
+    {
+      "benchmark_type": "single_turn",
+      "conc": 4,
+      "date": "2026-09-05",
+      "error": null,
+      "isl": 1024,
+      "osl": 1024,
+      "tput": 1000,
+    },
+    {
+      "benchmark_type": "single_turn",
+      "conc": 8,
+      "date": "2026-09-05",
+      "error": null,
+      "isl": 1024,
+      "osl": 1024,
+      "tput": 1800,
+    },
+    {
+      "benchmark_type": "agentic_traces",
+      "conc": 16,
+      "date": "2026-09-05",
+      "error": null,
+      "isl": null,
+      "osl": null,
+      "tput": 500,
+    },
++   {
++     "benchmark_type": "agentic_traces",
++     "conc": 32,
++     "date": "2026-09-05",
++     "error": null,
++     "isl": null,
++     "osl": null,
++     "tput": 500,
++   },
+  ]
+
+- Expected  - 0
++ Received  + 9
+
+      at <anonymous> (/private$TEMP/app/packages/db/src/ingest-ci-run-pglite.test.ts:291:7)
+(fail) ingest-ci-run writes a tiny bundle to the database > writes one config and every benchmark point under it [0.81ms]
+(pass) ingest-ci-run writes a tiny bundle to the database > writes availability, run stats, the eval and the changelog [3.24ms]
+
+ 2 pass
+ 3 fail
+ 10 expect() calls
+Ran 5 tests across 1 file. [4.24s]

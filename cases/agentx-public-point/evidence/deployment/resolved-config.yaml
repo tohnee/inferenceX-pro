@@ -1,0 +1,130 @@
+schema: 2
+name: glm5.3-fp4-b300-sglang-agentic_c1
+model:
+  path: hf:nvidia/GLM-5.3-NVFP4
+  container: lmsysorg/sglang:v0.5.22-cu130@sha256:e3a4f06001a29542fc4a8638536d9ffc5eb9c9942b08603c09b19a56eae4a1ae
+  precision: fp4
+identity:
+  model:
+    revision: e3b8f9f2fad29727dfa95e766c5cac18ea1414bf
+    repo: nvidia/GLM-5.3-NVFP4
+resources:
+  gpu_type: b300
+  gpus_per_node: 8
+frontend:
+  type: sglang
+  enable_multiple_frontends: false
+observability:
+  enabled: false
+  tachometer:
+    enabled: false
+engine: sglang
+roles:
+  agg:
+    nodes: 1
+    args:
+      served-model-name: nvidia/GLM-5.3-NVFP4
+      trust-remote-code: true
+      tensor-parallel-size: 8
+      expert-parallel-size: 1
+      quantization: modelopt_fp4
+      tool-call-parser: glm47
+      reasoning-parser: glm45
+      context-length: 1048576
+      chunked-prefill-size: 8192
+      max-prefill-tokens: 8192
+      mem-fraction-static: 0.86
+      max-running-requests: 2
+      cuda-graph-max-bs-decode: 2
+      speculative-algorithm: NEXTN
+      speculative-num-steps: 3
+      speculative-eagle-topk: 1
+      speculative-num-draft-tokens: 4
+      model-loader-extra-config: '{"enable_multithread_load":true}'
+      weight-loader-prefetch-checkpoints: true
+      weight-loader-drop-cache-after-load: false
+      watchdog-timeout: 1800
+      enable-cache-report: true
+      enable-metrics: true
+      enable-torch-symm-mem: true
+    env:
+      PYTHONNOUSERSITE: '1'
+      SGLANG_TIMEOUT_KEEP_ALIVE: '900'
+      PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
+      SGLANG_SIMULATE_ACC_LEN: '2.94'
+      SGLANG_SIMULATE_ACC_METHOD: match-expected
+      SGLANG_SIMULATE_ACC_TOKEN_MODE: real-draft-token
+    workers: 1
+    gpus: 8
+    srun_options:
+      mem: 3976192M
+benchmark:
+  env:
+    AIPERF_HTTP_TCP_USER_TIMEOUT: '900000'
+    AIPERF_REQUIRED_SERVER_METRIC_PREFIX: 'sglang:'
+    CONC: '1'
+    KV_OFFLOADING: none
+    GPU_COUNT: '8'
+    MODEL: nvidia/GLM-5.3-NVFP4
+    REQUIRE_POWER: '0'
+    ENABLE_AGENTX_POWER: '1'
+    SPEC_ALGORITHM: mtp
+    SPEC_DRAFT_MODEL: native
+    INFERENCEX_WORKER_MEMORY_MIB: '3976192'
+    RESULT_FILENAME: 
+      glm5.3_tp8_conc1_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-c96d145d3f8a6d9beb59
+    RUN_EVAL: 'false'
+    EVAL_ONLY: 'false'
+    FRAMEWORK: sglang
+    MODEL_PREFIX: glm5.3
+    PRECISION: fp4
+    DURATION: '3600'
+    TP: '8'
+    PP_SIZE: '1'
+    PCP_SIZE: '1'
+    AGENTIC_OUTPUT_DIR: /logs
+    RESULT_DIR: /logs/agentic
+  type: custom
+  command: bash /infmax-workspace/benchmarks/srt_agentic.sh
+  concurrencies:
+    - 1
+  stream_output: true
+telemetry:
+  enabled: true
+  storage_subdir: power
+  startup_timeout_seconds: 300
+  required: false
+srun_options:
+  container-workdir: /infmax-workspace
+  gpus-per-node: '8'
+post_eval:
+  command:
+    - bash
+    - '{infmax_workspace}/benchmarks/single_node/srt_eval.sh'
+    - '{endpoint}'
+    - /logs/infx-eval-exit-code
+  passthrough_env:
+    - AIPERF_DYNAMO_SESSION_TIMEOUT_SECONDS
+    - AIPERF_EXPERIMENTAL_FAST
+    - AIPERF_FAILED_REQUEST_THRESHOLD
+    - AIPERF_HTTP_X_DYNAMO_SESSION_ID_FROM_CORRELATION_ID
+    - AIPERF_USE_DYNAMO_CONV_AWARE_ROUTING
+    - CONC
+    - DCP_SIZE
+    - DP_ATTENTION
+    - ENABLE_AGENTX_POWER
+    - EP_SIZE
+    - EVAL_ENDPOINT_READY_TIMEOUT_SECONDS
+    - EVAL_FRAMEWORK
+    - EVAL_MODEL_STABILIZATION_SECONDS
+    - EVAL_ONLY
+    - IS_AGENTIC
+    - OPENAI_API_KEY
+    - PCP_SIZE
+    - PP_SIZE
+    - REQUIRE_POWER
+    - SCENARIO_TYPE
+    - SGLANG_TORCH_PROFILER_DIR
+    - TP
+    - VLLM_ENGINE_READY_TIMEOUT_S
+    - VLLM_TORCH_PROFILER_DIR

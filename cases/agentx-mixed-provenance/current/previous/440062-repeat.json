@@ -1,0 +1,379 @@
+{
+  "catalog": {
+    "A": {
+      "bmk": 9210205002,
+      "completed": 842,
+      "log": 9210206250,
+      "main_log_sha256": "04ce3a13a5baa4596bfbacee6c58452e3a4851b7a5508c5e27ee612ca9d77baf",
+      "profile_sha256": "55b7255d8fa2ac0c93a45924225815ec51725541dacf812ee163a37113345e67",
+      "raw": 9210205845,
+      "tput": 10015.67539,
+      "ttft": 0.43812,
+      "valid": false
+    },
+    "B": {
+      "bmk": 9211895828,
+      "completed": 1046,
+      "log": 9211897170,
+      "main_log_sha256": "dfb32cdca69ad9915dcbda359fa66ab6a8ab452f7271562ccdbfb2810792837d",
+      "profile_sha256": "18bafa1140a82f66a9668602a516501da29842ddf3a6918f9d12750145f0487d",
+      "raw": 9211896755,
+      "tput": 9651.09687,
+      "ttft": 0.4788,
+      "valid": true
+    }
+  },
+  "point": "440062",
+  "scenario": "repeat",
+  "stages": [
+    {
+      "db_provenance": {
+        "ctid": "(0,5)",
+        "source_sha256": null,
+        "xmin": "809"
+      },
+      "events": [
+        {
+          "conc": 8,
+          "new_state": {
+            "completed": 1046,
+            "log_id": null,
+            "main_log_sha256": null,
+            "metrics_sha256": "5777955195ddce060305a787a18c0a720f70fb03f158b5a929260a7c30b1aaa8",
+            "mixed": false,
+            "point_id": 1,
+            "profile_sha256": null,
+            "sources": [
+              "B",
+              null,
+              null
+            ],
+            "throughput": 9651.09687,
+            "trace_id": null
+          },
+          "old_state": null,
+          "op": "INSERT",
+          "point_id": 1,
+          "query": " insert into benchmark_results ( workflow_run_id, config_id, benchmark_type, offload_mode, date, isl, osl, conc, image, recipe_fingerprint, metrics, workers, power_invalid_reasons, power_audit ) select $1, unnest($2::int[]), unnest($3::text",
+          "seq": 1,
+          "tx": 807
+        },
+        {
+          "conc": 8,
+          "new_state": {
+            "completed": 1046,
+            "log_id": 1,
+            "main_log_sha256": "dfb32cdca69ad9915dcbda359fa66ab6a8ab452f7271562ccdbfb2810792837d",
+            "metrics_sha256": "5777955195ddce060305a787a18c0a720f70fb03f158b5a929260a7c30b1aaa8",
+            "mixed": false,
+            "point_id": 1,
+            "profile_sha256": null,
+            "sources": [
+              "B",
+              null,
+              "B"
+            ],
+            "throughput": 9651.09687,
+            "trace_id": null
+          },
+          "old_state": {
+            "completed": 1046,
+            "log_id": null,
+            "main_log_sha256": null,
+            "metrics_sha256": "5777955195ddce060305a787a18c0a720f70fb03f158b5a929260a7c30b1aaa8",
+            "mixed": false,
+            "point_id": 1,
+            "profile_sha256": null,
+            "sources": [
+              "B",
+              null,
+              null
+            ],
+            "throughput": 9651.09687,
+            "trace_id": null
+          },
+          "op": "UPDATE",
+          "point_id": 1,
+          "query": " update benchmark_results set server_log_id = $1 where id = any($2::bigint[]) ",
+          "seq": 2,
+          "tx": 808
+        },
+        {
+          "conc": 8,
+          "new_state": {
+            "completed": 1046,
+            "log_id": 1,
+            "main_log_sha256": "dfb32cdca69ad9915dcbda359fa66ab6a8ab452f7271562ccdbfb2810792837d",
+            "metrics_sha256": "5777955195ddce060305a787a18c0a720f70fb03f158b5a929260a7c30b1aaa8",
+            "mixed": false,
+            "point_id": 1,
+            "profile_sha256": "18bafa1140a82f66a9668602a516501da29842ddf3a6918f9d12750145f0487d",
+            "sources": [
+              "B",
+              "B",
+              "B"
+            ],
+            "throughput": 9651.09687,
+            "trace_id": 1
+          },
+          "old_state": {
+            "completed": 1046,
+            "log_id": 1,
+            "main_log_sha256": "dfb32cdca69ad9915dcbda359fa66ab6a8ab452f7271562ccdbfb2810792837d",
+            "metrics_sha256": "5777955195ddce060305a787a18c0a720f70fb03f158b5a929260a7c30b1aaa8",
+            "mixed": false,
+            "point_id": 1,
+            "profile_sha256": null,
+            "sources": [
+              "B",
+              null,
+              "B"
+            ],
+            "throughput": 9651.09687,
+            "trace_id": null
+          },
+          "op": "UPDATE",
+          "point_id": 1,
+          "query": " update benchmark_results set trace_replay_id = $1 where id = any($2::bigint[]) ",
+          "seq": 3,
+          "tx": 809
+        },
+        {
+          "conc": 8,
+          "new_state": {
+            "completed": 1046,
+            "log_id": 1,
+            "main_log_sha256": "dfb32cdca69ad9915dcbda359fa66ab6a8ab452f7271562ccdbfb2810792837d",
+            "metrics_sha256": "e253c44cfc83d61059c682c46380ebf650020d2c5fc1feaf457d4e98073e6e17",
+            "mixed": false,
+            "point_id": 1,
+            "profile_sha256": "18bafa1140a82f66a9668602a516501da29842ddf3a6918f9d12750145f0487d",
+            "sources": [
+              "B",
+              "B",
+              "B"
+            ],
+            "throughput": 9651.09687,
+            "trace_id": 1
+          },
+          "old_state": {
+            "completed": 1046,
+            "log_id": 1,
+            "main_log_sha256": "dfb32cdca69ad9915dcbda359fa66ab6a8ab452f7271562ccdbfb2810792837d",
+            "metrics_sha256": "5777955195ddce060305a787a18c0a720f70fb03f158b5a929260a7c30b1aaa8",
+            "mixed": false,
+            "point_id": 1,
+            "profile_sha256": "18bafa1140a82f66a9668602a516501da29842ddf3a6918f9d12750145f0487d",
+            "sources": [
+              "B",
+              "B",
+              "B"
+            ],
+            "throughput": 9651.09687,
+            "trace_id": 1
+          },
+          "op": "UPDATE",
+          "point_id": 1,
+          "query": " update benchmark_results set metrics = jsonb_set( case when $1::numeric is not null then jsonb_set( metrics, '{server_cpu_cache_hit_rate}', to_jsonb($2::numeric) ) else metrics end, '{server_gpu_cache_hit_rate}', to_jsonb($3::numeric) ) wh",
+          "seq": 4,
+          "tx": 809
+        },
+        {
+          "conc": 8,
+          "new_state": {
+            "completed": 1046,
+            "log_id": 1,
+            "main_log_sha256": "dfb32cdca69ad9915dcbda359fa66ab6a8ab452f7271562ccdbfb2810792837d",
+            "metrics_sha256": "98cb752a07d5bbe23b56e213f5f3e9ec89a42627e963ad51864633851a5919dd",
+            "mixed": false,
+            "point_id": 1,
+            "profile_sha256": "18bafa1140a82f66a9668602a516501da29842ddf3a6918f9d12750145f0487d",
+            "sources": [
+              "B",
+              "B",
+              "B"
+            ],
+            "throughput": 9651.09687,
+            "trace_id": 1
+          },
+          "old_state": {
+            "completed": 1046,
+            "log_id": 1,
+            "main_log_sha256": "dfb32cdca69ad9915dcbda359fa66ab6a8ab452f7271562ccdbfb2810792837d",
+            "metrics_sha256": "e253c44cfc83d61059c682c46380ebf650020d2c5fc1feaf457d4e98073e6e17",
+            "mixed": false,
+            "point_id": 1,
+            "profile_sha256": "18bafa1140a82f66a9668602a516501da29842ddf3a6918f9d12750145f0487d",
+            "sources": [
+              "B",
+              "B",
+              "B"
+            ],
+            "throughput": 9651.09687,
+            "trace_id": 1
+          },
+          "op": "UPDATE",
+          "point_id": 1,
+          "query": " update benchmark_results set metrics = jsonb_set(metrics, '{kv_cache_pool_tokens}', to_jsonb($1::bigint)) where id = $2 and (metrics ->> 'kv_cache_pool_tokens')::bigint is distinct from $3::bigint ",
+          "seq": 5,
+          "tx": 809
+        }
+      ],
+      "exit_codes": {
+        "check-writes": 0,
+        "ingest-ci-run": 0,
+        "prepare-ci-artifacts": 0
+      },
+      "implementation": "app",
+      "input": "B",
+      "neighbors_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "receipt": {
+        "agenticSubmissions": [
+          {
+            "concurrency": 8,
+            "decision": "written",
+            "objectIndex": 0,
+            "path": "bmk_agentic_glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_00/glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_00.json",
+            "raw_summary": "agentic_glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_00/aiperf_artifacts/profile_export_aiperf.json",
+            "sha256": "897a220006749f4671b164a8566f2d5cff4b014c52633bd95c477ad85239f6be",
+            "source": "raw",
+            "submission_invalid_reasons": [],
+            "submission_valid": true
+          }
+        ],
+        "errors": [],
+        "runAttempt": 2,
+        "runId": 31765309673,
+        "version": 1,
+        "warnings": []
+      },
+      "row_count": 1,
+      "state": {
+        "completed": 1046,
+        "log_id": 1,
+        "main_log_sha256": "dfb32cdca69ad9915dcbda359fa66ab6a8ab452f7271562ccdbfb2810792837d",
+        "metrics_sha256": "98cb752a07d5bbe23b56e213f5f3e9ec89a42627e963ad51864633851a5919dd",
+        "mixed": false,
+        "point_id": 1,
+        "profile_sha256": "18bafa1140a82f66a9668602a516501da29842ddf3a6918f9d12750145f0487d",
+        "sources": [
+          "B",
+          "B",
+          "B"
+        ],
+        "throughput": 9651.09687,
+        "trace_id": 1
+      },
+      "zip_ids": [
+        9211897170,
+        9211896755,
+        9211895828
+      ]
+    },
+    {
+      "db_provenance": {
+        "ctid": "(0,6)",
+        "source_sha256": null,
+        "xmin": "814"
+      },
+      "events": [
+        {
+          "conc": 8,
+          "new_state": {
+            "completed": 1046,
+            "log_id": 1,
+            "main_log_sha256": "dfb32cdca69ad9915dcbda359fa66ab6a8ab452f7271562ccdbfb2810792837d",
+            "metrics_sha256": "79a125226314c54dd2522d009f8b7dc8c460bc6023d531903ce334d660638037",
+            "mixed": false,
+            "point_id": 1,
+            "profile_sha256": "18bafa1140a82f66a9668602a516501da29842ddf3a6918f9d12750145f0487d",
+            "sources": [
+              "B",
+              "B",
+              "B"
+            ],
+            "throughput": 9651.09687,
+            "trace_id": 1
+          },
+          "old_state": {
+            "completed": 1046,
+            "log_id": 1,
+            "main_log_sha256": "dfb32cdca69ad9915dcbda359fa66ab6a8ab452f7271562ccdbfb2810792837d",
+            "metrics_sha256": "98cb752a07d5bbe23b56e213f5f3e9ec89a42627e963ad51864633851a5919dd",
+            "mixed": false,
+            "point_id": 1,
+            "profile_sha256": "18bafa1140a82f66a9668602a516501da29842ddf3a6918f9d12750145f0487d",
+            "sources": [
+              "B",
+              "B",
+              "B"
+            ],
+            "throughput": 9651.09687,
+            "trace_id": 1
+          },
+          "op": "UPDATE",
+          "point_id": 1,
+          "query": " insert into benchmark_results ( workflow_run_id, config_id, benchmark_type, offload_mode, date, isl, osl, conc, image, recipe_fingerprint, metrics, workers, power_invalid_reasons, power_audit ) select $1, unnest($2::int[]), unnest($3::text",
+          "seq": 6,
+          "tx": 814
+        }
+      ],
+      "exit_codes": {
+        "check-writes": 0,
+        "ingest-ci-run": 0,
+        "prepare-ci-artifacts": 0
+      },
+      "implementation": "app",
+      "input": "B",
+      "metrics_changed": {
+        "server_gpu_cache_hit_rate": [
+          0.9657529368224487,
+          0.95631
+        ]
+      },
+      "neighbors_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "receipt": {
+        "agenticSubmissions": [
+          {
+            "concurrency": 8,
+            "decision": "written",
+            "objectIndex": 0,
+            "path": "bmk_agentic_glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_00/glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_00.json",
+            "raw_summary": "agentic_glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_00/aiperf_artifacts/profile_export_aiperf.json",
+            "sha256": "897a220006749f4671b164a8566f2d5cff4b014c52633bd95c477ad85239f6be",
+            "source": "raw",
+            "submission_invalid_reasons": [],
+            "submission_valid": true
+          }
+        ],
+        "errors": [],
+        "runAttempt": 2,
+        "runId": 31765309673,
+        "version": 1,
+        "warnings": []
+      },
+      "row_count": 1,
+      "state": {
+        "completed": 1046,
+        "log_id": 1,
+        "main_log_sha256": "dfb32cdca69ad9915dcbda359fa66ab6a8ab452f7271562ccdbfb2810792837d",
+        "metrics_sha256": "79a125226314c54dd2522d009f8b7dc8c460bc6023d531903ce334d660638037",
+        "mixed": false,
+        "point_id": 1,
+        "profile_sha256": "18bafa1140a82f66a9668602a516501da29842ddf3a6918f9d12750145f0487d",
+        "sources": [
+          "B",
+          "B",
+          "B"
+        ],
+        "throughput": 9651.09687,
+        "trace_id": 1
+      },
+      "zip_ids": [
+        9211897170,
+        9211896755,
+        9211895828
+      ]
+    }
+  ]
+}

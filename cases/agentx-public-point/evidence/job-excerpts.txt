@@ -1,0 +1,20 @@
+L24  2026-12-03T20:09:13.8498296Z Uses: SemiAnalysisAI/InferenceX/.github/workflows/benchmark-tmpl.yml@refs/pull/5375/merge (1ab14727142865d5b1315fc278fdbed1f7d5dae6)
+L255  2026-12-03T20:09:25.2095553Z HEAD is now at 9975be0c7b fix: resolve the cached v2 checkpoint through the hub API
+L298  2026-12-03T20:09:37.0508382Z [command]/usr/bin/git checkout --progress --force 1ab14727142865d5b1315fc278fdbed1f7d5dae6
+L309  2026-12-03T20:09:40.3513637Z HEAD is now at 1ab1472714 Merge c652792a995dd59b9b6b5dbbf63e28dceaffab6b into 5b9b85642c431c757b10b1f85b75519c4e8fe0af
+L516  2026-12-03T20:09:47.1175521Z [command]/usr/bin/git checkout --progress --force 1ab14727142865d5b1315fc278fdbed1f7d5dae6
+L639  2026-12-03T20:09:52.0068243Z HEAD is now at 1ab1472 Merge c652792a995dd59b9b6b5dbbf63e28dceaffab6b into 5b9b85642c431c757b10b1f85b75519c4e8fe0af
+L1382  2026-12-03T20:20:18.9592591Z  + agentx-harness==1.0.14
+L3182  2026-12-03T21:25:35.1081321Z Validated aiperf request error rate: 1/283 = 0.353% <= 10.000%
+L3183  2026-12-03T21:25:35.1081713Z Validated required AIPerf server metrics prefix 'sglang:'
+L3286  2026-12-03T21:26:16.0285705Z Validated aiperf request error rate: 1/283 = 0.353% <= 10.000%
+L3557  2026-12-03T21:27:59.3484950Z Finalizing artifact upload
+L3559  2026-12-03T21:27:59.9994321Z Artifact bmk_agentic_glm5.3_tp8_conc1_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-c96d145d3f8a6d9beb59 has been successfully uploaded! Final size is 2785 bytes. Artifact ID is 15776675691
+L3736  2026-12-03T21:28:04.0000047Z Finalizing artifact upload
+L3738  2026-12-03T21:28:04.5656177Z Artifact agentic_glm5.3_tp8_conc1_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-c96d145d3f8a6d9beb59 has been successfully uploaded! Final size is 16642293 bytes. Artifact ID is 15774731626
+L3846  2026-12-03T21:28:06.9964708Z Finalizing artifact upload
+L3848  2026-12-03T21:28:07.5530119Z Artifact server_logs_glm5.3_tp8_conc1_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-c96d145d3f8a6d9beb59 has been successfully uploaded! Final size is 8717987 bytes. Artifact ID is 15774796380
+L3948  2026-12-03T21:28:09.1101576Z Finalizing artifact upload
+L3950  2026-12-03T21:28:09.6751164Z Artifact power_audit_glm5.3_tp8_conc1_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-c96d145d3f8a6d9beb59 has been successfully uploaded! Final size is 675485 bytes. Artifact ID is 15776205621
+L4037  2026-12-03T21:28:10.7146620Z Finalizing artifact upload
+L4039  2026-12-03T21:28:11.2327551Z Artifact job_event_glm5.3_tp8_conc1_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-c96d145d3f8a6d9beb59 has been successfully uploaded! Final size is 1514 bytes. Artifact ID is 15776120695

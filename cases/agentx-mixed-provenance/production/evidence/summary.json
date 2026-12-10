@@ -1,0 +1,277 @@
+{
+  "census": {
+    "agentic_dispatch": 654,
+    "dispatch_logs": {
+      "200": 557,
+      "410": 97
+    },
+    "dispatch_total": 731,
+    "manual_logs": {
+      "200": 9,
+      "410": 20
+    },
+    "matching_inputs": [
+      {
+        "id": 38788334369,
+        "inputs": [
+          "38451594384"
+        ],
+        "match": [
+          "38451594384"
+        ],
+        "status": 200,
+        "targets": [
+          "production"
+        ]
+      }
+    ],
+    "textual_hits": [
+      {
+        "id": 38788334369,
+        "inputs": [
+          "38451594384"
+        ],
+        "match": [
+          "38451594384"
+        ],
+        "status": 200,
+        "targets": [
+          "production"
+        ]
+      },
+      {
+        "id": 38842591506,
+        "inputs": [
+          "38825822770"
+        ],
+        "match": [
+          "38451594384"
+        ],
+        "status": 200,
+        "targets": [
+          "production"
+        ]
+      },
+      {
+        "id": 38843633718,
+        "inputs": [
+          "38825822770"
+        ],
+        "match": [
+          "38451594384"
+        ],
+        "status": 200,
+        "targets": [
+          "production"
+        ]
+      },
+      {
+        "id": 38844576345,
+        "inputs": [
+          "38834513220"
+        ],
+        "match": [
+          "38451594384"
+        ],
+        "status": 200,
+        "targets": [
+          "production"
+        ]
+      },
+      {
+        "id": 38849639398,
+        "inputs": [
+          "38825818513"
+        ],
+        "match": [
+          "38451594384"
+        ],
+        "status": 200,
+        "targets": [
+          "production"
+        ]
+      },
+      {
+        "id": 38850579712,
+        "inputs": [
+          "38835086328"
+        ],
+        "match": [
+          "38451594384"
+        ],
+        "status": 200,
+        "targets": [
+          "production"
+        ]
+      }
+    ]
+  },
+  "named_recompute": {
+    "Recompute metrics for run 31141585420 (production)": 33773888279,
+    "Recompute metrics for run 31765309673 (production)": 33716864129
+  },
+  "public": {
+    "439242": {
+      "attachments_attempt": 3,
+      "candidates": [
+        {
+          "aggregate_artifact_id": 8983562945,
+          "atom_blocks": [],
+          "attempt": 1,
+          "matches_metrics": true,
+          "matches_primary": false,
+          "matches_profile": false,
+          "primary_member": "results/server.log",
+          "profile_rows": 633,
+          "profile_sha256": "12c25f7d894f0e28d2cfc516e283e97eb2f6301c989a4cd50d0b5dee731b731a",
+          "raw_artifact_id": 8983565236,
+          "server_log_artifact_id": 8983566297,
+          "server_log_sha256": "63b7502e39989023cc5be2f437c2c846b742ae35934fc876b02a351a7e0cb8c3",
+          "submission_valid": false,
+          "total_requests_completed": 456,
+          "tput_per_gpu": 2602.39471
+        },
+        {
+          "aggregate_artifact_id": 9007218124,
+          "atom_blocks": [],
+          "attempt": 2,
+          "matches_metrics": false,
+          "matches_primary": false,
+          "matches_profile": false,
+          "primary_member": "results/server.log",
+          "profile_rows": 149,
+          "profile_sha256": "6ad6024570618ce875c07cee54ee49b1871693ca1e396c8ae746826e28ff9b69",
+          "raw_artifact_id": 9007219503,
+          "server_log_artifact_id": 9007220566,
+          "server_log_sha256": "132d54328fbd0d5a18bb84838ff2d515048173e39f43ec79cad00c60f1aa90d3",
+          "submission_valid": null,
+          "total_requests_completed": 0,
+          "tput_per_gpu": null
+        },
+        {
+          "aggregate_artifact_id": 9012455535,
+          "atom_blocks": [],
+          "attempt": 3,
+          "matches_metrics": false,
+          "matches_primary": true,
+          "matches_profile": true,
+          "primary_member": "results/server.log",
+          "profile_rows": 832,
+          "profile_sha256": "32200f17ce99480652b513cf8190129aa2fc91016d417432e13498c4bde6e554",
+          "raw_artifact_id": 9012457399,
+          "server_log_artifact_id": 9012458235,
+          "server_log_sha256": "d0add44d0bbb3935253972a4c6ab568fda204e5aa4da910045fd6a075eb97e06",
+          "submission_valid": true,
+          "total_requests_completed": 655,
+          "tput_per_gpu": 2977.1751
+        }
+      ],
+      "log_artifact": 9012458235,
+      "mixed": true,
+      "observed": "2026-12-06T02:05:00.003320+00:00",
+      "profile_artifact": 9012457399,
+      "scalar_artifact": 8983562945,
+      "scalar_attempt": 1
+    },
+    "440062": {
+      "attachments_attempt": 2,
+      "candidates": [
+        {
+          "aggregate_artifact_id": 9210205002,
+          "atom_blocks": [
+            150522,
+            150190,
+            150079,
+            150190
+          ],
+          "attempt": 1,
+          "matches_metrics": true,
+          "matches_primary": false,
+          "matches_profile": false,
+          "primary_member": "results/server.log",
+          "profile_rows": 929,
+          "profile_sha256": "55b7255d8fa2ac0c93a45924225815ec51725541dacf812ee163a37113345e67",
+          "raw_artifact_id": 9210205845,
+          "server_log_artifact_id": 9210206250,
+          "server_log_sha256": "04ce3a13a5baa4596bfbacee6c58452e3a4851b7a5508c5e27ee612ca9d77baf",
+          "submission_valid": false,
+          "total_requests_completed": 842,
+          "tput_per_gpu": 10015.67539
+        },
+        {
+          "aggregate_artifact_id": 9211895828,
+          "atom_blocks": [
+            150079,
+            150190,
+            150522,
+            150190
+          ],
+          "attempt": 2,
+          "matches_metrics": false,
+          "matches_primary": true,
+          "matches_profile": true,
+          "primary_member": "results/server.log",
+          "profile_rows": 1133,
+          "profile_sha256": "18bafa1140a82f66a9668602a516501da29842ddf3a6918f9d12750145f0487d",
+          "raw_artifact_id": 9211896755,
+          "server_log_artifact_id": 9211897170,
+          "server_log_sha256": "dfb32cdca69ad9915dcbda359fa66ab6a8ab452f7271562ccdbfb2810792837d",
+          "submission_valid": true,
+          "total_requests_completed": 1046,
+          "tput_per_gpu": 9651.09687
+        }
+      ],
+      "log_artifact": 9211897170,
+      "mixed": true,
+      "observed": "2026-12-06T02:05:02.239650+00:00",
+      "profile_artifact": 9211896755,
+      "scalar_artifact": 9210205002,
+      "scalar_attempt": 1
+    },
+    "445010": {
+      "attachments_attempt": 1,
+      "candidates": [
+        {
+          "aggregate_artifact_id": 11868197219,
+          "atom_blocks": [],
+          "attempt": 1,
+          "matches_metrics": true,
+          "matches_primary": true,
+          "matches_profile": true,
+          "primary_member": "results/benchmark.log",
+          "profile_rows": 289,
+          "profile_sha256": "2a1102469ce231e13c14b604fdb8eab929e46ab22ff1596d049c9ff9fa200699",
+          "raw_artifact_id": 11868038479,
+          "server_log_artifact_id": 11867973552,
+          "server_log_sha256": "c08e4b251dd3451bd816b1acdc5bf5611db4f9ce94815d2df7f47f42c1f5d968",
+          "submission_valid": false,
+          "total_requests_completed": 1,
+          "tput_per_gpu": 0.0
+        },
+        {
+          "aggregate_artifact_id": 11874035970,
+          "atom_blocks": [],
+          "attempt": 2,
+          "matches_metrics": false,
+          "matches_primary": false,
+          "matches_profile": false,
+          "primary_member": "results/benchmark.log",
+          "profile_rows": 2816,
+          "profile_sha256": "07570e229b02f4fa6dac9eb40f06ea494dadd7710e3ae6ba9ef309f3105897b0",
+          "raw_artifact_id": 11874120780,
+          "server_log_artifact_id": 11873796531,
+          "server_log_sha256": "1012b68a8f3f5d779b64074222ef1bc12bc8eb7a58cc794f913fa4f780759e31",
+          "submission_valid": true,
+          "total_requests_completed": 2543,
+          "tput_per_gpu": 11984.78628
+        }
+      ],
+      "log_artifact": 11867973552,
+      "mixed": false,
+      "observed": "2026-12-06T02:04:58.708047+00:00",
+      "profile_artifact": 11868038479,
+      "scalar_artifact": 11868197219,
+      "scalar_attempt": 1
+    }
+  }
+}

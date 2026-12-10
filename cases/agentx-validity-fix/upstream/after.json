@@ -1,0 +1,315 @@
+{
+  "base": "86b4838bee9107d22b839914aee3bf01a3b823d7",
+  "patched_commit": "0251afebf1efd906478c4b74f8dd906d71fcf334",
+  "patch_sha256": "f39b25fc8c9bfb4d198e805a82ad796962f31b36036c158ef56eb4b14d4ea326",
+  "checks": {
+    "439242": {
+      "archive": "../../agentx-validity-history/publication/439242/8983565236.zip",
+      "archive_sha256": "b00263c93a1a04e72bdba75ee37e6505f0ef2ccf52d205f20338935252a2cc28",
+      "raw_sha256": "e70f28b885276e999e97bafefb02e762118b2f288418993885cccb7badc014fc",
+      "states": {
+        "false": {
+          "input_sha256": "e70f28b885276e999e97bafefb02e762118b2f288418993885cccb7badc014fc",
+          "aggregate_sha256": "84540675c693f149abe068cdcc10d0ce02b1c84b0100fb02f268711083f908b4",
+          "carried": {
+            "submission_invalid_reasons": [
+              "insufficient_profile_metric_coverage"
+            ],
+            "submission_valid": false
+          }
+        },
+        "true": {
+          "input_sha256": "021189c25766705abe3a466f842cdf8d04236c08d5a2d7c8fe96c10da73f47c3",
+          "aggregate_sha256": "1e8015c4ce9e24f61b2c2d20cd93fa6fced5226d360ec46ff4de6f9894bfa79a",
+          "carried": {
+            "submission_invalid_reasons": [
+              "insufficient_profile_metric_coverage"
+            ],
+            "submission_valid": true
+          }
+        },
+        "missing": {
+          "input_sha256": "fc3f93043d682b2aa461ae68536551275c9d3a3c5154f4f57f3958d74542583a",
+          "aggregate_sha256": "e2684c5e9e9bf1bf1c550104d2b19b8806a40bdcd44308c14543aabab7d33443",
+          "carried": {
+            "submission_invalid_reasons": [
+              "insufficient_profile_metric_coverage"
+            ],
+            "submission_valid": null
+          }
+        }
+      }
+    },
+    "439301": {
+      "archive": "../../agentx-current-replay/upstream/archives/9014449911.zip",
+      "archive_sha256": "5ebb22aedd44711d19fba646ac7c34e63d333c03b392312f6057b75d39382f11",
+      "raw_sha256": "ae67a97c1544b993fe60cc4b49881509128fda6724cf1fef0a0f2415bc6a92cf",
+      "states": {
+        "false": {
+          "input_sha256": "ae67a97c1544b993fe60cc4b49881509128fda6724cf1fef0a0f2415bc6a92cf",
+          "aggregate_sha256": "db5961ed081a89a82bd27b4a04dcfb7ebd449beb6a7d101ee584fec7ba067f00",
+          "carried": {
+            "submission_invalid_reasons": [
+              "insufficient_profile_metric_coverage"
+            ],
+            "submission_valid": false
+          }
+        },
+        "true": {
+          "input_sha256": "6868ad6756bd0bc1ef6a55040bdb677590434d3933901fffe845a106b6cfdb74",
+          "aggregate_sha256": "d1c3afdbbd19f7cb459d7b3aec92f4bd8c0ab0a36aa7179717a71b8e1850f204",
+          "carried": {
+            "submission_invalid_reasons": [
+              "insufficient_profile_metric_coverage"
+            ],
+            "submission_valid": true
+          }
+        },
+        "missing": {
+          "input_sha256": "677d5a7a97b0824ccbe08a45ca3b3e7d12ae1c358938b5ac5e12851ed432bfba",
+          "aggregate_sha256": "0429e04f9de49bc00d3c6b89c3bd1f1c33b18b08f7fa91c80937ded4abb2a67a",
+          "carried": {
+            "submission_invalid_reasons": [
+              "insufficient_profile_metric_coverage"
+            ],
+            "submission_valid": null
+          }
+        }
+      }
+    },
+    "439555": {
+      "archive": "../../agentx-current-replay/upstream/archives/9142069279.zip",
+      "archive_sha256": "9b0cf1c12dfb5d6b23797ae3b07634dea66ab5b4cd18931ba163d9654a3c889f",
+      "raw_sha256": "c0949195e7220fbd547a5d7909046bd67295dc657c1d51893fe771f74f0c81f4",
+      "states": {
+        "false": {
+          "input_sha256": "c0949195e7220fbd547a5d7909046bd67295dc657c1d51893fe771f74f0c81f4",
+          "aggregate_sha256": "8512ccb2a37c7227ef4dfa9eb9f2c8dc99bb895ffafb844f87c0ba7fe10574cf",
+          "carried": {
+            "submission_invalid_reasons": [
+              "insufficient_profile_metric_coverage"
+            ],
+            "submission_valid": false
+          }
+        },
+        "true": {
+          "input_sha256": "a8d9e65b3a0e649c252c5308f050c781fad30da414b308619e3a093976c65298",
+          "aggregate_sha256": "6fc84cc352fce11e4a5cab3814a8f477a62bc8ccd7abb3e47dbc42b866f3796e",
+          "carried": {
+            "submission_invalid_reasons": [
+              "insufficient_profile_metric_coverage"
+            ],
+            "submission_valid": true
+          }
+        },
+        "missing": {
+          "input_sha256": "c7610be3133feef48dad5b0c7ed342e9ea3bf12a9e51e08b6d30b410a0bc69e9",
+          "aggregate_sha256": "0d0937d18e09477b9b62950900b50d685b5b24de319fee01d00ea14b956ab3ce",
+          "carried": {
+            "submission_invalid_reasons": [
+              "insufficient_profile_metric_coverage"
+            ],
+            "submission_valid": null
+          }
+        }
+      }
+    },
+    "439560": {
+      "archive": "../../agentx-current-replay/upstream/archives/9139381918.zip",
+      "archive_sha256": "fa4d00b71ede01872f44c3b2da178075c662c27dfc435a0a3fba47fdacfb7699",
+      "raw_sha256": "1e92e54dce8671768cb6630c025dfa002cd6fb8e5e8ec300d3542f354805a15f",
+      "states": {
+        "false": {
+          "input_sha256": "1e92e54dce8671768cb6630c025dfa002cd6fb8e5e8ec300d3542f354805a15f",
+          "aggregate_sha256": "9c7573c7f6bd727ee89293e6f434c4ad7c8c9c48a055ef37d32b2bb9e88c2ee4",
+          "carried": {
+            "submission_invalid_reasons": [
+              "insufficient_profile_metric_coverage"
+            ],
+            "submission_valid": false
+          }
+        },
+        "true": {
+          "input_sha256": "9d3a88f3098d499bbd9bf4ac4f4bcb1757c175e6ae17112b50e15c8411fe68e7",
+          "aggregate_sha256": "f40619d07d26acbd482355d4d5cb9c853a2246c82fe3f16cfd93b9d7b845c7e0",
+          "carried": {
+            "submission_invalid_reasons": [
+              "insufficient_profile_metric_coverage"
+            ],
+            "submission_valid": true
+          }
+        },
+        "missing": {
+          "input_sha256": "42d92bf34b21d8d54a51dd2b2b52d1e6e7339411263c2d624ac70861858cb2fb",
+          "aggregate_sha256": "60fa63d45e08e25bec038e214d40054883232e2d41d88edd31896f3d2708e869",
+          "carried": {
+            "submission_invalid_reasons": [
+              "insufficient_profile_metric_coverage"
+            ],
+            "submission_valid": null
+          }
+        }
+      }
+    },
+    "439567": {
+      "archive": "../../agentx-current-replay/upstream/archives/9139393996.zip",
+      "archive_sha256": "5649aeb88b7a328ff86beb59f5320ff568bf48c0cbf2fec1d0c8b78e344dff87",
+      "raw_sha256": "8bebe4f8668e41f531537712d02fdb30b1dd01a76b3f3cc870b13cf3cec232fd",
+      "states": {
+        "false": {
+          "input_sha256": "8bebe4f8668e41f531537712d02fdb30b1dd01a76b3f3cc870b13cf3cec232fd",
+          "aggregate_sha256": "aa8074437b03a9791c645047f418bcd0f6fffeb2c912ffed52d541bf93fa7c4a",
+          "carried": {
+            "submission_invalid_reasons": [
+              "insufficient_profile_metric_coverage"
+            ],
+            "submission_valid": false
+          }
+        },
+        "true": {
+          "input_sha256": "3bd86e5a779b82b1c166ed1b9cde67c7505dad18908fa9556a0a4edd515eb1aa",
+          "aggregate_sha256": "de6783fd328772ad6e16e87bf852ee0a555c94c0e086183d50e13ce7a37a1dd4",
+          "carried": {
+            "submission_invalid_reasons": [
+              "insufficient_profile_metric_coverage"
+            ],
+            "submission_valid": true
+          }
+        },
+        "missing": {
+          "input_sha256": "646b73bfb171a31b7474e9044cb93c30ab7bc5a608eed40bc46163b01eb99ffe",
+          "aggregate_sha256": "58c8019c41d9923338569557487523366a78e8f4df3e27fbb679a72e5fe62d61",
+          "carried": {
+            "submission_invalid_reasons": [
+              "insufficient_profile_metric_coverage"
+            ],
+            "submission_valid": null
+          }
+        }
+      }
+    },
+    "440062": {
+      "archive": "../../agentx-current-replay/upstream/archives/9210205845.zip",
+      "archive_sha256": "026452b6d0cf9e26b8f51868632a41abdbddcf67fa23084b971bb3ae19d4846f",
+      "raw_sha256": "01e98ffa783c073a6619e19d731aaaa0314236188081c88c886271454265cb3d",
+      "states": {
+        "false": {
+          "input_sha256": "01e98ffa783c073a6619e19d731aaaa0314236188081c88c886271454265cb3d",
+          "aggregate_sha256": "1dfe3b36a6ad9cdd3ad4f97fbd4ae416f01883ed8216027b2cb6f213222e9f56",
+          "carried": {
+            "submission_invalid_reasons": [
+              "insufficient_profile_metric_coverage"
+            ],
+            "submission_valid": false
+          }
+        },
+        "true": {
+          "input_sha256": "9bbb3eb51293323447d20d0a5bb7abe863bed64bc20850e9dbb0b9b8ae84aa4e",
+          "aggregate_sha256": "e5650cb992e29d995978448351786048dccf8b27e351f0f3fdc7caf1c6c1a33f",
+          "carried": {
+            "submission_invalid_reasons": [
+              "insufficient_profile_metric_coverage"
+            ],
+            "submission_valid": true
+          }
+        },
+        "missing": {
+          "input_sha256": "2e88d8a63517fb63a07017fca577a26c2614e6465d1e51d10cee804542f5ccf8",
+          "aggregate_sha256": "8192bd6576cdb6f3543bef740514e7189305a3543e56743add042c650d12e99e",
+          "carried": {
+            "submission_invalid_reasons": [
+              "insufficient_profile_metric_coverage"
+            ],
+            "submission_valid": null
+          }
+        }
+      }
+    },
+    "445010": {
+      "archive": "../../agentx-validity-history/publication/445010/11868038479.zip",
+      "archive_sha256": "34f1fb35ff4a7937ceb3fe302c3da81d52e8b3b92ac2bd8b9bb3caa8162cc04a",
+      "raw_sha256": "6b6c0bbac8cfd2d95076af68f52f2a424ba7be6159ee326963378d501766e23a",
+      "states": {
+        "false": {
+          "input_sha256": "6b6c0bbac8cfd2d95076af68f52f2a424ba7be6159ee326963378d501766e23a",
+          "aggregate_sha256": "06db625b6179f490af89bd05f8847da2cf2ed2882cef019e9853fbcf8a683f73",
+          "carried": {
+            "submission_invalid_reasons": [
+              "run_cancelled"
+            ],
+            "submission_valid": false
+          }
+        },
+        "true": {
+          "input_sha256": "d0e01c2ea516cfed25c556b90f17ff98369d5c906ca1ea67e0aa9d4e4ef51fae",
+          "aggregate_sha256": "03bd6347c657a0ae1e24f945f23d6c27132cf24664937424c74bba3deb29e42b",
+          "carried": {
+            "submission_invalid_reasons": [
+              "run_cancelled"
+            ],
+            "submission_valid": true
+          }
+        },
+        "missing": {
+          "input_sha256": "41eec5f585011a00f6e93f81e19516c5912c36150a5ccdd6957fa859a92787a9",
+          "aggregate_sha256": "7dbf643b9ef8134253a11cdf20386b2ea7b016f334b4eb25ca34deb3f4b43702",
+          "carried": {
+            "submission_invalid_reasons": [
+              "run_cancelled"
+            ],
+            "submission_valid": null
+          }
+        }
+      }
+    },
+    "445010-attempt2": {
+      "archive": "../../agentx-current-replay/retry/archives/11874120780.zip",
+      "archive_sha256": "8a1cf7cbfaf5acb2f1d8e12db3935d23dc7e224ece57fd9a054648c536a2a6c7",
+      "raw_sha256": "f94ef22ff4a3bacd145a2b638ad2c38921cb747f9abd21481e341bf55f118bc5",
+      "states": {
+        "false": {
+          "input_sha256": "00a87da95b8ff97e34d630fc07c9f7cf86c9653f61bc01e85aa5ec09aa428e2a",
+          "aggregate_sha256": "43aac9ee3d45abab098e99e27087c1cee54b4bece0739462ee2774d64eef6c30",
+          "carried": {
+            "submission_invalid_reasons": [],
+            "submission_valid": false
+          }
+        },
+        "true": {
+          "input_sha256": "f94ef22ff4a3bacd145a2b638ad2c38921cb747f9abd21481e341bf55f118bc5",
+          "aggregate_sha256": "fffea8f132dcf9ca77e33d20fc656e44b669cf40489a93297d86d2e9005f1c6a",
+          "carried": {
+            "submission_invalid_reasons": [],
+            "submission_valid": true
+          }
+        },
+        "missing": {
+          "input_sha256": "71fcb46b1da4778952a09c48f8cb08001733a7b3729c1f3fa8f4b08322c23fee",
+          "aggregate_sha256": "b77852913079b21f0f9bb2dcad22bceaff1e5c030303c50592cdeb7307058f51",
+          "carried": {
+            "submission_invalid_reasons": [],
+            "submission_valid": null
+          }
+        }
+      }
+    }
+  },
+  "collection": {
+    "rows": 8,
+    "attempts": [
+      1,
+      2
+    ],
+    "flags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ],
+    "sha256": "df7c17db28c69cdf7d66c101d6b0464cef4b94848239ee99a29041329f886b37"
+  }
+}

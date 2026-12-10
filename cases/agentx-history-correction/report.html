@@ -1,0 +1,469 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AgentX 历史纠正 · 七个历史测点</title><style>*{box-sizing:border-box}body{--ink:#183632;--green:#0d6056;--muted:#476761;color:var(--ink);margin:0;background:#fafaf4;font:16px/1.8 system-ui,-apple-system,'PingFang SC',sans-serif}header{background:#173c38;color:#fff}header>div,main{max-width:1260px;margin:auto;padding:0 26px}header>div{padding-block:13px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}header b{margin-right:auto;font-size:15px;letter-spacing:.025em}header a{color:#d7f7e7;font-size:14px}header .explore{padding:4px 13px;border:1px solid #98c3b2;border-radius:5px;text-decoration:none}main{display:grid;grid-template-columns:190px minmax(0,1fr);gap:32px;padding-block:32px}article{min-width:0;overflow-wrap:anywhere}a{color:var(--green);text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible{outline:3px solid #bd6629;outline-offset:3px}nav{font-size:14px;align-self:start;position:sticky;top:20px}nav a{display:block;padding:6px 10px;text-decoration:none}nav a:hover,nav a[aria-current]{background:#e1eee4;border-radius:4px}nav span{display:inline-block;margin-right:8px;font:12px ui-monospace,monospace;opacity:.75}nav b,nav small{display:block;margin:4px 9px 9px}nav small{color:var(--muted);margin-top:16px}h1,h2,h3,h4{line-height:1.42}h1{font-size:clamp(27px,3.25vw,40px);letter-spacing:-.025em;margin:0 0 .55em}h2{font-size:24px;margin:32px 0 14px;border-top:2px solid #318275;padding-top:15px}h3{font-size:20px;margin:28px 0 12px}section+section{margin-top:3.2em}section+section>h2:first-child{font-size:28px}li{margin:.42em 0}img{max-width:100%;height:auto}code,pre{background:#edf0e8;font: .86em/1.65 ui-monospace,SFMono-Regular,monospace}code{padding:1px 2px}pre{padding:13px;overflow-x:auto;border-radius:4px}pre>code{font-size:1em}blockquote{margin:1.4em 0;padding:2px 17px;background:#e7f1e9;border-left:3px solid var(--green)}.tablewrap{max-width:100%;overflow-x:auto;border:1px solid #bdcbc4;border-radius:5px}table{width:100%;background:white;border-collapse:collapse;font-size:14px;line-height:1.65;font-variant-numeric:tabular-nums}th,td{min-width:76px;text-align:left;padding:8px 10px;border:1px solid #d2ddd7}th{background:#e0ece4}tr:nth-child(2n) td{background:#f6f9f6}dialog{width:min(900px,94vw);border:0;border-radius:8px;background:#fafbf4;color:var(--ink)}dialog strong{display:block;overflow-wrap:anywhere;line-height:1.5;font-size:14px}dialog::backdrop{background:rgba(10,28,31,.78)}dialog button{cursor:pointer;float:right;margin-left:12px;padding:5px 12px;border:1px solid #a9bdb3;border-radius:4px;background:#fff}dialog pre{max-height:59vh;font-size:13px}footer{margin-top:3em;border-top:1px solid #91ab9f;padding:15px 0;font-size:14px}@media(max-width:780px){main{display:block;padding:15px}header>div{padding-inline:15px;gap:10px}nav{position:static;padding-bottom:18px}nav b,nav small{display:none}nav a{display:inline-block;padding:4px 8px}h2{font-size:21px}.tablewrap th{white-space:nowrap}}@media print{nav,header,footer,dialog{display:none}body{font-size:11px;background:#fff}main{display:block;max-width:none}.tablewrap{overflow:visible}td,th{min-width:0;padding:3px}table{font-size:10px}pre{white-space:pre-wrap}}</style></head><body><header><div><b>InferenceX　/　历史纠正</b><a class="explore" href="evidence/api/explore.html">查看纠正与回滚前沿 →</a><a href="report.md">Markdown</a><a href="verify.sh">复现脚本</a></div></header><main><nav aria-label="报告章节"><b>报告章节</b><a href="#README"><span>01</span>结论与逐点结果</a><a href="#seed"><span>02</span>重建历史测量</a><a href="#correction"><span>03</span>纠正与回滚</a><a href="#api"><span>04</span>API、轨迹与前沿</a><small>点击带行号的引用，可离线核对相应代码。</small></nav><article><section id="README"><h1 id="README-0">七个已发布 AgentX 测点的本地纠正与回滚演练</h1>
+<p>2026 年 12 月 6 日 · 575 个公开测点 · 77 个运行 · 临时 PostgreSQL 17.11</p>
+<p><a href="evidence/points.csv">逐点清单 CSV</a> · <a href="evidence/plan.json">dry-run 清单</a> · <a href="evidence/api/explore.html">交互前沿与轨迹</a> · <a href="correction/run.py">纠正与回滚脚本</a> · <a href="verify.sh">复现入口</a></p>
+<h2 id="README-1">核心结论</h2>
+<p><strong>【已证实事实】在同一个非空库中，三个无效测点被各自的有效重试替换，四个撤下。测点总数从 575 降到 571，回滚后恢复到 575。</strong> 重复纠正和重复回滚各写入零行。568 个非目标点的内容和 PostgreSQL 行版本始终未变。回滚后，33 张业务表的内容、12 个序列的状态以及 75 个 API 查询的返回状态和内容都与纠正前一致。公开服务只用于读取对照数据，所有写操作在本机进行。</p>
+<p><strong>按公开 ID 关联的指标和附件，可能来自不同测量。</strong> #439242 和 #440062 的完成数、TTFT 和吞吐对应无效原件，公开请求时间线、请求图和服务器主日志却匹配有效重试。只按旧 ID 选一份 ZIP 重建，会把演练起点设错。我们分别核对各部分来源，把公开可见的组合保留到回滚快照。证据包括<a href="https://inferencex.semianalysis.com/api/v1/request-timeline?id=440062">#440062 的公开时间线</a>、<a href="#seed">逐件配对</a>、<a href="inspection/public/http.json">只读 HTTP 采证时间和摘要</a>及<a href="evidence/public-comparison.json">七点逐字段对照</a>。无法据此确定历史上具体哪次写入造成了混合。</p>
+<h2 id="README-2">逐点决定</h2>
+<p>三个替代 ID 由本地演练分配，取原 ID 加 9,000,000，避免旧链接悄悄指向另一份测量。撤下表示从供 API 查询的性能表移走原行，保留供回滚使用的行快照和附件。六个原件的无效原因是 <code>insufficient_profile_metric_coverage</code>，#445010 是 <code>run_cancelled</code>。三个替代原件的原生标记均为布尔 <code>true</code>。下表的数值来自工件和数据库，横杠表示没有该测量。</p>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>公开原 ID</th>
+<th>纠正后</th>
+<th style="text-align:right">正式测量完成请求数</th>
+<th style="text-align:right">总吞吐变化，token/s/GPU</th>
+<th>回滚后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#439242</td>
+<td>替换为 #9439242</td>
+<td style="text-align:right">456 → 655</td>
+<td style="text-align:right">2,602.39471 → 2,977.17510</td>
+<td>恢复 #439242 和原附件组合</td>
+</tr>
+<tr>
+<td>#439301</td>
+<td>撤下</td>
+<td style="text-align:right">130 → —</td>
+<td style="text-align:right">778.46172 → —</td>
+<td>恢复 #439301</td>
+</tr>
+<tr>
+<td>#439555</td>
+<td>撤下</td>
+<td style="text-align:right">309 → —</td>
+<td style="text-align:right">3,170.30237 → —</td>
+<td>恢复 #439555</td>
+</tr>
+<tr>
+<td>#439560</td>
+<td>撤下</td>
+<td style="text-align:right">167 → —</td>
+<td style="text-align:right">2,115.26933 → —</td>
+<td>恢复 #439560</td>
+</tr>
+<tr>
+<td>#439567</td>
+<td>撤下</td>
+<td style="text-align:right">167 → —</td>
+<td style="text-align:right">4,240.80449 → —</td>
+<td>恢复 #439567</td>
+</tr>
+<tr>
+<td>#440062</td>
+<td>替换为 #9440062</td>
+<td style="text-align:right">842 → 1,046</td>
+<td style="text-align:right">10,015.67539 → 9,651.09687</td>
+<td>恢复 #440062 和原附件组合</td>
+</tr>
+<tr>
+<td>#445010</td>
+<td>替换为 #9445010</td>
+<td style="text-align:right">1 → 2,543</td>
+<td style="text-align:right">0 → 11,984.78628</td>
+<td>恢复 #445010 和原轨迹</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="evidence/points.csv">逐点 CSV</a>列出原件和替代件的原始汇总、聚合、轨迹和日志工件 ID，以及各阶段实际查到的 ID。<a href="evidence/plan.json">只读预演</a>列出计划动作和指纹，<a href="evidence/journal.json">事务日志</a>记录最终映射及已提交的操作，<a href="evidence/journal-images.jsonl.gz">行快照</a>保留十个候选的完整性能行与关联信息。替代与否依据上一轮已确认的同配置、同源运行重试和本轮工件复核，未重判旧日志的有效性。</p>
+<h2 id="README-3">三个重点测点</h2>
+<ul>
+<li><strong>#445010 的请求轨迹整体切换。</strong> <a href="https://inferencex.semianalysis.com/api/v1/request-timeline?id=445010">公开时间线</a>与无效原件的 289 条请求一致，其中 265 条预热，正式测量成功 1 条、失败 23 条。有效重试有 2,816 条，其中 265 条预热，正式测量成功 2,543 条、失败 8 条。两套请求 ID 无交集。纠正后旧 ID 返回 404，新 ID 读到完整重试轨迹。回滚恢复旧 ID、289 条请求的原顺序与字段，重试 ID 退出。<code>run_cancelled</code> 是运行级判定。详见<a href="evidence/trace-before.json">原件</a>、<a href="evidence/trace-after.json">替代件</a>和<a href="evidence/trace-rollback.json">回滚</a>。</li>
+<li><strong>#439301 撤下后没有补位。</strong> 8 月 8 日的 MI325X FP8 图，固定 GLM-5.2/5.3 和系列最优、每 SKU 最佳两个筛选条件。前沿从 <code>[439298, 439299, 439301]</code> 变成 <code>[439298, 439299]</code>，回滚恢复原集合。这个变化还会影响使用历史测量的后续日期。</li>
+<li><strong>#440062 替换后点数不变，坐标改变。</strong> 8 月 19 日的 MI355X FP4 前沿始终有 6 点，原点坐标 <code>(69.930070, 10015.67539)</code> 变为 <code>(74.294205, 9651.09687)</code>。横轴是 P90 用户速度，纵轴是每芯片总吞吐。原点已经关联了重试的 1,133 条时间线，所以纠正前后仅看请求数量无法辨别变化。回滚恢复原 ID 和原坐标。<a href="evidence/api/explore.html">交互图</a>和<a href="evidence/api/views.csv">逐视图差分</a>同时列出历史、指定运行及最新截面。</li>
+</ul>
+<h2 id="README-4">如何验证原子性与可逆性</h2>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>验证对象</th>
+<th>实测与证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>起点身份</td>
+<td><a href="#seed">重建步骤</a>从七个原件和三个重试的真实 ZIP 经官方入库，逐件核对工件 ID、成员 SHA-256、来源运行、配置、关键指标与轨迹。核对后用已冻结的公开完整指标与附件关系恢复原点的对外状态。其余 568 个点来自公开 API 快照。</td>
+</tr>
+<tr>
+<td>预演与纠正</td>
+<td><a href="#correction">脚本和 SQL</a>在只读事务中生成清单。写事务加锁后复核清单、当前行、候选、依赖以及空槽位，保存行快照，再移走七条旧行、插入三条有效重试。<a href="evidence/apply.json">纠正回执</a>和<a href="evidence/rollback.json">回滚回执</a>分别记录删除与插入数。</td>
+</tr>
+<tr>
+<td>重复、漂移与中途错误</td>
+<td><a href="evidence/apply-repeat.json">重复纠正</a>、<a href="evidence/rollback-repeat.json">重复回滚</a>均为 <code>noop</code>。<a href="evidence/controls.json">15 项负对照</a>覆盖错误实例、清单或记录漂移、ID 冲突和事务中途故障，未遗留部分写入。<a href="evidence/race.json">并发试验</a>让两个进程实际排队等待同一张表的锁，纠正和回滚各有一个执行、一个返回 <code>noop</code>。</td>
+</tr>
+<tr>
+<td>目标以外的数据</td>
+<td><a href="inspection/state.py">独立核验脚本</a>检查全部 33 张 public 表和 12 个序列，以 <code>record_send</code> 的二进制摘要比较完整行，以 <code>xmin</code> 和 <code>ctid</code> 检查非目标性能行是否被重写。纠正只改变性能表与三张派生表的内容，回滚后全部恢复。目标行回滚时重新插入，其事务号和物理位置可以变化。另独立全量重建五张派生表并核对四个待处理队列，详见<a href="evidence/state/summary.json">全表结果</a>。</td>
+</tr>
+<tr>
+<td>公开视图</td>
+<td><a href="#api">API 实验</a>在同一数据库的六个阶段用只读角色调用正式 GET 处理器，每阶段 75 个 URL。纠正后 55 个响应的状态或内容改变。回滚及再次回滚的全部响应与起点一致，重复纠正的全部响应与纠正后相同。每次查询直接读取已提交数据。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="README-5">证据边界和使用建议</h2>
+<ul>
+<li>本次核验的是公开可观测数据和真实归档工件。完整指标对象有部分字段从公开快照回填，七点关键测量值另与原始聚合核对。未取得生产库物理备份、内部主键关联或写入顺序。568 个参照点用于恢复竞争集合，未重建其全部日志。33 张表的比较范围仅限本地库，部分表为空。十个目标候选均无 GPU 关联行，非空 GPU 关联的恢复尚无实测。</li>
+<li>旧行的快照及其日志、轨迹等依赖留在同库供回滚，实验审计表保留执行历史。实例或依赖变化时拒绝回滚。导出的清单和行快照供审计，不能作为其他数据库的直接导入文件。三个新 ID 的编号规则仅适用于本实验。</li>
+<li>未执行生产迁移、缓存刷新、网页部署或 GPU 重测。若以后处理真实历史数据，应先独立核对该库的现存记录和附件来源，保全可恢复备份，评估外部链接与缓存。尤其应将 404、替代身份和图表坐标分别验收。此次脚本限定在自身创建的临时实例内。</li>
+</ul>
+<h2 id="README-6">复现</h2>
+<p><a href="inspection/verification.txt">全新实例复跑记录</a>已保存。在本目录运行 <code>bash verify.sh</code> 可离线核对证据和工件。<code>bash verify.sh --full</code> 会新建临时集群重跑全流程，与封存结果比较，并检查离线浏览器。<code>bash lab.sh --out /tmp/my-agentx-drill</code> 将一次新的演练结果保存在指定的空缺目录。数据库退出后销毁，保留证据文件。新实例生成独立清单，实例标记、时间与内部事务号可变化。</p>
+<p>要逐步检查预演、纠正和回滚，请先执行 <code>bash lab.sh --shell</code>，然后在它启动的本地 shell 内运行以下命令。</p>
+<pre><code class="language-bash">python3 seed/prepare.py
+python3 correction/run.py init
+python3 correction/run.py dry-run       # 输出并保存本实例的 plan.json
+python3 correction/run.py apply
+python3 correction/run.py apply         # noop
+python3 correction/run.py journal
+python3 correction/run.py rollback
+python3 correction/run.py rollback      # noop
+exit
+</code></pre>
+<p><a href="lab.sh">建库脚本</a>使用上一轮<a href="../agentx-validity-fix/versions.json">固定版本和补丁</a>、已有 ZIP 和 Bun 离线缓存。需要 Git、Python 3.11+、Bun 1.4.4、PostgreSQL 17 命令行工具、tar 和 unzip，浏览器检查另需 <a href="../../reports/tools/reader-requirements.txt">Playwright 等依赖</a>及 Chromium。建库时清空继承的连接配置，使用随机端口、私有 socket 与实例标记。默认复现不重新访问公开站点。各阶段由<a href="stages.sh">调度脚本</a>串联，人工演练时可查阅<a href="#correction">事务与拒绝条件</a>。</p>
+</section><section id="seed"><h2 id="seed-0">七条历史记录如何重建</h2>
+<p><strong>【已证实事实】#439242 和 #440062 的公开记录各关联了两次测量。</strong> 请求完成数、吞吐和 TTFT 对应无效原件，公开时间线、请求图以及主服务器日志对应有效重试。#445010 的公开时间线则完整对应原来取消的那次测量。仅凭看板 ID 或附带的轨迹判断整条记录是否有效，会对前两个点作出错误判断。此次演练按公开状态重建这些关联，回滚也保留原先的关联。检验对象是 2026 年 12 月 6 日只读 GET 的状态，无法据此确定历史上产生混合记录的具体事务。</p>
+<h3 id="seed-1">逐件核对性能和轨迹来源</h3>
+<p>表中的工件 ID 是 GitHub Actions 工件编号。每个无效原件和有效重试均有独立的原始汇总、逐任务聚合和逐请求日志。请求完成数取该次聚合的成功计数，轨迹行数计入预热和出错请求。最后一列是公开旧 ID 实际关联的时间线。</p>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>历史点</th>
+<th>无效原件的原始 / 聚合 ID</th>
+<th style="text-align:right">原件完成数 / 轨迹行数</th>
+<th>有效重试的原始 / 聚合 ID</th>
+<th style="text-align:right">重试完成数 / 轨迹行数</th>
+<th>公开旧 ID 的轨迹来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#439242</td>
+<td>8983565236 / 8983562945</td>
+<td style="text-align:right">456 / 633</td>
+<td>9012457399 / 9012455535</td>
+<td style="text-align:right">655 / 832</td>
+<td>重试，832 行</td>
+</tr>
+<tr>
+<td>#439301</td>
+<td>9014449911 / 9014448604</td>
+<td style="text-align:right">130 / 152</td>
+<td>—</td>
+<td style="text-align:right">—</td>
+<td>原件，152 行</td>
+</tr>
+<tr>
+<td>#439555</td>
+<td>9142069279 / 9142068017</td>
+<td style="text-align:right">309 / 353</td>
+<td>—</td>
+<td style="text-align:right">—</td>
+<td>原件，353 行</td>
+</tr>
+<tr>
+<td>#439560</td>
+<td>9139381918 / 9139381002</td>
+<td style="text-align:right">167 / 178</td>
+<td>—</td>
+<td style="text-align:right">—</td>
+<td>原件，178 行</td>
+</tr>
+<tr>
+<td>#439567</td>
+<td>9139393996 / 9139393084</td>
+<td style="text-align:right">167 / 178</td>
+<td>—</td>
+<td style="text-align:right">—</td>
+<td>原件，178 行</td>
+</tr>
+<tr>
+<td>#440062</td>
+<td>9210205845 / 9210205002</td>
+<td style="text-align:right">842 / 929</td>
+<td>9211896755 / 9211895828</td>
+<td style="text-align:right">1,046 / 1,133</td>
+<td>重试，1,133 行</td>
+</tr>
+<tr>
+<td>#445010</td>
+<td>11868038479 / 11868197219</td>
+<td style="text-align:right">1 / 289</td>
+<td>11874120780 / 11874035970</td>
+<td style="text-align:right">2,543 / 2,816</td>
+<td>原件，289 行</td>
+</tr>
+</tbody>
+</table></div>
+<p>核对材料包括<a href="inspection/public/http.json">七组公开 GET 响应及采集时间</a>、<a href="seed/server-logs.json">七份公开主日志的摘要与 URL</a>、<a href="seed/expected.json">十份工件与库记录的绑定</a>、<a href="../agentx-current-replay/pipeline/provenance.json">逐槽位的其他重试</a>。公开时间线可直接查阅 <a href="https://inferencex.semianalysis.com/api/v1/request-timeline?id=439242">#439242</a>、<a href="https://inferencex.semianalysis.com/api/v1/request-timeline?id=440062">#440062</a> 和 <a href="https://inferencex.semianalysis.com/api/v1/request-timeline?id=445010">#445010</a>。公开状态可能变化，以冻结响应为准。</p>
+<p>每个绑定分别记录判定来源 <code>raw_artifact_id</code>、聚合来源 <code>bmk_artifact_id</code> 和实际轨迹来源 <code>profile_artifact_id</code>。原始汇总、聚合成员、轨迹成员及外层 ZIP 均有 SHA-256。原生 <code>metadata.submission_valid</code> 和原因从汇总读取，七个原件为 <code>false</code>，三个重试为 <code>true</code>。六条原件的原因为 <code>insufficient_profile_metric_coverage</code>，#445010 为 <code>run_cancelled</code>。旧聚合没有判定键，所以先按同一运行和工件名称后缀配对，再核对配置与测量数值。尤其不能用混合点的轨迹来源去查聚合的判定。</p>
+<h3 id="seed-2">如何构造非空库</h3>
+<ol>
+<li><a href="api/competitors.py">竞争点脚本</a>加载 549 个 GLM 历史点及另外两次 MiniMax、Kimi 运行的 26 个点，覆盖 77 个工作流。先保留 568 个非目标点，七个目标留给官方入库。竞争点按公开 API 字段重建，未为它们填造请求或服务器日志。</li>
+<li><a href="seed/prepare.py">准备脚本</a>从<a href="../agentx-current-replay/pipeline/inventory.json">冻结的工作流库存</a>和 <a href="../agentx-current-replay/retry/inventory.json">Kimi 库存</a>读取十组真实归档，每组按 ID 固定原始、聚合和日志。验证 ZIP 与库存摘要一致，再调用官方 <code>prepare-ci-artifacts</code>、<code>ingest-ci-run</code>。有效重试走<a href="../agentx-validity-fix/patches/InferenceX-app.patch">修复版</a>，七条原件走<a data-src="0" href="https://github.com/SemiAnalysisAI/InferenceX-app/blob/3aa13aded9b8636c8c1ef3594f8a75303415ee7f/packages/db/src/ingest-ci-run.ts#L850-L950" title="查看固定提交的源码">旧入库代码</a>。未修改工件内容和判定。依次核对入库数值与上轮重放相同，原始 profile 解压后与数据库存储逐字节一致，时间线的压缩摘要和行数与库内标量一致。</li>
+<li>先将三条替代行写入 <code>lab.candidates</code> 并移出公开结果表，再载入七条原件。这样遵守生产表的槽位唯一约束。保留实际生成的轨迹和服务器日志，记录关联主键和 GPU 遥测关联。这十组的 GPU 关联均为空。旧点保留公开 ID，替代 ID 在本次演练中分配为旧 ID 加 9,000,000，仅用于本地映射。工件身份使用真实工件 ID。</li>
+<li><a href="seed/hydrate.py">公开状态对齐脚本</a>先验证入库旧点与公开记录的并发、长度、配方、镜像、日期及工作流 ID，并核对完成数、TTFT 中位数、每 GPU 吞吐、持续时间、总输入和总输出 token。随后将已冻结的完整公开指标及功耗审计写入本地旧点，以保留后续指标回填造成的差异。差异字段列于绑定的 <code>reconstructed_metric_differences</code>。逐项比较两份候选的完整时间线，只接受唯一匹配。按该关联核对主服务器日志 SHA-256，再检查<a href="evidence/public-comparison.json">本地与公开响应</a>。七条旧点的完整 API 行、时间线和请求图均相同。原生单件入库与公开指标的差异不应归因于本次纠正。</li>
+<li>固定十份候选的完整行快照，同时将槽位、工件、轨迹和指标摘要交给<a href="#correction">纠正与回滚</a>。纠正前公开表已有 575 行。两条混合点与其替代在本地共享同一个轨迹和日志外键，因为两者对应的载荷相同。公开 API 未暴露生产数据库内的物理外键，无法验证它们在生产的编号。只读 GET 可核对公开主日志的完整字节，其他日志成员取自同一 ZIP，未逐个在线核验。</li>
+</ol>
+<h3 id="seed-3">#445010 的 3,105 条请求逐条比对</h3>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>阶段与本地 ID</th>
+<th style="text-align:right">预热成功</th>
+<th style="text-align:right">预热出错</th>
+<th style="text-align:right">测量成功</th>
+<th style="text-align:right">测量出错</th>
+<th style="text-align:right">总条数</th>
+<th style="text-align:right">每 GPU 吞吐</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>纠正前、回滚后 #445010</td>
+<td style="text-align:right">53</td>
+<td style="text-align:right">212</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">23</td>
+<td style="text-align:right">289</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>纠正后、重复执行后 #9445010</td>
+<td style="text-align:right">53</td>
+<td style="text-align:right">212</td>
+<td style="text-align:right">2,543</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">2,816</td>
+<td style="text-align:right">11,984.78628</td>
+</tr>
+</tbody>
+</table></div>
+<p>两份工件的预热都占 265 条。前者在正式测量中只有 1 条成功，其余 23 条出错。后者成功 2,543 条，其余 8 条出错。两份轨迹的请求 ID 集合没有交集。运行级无效原因 <code>run_cancelled</code> 与请求级 <code>was_cancelled</code> 是独立字段，两份日志里逐请求后者均为 false。由此可核实完成数的变化来自另一份完整测量。</p>
+<p><a href="seed/timeline.py">独立 Python 实现</a>从 JSONL 复算<a data-src="1" href="https://github.com/SemiAnalysisAI/InferenceX-app/blob/3aa13aded9b8636c8c1ef3594f8a75303415ee7f/packages/db/src/etl/compute-request-timeline.ts#L210-L337" title="查看固定提交的源码">正式时间线 v6</a>。以最早派发时刻为零点，依照 JavaScript 双精度数处理绝对纳秒时间戳，复算相对派发、开始、确认、结束时间，按根会话首次派发顺序分配编号，再稳定排序。逐字段匹配会话、轮次、工人、阶段、TTFT、每输出 token 时间、输入输出长度、取消状态和源请求索引。<a href="seed/trace.py">逐阶段核验</a>从活动测点的真实外键读 profile 和时间线，比较完整 profile 字节、完整时间线结构、每个请求的计数归属以及指标摘要。分别保存<a href="evidence/trace-requests-original.jsonl.gz">原件逐请求清单</a>和<a href="evidence/trace-requests-replacement.jsonl.gz">重试清单</a>，每行带原始行号与时间线索引。请求图和 API 状态详见<a href="#api">API 核验</a>。</p>
+<p>在案例目录执行 <a href="seed/verify.py"><code>python3 -B seed/verify.py</code></a> 可离线核对十份候选工件、7,493 条原始请求和七个公开时间线的对应关系。由于两份原件借用了重试的轨迹，实际对外呈现的原点和替代合计涉及八份不同的 profile，共 5,931 条请求。执行 <code>python3 -B seed/trace.py --check evidence</code> 可离线核对四个状态及两份清单。要从空模板重建整个非空情境，执行 <code>bash lab.sh --out 新输出目录</code>。准备脚本要求临时库名、独立数据目录、回环地址、本机端口和本次实验的校验值均符合预期。实验保留公开响应和原件快照，没有生产数据库连接。适用范围为这些可验证的历史测量，不能推断全站混合记录比例。</p>
+</section><section id="correction"><h2 id="correction-0">七个历史点的事务纠正与回滚</h2>
+<p><strong>【已证实事实】在本地非空数据库里，纠正事务删除 7 条原记录，插入 3 条真实有效的替代测量，另外 4 个槽位保持空缺。</strong> 575 条性能行变为 571 条。重复纠正写入零行。回滚删除 3 条替代记录，按原 ID 恢复 7 条原记录，恢复后的预演清单与最初相等。重复回滚也写入零行。这里的旧 ID 对应公开看板，新 ID 是本实验分配的本地标识。未连接生产数据库。七条映射由<a href="seed/expected.json">种子身份清单</a>、预演清单和事务日志交叉记录。</p>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>原 ID</th>
+<th>原始性能工件 ID</th>
+<th>处理</th>
+<th>替代性能工件 ID</th>
+<th>本地新 ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>439242</td>
+<td>8983565236</td>
+<td>替换</td>
+<td>9012457399</td>
+<td>9439242</td>
+</tr>
+<tr>
+<td>439301</td>
+<td>9014449911</td>
+<td>撤下</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>439555</td>
+<td>9142069279</td>
+<td>撤下</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>439560</td>
+<td>9139381918</td>
+<td>撤下</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>439567</td>
+<td>9139393996</td>
+<td>撤下</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>440062</td>
+<td>9210205845</td>
+<td>替换</td>
+<td>9211896755</td>
+<td>9440062</td>
+</tr>
+<tr>
+<td>445010</td>
+<td>11868038479</td>
+<td>替换</td>
+<td>11874120780</td>
+<td>9445010</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="correction-1">预演核对什么</h3>
+<p>旧点和有效重试可能共享配置、运行号、并发和配方指纹。仅按这些字段更新会覆盖另一份测量。预演把性能与轨迹分别核验，并检查数据库中的原记录是否恰好是本次要处理的工件。具体步骤在<a href="correction/identity.py">身份核验</a>和<a href="correction/run.py">预演驱动</a>中。</p>
+<ol>
+<li><strong>核对原件与资格。</strong> 借助<a href="../agentx-current-replay/pipeline/provenance.json">上次独立冻结的工件目录</a>，核对源运行、workflow attempt、raw 和单点 bmk 的工件 ID、ZIP SHA-256 和 JSON 成员 SHA-256。重新读取原始汇总，要求 7 个原件严格为布尔 <code>false</code> 且原因一致，3 个替代严格为 <code>true</code>。核对并发、配方、成功请求数、TTFT 中位数和每 GPU 总吞吐。缺失或无法确定的替代不获准用于本次纠正。</li>
+<li><strong>核对实际数据库内容。</strong> 在一个 <code>REPEATABLE READ READ ONLY</code> 事务中，要求 7 个原 ID 的整行与暂存记录逐字段相同、替代 ID 尚未占用。核验槽位、GPU 关联，并读取 10 个候选的整份性能指标、压缩请求轨迹及时间线摘要。对照<a href="seed/expected.json">独立核定的绑定</a>，计算完整指标的规范化 JSON 摘要，解压后的请求轨迹与对应 ZIP 的成员逐字节比较，时间线比较压缩字节 SHA-256。任一不符即停止。</li>
+<li><strong>区分性能和附件来源。</strong> #439242、#440062 的本地原记录按公开读数重建，性能来自无效原件，轨迹已对应有效重试。预演分别记录 <code>raw_artifact_id</code>、<code>profile_artifact_id</code> 和实际服务器日志工件，不把一个点的所有字段归给同一份 ZIP。#445010 的原始和替代轨迹不同，时间线条目为 289 → 2,816，成功完成数为 1 → 2,543。两者口径不同，纠正必须同步切换轨迹外键，回滚也必须恢复它。具体 API 读数见<a href="#api">接口核查</a>。</li>
+<li><strong>生成清单。</strong> 全部通过后写入 <code>$OUTPUT/plan.json</code>。每个条目包含原行与替代行的绑定、整行摘要、依赖摘要、GPU 关联摘要、处理动作。清单也绑定本轮临时库。计划是执行前的证据，操作者可以先查看它。清单完整性依靠实际状态重算与比较，不涉及外部签名。</li>
+</ol>
+<h3 id="correction-2">一个事务怎样替换七个点</h3>
+<p><a href="correction/install.sql">SQL 实现</a>把操作分成 <code>before</code> 与 <code>after</code> 两个状态。仅在两者之间切换时写入事件。对同一目标状态重复请求时，先核验它的真实数据，符合预期才返回 <code>noop</code>。因此，已纠正的替代被改写后，再执行不会把漂移静默忽略。</p>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>事务内部的检查与写入</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>加锁复核</td>
+<td>对候选、日志和本次依赖表取 <code>SHARE ROW EXCLUSIVE</code> 锁，允许普通读，阻止并发写。锁定后重新生成计划，逐项对照预演 JSON。完整检查活跃行、空槽、ID 占用和依赖。用工作流、配置、基准类型、ISL、OSL、并发、offload 和配方标识槽位。</td>
+</tr>
+<tr>
+<td>保存映射</td>
+<td>在 <code>lab.correction_batch</code> 保存计划、10 个候选的完整行快照、GPU 关联及工件绑定。后续需与同一份快照一致。按有效状态分配独立新 ID，旧链接不会被直接转成另一份测量。</td>
+</tr>
+<tr>
+<td>纠正</td>
+<td>只按已核对的 7 个主键删除旧行，按快照插入 3 个替代行与其 GPU 关联。保留日志、轨迹、压缩块、GPU 数据实体及共享依赖。原生 PostgreSQL 触发器负责派生发布表。若删除或插入数量异常，整个事务报错回滚。</td>
+</tr>
+<tr>
+<td>回滚</td>
+<td>在锁内先校验 3 个活跃替代、4 个空槽、原始依赖及快照均未变化。删除 3 个替代，再从日志快照插回原始 7 条整行，含原 ID、轨迹与日志外键，并重建级联删除的 GPU 关联。任一空槽被其他记录占用就拒绝。</td>
+</tr>
+<tr>
+<td>核验与日志</td>
+<td>提交前再次检查目标状态。每次实际切换在 <code>lab.correction_events</code> 留下命令、时间及计划摘要，重复操作不写事件。导出 journal 后即使临时库销毁也可查原点与替代测量的对应关系。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>依赖保护范围。</strong> <a href="correction/install.sql">摘要函数</a>覆盖配置、工作流、请求轨迹与分块、服务器日志及其文件与块、关联 GPU 序列、采样与压缩数据。依赖实体留在同一临时库内，检查它们的完整行摘要，回滚重新建立引用。若依赖在纠正期间已损坏或被删除，脚本拒绝回滚。这里未尝试用日志凭空恢复已损坏的二进制内容。十个实际候选的 GPU 关联均为空，因此本次没有非空 GPU 关联恢复的实测证据。全库逻辑状态和前沿由<a href="inspection/state.py">独立状态核验</a>与<a href="#api">API 实验</a>检查。</p>
+<h3 id="correction-3">负对照与复现</h3>
+<p><a href="correction/controls.py">负对照</a>在已预演的原状态下运行。15 次干预全部按预期拒绝，完成后比较全表性能行摘要、候选快照、计划及日志状态，未变化。其中两个故障通过临时触发器在删除已经发生、插入即将开始时抛错，分别验证纠正和回滚的原子性。剩余对照涉及连接目标错误、工件身份错误、人工改清单、候选漂移、原件丢失、性能和轨迹改变、新 ID 抢占、重复执行遇漂移、回滚遇漂移、日志被改和空槽被占用。另有<a href="inspection/race.py">并发执行检查</a>。专项<a href="correction/tests.log">原生测试结果</a>包含 10 个测试，用真实工件与本地 PostgreSQL 跑完整循环及所有负对照。</p>
+<p>从案例目录运行 <a href="lab.sh">lab.sh</a> 进入专用临时实例，再执行以下步骤。使用完整的 <a href="stages.sh">stages.sh</a> 可同时采集 API、前沿和全库快照。</p>
+<pre><code class="language-sh">bash lab.sh --shell
+# 以下在新开的实验 shell 内运行
+python3 -B seed/prepare.py
+python3 -B correction/run.py init
+python3 -B correction/run.py dry-run
+python3 -B correction/run.py controls
+python3 -B correction/run.py apply
+python3 -B correction/run.py apply
+python3 -B correction/run.py rollback
+python3 -B correction/run.py rollback
+python3 -B correction/run.py journal
+(cd correction &amp;&amp; python3 -B -m unittest test_identity test_payload test_flow test_controls)
+exit
+</code></pre>
+<p><strong>边界与建议。</strong> 连接仅允许 <code>lab.sh</code> 创建的临时目录及其中的 Unix socket，限制数据库、角色、端口、数据目录并核对实例标记。Python 驱动不用用户环境中的数据库 URL 或服务配置。预演的依据是公开归档、本地构造的非空库和固定源码，未读取生产私有表。这个小批次以较强的表锁换取可审计的原子操作，不宜直接移作在线迁移。正式考虑追溯时，应重新核对每份实际存储、依赖保留期和所有消费者，再评估锁范围、备份与回滚窗口。</p>
+</section><section id="api"><h2 id="api-0">纠正与回滚后，按旧 ID 还能读到什么</h2>
+<p><a href="evidence/api/explore.html">交互查看各阶段的曲线与轨迹</a> · <a href="evidence/api/points.csv">七个 ID 的逐阶段状态</a> · <a href="evidence/api/views.csv">全部图表查询与增减点</a> · <a href="evidence/api/summary.json">校验摘要</a></p>
+<p><strong>【已证实事实】提交纠正后，七个原 ID 的详情、时间线和请求图表均返回 404。三个有效重试以本地新 ID 返回 200，另四个没有替代。</strong> 同一非空 PostgreSQL 实例依次执行预览、纠正、再次纠正、回滚和再次回滚。纠正时，历史吞吐图上的 #439301 消失，#440062 被一组不同坐标替代。回滚后，旧 ID、请求内容和前沿都恢复。只看曲线点数会漏掉 #440062 的变化。</p>
+<h3 id="api-1">两次历史测量如何改变前沿</h3>
+<p>前沿限定在 GLM-5.2/5.3 的 Agentic Traces，同 GPU 型号、同精度，允许所有框架参与。图表使用模型组在指定日期仍有效的测量。横轴为 P90 用户速度（tok/s/user），纵轴为总吞吐（tok/s/chip）。同时要求点处于系列内前沿（<code>optimal=true</code>），系列在该 SKU 上最优（<code>best=true</code>）。<a href="evidence/api/before.json">全部 URL 和响应摘要</a>记录筛选条件。</p>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>日期与测点</th>
+<th>纠正前</th>
+<th>纠正后，重复纠正结果相同</th>
+<th>回滚后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-08-08，MI325X FP8，#439301</td>
+<td>7 个候选，3 点前沿。并发 2 位于 (20.712510, 778.46172)</td>
+<td>6 个候选，2 点前沿。剩 #439298 和 #439299，没有新点补位</td>
+<td>原坐标恢复，前沿 3 点</td>
+</tr>
+<tr>
+<td>2026-08-19，MI355X FP4，#440062</td>
+<td>17 个候选，6 点前沿。ATOM 并发 8 位于 (69.930070, 10015.67539)</td>
+<td>同为 17 个候选、6 点前沿。本地 #9440062 在 (74.294205, 9651.09687) 取代旧测量，其余 5 个前沿点未变</td>
+<td>#9440062 退出，#440062 及原坐标恢复</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>#439301 的撤下还影响后续日期。</strong> 精确到 8 月 8 日，整个模型组由 17 点降至 16 点，模型组默认图由 12 点降至 11 点。同日的 #439242 也已换成有效副本，它属于 B200，不在 MI325X 的比较范围内。8 月 19 日整个模型组由 47 点降至 46 点，默认图由 32 点降至 31 点。该日期的查询仍包含早先发布的 #439301，纠正后净减 1 点。#440062 及其替代各占 1 点，MI355X 自身的点数保持不变。用精确运行查询，两例的前沿变动方向与历史日期一致。不设日期时，最新 GLM 截面的 171 个测点及其图表投影均不变，后续批次已经取代这些历史测量。</p>
+<p><strong>#440062 的轨迹在纠正前已经来自有效重试。</strong> <a href="inspection/public/http.json">公开详情取证</a>与<a href="seed/expected.json">原件配对</a>表明，旧 ID 的性能汇总是 842 次完成、每芯片 10015.67539 tok/s，时间线却与有效重试的 1,133 条请求相同。纠正后新 ID 的完成数为 1,046，时间线仍为该组 1,133 条请求。#439242 也存在相同现象，两阶段在各自 ID 下都返回 832 条同源请求。这两例的时间线内容哈希保持相同，但可访问 ID 和聚合指标改变。回滚会忠实恢复原有的混合状态。<a href="evidence/public-comparison.json">与七个公开点逐字段比对</a>，初始状态下的完整点记录、时间线和请求图表均一致。七个原 ID 和三个重试 ID 合计关联八份独立 JSONL，去重后核对 5,931 条实际请求。公开响应可证明内容相同，无法据此推断当时形成混合状态的具体写入顺序。</p>
+<h3 id="api-2">#445010 的轨迹随测量身份切换</h3>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>旧 #445010 / 本地 #9445010 时间线状态码</th>
+<th style="text-align:right">总请求</th>
+<th style="text-align:right">预热</th>
+<th style="text-align:right">正式测量</th>
+<th style="text-align:right">正式无错误 / 有错误</th>
+<th style="text-align:right">吞吐 tok/s/chip</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>纠正前、预览后</td>
+<td>200 / 404</td>
+<td style="text-align:right">289</td>
+<td style="text-align:right">265</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">1 / 23</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>纠正后、再次纠正</td>
+<td>404 / 200</td>
+<td style="text-align:right">2,816</td>
+<td style="text-align:right">265</td>
+<td style="text-align:right">2,551</td>
+<td style="text-align:right">2,543 / 8</td>
+<td style="text-align:right">11,984.78628</td>
+</tr>
+<tr>
+<td>回滚后、再次回滚</td>
+<td>200 / 404</td>
+<td style="text-align:right">289</td>
+<td style="text-align:right">265</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">1 / 23</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>旧轨迹来自<a href="../agentx-current-replay/retry/archives/11868038479.zip">原始工件 11868038479</a>，有效轨迹来自<a href="../agentx-current-replay/retry/archives/11874120780.zip">重试工件 11874120780</a>。<a href="seed/timeline.py">按原始日志独立重建</a>时间线，<a data-src="2" href="api/check.py#L242-L277" title="查看固定提交的源码">逐条核对</a>请求顺序、来源、相对时间、长度、TTFT 和 TPOT 等字段。再核对<a data-src="3" href="../../InferenceX-app/packages/db/src/queries/request-chart-data.ts#L142-L186" title="查看固定提交的源码">请求图表 API 的紧凑元组</a>。两份工件的预热数相同，正式测量的无错误行数分别对应聚合里的完成数 1 和 2,543。原件被判为 <code>run_cancelled</code>，其 24 个正式请求的 <code>was_cancelled</code> 均为 false。运行级判定与单个请求的取消标记有不同含义。重试有效也不表示每个请求均成功。</p>
+<p><a href="evidence/api/summary.json">摘要</a>同时记录原始 JSONL 与 API 时间线的 SHA-256。每次验证都解压原始 ZIP 并重建，再对照<a data-src="4" href="../../InferenceX-app/packages/app/src/app/api/v1/request-timeline/route.ts#L55-L72" title="查看固定提交的源码">按 ID 下载时间线的正式实现</a>。纠正后旧 ID 不重定向到新 ID。点与重试的对应关系保留在<a href="evidence/plan.json">纠正清单</a>，读者可以显式查新 ID，避免将成功轨迹归到原失败测量。</p>
+<h3 id="api-3">证据与适用范围</h3>
+<ol>
+<li><strong>数据范围。</strong> <a href="../agentx-current-replay/frontier/public/http.json">2026-12-05 的 GLM 公开查询</a>涵盖 549 个物理测点和 75 个运行，再用<a href="../agentx-validity-history/population/points.jsonl">已归档的全历史清单</a>补齐另外两个目标运行的 17 个 MiniMax 点与 9 个 Kimi 点，合计 575 点、77 个运行。竞争测点使用公开 API 可得字段，目标原件和重试通过<a href="#seed">真实工件与公开状态重建</a>。纠正前核对线上历史、按运行、最新视图共 30 组条件下的点 ID、坐标、所属系列与筛选标记。其他模型只覆盖相关运行，无全站排名结论。</li>
+<li><strong>读取与写入分离。</strong> <a data-src="5" href="api/capture.ts#L23-L51" title="查看固定提交的源码">采集器</a>在每次事务完成后新启动 Bun 进程，用无写权限的 <code>lab_reader</code> 构造 <code>NextRequest</code> 并直接调用官方 Next.js GET 处理器。由正式<a data-src="6" href="../../InferenceX-app/packages/app/src/app/api/v1/benchmarks/route.ts#L12-L25" title="查看固定提交的源码">数据查询</a>、<a data-src="7" href="../../InferenceX-app/packages/app/src/app/api/v1/views/inference/route.ts#L349-L398" title="查看固定提交的源码">视图查询</a>和<a data-src="8" href="../../InferenceX-app/packages/app/src/lib/views-api/series.ts#L374-L450" title="查看固定提交的源码">前沿筛选</a>访问同一个数据库。采集器不增删目标，也不替换查询函数。更新与恢复仅由<a href="#correction">纠正脚本</a>执行。</li>
+<li><strong>六阶段共 450 次读取。</strong> 每阶段 75 个不同 URL，覆盖五个来源运行、三个模型的历史、两种 GPU 的曲线以及七对旧 ID 和候选新 ID 的详情、轨迹与请求图。<a href="evidence/api/before.json">初始</a>、<a href="evidence/api/dry-run.json">预览</a>、<a href="evidence/api/after.json">纠正</a>、<a href="evidence/api/idempotent.json">重复纠正</a>、<a href="evidence/api/rollback.json">回滚</a>、<a href="evidence/api/rollback-idempotent.json">重复回滚</a>清单均含状态码与内容哈希。完整 JSON 放在 <code>evidence/api/objects/&lt;sha256&gt;.json.gz</code>。纠正使其中 55 个 URL 的响应内容或状态发生变化，20 个保持原样。<a data-src="9" href="api/capture.ts#L77-L107" title="查看固定提交的源码">保存响应时</a>先按键名规范化对象，基准列表按 ID 排序，保留请求和曲线的原有顺序。<a data-src="10" href="api/check.py#L199-L229" title="查看固定提交的源码">状态比对</a>显示，预览与初始、重复纠正与初次纠正、两次回滚与初始，75 个响应的状态与规范化内容全部相同。568 个对照点的历史 API 行逐字段不变。</li>
+<li><strong>边界。</strong> 采集覆盖本地 GET 处理器和数据库，不经过公网 HTTP、CDN 或生产 Blob。每阶段独立进程使用 Next 原生临时缓存，无跨阶段缓存。没有验证线上缓存刷新、重定向或历史链接的展示。若未来另行规划上线，需独立验证缓存失效与按旧 ID 访问的行为。本次仅做本地演练。</li>
+</ol>
+<pre><code class="language-bash"># 在案例根目录检查归档中的完整 API 响应与原始 ZIP
+python3 -B api/check.py
+python3 -B api/check_browser.py
+# 重新创建非空库，并在每阶段采集
+tmp=$(mktemp -d)
+bash lab.sh --out "$tmp/evidence"
+python3 -B api/check.py "$tmp/evidence/api"
+</code></pre>
+<p><a href="api/check.py">校验程序</a>根据完整响应重算两份 CSV、摘要及交互图，并与归档逐项比对。<a href="api/check_browser.py">浏览器测试</a>在 390 和 1280 像素宽的离线 Chromium 上切换阶段、时间范围和目标，检查点数、替代 ID、轨迹总数与页面宽度。</p>
+</section><footer><a href="#README">返回结论</a></footer></article></main><dialog aria-labelledby="source-title"><button>关闭</button><strong id="source-title"></strong><pre></pre><a>打开完整文件</a></dialog><script type="application/json" id="sources">[["InferenceX-app · 3aa13aded9 · packages/db/src/ingest-ci-run.ts · L850–L950", "  850                  );\n  851                  report.counts.trace.duplicate += insertedIds.length - unlinkedIds.length;\n  852                  if (unlinkedIds.length === 0) {\n  853                    console.log(\n  854                      `    trace_replay ${suffix}: skipping blob insert; all benchmark rows already linked`,\n  855                    );\n  856                    console.log(`    trace_replay ${suffix}: done (${elapsed(traceStart)})`);\n  857                  } else {\n  858                    console.log(`    trace_replay ${suffix}: queued for worker preparation`);\n  859                    const task = traceWorkerPool\n  860                      .run(\n  861                        {\n  862                          profileExportJsonl: trace.profileJsonl,\n  863                          serverMetricsCsv: trace.serverMetricsCsv,\n  864                          serverMetricsJson: trace.serverMetricsJson,\n  865                          metricsContext: {\n  866                            framework: toInsert[0]?.config.framework,\n  867                            disagg: toInsert[0]?.config.disagg,\n  868                          },\n  869                        },\n  870                        // oxlint-disable-next-line no-loop-func -- each callback closes over this iteration's block-scoped trace metadata\n  871                        async (prepared) => {\n  872                          for (const warning of prepared.warnings) {\n  873                            tracker.recordDbWarning('trace_replay', traceSubject, warning);\n  874                          }\n  875                          console.log(\n  876                            `    trace_replay ${suffix}: compressed ` +\n  877                              `profile=${formatBytes(prepared.profileSize)} -> ${formatBytes(prepared.profileGz?.length)}, ` +\n  878                              `server_csv=${formatBytes(prepared.serverMetricsCsvSize)}, ` +\n  879                              `server_json=${formatBytes(prepared.serverMetricsJsonSize)} -> ` +\n  880                              `${formatBytes(prepared.serverMetricsJsonGz?.length)} ` +\n  881                              `(${(prepared.compressionMs / 1000).toFixed(1)}s)`,\n  882                          );\n  883                          console.log(\n  884                            `    trace_replay ${suffix}: computed derived JSON: ` +\n  885                              `chart_windows=${prepared.chartWindows}, ` +\n  886                              `timeline_requests=${prepared.timelineRequests} ` +\n  887                              `(${(prepared.computeMs / 1000).toFixed(1)}s)`,\n  888                          );\n  889                          // ATOM kv capacity and kv_cache_pool_tokens read the linked server log.\n  890                          await serverLogLinked;\n  891                          const linked = await traceUploadLimiter.run(() =>\n  892                            withTransientDbRetry(`trace_replay for ${suffix}`, () =>\n  893                              persistPreparedTraceReplay(sql, unlinkedIds, prepared, {\n  894                                progressLabel: suffix,\n  895                              }),\n  896                            ),\n  897                          );\n  898                          totalTraceReplayLinked += linked;\n  899                          report.counts.trace.new += linked;\n  900                          console.log(`    trace_replay ${suffix}: done (${elapsed(traceStart)})`);\n  901                        },\n  902                      )\n  903                      .catch((error: unknown) => {\n  904                        tracker.recordDbError('trace_replay', traceSubject, error);\n  905                        report.counts.trace.failed += unlinkedIds.length;\n  906                      });\n  907                    traceTasks.push(task);\n  908                  }\n  909                } catch (error) {\n  910                  tracker.recordDbError('trace_replay', traceSubject, error);\n  911                  report.counts.trace.failed += insertedIds.length;\n  912                }\n  913              } else {\n  914                console.log(`    trace_replay ${suffix}: missing sibling artifact`);\n  915                tracker.skips.traceReplayMissing++;\n  916                report.counts.trace.skipped += insertedIds.length;\n  917              }\n  918            }\n  919          } catch (error) {\n  920            tracker.recordDbError('benchmark', path.posix.basename(file.path), error);\n  921            report.counts.benchmark.failed += toInsert.length;\n  922          }\n  923        }\n  924        console.log(`    finished ${relativeFile} (${elapsed(fileStart)})`);\n  925      }\n  926      if (serverLogTasks.length > 0) {\n  927        console.log(`  Waiting for ${serverLogTasks.length} queued server log task(s)`);\n  928        await Promise.all(serverLogTasks);\n  929      }\n  930      if (traceTasks.length > 0) {\n  931        console.log(`  Waiting for ${traceTasks.length} queued trace replay task(s)`);\n  932        await Promise.all(traceTasks);\n  933      }\n  934      await traceWorkerPool.close();\n  935      if (requiredPower)\n  936        assertRequiredPowerPointsRetained(\n  937          backfilledPoints(\n  938            { githubRunId: runIdNum, runAttempt: runAttemptNum },\n  939            requiredPower.points,\n  940          ),\n  941          retainedPowerPoints,\n  942          'after_insert',\n  943        );\n  944      console.log(`  Benchmarks: +${totalNewBmk} new, ${totalDupBmk} dup`);\n  945      if (totalTraceReplayLinked > 0 || tracker.skips.traceReplayMissing > 0) {\n  946        console.log(\n  947          `  Trace replay: ${totalTraceReplayLinked} rows linked, ${tracker.skips.traceReplayMissing} agentic point(s) missing sibling artifact`,\n  948        );\n  949      }\n  950  "], ["InferenceX-app · 3aa13aded9 · packages/db/src/etl/compute-request-timeline.ts · L210–L337", "  210  \n  211    // First pass: find the timeline bounds and the first dispatch for each\n  212    // replay. This deliberately stores only one entry per replay, not one entry\n  213    // per request, so a 400+ MB decompressed profile stays memory-bounded.\n  214    let originNs = Number.POSITIVE_INFINITY;\n  215    let endNs = 0;\n  216    let recordCount = 0;\n  217    const explicitRootFirstStart = new Map\u003cstring, number>();\n  218    const legacySessionFirstStart = new Map\u003cstring, number>();\n  219    const correlationMaps: ReplayCorrelationMaps = {\n  220      parentByCorrelation: new Map(),\n  221      rootByCorrelation: new Map(),\n  222    };\n  223  \n  224    try {\n  225      for await (const line of gunzipLines(blob)) {\n  226        const rec = parseRawRecord(line);\n  227        if (!rec) continue;\n  228        const meta = rec.metadata ?? {};\n  229        // Use credit_issued_ns when available (the true start of the request's\n  230        // lifecycle), falling back to request_start_ns. Skip rows missing both.\n  231        const cStart = meta.credit_issued_ns ?? meta.request_start_ns;\n  232        const cEnd = meta.request_end_ns;\n  233        if (typeof cStart !== 'number' || typeof cEnd !== 'number') continue;\n  234  \n  235        recordCount += 1;\n  236        if (cStart \u003c originNs) originNs = cStart;\n  237        if (cEnd > endNs) endNs = cEnd;\n  238  \n  239        const session = correlationId(meta.x_correlation_id);\n  240        const explicitRoot = correlationId(meta.root_correlation_id);\n  241        const parent = correlationId(meta.parent_correlation_id);\n  242        if (session !== undefined && explicitRoot !== undefined) {\n  243          correlationMaps.rootByCorrelation.set(session, explicitRoot);\n  244        }\n  245        if (session !== undefined && parent !== undefined) {\n  246          correlationMaps.parentByCorrelation.set(session, parent);\n  247        }\n  248  \n  249        const firstStarts =\n  250          explicitRoot === undefined ? legacySessionFirstStart : explicitRootFirstStart;\n  251        const key = explicitRoot ?? session;\n  252        if (key === undefined) continue;\n  253        const current = firstStarts.get(key);\n  254        if (current === undefined || cStart \u003c current) firstStarts.set(key, cStart);\n  255      }\n  256    } catch {\n  257      return null;\n  258    }\n  259  \n  260    if (recordCount === 0) return null;\n  261    if (!Number.isFinite(originNs)) originNs = 0;\n  262  \n  263    // Assign compact deterministic replay ids. UUIDs would add substantial\n  264    // repeated payload to large timelines, so rank distinct correlation ids by\n  265    // their first dispatch and send only the numeric rank to the frontend.\n  266    const replayFirstStart = new Map(explicitRootFirstStart);\n  267    for (const [session, firstStart] of legacySessionFirstStart) {\n  268      const key = resolveCorrelationRoot(session, correlationMaps);\n  269      const current = replayFirstStart.get(key);\n  270      if (current === undefined || firstStart \u003c current) replayFirstStart.set(key, firstStart);\n  271    }\n  272  \n  273    const replayIndex = new Map\u003cstring, number>();\n  274    [...replayFirstStart.entries()]\n  275      .sort(\n  276        ([aKey, aStart], [bKey, bStart]) =>\n  277          aStart - bStart || (aKey \u003c bKey ? -1 : aKey > bKey ? 1 : 0),\n  278      )\n  279      .forEach(([key], index) => replayIndex.set(key, index));\n  280  \n  281    // Second gzip pass: build only the final compact request objects. Re-reading\n  282    // costs some CPU but avoids simultaneously retaining the decompressed text,\n  283    // parsed source records, and output records — the previous peak-memory\n  284    // multiplier that made high-throughput backfills fail.\n  285    const requests: RequestRecord[] = [];\n  286    try {\n  287      for await (const line of gunzipLines(blob)) {\n  288        const rec = parseRawRecord(line);\n  289        if (!rec) continue;\n  290        const m = rec.metadata ?? {};\n  291        const cStart = m.credit_issued_ns ?? m.request_start_ns;\n  292        const cEnd = m.request_end_ns;\n  293        if (typeof cStart !== 'number' || typeof cEnd !== 'number') continue;\n  294  \n  295        const credit = cStart - originNs;\n  296        const start = (m.request_start_ns ?? m.credit_issued_ns ?? originNs) - originNs;\n  297        const ack = typeof m.request_ack_ns === 'number' ? m.request_ack_ns - originNs : null;\n  298        const end = cEnd - originNs;\n  299        requests.push({\n  300          cid: m.conversation_id ?? 'unknown',\n  301          ri: replayIndex.get(replayKey(m, correlationMaps) ?? ''),\n  302          ti: typeof m.turn_index === 'number' ? m.turn_index : 0,\n  303          srcTrace: typeof m.source_trace_id === 'string' ? m.source_trace_id : undefined,\n  304          srcOuter: typeof m.source_outer_idx === 'number' ? m.source_outer_idx : undefined,\n  305          srcInner: typeof m.source_inner_idx === 'number' ? m.source_inner_idx : undefined,\n  306          srcKind: typeof m.source_kind === 'string' ? m.source_kind : undefined,\n  307          wid: m.worker_id ?? 'unknown',\n  308          ad: typeof m.agent_depth === 'number' ? m.agent_depth : 0,\n  309          phase: m.benchmark_phase ?? 'unknown',\n  310          credit,\n  311          start,\n  312          ack,\n  313          end,\n  314          ttftMs: readNum(rec.metrics?.time_to_first_token) ?? null,\n  315          tpotMs:\n  316            readNum(rec.metrics?.time_per_output_token) ??\n  317            readNum(rec.metrics?.inter_token_latency) ??\n  318            null,\n  319          isl: readNum(rec.metrics?.input_sequence_length) ?? null,\n  320          osl: readNum(rec.metrics?.output_sequence_length) ?? null,\n  321          cancelled: m.was_cancelled === true,\n  322        });\n  323      }\n  324    } catch {\n  325      return null;\n  326    }\n  327  \n  328    // Stable order so backfill output is deterministic.\n  329    requests.sort((a, b) => a.start - b.start);\n  330  \n  331    return {\n  332      version: REQUEST_TIMELINE_VERSION,\n  333      startNs: originNs,\n  334      endNs,\n  335      durationS: endNs > originNs ? (endNs - originNs) / 1e9 : 0,\n  336      requests,\n  337    };"], ["api/check.py · L242–L277", "  242              for key in (id, new(id)):\n  243                  valid = key in expected\n  244                  assert (key in matched) == valid\n  245                  details = [\n  246                      m.get(detail(endpoint, key), 200 if valid else 404)\n  247                      for endpoint in (\n  248                          \"benchmark-siblings\",\n  249                          \"request-timeline\",\n  250                          \"request-chart-data\",\n  251                      )\n  252                  ]\n  253                  if not valid:\n  254                      continue\n  255                  current = key\n  256                  siblings, timeline, chart = details\n  257                  assert [\n  258                      str(p[\"id\"]) for p in siblings[\"siblings\"] if p[\"is_current\"]\n  259                  ] == [key]\n  260                  a = byid[key]\n  261                  p = matched[key]\n  262                  assert str(p[\"workflow_run_id\"]) == str(a[\"workflow_run_id\"])\n  263                  for name in (\"total_requests_completed\", \"tput_per_gpu\"):\n  264                      assert p[\"metrics\"][name] == a[name]\n  265                  generated, info = original(key)\n  266                  for k in (\"startNs\", \"endNs\"):\n  267                      assert float(generated[k]) == float(timeline[k])\n  268                  assert generated[\"requests\"] == timeline[\"requests\"], (\n  269                      key,\n  270                      \"timeline fields\",\n  271                  )\n  272                  assert generated[\"durationS\"] == timeline[\"durationS\"]\n  273                  assert_chart(timeline, chart)\n  274                  info = {\n  275                      **info,\n  276                      \"api_timeline_sha256\": m.r[detail(\"request-timeline\", key)][\n  277                          \"sha256\""], ["../../InferenceX-app/packages/db/src/queries/request-chart-data.ts · L142–L186", "  142  const nanosecondsToMicroseconds = (value: number): number => Math.round(value / 1_000);\n  143  const roundMilliseconds = (value: number | null): number | null =>\n  144    value === null ? null : Math.round(value * 1_000) / 1_000;\n  145  const nullableNumber = (value: unknown): number | null =>\n  146    typeof value === 'number' ? value : null;\n  147  \n  148  function createRequestChartEncoder(): {\n  149    add: (record: ChartRecord) => void;\n  150    finish: (\n  151      timeline: Pick\u003cRequestTimeline, 'version' | 'startNs' | 'endNs' | 'durationS'>,\n  152    ) => RequestChartDataWire;\n  153  } {\n  154    const cids: string[] = [];\n  155    const phases: string[] = [];\n  156    const cidIndices = new Map\u003cstring, number>();\n  157    const phaseIndices = new Map\u003cstring, number>();\n  158    const requests: RequestChartTuple[] = [];\n  159    return {\n  160      add(record) {\n  161        requests.push([\n  162          dictionaryIndex(record.cid, cids, cidIndices),\n  163          dictionaryIndex(record.phase, phases, phaseIndices),\n  164          nanosecondsToMicroseconds(record.start),\n  165          nanosecondsToMicroseconds(record.end),\n  166          roundMilliseconds(record.ttftMs),\n  167          roundMilliseconds(record.tpotMs),\n  168          record.isl,\n  169          record.osl,\n  170          record.cancelled ? 1 : 0,\n  171        ]);\n  172      },\n  173      finish(timeline) {\n  174        return {\n  175          version: REQUEST_CHART_DATA_VERSION,\n  176          timelineVersion: timeline.version,\n  177          startNs: timeline.startNs,\n  178          endNs: timeline.endNs,\n  179          durationS: timeline.durationS,\n  180          cids,\n  181          phases,\n  182          requests,\n  183        };\n  184      },\n  185    };\n  186  }"], ["../../InferenceX-app/packages/app/src/app/api/v1/request-timeline/route.ts · L55–L72", "   55    const id = Number(request.nextUrl.searchParams.get('id'));\n   56    if (!Number.isSafeInteger(id) || id \u003c= 0) {\n   57      return publicApiError(PUBLIC_API_ERRORS.idRequired, 400);\n   58    }\n   59    try {\n   60      const stored = await getStoredRequestTimelineGz(await getPayloadDb(id), id);\n   61      if (!stored) return legacyGET(request);\n   62      if (!stored.sha256) return cachedGzipJson(request, stored.chunks);\n   63      const key = contentBlobKey(STORED_GZIP_NAMESPACE, stored.sha256);\n   64      return (\n   65        (await contentBlobRedirect(request, key)) ??\n   66        cachedGzipJson(request, copyingToContentBlob(stored.chunks, key, stored.sha256))\n   67      );\n   68    } catch (error) {\n   69      console.error('Error fetching request timeline:', error);\n   70      return publicApiError(PUBLIC_API_ERRORS.internal, 500);\n   71    }\n   72  }"], ["api/capture.ts · L23–L51", "   23  const url = new URL(process.env.DATABASE_READONLY_URL!);\n   24  assert.equal(url.hostname, \"127.0.0.1\");\n   25  assert.equal(url.pathname, \"/history_lab\");\n   26  assert(!FIXTURES_MODE);\n   27  // Next's unstable_cache expects a request-serving runtime. Supply the actual\n   28  // framework's ephemeral cache with no disk/backend in this standalone caller.\n   29  (globalThis as any).__incrementalCache = new IncrementalCache({\n   30    dev: true,\n   31    flushToDisk: false,\n   32    requestHeaders: { \"cache-control\": \"no-cache\" },\n   33    previewProps: { previewModeId: \"history-lab\" } as any,\n   34    prerenderManifest: { routes: {}, notFoundRoutes: [] } as any,\n   35  });\n   36  const db = getDb();\n   37  const [context] =\n   38    await db`SELECT current_database() AS database, current_user AS reader, (SELECT COUNT(*)::int FROM benchmark_results) AS rows, has_table_privilege('benchmark_results', 'INSERT, UPDATE, DELETE, TRUNCATE') AS can_write`;\n   39  assert.equal(context.database, \"history_lab\");\n   40  assert(context.rows > 0);\n   41  mkdirSync(out + \"/objects\", { recursive: true });\n   42  const history = JSON.parse(readFileSync(base + \"/http.json\", \"utf8\"));\n   43  const routes: Record\u003cstring, (request: NextRequest) => Promise\u003cResponse>> = {\n   44    \"views/inference\": VIEW,\n   45    benchmarks: BENCH,\n   46    \"benchmarks/history\": HISTORY,\n   47    \"benchmark-siblings\": SIBLINGS,\n   48    \"request-timeline\": TIMELINE,\n   49    \"request-chart-data\": CHART,\n   50    \"trace-availability\": TRACE,\n   51  };"], ["../../InferenceX-app/packages/app/src/app/api/v1/benchmarks/route.ts · L12–L25", "   12  const benchmarksResponse = cachedJsonResponse(loadBenchmarks, 'benchmarks-response-v1', {\n   13    compression: 'cdn',\n   14  });\n   15  \n   16  export async function GET(request: NextRequest) {\n   17    const query = parseBenchmarksQuery(request.nextUrl.searchParams);\n   18    if (query instanceof Response) return query;\n   19    try {\n   20      return await benchmarksResponse(request, query);\n   21    } catch (error) {\n   22      console.error('Error fetching benchmarks:', error);\n   23      return publicApiError(PUBLIC_API_ERRORS.internal, 500);\n   24    }\n   25  }"], ["../../InferenceX-app/packages/app/src/app/api/v1/views/inference/route.ts · L349–L398", "  349  export function GET(request: NextRequest) {\n  350    return runViewsRoute('inference', async () => {\n  351      validateViewParams(request.nextUrl.searchParams, VIEW_QUERY_PARAMS['inference']);\n  352      const search = request.nextUrl.searchParams;\n  353  \n  354      const { displayName, dbModelKeys } = resolveModelParam(search.get('model'));\n  355      const drafter = parseDrafterParam(displayName, search.get('engine'));\n  356      const scenario = parseScenarioParam(search, Scenario.EightK_OneK);\n  357      const precisions = parsePrecisionsParam(search.get('precisions'));\n  358      // The GPU role pins the metric the page pins and rewrites old role-specific metric keys.\n  359      const requestedMetric = parseMetricParam(search.get('metric'));\n  360      const powerRole = resolvePowerRoleParams(requestedMetric, search.get('role'));\n  361      const { metric } = powerRole;\n  362      const requestedXMode = parseEnumParam\u003cXAxisMode>(\n  363        search.get('xmode'),\n  364        'xmode',\n  365        X_AXIS_MODES,\n  366        defaultInferenceXAxisMode(displayName),\n  367      );\n  368      // The trace-derived mode has no server-side data source; resolve it to the\n  369      // interactivity chart (the dashboard applies the same fallback on fixed-seq).\n  370      const xmode: SeriesXMode =\n  371        requestedXMode === 'e2e-normalized-interactivity' && scenario !== Scenario.AgenticTraces\n  372          ? 'interactivity'\n  373          : requestedXMode;\n  374      const xstat = parseEnumParam(search.get('xstat'), 'xstat', ['mean', 'median'], 'median');\n  375      const xmetric = parseEnumParam(search.get('xmetric'), 'xmetric', XMETRIC_VALUES, 'p90_ttft');\n  376      const percentile = parseEnumParam(\n  377        search.get('percentile'),\n  378        'percentile',\n  379        PERCENTILE_OPTIONS,\n  380        Percentile.P90,\n  381      );\n  382      const date = parseDateParam(search.get('date'), 'date');\n  383      const runId = parseRunIdParam(search.get('runId'));\n  384      const gpus =\n  385        !search.has('gpus') && displayName === Model.Qwen3_5\n  386          ? [...defaultInferenceHardware(displayName, new Set(Object.keys(HW_REGISTRY)))]\n  387          : parseFreeListParam(search.get('gpus'));\n  388      const vendors = parseVendorsParam(search.get('vendors'));\n  389      const frameworks = parseFrameworkFamiliesParam(search.get('frameworks'));\n  390      const deployment = parseDeploymentParam(search.get('deployment'));\n  391      const spec = parseSpecModesParam(search.get('spec'));\n  392      const optimal = parseBoolParam(search.get('optimal'), 'optimal', true);\n  393      const best = parseBoolParam(\n  394        search.get('best'),\n  395        'best',\n  396        !isBestPerSkuDefaultOff(displayName as Model, scenario),\n  397      );\n  398      const format = parseFormatParam(search.get('format'));"], ["../../InferenceX-app/packages/app/src/lib/views-api/series.ts · L374–L450", "  374    // Measured power represents load demand, so retain its upper boundary.\n  375    const isMeasuredPower = isPowerCurveMetric(metricConfigKey);\n  376    const maximizePowerX = direction !== null && paretoMaximizesX(direction);\n  377    const frontierDirection = isMeasuredPower\n  378      ? maximizePowerX\n  379        ? 'upper_right'\n  380        : 'upper_left'\n  381      : direction;\n  382    const frontierPoints = new Set\u003cInferenceData>();\n  383    if (direction) {\n  384      const frontierFn = paretoFrontForDirection(direction);\n  385      const byHwDate = new Map\u003cstring, InferenceData[]>();\n  386      let openBucket: InferenceData[] | undefined;\n  387      let openBucketPoint: InferenceData | undefined;\n  388      for (const point of mapped) {\n  389        if (\n  390          !openBucket ||\n  391          point.hwKey !== openBucketPoint!.hwKey ||\n  392          point.precision !== openBucketPoint!.precision ||\n  393          point.date !== openBucketPoint!.date ||\n  394          pointPowerRole(point) !== pointPowerRole(openBucketPoint!)\n  395        ) {\n  396          const key = `${point.hwKey}|${point.precision}|${point.date}|${pointPowerRole(point) ?? ''}`;\n  397          openBucket = byHwDate.get(key);\n  398          if (!openBucket) {\n  399            openBucket = [];\n  400            byHwDate.set(key, openBucket);\n  401          }\n  402          openBucketPoint = point;\n  403        }\n  404        openBucket.push(point);\n  405      }\n  406      for (const bucket of byHwDate.values()) {\n  407        const frontier = isMeasuredPower\n  408          ? upperPowerEnvelope(bucket, direction)\n  409          : frontierFn(bucket.filter(isFrontierEligible));\n  410        for (const point of frontier) {\n  411          frontierPoints.add(point);\n  412        }\n  413      }\n  414    }\n  415  \n  416    // 8. Best series per SKU over the full mapped point set.\n  417    const bestHwKeys = direction ? bestSeriesPerSkuOnce(mapped, direction) : new Set\u003cstring>();\n  418  \n  419    // 9. Group into series by hwKey (and GPU pool under a role: prefill before decode).\n  420    const byHwKey = new Map\u003cstring, Map\u003c'prefill' | 'decode' | null, InferenceData[]>>();\n  421    for (const point of mapped) {\n  422      let pools = byHwKey.get(point.hwKey);\n  423      if (!pools) {\n  424        pools = new Map();\n  425        byHwKey.set(point.hwKey, pools);\n  426      }\n  427      const pool = pointPowerRole(point);\n  428      const bucket = pools.get(pool);\n  429      if (bucket) bucket.push(point);\n  430      else pools.set(pool, [point]);\n  431    }\n  432  \n  433    const hwKeys = [...byHwKey.keys()].toSorted(\n  434      (a, b) => getModelSortIndex(a) - getModelSortIndex(b) || a.localeCompare(b),\n  435    );\n  436    const POOL_ORDER = [null, 'prefill', 'decode'] as const;\n  437    const groups = hwKeys.flatMap((hwKey) =>\n  438      POOL_ORDER.flatMap((pool) => {\n  439        const points = byHwKey.get(hwKey)!.get(pool);\n  440        return points ? [{ hwKey, pool, points }] : [];\n  441      }),\n  442    );\n  443  \n  444    const series: InferenceSeriesEntry[] = [];\n  445    for (const { hwKey, pool, points: allPoints } of groups) {\n  446      const seriesIsBest = bestHwKeys.has(hwKey);\n  447      if (best && bestHwKeys.size > 0 && !seriesIsBest) continue;\n  448  \n  449      const kept = optimal ? allPoints.filter((point) => frontierPoints.has(point)) : allPoints;\n  450      if (kept.length === 0) continue;"], ["api/capture.ts · L77–L107", "   77      ? v.map(stable)\n   78      : v && typeof v === \"object\"\n   79        ? Object.fromEntries(\n   80            Object.keys(v)\n   81              .sort()\n   82              .map((k) => [k, stable(v[k])]),\n   83          )\n   84        : v;\n   85  const responses: Row = {};\n   86  for (const url of [...requests].sort()) {\n   87    const route = url.split(\"?\")[0].slice(\"/api/v1/\".length);\n   88    const response = await routes[route](new NextRequest(\"http://127.0.0.1\" + url));\n   89    const buf = Buffer.from(await response.arrayBuffer());\n   90    let data = JSON.parse((buf[0] === 0x1f && buf[1] === 0x8b ? gunzipSync(buf) : buf).toString());\n   91    assert(\n   92      [200, 404].includes(response.status),\n   93      url + \" returned \" + response.status + \" \" + JSON.stringify(data).slice(0, 100),\n   94    );\n   95    // SQL set ordering has no meaning for benchmark arrays. Preserve order of all requests and chart series.\n   96    if ((route === \"benchmarks\" || route === \"benchmarks/history\") && Array.isArray(data))\n   97      data.sort((a: Row, b: Row) => Number(a.id) - Number(b.id));\n   98    const raw = JSON.stringify(stable(data));\n   99    const sha256 = createHash(\"sha256\").update(raw).digest(\"hex\");\n  100    responses[url] = { status: response.status, sha256 };\n  101    const path = out + \"/objects/\" + sha256 + \".json.gz\";\n  102    if (!existsSync(path)) writeFileSync(path, gzipSync(raw));\n  103  }\n  104  writeFileSync(\n  105    out + \"/\" + stage + \".json\",\n  106    JSON.stringify({ stage, context, responses }, null, 2) + \"\\n\",\n  107  );"], ["api/check.py · L199–L229", "  199      fig = {}\n  200      unchanged = {}\n  201      for phase, m in captures.items():\n  202          applied = phase in (\"after\", \"idempotent\")\n  203          summary[\"stored_rows\"][phase] = m.c[\"rows\"]\n  204          assert m.c[\"database\"] == \"history_lab\" and (\n  205              allow_dev or (not m.c[\"can_write\"] and m.c[\"reader\"] == \"lab_reader\")\n  206          )\n  207          baseline = final if applied else ref\n  208          assert m.r == baseline.r, (phase, [p for p in m.r if m.r[p] != baseline.r[p]])\n  209          assert len(m.r) == 75\n  210          for p, r in m.r.items():\n  211              m.get(p, r[\"status\"])\n  212          summary[\"response_hashes\"][phase] = sha(\n  213              json.dumps(m.r, sort_keys=True, separators=(\",\", \":\")).encode()\n  214          )\n  215          avail = m.get(next(p for p in m.r if \"trace-availability?\" in p))\n  216          expected = {new(id) for id in RETRIES} if applied else TARGETS\n  217          assert avail == {id: True for id in expected}\n  218          active = {\n  219              r[\"id\"]: r\n  220              for model in (\"glm5.2\", \"minimaxm3\", \"kimik3\")\n  221              for r in m.get(hist(model))\n  222          }\n  223          assert set(active) == (set(rows) - TARGETS) | expected\n  224          assert m.c[\"rows\"] == len(active)\n  225          same = {id: r for id, r in active.items() if id not in expected}\n  226          if phase == \"before\":\n  227              unchanged = same\n  228          assert same == unchanged and len(same) == 568\n  229          for id in sorted(TARGETS):"]]</script><script>const d=document.querySelector('dialog'),source=JSON.parse(document.querySelector('#sources').textContent);
+d.querySelector('button').onclick=()=>d.close();
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-src]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();const [label,body]=source[a.dataset.src];d.querySelector('strong').textContent=label;const pre=d.querySelector('pre');pre.textContent=body;d.querySelector('a').href=a.href;d.showModal();pre.scrollTop=0;pre.scrollLeft=0});
+const list=[...document.querySelectorAll('article section')];function change(){const visible=list.filter(x=>x.getBoundingClientRect().top<window.innerHeight*.3).pop()||list[0];document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+visible.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
+window.addEventListener('scroll',change,{passive:true});change();</script></body></html>

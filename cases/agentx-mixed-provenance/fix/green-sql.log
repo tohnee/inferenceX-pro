@@ -1,0 +1,19 @@
+bun test v1.4.4 (38afee6c8)
+
+etl/benchmark-ingest-upsert.test.ts:
+(pass) bulkIngestBenchmarkRows — power_audit on conflict > keeps a same-source agentic audit across a copy without one and lets a carried audit replace it [50.83ms]
+(pass) bulkIngestBenchmarkRows — power_audit on conflict > still clears a single-turn audit when the fresh artifact carries none [21.06ms]
+(pass) insertServerLog > publishes log presence for the rows it links [29.06ms]
+(pass) insertServerLogFiles sanitization > stores sanitized text in the primary, child rows and their blocks [33.58ms]
+(pass) AgentX source conflicts > does not mix fresh metrics into a different or unknown source (aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb) [24.64ms]
+(pass) AgentX source conflicts > does not mix fresh metrics into a different or unknown source (aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, %s) [21.99ms]
+(pass) AgentX source conflicts > does not mix fresh metrics into a different or unknown source (%s, aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) [24.11ms]
+(pass) AgentX source conflicts > does not mix fresh metrics into a different or unknown source (%s, %s) [21.00ms]
+(pass) AgentX source conflicts > will not authorize late linkers for a different source even before the first linker runs [16.15ms]
+(pass) AgentX source conflicts > returns the same ID when the complete source is unchanged [16.72ms]
+(pass) AgentX source conflicts > refuses only the conflicting key in a two-row batch [19.50ms]
+
+ 11 pass
+ 0 fail
+ 33 expect() calls
+Ran 11 tests across 1 file. [1458.00ms]

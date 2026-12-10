@@ -1,0 +1,61 @@
+{
+  "first": {
+    "completed": 130,
+    "local_id": 1,
+    "metrics_hash": "a9b64e816f6a409967c70579d9cf1cff",
+    "throughput": 778.46172,
+    "trace": 1,
+    "transaction": "774",
+    "tuple": "(0,4)"
+  },
+  "id": 439301,
+  "inputs": {
+    "aggregate_zip_id": 9014448604,
+    "summary_except_flag_sha256": "257cbdae09eca33c9fb4d99763cd995194622b1f7294a337e1ffe48ab5dee852",
+    "summary_sha256": "ae67a97c1544b993fe60cc4b49881509128fda6724cf1fef0a0f2415bc6a92cf"
+  },
+  "second": {
+    "completed": 130,
+    "local_id": 1,
+    "metrics_hash": "a9b64e816f6a409967c70579d9cf1cff",
+    "throughput": 778.46172,
+    "trace": 1,
+    "transaction": "774",
+    "tuple": "(0,4)"
+  },
+  "second_receipt": {
+    "agenticSubmissions": [
+      {
+        "concurrency": 2,
+        "decision": "submission_invalid",
+        "objectIndex": 0,
+        "path": "bmk_agentic_glm5.2_tp8_conc2_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc2_mi325x-amds_03/glm5.2_tp8_conc2_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc2_mi325x-amds_03.json",
+        "raw_summary": "agentic_glm5.2_tp8_conc2_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc2_mi325x-amds_03/aiperf_artifacts/profile_export_aiperf.json",
+        "sha256": "d7b8086a120152a63908a5ca1b87d19b5c5c8668388eb662679e1cc4134a6266",
+        "source": "raw",
+        "submission_invalid_reasons": [
+          "insufficient_profile_metric_coverage"
+        ],
+        "submission_valid": false
+      },
+      {
+        "concurrency": 2,
+        "decision": "covered_by_per_job",
+        "objectIndex": 0,
+        "path": "results_bmk/stale.json",
+        "raw_summary": null,
+        "sha256": "d7b8086a120152a63908a5ca1b87d19b5c5c8668388eb662679e1cc4134a6266",
+        "source": "unknown",
+        "submission_invalid_reasons": [],
+        "submission_valid": null
+      }
+    ],
+    "errors": [],
+    "runAttempt": 1,
+    "runId": 31229823255,
+    "version": 1,
+    "warnings": []
+  },
+  "tuple_updated": false,
+  "version": "after"
+}

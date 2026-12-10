@@ -1,0 +1,221 @@
+bun test v1.4.4 (38afee6c8)
+
+src/etl/benchmark-ingest-upsert.test.ts:
+(pass) bulkIngestBenchmarkRows — power_audit on conflict > keeps a same-source agentic audit across a copy without one and lets a carried audit replace it [221.09ms]
+(pass) bulkIngestBenchmarkRows — power_audit on conflict > still clears a single-turn audit when the fresh artifact carries none [72.85ms]
+(pass) insertServerLog > publishes log presence for the rows it links [80.05ms]
+(pass) insertServerLogFiles sanitization > stores sanitized text in the primary, child rows and their blocks [87.01ms]
+(pass) AgentX source conflicts > does not mix fresh metrics into a different or unknown source (aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb) [47.67ms]
+(pass) AgentX source conflicts > does not mix fresh metrics into a different or unknown source (aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, %s) [51.31ms]
+(pass) AgentX source conflicts > does not mix fresh metrics into a different or unknown source (%s, aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) [41.71ms]
+(pass) AgentX source conflicts > does not mix fresh metrics into a different or unknown source (%s, %s) [45.78ms]
+(pass) AgentX source conflicts > will not authorize late linkers for a different source even before the first linker runs [54.10ms]
+(pass) AgentX source conflicts > returns the same ID when the complete source is unchanged [46.47ms]
+(pass) AgentX source conflicts > refuses only the conflicting key in a two-row batch [48.95ms]
+217 |       server_gpu_cache_hit_rate: 0.9657529368224487,
+218 |       server_cpu_cache_hit_rate: 1 / 9,
+219 |     });
+220 |     for (let i = 0; i < 2; i++) {
+221 |       const next = await save();
+222 |       expect(await read()).toEqual(expected);
+                                 ^
+error: expect(received).toEqual(expected)
+
+  {
+    "agentx_source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "benchmark_type": "agentic_traces",
+    "conc": 48,
+    "config_id": 1,
+    "date": 2026-09-11T00:00:00.000Z,
+    "error": null,
+    "id": "1",
+    "image": "img",
+    "isl": null,
+    "metrics": {
+-     "mean_full_response_intvty": 50,
+-     "mean_full_response_itl": 0.02,
+-     "mean_intvty": 50,
+-     "mean_itl": 0.02,
+-     "median_full_response_intvty": 50,
+-     "median_full_response_itl": 0.02,
+-     "median_intvty": 50,
+-     "median_itl": 0.02,
+-     "p75_full_response_intvty": 40,
+-     "p75_full_response_itl": 0.025,
+-     "p75_intvty": 40,
+-     "p75_itl": 0.025,
+-     "p90_full_response_intvty": 35.714285714285715,
+-     "p90_full_response_itl": 0.027999999999999997,
+-     "p90_intvty": 35.714285714285715,
+-     "p90_itl": 0.027999999999999997,
+-     "p95_full_response_intvty": 34.48275862068966,
+-     "p95_full_response_itl": 0.028999999999999998,
+-     "p95_intvty": 34.48275862068966,
+-     "p95_itl": 0.028999999999999998,
+-     "p99.9_full_response_intvty": 33.3555703802535,
+-     "p99.9_full_response_itl": 0.02998,
+-     "p99.9_intvty": 33.3555703802535,
+-     "p99.9_itl": 0.02998,
+-     "p99_full_response_intvty": 33.557046979865774,
+-     "p99_full_response_itl": 0.0298,
+-     "p99_intvty": 33.557046979865774,
+-     "p99_itl": 0.0298,
+-     "server_cpu_cache_hit_rate": 0.1111111111111111,
+-     "server_gpu_cache_hit_rate": 0.9657529368224487,
+-     "std_full_response_intvty": 28.327886186626582,
+-     "std_full_response_itl": 0.00816496580927726,
+-     "std_intvty": 28.327886186626582,
+-     "std_itl": 0.00816496580927726,
++     "median_intvty": 33.33,
++     "median_itl": 0.03,
++     "server_cpu_cache_hit_rate": 0.11111,
++     "server_gpu_cache_hit_rate": 0.95631,
+      "tput_per_gpu": 123,
+    },
+    "offload_mode": "off",
+    "osl": null,
+    "power_audit": null,
+    "power_invalid_reasons": null,
+    "recipe_fingerprint": "recipe-a",
+    "server_log_id": "6",
+    "trace_replay_id": "5",
+    "workers": null,
+    "workflow_run_id": "1",
+  }
+
+- Expected  - 34
++ Received  + 4
+
+      at <anonymous> (/private/var/folders/hs/3fxf8css3s9674glz5n2vc0c0000gn/T/tmp.Rha6FylzHE/base/packages/db/src/etl/benchmark-ingest-upsert.test.ts:222:28)
+(fail) same-source AgentX re-ingest > keeps all trace-derived keys and exact values at the second and third SQL upserts [215.12ms]
+234 |     await sql`update benchmark_results set trace_replay_id = null`;
+235 | 
+236 |     const retry = await save();
+237 |     expect(retry.insertedIds).toEqual(first.insertedIds);
+238 |     // If the worker stops after the upsert, these metrics remain visible.
+239 |     expect(await read()).toEqual({ ...expected, trace_replay_id: null });
+                               ^
+error: expect(received).toEqual(expected)
+
+  {
+    "agentx_source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "benchmark_type": "agentic_traces",
+    "conc": 48,
+    "config_id": 1,
+    "date": 2026-09-11T00:00:00.000Z,
+    "error": null,
+    "id": "1",
+    "image": "img",
+    "isl": null,
+    "metrics": {
+-     "mean_full_response_intvty": 50,
+-     "mean_full_response_itl": 0.02,
+-     "mean_intvty": 50,
+-     "mean_itl": 0.02,
+-     "median_full_response_intvty": 50,
+-     "median_full_response_itl": 0.02,
+-     "median_intvty": 50,
+-     "median_itl": 0.02,
+-     "p75_full_response_intvty": 40,
+-     "p75_full_response_itl": 0.025,
+-     "p75_intvty": 40,
+-     "p75_itl": 0.025,
+-     "p90_full_response_intvty": 35.714285714285715,
+-     "p90_full_response_itl": 0.027999999999999997,
+-     "p90_intvty": 35.714285714285715,
+-     "p90_itl": 0.027999999999999997,
+-     "p95_full_response_intvty": 34.48275862068966,
+-     "p95_full_response_itl": 0.028999999999999998,
+-     "p95_intvty": 34.48275862068966,
+-     "p95_itl": 0.028999999999999998,
+-     "p99.9_full_response_intvty": 33.3555703802535,
+-     "p99.9_full_response_itl": 0.02998,
+-     "p99.9_intvty": 33.3555703802535,
+-     "p99.9_itl": 0.02998,
+-     "p99_full_response_intvty": 33.557046979865774,
+-     "p99_full_response_itl": 0.0298,
+-     "p99_intvty": 33.557046979865774,
+-     "p99_itl": 0.0298,
+-     "server_cpu_cache_hit_rate": 0.1111111111111111,
+-     "server_gpu_cache_hit_rate": 0.9657529368224487,
+-     "std_full_response_intvty": 28.327886186626582,
+-     "std_full_response_itl": 0.00816496580927726,
+-     "std_intvty": 28.327886186626582,
+-     "std_itl": 0.00816496580927726,
++     "median_intvty": 33.33,
++     "median_itl": 0.03,
++     "server_cpu_cache_hit_rate": 0.11111,
++     "server_gpu_cache_hit_rate": 0.95631,
+      "tput_per_gpu": 123,
+    },
+    "offload_mode": "off",
+    "osl": null,
+    "power_audit": null,
+    "power_invalid_reasons": null,
+    "recipe_fingerprint": "recipe-a",
+    "server_log_id": null,
+    "trace_replay_id": null,
+    "workers": null,
+    "workflow_run_id": "1",
+  }
+
+- Expected  - 34
++ Received  + 4
+
+      at <anonymous> (/private/var/folders/hs/3fxf8css3s9674glz5n2vc0c0000gn/T/tmp.Rha6FylzHE/base/packages/db/src/etl/benchmark-ingest-upsert.test.ts:239:26)
+(fail) same-source AgentX re-ingest > keeps previously derived metrics while a lost trace link awaits repair [69.21ms]
+251 |     };
+252 |     const first = await save(row({ metrics: { ...original, obsolete: 42 } }));
+253 |     await persistPreparedTraceReplay(sql, first.insertedIds, rates);
+254 |     await save(row({ metrics: { ...original, power_valid: 0, median_itl: 0.05 } }));
+255 |     const got = (await read()).metrics;
+256 |     expect(got).toMatchObject({
+                      ^
+error: expect(received).toMatchObject(expected)
+
+  {
++   "median_intvty": 33.33,
+    "median_itl": 0.05,
+    "power_valid": 0,
+-   "server_gpu_cache_hit_rate": 0.9285930687281296,
++   "server_cpu_cache_hit_rate": 0.11111,
++   "server_gpu_cache_hit_rate": 0.95631,
++   "tput_per_gpu": 123,
+  }
+
+- Expected  - 1
++ Received  + 4
+
+      at <anonymous> (/private/var/folders/hs/3fxf8css3s9674glz5n2vc0c0000gn/T/tmp.Rha6FylzHE/base/packages/db/src/etl/benchmark-ingest-upsert.test.ts:256:17)
+(fail) same-source AgentX re-ingest > refreshes independent aggregate fields while retaining trace cache precision [59.02ms]
+272 |       const next = await save();
+273 |       expect(next.insertedIds).toEqual(first.insertedIds);
+274 |       await insertServerLog(sql, next.insertedIds, 'server log');
+275 |       await persistPreparedTraceReplay(sql, next.insertedIds, prepared);
+276 |       const got = await read();
+277 |       expect(got.metrics).toMatchObject({ median_itl: 0.02, server_cpu_cache_hit_rate: 1 / 9 });
+                                ^
+error: expect(received).toMatchObject(expected)
+
+  {
+-   "median_itl": 0.02,
+-   "server_cpu_cache_hit_rate": 0.1111111111111111,
++   "median_intvty": 33.33,
++   "median_itl": 0.03,
++   "server_cpu_cache_hit_rate": 0.11111,
++   "server_gpu_cache_hit_rate": 0.95631,
++   "tput_per_gpu": 123,
+  }
+
+- Expected  - 2
++ Received  + 5
+
+      at <anonymous> (/private/var/folders/hs/3fxf8css3s9674glz5n2vc0c0000gn/T/tmp.Rha6FylzHE/base/packages/db/src/etl/benchmark-ingest-upsert.test.ts:277:27)
+(fail) same-source AgentX re-ingest > finishes a same-source interrupted log attachment [85.77ms]
+(pass) same-source AgentX re-ingest > finishes a same-source interrupted trace attachment [80.97ms]
+(pass) same-source AgentX re-ingest > finishes a same-source interrupted both attachment [54.09ms]
+
+ 13 pass
+ 4 fail
+ 49 expect() calls
+Ran 17 tests across 1 file. [1.68s]

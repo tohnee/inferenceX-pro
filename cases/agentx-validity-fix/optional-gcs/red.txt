@@ -1,0 +1,69 @@
+bun test v1.4.4 (38afee6c8)
+
+gcs-agentx-submission.test.ts:
+16 |  zip.writeZip(path.join(dir,name));
+17 | }
+18 | test('a backed-up legacy aggregate can recover a negative raw verdict and its reasons',()=>{
+19 |  raw('agentic_fixture_00_1234567890.zip',false);
+20 |  const resolve=findGcsSummary(dir,fs.readdirSync(dir));
+21 |  expect(resolve('bmk_agentic_fixture_00_1234567891.zip',{conc:8})?.data).toEqual(doc(false));
+                                                                              ^
+error: expect(received).toEqual(expected)
+
+- {
+-   "input_config": {
+-     "phases": [
+-       {
+-         "concurrency": 8,
+-       },
+-     ],
+-   },
+-   "metadata": {
+-     "submission_invalid_reasons": [
+-       "run_cancelled",
+-     ],
+-     "submission_valid": false,
+-   },
+- }
++ undefined
+
+- Expected  - 15
++ Received  + 1
+
+      at <anonymous> (/private/tmp/ixgcs.KYQBCQBI/packages/db/src/etl/gcs-agentx-submission.test.ts:21:74)
+(fail) a backed-up legacy aggregate can recover a negative raw verdict and its reasons [56.89ms]
+22 | });
+23 | test('a raw sibling belongs only to one producer suffix and concurrency',()=>{
+24 |  raw('agentic_fixture_00_1234567890.zip',true);
+25 |  raw('agentic_fixture_01_1234567990.zip',false);
+26 |  const resolve=findGcsSummary(dir,fs.readdirSync(dir));
+27 |  expect(resolve('bmk_agentic_fixture_00_1234567891.zip',{conc:8})?.data).toEqual(doc(true));
+                                                                              ^
+error: expect(received).toEqual(expected)
+
+- {
+-   "input_config": {
+-     "phases": [
+-       {
+-         "concurrency": 8,
+-       },
+-     ],
+-   },
+-   "metadata": {
+-     "submission_invalid_reasons": [],
+-     "submission_valid": true,
+-   },
+- }
++ undefined
+
+- Expected  - 13
++ Received  + 1
+
+      at <anonymous> (/private/tmp/ixgcs.KYQBCQBI/packages/db/src/etl/gcs-agentx-submission.test.ts:27:74)
+(fail) a raw sibling belongs only to one producer suffix and concurrency [1.17ms]
+(pass) missing or ambiguous uploaded siblings leave the verdict unknown [2.37ms]
+
+ 1 pass
+ 2 fail
+ 4 expect() calls
+Ran 3 tests across 1 file. [150.00ms]

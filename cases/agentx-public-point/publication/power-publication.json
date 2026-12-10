@@ -1,0 +1,1525 @@
+{
+  "version": 1,
+  "runId": 47192298516,
+  "runAttempt": 1,
+  "points": [
+    {
+      "identity": {
+        "hardware": "b300",
+        "framework": "sglang",
+        "model": "glm5.3",
+        "precision": "fp4",
+        "spec_method": "mtp",
+        "disagg": false,
+        "is_multinode": false,
+        "prefill_tp": 8,
+        "prefill_ep": 1,
+        "prefill_dp_attention": false,
+        "prefill_num_workers": 0,
+        "decode_tp": 8,
+        "decode_ep": 1,
+        "decode_dp_attention": false,
+        "decode_num_workers": 0,
+        "num_prefill_gpu": 8,
+        "num_decode_gpu": 8,
+        "benchmark_type": "agentic_traces",
+        "isl": null,
+        "osl": null,
+        "conc": 10,
+        "offload_mode": "off",
+        "recipe_fingerprint": "70e5f14a5699865cc35a12e2e70d6715b28c918fed0323a54c2b6c6e9b2ea7b7",
+        "image": "lmsysorg/sglang:v0.5.22-cu130@sha256:e3a4f06001a29542fc4a8638536d9ffc5eb9c9942b08603c09b19a56eae4a1ae",
+        "run_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/47192298516/attempts/1"
+      },
+      "metrics": {
+        "avg_power_w": 548.106,
+        "avg_total_gpu_power_w": 4384.852,
+        "total_gpu_energy_j": 15791605.763,
+        "p75_power_w": 602.926,
+        "p75_total_gpu_power_w": 4823.411,
+        "p90_power_w": 666.877,
+        "p90_total_gpu_power_w": 5335.013,
+        "joules_per_successful_query": 10267.624033,
+        "joules_per_output_token": 8.787986,
+        "joules_per_total_token": 0.064697,
+        "joules_per_input_token": 0.065176,
+        "power_valid": 1,
+        "power_metric_schema_version": 2
+      },
+      "workers": [
+        {
+          "role": "agg",
+          "worker_idx": 0,
+          "num_gpus": 8,
+          "avg_power_w": 548.106,
+          "hosts": [
+            "dsxe-sa-b300-prd0-gpu-04"
+          ]
+        }
+      ],
+      "power_invalid_reasons": null,
+      "power_audit": {
+        "window_start_unix": 1796329774.761358,
+        "window_end_unix": 1796333376.161532,
+        "max_sample_gap_s": 1.2791290283203125,
+        "expected_gpu_count": 8,
+        "observed_gpu_count": 8,
+        "source": "power_validation_glm5.3_tp8_conc10_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-4889f93ab5b3ae026296.json",
+        "observed_gpu_ids": [
+          "dsxe-sa-b300-prd0-gpu-04/GPU-c42a1390-1364-8451-5a46-86e1b37662d9",
+          "dsxe-sa-b300-prd0-gpu-04/GPU-e774d4b0-10d4-d0e7-bea9-10ab87b8a92c",
+          "dsxe-sa-b300-prd0-gpu-04/GPU-77633aad-0268-2244-a5db-b1de1c7fbf82",
+          "dsxe-sa-b300-prd0-gpu-04/GPU-fe4f47e4-c683-c48e-0e81-40f21f84dcce",
+          "dsxe-sa-b300-prd0-gpu-04/GPU-c28bc6ec-c363-4203-8ce4-f887c6a0d9f8",
+          "dsxe-sa-b300-prd0-gpu-04/GPU-924284c6-b4e5-01ae-6119-da9069e6dabb",
+          "dsxe-sa-b300-prd0-gpu-04/GPU-110149ea-34d3-6db5-91da-ee484aab16b0",
+          "dsxe-sa-b300-prd0-gpu-04/GPU-29d46f11-5f3c-230d-834e-f2d982077011"
+        ],
+        "producer_sha": "26d75be98faec44ada73833ea96d5c49e67996b9",
+        "exporter_image_sha256": "e34364bd32ad34bb761f7c24890bd5c8e9a99eb5ce1a454f60b344c344bdf50b"
+      },
+      "artifact": {
+        "path": "bmk_agentic_glm5.3_tp8_conc10_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-4889f93ab5b3ae026296/glm5.3_tp8_conc10_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-4889f93ab5b3ae026296.json",
+        "sha256": "27f968d9033df27ae55645ce6711f17b5e3337a93edc897cfdd597240ee9618a"
+      }
+    },
+    {
+      "identity": {
+        "hardware": "b300",
+        "framework": "sglang",
+        "model": "glm5.3",
+        "precision": "fp4",
+        "spec_method": "mtp",
+        "disagg": false,
+        "is_multinode": false,
+        "prefill_tp": 8,
+        "prefill_ep": 1,
+        "prefill_dp_attention": false,
+        "prefill_num_workers": 0,
+        "decode_tp": 8,
+        "decode_ep": 1,
+        "decode_dp_attention": false,
+        "decode_num_workers": 0,
+        "num_prefill_gpu": 8,
+        "num_decode_gpu": 8,
+        "benchmark_type": "agentic_traces",
+        "isl": null,
+        "osl": null,
+        "conc": 13,
+        "offload_mode": "off",
+        "recipe_fingerprint": "70e5f14a5699865cc35a12e2e70d6715b28c918fed0323a54c2b6c6e9b2ea7b7",
+        "image": "lmsysorg/sglang:v0.5.22-cu130@sha256:e3a4f06001a29542fc4a8638536d9ffc5eb9c9942b08603c09b19a56eae4a1ae",
+        "run_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/47192298516/attempts/1"
+      },
+      "metrics": {
+        "avg_power_w": 600.087,
+        "avg_total_gpu_power_w": 4800.693,
+        "total_gpu_energy_j": 17426517.145,
+        "p75_power_w": 664.48,
+        "p75_total_gpu_power_w": 5315.844,
+        "p90_power_w": 757.545,
+        "p90_total_gpu_power_w": 6060.359,
+        "joules_per_successful_query": 9033.964305,
+        "joules_per_output_token": 8.932805,
+        "joules_per_total_token": 0.069471,
+        "joules_per_input_token": 0.070016,
+        "power_valid": 1,
+        "power_metric_schema_version": 2
+      },
+      "workers": [
+        {
+          "role": "agg",
+          "worker_idx": 0,
+          "num_gpus": 8,
+          "avg_power_w": 600.087,
+          "hosts": [
+            "dsxe-sa-b300-prd0-gpu-05"
+          ]
+        }
+      ],
+      "power_invalid_reasons": null,
+      "power_audit": {
+        "window_start_unix": 1796329925.451059,
+        "window_end_unix": 1796333555.451306,
+        "max_sample_gap_s": 1.2937395572662354,
+        "expected_gpu_count": 8,
+        "observed_gpu_count": 8,
+        "source": "power_validation_glm5.3_tp8_conc13_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-a8a3da17bf839fb7f006.json",
+        "observed_gpu_ids": [
+          "dsxe-sa-b300-prd0-gpu-05/GPU-aba59450-a57a-aa74-946f-a2d2fb1b848b",
+          "dsxe-sa-b300-prd0-gpu-05/GPU-19daf564-7dd6-ada1-9724-02dab9d2871b",
+          "dsxe-sa-b300-prd0-gpu-05/GPU-b043eade-83fa-a32f-5701-875ab3004d5f",
+          "dsxe-sa-b300-prd0-gpu-05/GPU-79b82735-580d-dc3e-3f4e-e82d472cc1e6",
+          "dsxe-sa-b300-prd0-gpu-05/GPU-a7fcc099-3611-4ea3-b6b4-d6fd478bc539",
+          "dsxe-sa-b300-prd0-gpu-05/GPU-10b6a624-f6ac-e665-6389-3676bcf739a5",
+          "dsxe-sa-b300-prd0-gpu-05/GPU-70d0e169-a790-3ad2-2207-90a4aaf2fad2",
+          "dsxe-sa-b300-prd0-gpu-05/GPU-740757d4-24ec-2468-497a-346bebfa1de5"
+        ],
+        "producer_sha": "26d75be98faec44ada73833ea96d5c49e67996b9",
+        "exporter_image_sha256": "e34364bd32ad34bb761f7c24890bd5c8e9a99eb5ce1a454f60b344c344bdf50b"
+      },
+      "artifact": {
+        "path": "bmk_agentic_glm5.3_tp8_conc13_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-a8a3da17bf839fb7f006/glm5.3_tp8_conc13_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-a8a3da17bf839fb7f006.json",
+        "sha256": "34e59bbb53b3df11f6f142b813f4045f8929ce9afecc028e2b31509460ea110b"
+      }
+    },
+    {
+      "identity": {
+        "hardware": "b300",
+        "framework": "sglang",
+        "model": "glm5.3",
+        "precision": "fp4",
+        "spec_method": "mtp",
+        "disagg": false,
+        "is_multinode": false,
+        "prefill_tp": 8,
+        "prefill_ep": 1,
+        "prefill_dp_attention": false,
+        "prefill_num_workers": 0,
+        "decode_tp": 8,
+        "decode_ep": 1,
+        "decode_dp_attention": false,
+        "decode_num_workers": 0,
+        "num_prefill_gpu": 8,
+        "num_decode_gpu": 8,
+        "benchmark_type": "agentic_traces",
+        "isl": null,
+        "osl": null,
+        "conc": 14,
+        "offload_mode": "off",
+        "recipe_fingerprint": "70e5f14a5699865cc35a12e2e70d6715b28c918fed0323a54c2b6c6e9b2ea7b7",
+        "image": "lmsysorg/sglang:v0.5.22-cu130@sha256:e3a4f06001a29542fc4a8638536d9ffc5eb9c9942b08603c09b19a56eae4a1ae",
+        "run_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/47192298516/attempts/1"
+      },
+      "metrics": {
+        "avg_power_w": 671.013,
+        "avg_total_gpu_power_w": 5368.103,
+        "total_gpu_energy_j": 19486230.271,
+        "p75_power_w": 730.369,
+        "p75_total_gpu_power_w": 5842.952,
+        "p90_power_w": 933.848,
+        "p90_total_gpu_power_w": 7470.787,
+        "joules_per_successful_query": 8475.959231,
+        "joules_per_output_token": 8.721395,
+        "joules_per_total_token": 0.06889,
+        "joules_per_input_token": 0.069438,
+        "power_valid": 1,
+        "power_metric_schema_version": 2
+      },
+      "workers": [
+        {
+          "role": "agg",
+          "worker_idx": 0,
+          "num_gpus": 8,
+          "avg_power_w": 671.013,
+          "hosts": [
+            "dsxe-sa-b300-prd0-gpu-02"
+          ]
+        }
+      ],
+      "power_invalid_reasons": null,
+      "power_audit": {
+        "window_start_unix": 1796329966.054806,
+        "window_end_unix": 1796333596.057869,
+        "max_sample_gap_s": 1.2470877170562744,
+        "expected_gpu_count": 8,
+        "observed_gpu_count": 8,
+        "source": "power_validation_glm5.3_tp8_conc14_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-1be2cf1b32807213e92f.json",
+        "observed_gpu_ids": [
+          "dsxe-sa-b300-prd0-gpu-02/GPU-407f8fc8-f6da-c2b7-9365-9219d265d385",
+          "dsxe-sa-b300-prd0-gpu-02/GPU-aedffaa2-a889-89cc-0ffd-47e97b187b96",
+          "dsxe-sa-b300-prd0-gpu-02/GPU-f365413b-28a7-9cd4-f803-164a39812619",
+          "dsxe-sa-b300-prd0-gpu-02/GPU-1cfae6c9-0f40-b1a5-8b8f-d7de71c7462e",
+          "dsxe-sa-b300-prd0-gpu-02/GPU-569faae4-b543-1b73-2418-8d5243d29795",
+          "dsxe-sa-b300-prd0-gpu-02/GPU-c44e168d-924a-049e-9b20-b256086c261a",
+          "dsxe-sa-b300-prd0-gpu-02/GPU-1f205b5f-c744-0ab2-c818-fc5e5a772e65",
+          "dsxe-sa-b300-prd0-gpu-02/GPU-cfe44c7f-7f23-3654-41fe-3b4c652241e2"
+        ],
+        "producer_sha": "26d75be98faec44ada73833ea96d5c49e67996b9",
+        "exporter_image_sha256": "e34364bd32ad34bb761f7c24890bd5c8e9a99eb5ce1a454f60b344c344bdf50b"
+      },
+      "artifact": {
+        "path": "bmk_agentic_glm5.3_tp8_conc14_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-1be2cf1b32807213e92f/glm5.3_tp8_conc14_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-1be2cf1b32807213e92f.json",
+        "sha256": "964ca021eaf94792aef751f95115e486acfc2cff741fb8c285a6f58d5e8681f8"
+      }
+    },
+    {
+      "identity": {
+        "hardware": "b300",
+        "framework": "sglang",
+        "model": "glm5.3",
+        "precision": "fp4",
+        "spec_method": "mtp",
+        "disagg": false,
+        "is_multinode": false,
+        "prefill_tp": 8,
+        "prefill_ep": 1,
+        "prefill_dp_attention": false,
+        "prefill_num_workers": 0,
+        "decode_tp": 8,
+        "decode_ep": 1,
+        "decode_dp_attention": false,
+        "decode_num_workers": 0,
+        "num_prefill_gpu": 8,
+        "num_decode_gpu": 8,
+        "benchmark_type": "agentic_traces",
+        "isl": null,
+        "osl": null,
+        "conc": 1,
+        "offload_mode": "off",
+        "recipe_fingerprint": "d3b9d9d2f3df536745229d016d0d9c400b4858be62490fe92d3b09c77ada3070",
+        "image": "lmsysorg/sglang:v0.5.22-cu130@sha256:e3a4f06001a29542fc4a8638536d9ffc5eb9c9942b08603c09b19a56eae4a1ae",
+        "run_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/47192298516/attempts/1"
+      },
+      "metrics": {
+        "avg_power_w": 387.976,
+        "avg_total_gpu_power_w": 3103.81,
+        "total_gpu_energy_j": 11173718.172,
+        "p75_power_w": 523.371,
+        "p75_total_gpu_power_w": 4186.964,
+        "p90_power_w": 535.386,
+        "p90_total_gpu_power_w": 4283.088,
+        "joules_per_successful_query": 39623.114084,
+        "joules_per_output_token": 20.178928,
+        "joules_per_total_token": 0.138361,
+        "joules_per_input_token": 0.139317,
+        "power_valid": 1,
+        "power_metric_schema_version": 2
+      },
+      "workers": [
+        {
+          "role": "agg",
+          "worker_idx": 0,
+          "num_gpus": 8,
+          "avg_power_w": 387.976,
+          "hosts": [
+            "dsxe-sa-b300-prd0-gpu-00"
+          ]
+        }
+      ],
+      "power_invalid_reasons": null,
+      "power_audit": {
+        "window_start_unix": 1796329464.116861,
+        "window_end_unix": 1796333064.118098,
+        "max_sample_gap_s": 1.279426097869873,
+        "expected_gpu_count": 8,
+        "observed_gpu_count": 8,
+        "source": "power_validation_glm5.3_tp8_conc1_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-c96d145d3f8a6d9beb59.json",
+        "observed_gpu_ids": [
+          "dsxe-sa-b300-prd0-gpu-00/GPU-18c0b150-f520-56bd-c5d1-438338de4c60",
+          "dsxe-sa-b300-prd0-gpu-00/GPU-0e1c6120-3e60-1c48-9237-c9b1d8c7571d",
+          "dsxe-sa-b300-prd0-gpu-00/GPU-3113931e-d743-45d9-d7e8-287b097f8744",
+          "dsxe-sa-b300-prd0-gpu-00/GPU-d330910b-b68a-ff58-fa57-3e53d8a452f1",
+          "dsxe-sa-b300-prd0-gpu-00/GPU-b9eb2fbe-f9b8-eb11-7977-b0f3eb2843ad",
+          "dsxe-sa-b300-prd0-gpu-00/GPU-c4597d63-4d5e-bfd1-c960-2a9ff0ca627d",
+          "dsxe-sa-b300-prd0-gpu-00/GPU-0ea355ed-9fa6-9e0a-a321-b8232259e762",
+          "dsxe-sa-b300-prd0-gpu-00/GPU-4a444206-4b8d-dc99-42df-f500f72a1d17"
+        ],
+        "producer_sha": "26d75be98faec44ada73833ea96d5c49e67996b9",
+        "exporter_image_sha256": "e34364bd32ad34bb761f7c24890bd5c8e9a99eb5ce1a454f60b344c344bdf50b"
+      },
+      "artifact": {
+        "path": "bmk_agentic_glm5.3_tp8_conc1_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-c96d145d3f8a6d9beb59/glm5.3_tp8_conc1_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-c96d145d3f8a6d9beb59.json",
+        "sha256": "3b5e968b63db59135a40822471d3ae8f5a3c1dc0457f03f69ad69a09153adf65"
+      }
+    },
+    {
+      "identity": {
+        "hardware": "b300",
+        "framework": "sglang",
+        "model": "glm5.3",
+        "precision": "fp4",
+        "spec_method": "mtp",
+        "disagg": false,
+        "is_multinode": false,
+        "prefill_tp": 8,
+        "prefill_ep": 1,
+        "prefill_dp_attention": false,
+        "prefill_num_workers": 0,
+        "decode_tp": 8,
+        "decode_ep": 1,
+        "decode_dp_attention": false,
+        "decode_num_workers": 0,
+        "num_prefill_gpu": 8,
+        "num_decode_gpu": 8,
+        "benchmark_type": "agentic_traces",
+        "isl": null,
+        "osl": null,
+        "conc": 22,
+        "offload_mode": "on",
+        "recipe_fingerprint": "3e70e89a5c049f4d9af94f986f3bfd862575282c9a0edbc2f70320985e015f76",
+        "image": "lmsysorg/sglang:v0.5.22-cu130@sha256:e3a4f06001a29542fc4a8638536d9ffc5eb9c9942b08603c09b19a56eae4a1ae",
+        "run_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/47192298516/attempts/1"
+      },
+      "metrics": {
+        "avg_power_w": 725.263,
+        "avg_total_gpu_power_w": 5802.104,
+        "total_gpu_energy_j": 20983437.12,
+        "p75_power_w": 789.208,
+        "p75_total_gpu_power_w": 6313.665,
+        "p90_power_w": 863.962,
+        "p90_total_gpu_power_w": 6911.693,
+        "joules_per_successful_query": 6482.371677,
+        "joules_per_output_token": 6.364753,
+        "joules_per_total_token": 0.039888,
+        "joules_per_input_token": 0.04014,
+        "power_valid": 1,
+        "power_metric_schema_version": 2
+      },
+      "workers": [
+        {
+          "role": "agg",
+          "worker_idx": 0,
+          "num_gpus": 8,
+          "avg_power_w": 725.263,
+          "hosts": [
+            "dsxe-sa-b300-prd0-gpu-00"
+          ]
+        }
+      ],
+      "power_invalid_reasons": null,
+      "power_audit": {
+        "window_start_unix": 1796334683.209282,
+        "window_end_unix": 1796338299.731508,
+        "max_sample_gap_s": 1.336984395980835,
+        "expected_gpu_count": 8,
+        "observed_gpu_count": 8,
+        "source": "power_validation_glm5.3_tp8_conc22_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-1a58d055aed72f7fdd20.json",
+        "observed_gpu_ids": [
+          "dsxe-sa-b300-prd0-gpu-00/GPU-18c0b150-f520-56bd-c5d1-438338de4c60",
+          "dsxe-sa-b300-prd0-gpu-00/GPU-0e1c6120-3e60-1c48-9237-c9b1d8c7571d",
+          "dsxe-sa-b300-prd0-gpu-00/GPU-3113931e-d743-45d9-d7e8-287b097f8744",
+          "dsxe-sa-b300-prd0-gpu-00/GPU-d330910b-b68a-ff58-fa57-3e53d8a452f1",
+          "dsxe-sa-b300-prd0-gpu-00/GPU-b9eb2fbe-f9b8-eb11-7977-b0f3eb2843ad",
+          "dsxe-sa-b300-prd0-gpu-00/GPU-c4597d63-4d5e-bfd1-c960-2a9ff0ca627d",
+          "dsxe-sa-b300-prd0-gpu-00/GPU-0ea355ed-9fa6-9e0a-a321-b8232259e762",
+          "dsxe-sa-b300-prd0-gpu-00/GPU-4a444206-4b8d-dc99-42df-f500f72a1d17"
+        ],
+        "producer_sha": "26d75be98faec44ada73833ea96d5c49e67996b9",
+        "exporter_image_sha256": "e34364bd32ad34bb761f7c24890bd5c8e9a99eb5ce1a454f60b344c344bdf50b"
+      },
+      "artifact": {
+        "path": "bmk_agentic_glm5.3_tp8_conc22_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-1a58d055aed72f7fdd20/glm5.3_tp8_conc22_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-1a58d055aed72f7fdd20.json",
+        "sha256": "eff0ece2c4ddc01d3bd360340ccf09c6ad2a6adf5cb2ce943153ed26fce10fa2"
+      }
+    },
+    {
+      "identity": {
+        "hardware": "b300",
+        "framework": "sglang",
+        "model": "glm5.3",
+        "precision": "fp4",
+        "spec_method": "mtp",
+        "disagg": false,
+        "is_multinode": false,
+        "prefill_tp": 8,
+        "prefill_ep": 1,
+        "prefill_dp_attention": false,
+        "prefill_num_workers": 0,
+        "decode_tp": 8,
+        "decode_ep": 1,
+        "decode_dp_attention": false,
+        "decode_num_workers": 0,
+        "num_prefill_gpu": 8,
+        "num_decode_gpu": 8,
+        "benchmark_type": "agentic_traces",
+        "isl": null,
+        "osl": null,
+        "conc": 24,
+        "offload_mode": "on",
+        "recipe_fingerprint": "3e70e89a5c049f4d9af94f986f3bfd862575282c9a0edbc2f70320985e015f76",
+        "image": "lmsysorg/sglang:v0.5.22-cu130@sha256:e3a4f06001a29542fc4a8638536d9ffc5eb9c9942b08603c09b19a56eae4a1ae",
+        "run_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/47192298516/attempts/1"
+      },
+      "metrics": {
+        "avg_power_w": 735.592,
+        "avg_total_gpu_power_w": 5884.732,
+        "total_gpu_energy_j": 21243038.728,
+        "p75_power_w": 802.748,
+        "p75_total_gpu_power_w": 6421.988,
+        "p90_power_w": 876.889,
+        "p90_total_gpu_power_w": 7015.115,
+        "joules_per_successful_query": 6029.815137,
+        "joules_per_output_token": 6.053283,
+        "joules_per_total_token": 0.037966,
+        "joules_per_input_token": 0.038206,
+        "power_valid": 1,
+        "power_metric_schema_version": 2
+      },
+      "workers": [
+        {
+          "role": "agg",
+          "worker_idx": 0,
+          "num_gpus": 8,
+          "avg_power_w": 735.592,
+          "hosts": [
+            "dsxe-sa-b300-prd0-gpu-03"
+          ]
+        }
+      ],
+      "power_invalid_reasons": null,
+      "power_audit": {
+        "window_start_unix": 1796330246.580529,
+        "window_end_unix": 1796333856.436935,
+        "max_sample_gap_s": 1.2069406509399414,
+        "expected_gpu_count": 8,
+        "observed_gpu_count": 8,
+        "source": "power_validation_glm5.3_tp8_conc24_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-cfc14bc8f86ac0531731.json",
+        "observed_gpu_ids": [
+          "dsxe-sa-b300-prd0-gpu-03/GPU-d2694a1b-e1eb-e487-5de5-16dcff6f8165",
+          "dsxe-sa-b300-prd0-gpu-03/GPU-06e4d97f-f812-a5a9-14cd-a462736c1b5c",
+          "dsxe-sa-b300-prd0-gpu-03/GPU-56423867-e0e5-57a7-d801-ea400e1dbea0",
+          "dsxe-sa-b300-prd0-gpu-03/GPU-7a5e0110-9241-200c-58ed-1e98f3ad1285",
+          "dsxe-sa-b300-prd0-gpu-03/GPU-2fd6ffd0-80e1-bb06-aa8d-a3f5bb89bd81",
+          "dsxe-sa-b300-prd0-gpu-03/GPU-237cb64a-e516-6ff1-6745-14f611d22091",
+          "dsxe-sa-b300-prd0-gpu-03/GPU-a39834e7-d2da-8970-b49a-6b429c3153a1",
+          "dsxe-sa-b300-prd0-gpu-03/GPU-9cacf220-2cad-41cd-b6d6-9febf1531afd"
+        ],
+        "producer_sha": "26d75be98faec44ada73833ea96d5c49e67996b9",
+        "exporter_image_sha256": "e34364bd32ad34bb761f7c24890bd5c8e9a99eb5ce1a454f60b344c344bdf50b"
+      },
+      "artifact": {
+        "path": "bmk_agentic_glm5.3_tp8_conc24_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-cfc14bc8f86ac0531731/glm5.3_tp8_conc24_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-cfc14bc8f86ac0531731.json",
+        "sha256": "bcb649390541d9ef3828d9853ee297dc0ee6266515b78b2cb23f0bb386ab6030"
+      }
+    },
+    {
+      "identity": {
+        "hardware": "b300",
+        "framework": "sglang",
+        "model": "glm5.3",
+        "precision": "fp4",
+        "spec_method": "mtp",
+        "disagg": false,
+        "is_multinode": false,
+        "prefill_tp": 8,
+        "prefill_ep": 1,
+        "prefill_dp_attention": false,
+        "prefill_num_workers": 0,
+        "decode_tp": 8,
+        "decode_ep": 1,
+        "decode_dp_attention": false,
+        "decode_num_workers": 0,
+        "num_prefill_gpu": 8,
+        "num_decode_gpu": 8,
+        "benchmark_type": "agentic_traces",
+        "isl": null,
+        "osl": null,
+        "conc": 25,
+        "offload_mode": "on",
+        "recipe_fingerprint": "3e70e89a5c049f4d9af94f986f3bfd862575282c9a0edbc2f70320985e015f76",
+        "image": "lmsysorg/sglang:v0.5.22-cu130@sha256:e3a4f06001a29542fc4a8638536d9ffc5eb9c9942b08603c09b19a56eae4a1ae",
+        "run_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/47192298516/attempts/1"
+      },
+      "metrics": {
+        "avg_power_w": 743.4,
+        "avg_total_gpu_power_w": 5947.199,
+        "total_gpu_energy_j": 21495075.661,
+        "p75_power_w": 812.785,
+        "p75_total_gpu_power_w": 6502.279,
+        "p90_power_w": 887.513,
+        "p90_total_gpu_power_w": 7100.103,
+        "joules_per_successful_query": 5841.053169,
+        "joules_per_output_token": 5.92879,
+        "joules_per_total_token": 0.037974,
+        "joules_per_input_token": 0.038219,
+        "power_valid": 1,
+        "power_metric_schema_version": 2
+      },
+      "workers": [
+        {
+          "role": "agg",
+          "worker_idx": 0,
+          "num_gpus": 8,
+          "avg_power_w": 743.4,
+          "hosts": [
+            "dsxe-sa-b300-prd0-gpu-07"
+          ]
+        }
+      ],
+      "power_invalid_reasons": null,
+      "power_audit": {
+        "window_start_unix": 1796330249.859457,
+        "window_end_unix": 1796333864.178728,
+        "max_sample_gap_s": 1.2670505046844482,
+        "expected_gpu_count": 8,
+        "observed_gpu_count": 8,
+        "source": "power_validation_glm5.3_tp8_conc25_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-fdb7804d9a2da1534432.json",
+        "observed_gpu_ids": [
+          "dsxe-sa-b300-prd0-gpu-07/GPU-21ef7116-46bd-f7a6-c3df-56f08eb0461b",
+          "dsxe-sa-b300-prd0-gpu-07/GPU-fa5a61ce-9e8f-b0f7-34e2-142368e6ca44",
+          "dsxe-sa-b300-prd0-gpu-07/GPU-aca5ffb2-9cc1-c83c-ef32-2627d3621654",
+          "dsxe-sa-b300-prd0-gpu-07/GPU-fbeb5e4e-7509-b868-beff-9a98172c0d4f",
+          "dsxe-sa-b300-prd0-gpu-07/GPU-31b39bca-2ef8-6dea-8162-e1fc4427dd0a",
+          "dsxe-sa-b300-prd0-gpu-07/GPU-9bcb9796-4b00-3579-d4b9-0373b54d2663",
+          "dsxe-sa-b300-prd0-gpu-07/GPU-ca4d16d6-87ed-61a1-ac2b-f36319b0f520",
+          "dsxe-sa-b300-prd0-gpu-07/GPU-7d7ef825-faeb-a0f0-7b55-f4535e5f3357"
+        ],
+        "producer_sha": "26d75be98faec44ada73833ea96d5c49e67996b9",
+        "exporter_image_sha256": "e34364bd32ad34bb761f7c24890bd5c8e9a99eb5ce1a454f60b344c344bdf50b"
+      },
+      "artifact": {
+        "path": "bmk_agentic_glm5.3_tp8_conc25_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-fdb7804d9a2da1534432/glm5.3_tp8_conc25_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-fdb7804d9a2da1534432.json",
+        "sha256": "13b5b2811ca2c1568e0b6c5df1235b2cd18021001a033fe76c2659c316f21419"
+      }
+    },
+    {
+      "identity": {
+        "hardware": "b300",
+        "framework": "sglang",
+        "model": "glm5.3",
+        "precision": "fp4",
+        "spec_method": "mtp",
+        "disagg": false,
+        "is_multinode": false,
+        "prefill_tp": 8,
+        "prefill_ep": 1,
+        "prefill_dp_attention": false,
+        "prefill_num_workers": 0,
+        "decode_tp": 8,
+        "decode_ep": 1,
+        "decode_dp_attention": false,
+        "decode_num_workers": 0,
+        "num_prefill_gpu": 8,
+        "num_decode_gpu": 8,
+        "benchmark_type": "agentic_traces",
+        "isl": null,
+        "osl": null,
+        "conc": 28,
+        "offload_mode": "on",
+        "recipe_fingerprint": "3e70e89a5c049f4d9af94f986f3bfd862575282c9a0edbc2f70320985e015f76",
+        "image": "lmsysorg/sglang:v0.5.22-cu130@sha256:e3a4f06001a29542fc4a8638536d9ffc5eb9c9942b08603c09b19a56eae4a1ae",
+        "run_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/47192298516/attempts/1"
+      },
+      "metrics": {
+        "avg_power_w": 745.234,
+        "avg_total_gpu_power_w": 5961.875,
+        "total_gpu_energy_j": 21641621.274,
+        "p75_power_w": 818.377,
+        "p75_total_gpu_power_w": 6547.02,
+        "p90_power_w": 889.122,
+        "p90_total_gpu_power_w": 7112.973,
+        "joules_per_successful_query": 5547.71117,
+        "joules_per_output_token": 5.641549,
+        "joules_per_total_token": 0.036679,
+        "joules_per_input_token": 0.036919,
+        "power_valid": 1,
+        "power_metric_schema_version": 2
+      },
+      "workers": [
+        {
+          "role": "agg",
+          "worker_idx": 0,
+          "num_gpus": 8,
+          "avg_power_w": 745.234,
+          "hosts": [
+            "dsxe-sa-b300-prd0-gpu-01"
+          ]
+        }
+      ],
+      "power_invalid_reasons": null,
+      "power_audit": {
+        "window_start_unix": 1796330243.848222,
+        "window_end_unix": 1796333873.850541,
+        "max_sample_gap_s": 1.2403333187103271,
+        "expected_gpu_count": 8,
+        "observed_gpu_count": 8,
+        "source": "power_validation_glm5.3_tp8_conc28_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-3f4a769a52fc334236c1.json",
+        "observed_gpu_ids": [
+          "dsxe-sa-b300-prd0-gpu-01/GPU-27823680-1add-bc6f-8136-0c37d448ce78",
+          "dsxe-sa-b300-prd0-gpu-01/GPU-1efaf3d7-73ca-41c7-eca8-9afec29521b8",
+          "dsxe-sa-b300-prd0-gpu-01/GPU-07dc1f3f-5073-39a8-5cdb-7277ba14acb0",
+          "dsxe-sa-b300-prd0-gpu-01/GPU-034be2f9-b89f-1422-ed32-dc259bf938d5",
+          "dsxe-sa-b300-prd0-gpu-01/GPU-182b96d1-3eae-907a-f93e-ef51cc82f5c6",
+          "dsxe-sa-b300-prd0-gpu-01/GPU-e4cf7aa9-5c8a-44ed-b8b2-e156d0a50d43",
+          "dsxe-sa-b300-prd0-gpu-01/GPU-247f160a-d221-6dcb-cd46-79862790e038",
+          "dsxe-sa-b300-prd0-gpu-01/GPU-c1115d1e-9c3b-f9f4-780b-1b1b7c289f06"
+        ],
+        "producer_sha": "26d75be98faec44ada73833ea96d5c49e67996b9",
+        "exporter_image_sha256": "e34364bd32ad34bb761f7c24890bd5c8e9a99eb5ce1a454f60b344c344bdf50b"
+      },
+      "artifact": {
+        "path": "bmk_agentic_glm5.3_tp8_conc28_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-3f4a769a52fc334236c1/glm5.3_tp8_conc28_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-3f4a769a52fc334236c1.json",
+        "sha256": "df325c271726aed374b7360a83308474ced110cb26f57d64aae8048a8f747619"
+      }
+    },
+    {
+      "identity": {
+        "hardware": "b300",
+        "framework": "sglang",
+        "model": "glm5.3",
+        "precision": "fp4",
+        "spec_method": "mtp",
+        "disagg": false,
+        "is_multinode": false,
+        "prefill_tp": 8,
+        "prefill_ep": 1,
+        "prefill_dp_attention": false,
+        "prefill_num_workers": 0,
+        "decode_tp": 8,
+        "decode_ep": 1,
+        "decode_dp_attention": false,
+        "decode_num_workers": 0,
+        "num_prefill_gpu": 8,
+        "num_decode_gpu": 8,
+        "benchmark_type": "agentic_traces",
+        "isl": null,
+        "osl": null,
+        "conc": 4,
+        "offload_mode": "off",
+        "recipe_fingerprint": "2aa196263a89a19be2584e9bfb7b0edf84de7f50b854bc018197bc4673fd5bde",
+        "image": "lmsysorg/sglang:v0.5.22-cu130@sha256:e3a4f06001a29542fc4a8638536d9ffc5eb9c9942b08603c09b19a56eae4a1ae",
+        "run_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/47192298516/attempts/1"
+      },
+      "metrics": {
+        "avg_power_w": 420.189,
+        "avg_total_gpu_power_w": 3361.512,
+        "total_gpu_energy_j": 12105828.422,
+        "p75_power_w": 510.615,
+        "p75_total_gpu_power_w": 4084.92,
+        "p90_power_w": 551.596,
+        "p90_total_gpu_power_w": 4412.764,
+        "joules_per_successful_query": 19369.325475,
+        "joules_per_output_token": 14.967475,
+        "joules_per_total_token": 0.103239,
+        "joules_per_input_token": 0.103956,
+        "power_valid": 1,
+        "power_metric_schema_version": 2
+      },
+      "workers": [
+        {
+          "role": "agg",
+          "worker_idx": 0,
+          "num_gpus": 8,
+          "avg_power_w": 420.189,
+          "hosts": [
+            "dsxe-sa-b300-prd0-gpu-08"
+          ]
+        }
+      ],
+      "power_invalid_reasons": null,
+      "power_audit": {
+        "window_start_unix": 1796331184.071756,
+        "window_end_unix": 1796334785.376098,
+        "max_sample_gap_s": 1.2882695198059082,
+        "expected_gpu_count": 8,
+        "observed_gpu_count": 8,
+        "source": "power_validation_glm5.3_tp8_conc4_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-cfbf9cf3ccd785929c94.json",
+        "observed_gpu_ids": [
+          "dsxe-sa-b300-prd0-gpu-08/GPU-40df8a1b-7f15-e999-e911-94842b628892",
+          "dsxe-sa-b300-prd0-gpu-08/GPU-27ab6705-1f73-db20-ad61-b6efae48dd76",
+          "dsxe-sa-b300-prd0-gpu-08/GPU-a5494271-c178-89fc-2a6f-3e257d6bddcf",
+          "dsxe-sa-b300-prd0-gpu-08/GPU-a3b628d1-040f-c21d-3bd5-183301511dab",
+          "dsxe-sa-b300-prd0-gpu-08/GPU-e22d40f8-5007-bbe6-7aba-0593287e2812",
+          "dsxe-sa-b300-prd0-gpu-08/GPU-c0d478d7-cca3-cf93-e5c1-99b396dcadfb",
+          "dsxe-sa-b300-prd0-gpu-08/GPU-7f978d69-a02e-cd42-7a09-9b4782453760",
+          "dsxe-sa-b300-prd0-gpu-08/GPU-a6a07d0b-ab08-4e2f-d1f3-c3fffa2f014f"
+        ],
+        "producer_sha": "26d75be98faec44ada73833ea96d5c49e67996b9",
+        "exporter_image_sha256": "e34364bd32ad34bb761f7c24890bd5c8e9a99eb5ce1a454f60b344c344bdf50b"
+      },
+      "artifact": {
+        "path": "bmk_agentic_glm5.3_tp8_conc4_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-cfbf9cf3ccd785929c94/glm5.3_tp8_conc4_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-cfbf9cf3ccd785929c94.json",
+        "sha256": "f78d8d7a96577a273965955b5393590ff9115b916e294cfc03b8fc0db7dd44f6"
+      }
+    },
+    {
+      "identity": {
+        "hardware": "b300",
+        "framework": "sglang",
+        "model": "glm5.3",
+        "precision": "fp4",
+        "spec_method": "mtp",
+        "disagg": false,
+        "is_multinode": false,
+        "prefill_tp": 8,
+        "prefill_ep": 1,
+        "prefill_dp_attention": false,
+        "prefill_num_workers": 0,
+        "decode_tp": 8,
+        "decode_ep": 1,
+        "decode_dp_attention": false,
+        "decode_num_workers": 0,
+        "num_prefill_gpu": 8,
+        "num_decode_gpu": 8,
+        "benchmark_type": "agentic_traces",
+        "isl": null,
+        "osl": null,
+        "conc": 8,
+        "offload_mode": "off",
+        "recipe_fingerprint": "70e5f14a5699865cc35a12e2e70d6715b28c918fed0323a54c2b6c6e9b2ea7b7",
+        "image": "lmsysorg/sglang:v0.5.22-cu130@sha256:e3a4f06001a29542fc4a8638536d9ffc5eb9c9942b08603c09b19a56eae4a1ae",
+        "run_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/47192298516/attempts/1"
+      },
+      "metrics": {
+        "avg_power_w": 538.407,
+        "avg_total_gpu_power_w": 4307.257,
+        "total_gpu_energy_j": 15510387.193,
+        "p75_power_w": 617.939,
+        "p75_total_gpu_power_w": 4943.515,
+        "p90_power_w": 676.123,
+        "p90_total_gpu_power_w": 5408.983,
+        "joules_per_successful_query": 11497.692508,
+        "joules_per_output_token": 10.175824,
+        "joules_per_total_token": 0.073548,
+        "joules_per_input_token": 0.074083,
+        "power_valid": 1,
+        "power_metric_schema_version": 2
+      },
+      "workers": [
+        {
+          "role": "agg",
+          "worker_idx": 0,
+          "num_gpus": 8,
+          "avg_power_w": 538.407,
+          "hosts": [
+            "dsxe-sa-b300-prd0-gpu-06"
+          ]
+        }
+      ],
+      "power_invalid_reasons": null,
+      "power_audit": {
+        "window_start_unix": 1796329766.656353,
+        "window_end_unix": 1796333367.64548,
+        "max_sample_gap_s": 1.296762228012085,
+        "expected_gpu_count": 8,
+        "observed_gpu_count": 8,
+        "source": "power_validation_glm5.3_tp8_conc8_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-5c36bf86071828d23a47.json",
+        "observed_gpu_ids": [
+          "dsxe-sa-b300-prd0-gpu-06/GPU-aa0e2026-0831-bb35-c4c9-0cb439c40122",
+          "dsxe-sa-b300-prd0-gpu-06/GPU-9fccd735-492d-85b8-127b-c177e4c127d0",
+          "dsxe-sa-b300-prd0-gpu-06/GPU-9edf9aee-ef86-f587-6b85-d17b5fe62aed",
+          "dsxe-sa-b300-prd0-gpu-06/GPU-70b2238b-e1c4-975b-face-890860e0f441",
+          "dsxe-sa-b300-prd0-gpu-06/GPU-34e795c9-ab27-4922-5de5-145d7e2a765d",
+          "dsxe-sa-b300-prd0-gpu-06/GPU-df663bb5-9aa2-fd01-2f57-4ffe87c0bbd2",
+          "dsxe-sa-b300-prd0-gpu-06/GPU-bae33b1d-e4d1-43a3-0369-b22d74f3985b",
+          "dsxe-sa-b300-prd0-gpu-06/GPU-aa81c095-4344-4ffb-852d-be6dbe990f7a"
+        ],
+        "producer_sha": "26d75be98faec44ada73833ea96d5c49e67996b9",
+        "exporter_image_sha256": "e34364bd32ad34bb761f7c24890bd5c8e9a99eb5ce1a454f60b344c344bdf50b"
+      },
+      "artifact": {
+        "path": "bmk_agentic_glm5.3_tp8_conc8_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-5c36bf86071828d23a47/glm5.3_tp8_conc8_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-5c36bf86071828d23a47.json",
+        "sha256": "ca18aff4c0486bea19d59904ee730554ef6ba1ef14c947efbfeb812e47bcc12c"
+      }
+    }
+  ],
+  "ingestErrors": [],
+  "publicationWarnings": [],
+  "telemetryWarnings": [],
+  "telemetry": {
+    "version": 1,
+    "runId": 47192298516,
+    "runAttempt": 1,
+    "checkedAt": "2026-12-03T23:06:59.256Z",
+    "expectedSource": "benchmark_artifacts",
+    "plannedPointCount": null,
+    "points": [
+      {
+        "identity": {
+          "hardware": "b300",
+          "framework": "sglang",
+          "model": "glm5.3",
+          "precision": "fp4",
+          "spec_method": "mtp",
+          "disagg": false,
+          "is_multinode": false,
+          "prefill_tp": 8,
+          "prefill_ep": 1,
+          "prefill_dp_attention": false,
+          "prefill_num_workers": 0,
+          "decode_tp": 8,
+          "decode_ep": 1,
+          "decode_dp_attention": false,
+          "decode_num_workers": 0,
+          "num_prefill_gpu": 8,
+          "num_decode_gpu": 8,
+          "benchmark_type": "agentic_traces",
+          "isl": null,
+          "osl": null,
+          "conc": 1,
+          "offload_mode": "off",
+          "recipe_fingerprint": "d3b9d9d2f3df536745229d016d0d9c400b4858be62490fe92d3b09c77ada3070",
+          "image": "lmsysorg/sglang:v0.5.22-cu130@sha256:e3a4f06001a29542fc4a8638536d9ffc5eb9c9942b08603c09b19a56eae4a1ae",
+          "run_url": ""
+        },
+        "artifactNames": [
+          "power_audit_glm5.3_tp8_conc1_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-c96d145d3f8a6d9beb59"
+        ],
+        "produced": true,
+        "key": "[\"b300\",\"sglang\",\"glm5.3\",\"fp4\",\"mtp\",false,false,8,1,false,0,8,1,false,0,8,8,\"agentic_traces\",null,null,1,\"off\",\"d3b9d9d2f3df536745229d016d0d9c400b4858be62490fe92d3b09c77ada3070\"]",
+        "benchmarkResultId": 448824,
+        "series": [
+          {
+            "id": 7236,
+            "artifactName": "power_audit_glm5.3_tp8_conc1_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-c96d145d3f8a6d9beb59",
+            "fileName": "LOGS/power/samples.csv#dsxe-sa-b300-prd0-gpu-00",
+            "sampleCount": 35600
+          }
+        ],
+        "storage": {
+          "status": "complete",
+          "expectedSeries": [
+            {
+              "artifactName": "power_audit_glm5.3_tp8_conc1_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-c96d145d3f8a6d9beb59",
+              "fileName": "LOGS/power/samples.csv#dsxe-sa-b300-prd0-gpu-00",
+              "sampleCount": 35600
+            }
+          ]
+        },
+        "linkedSeriesIds": [
+          7236
+        ],
+        "api": {
+          "status": "readable",
+          "checkedAt": "2026-12-03T23:07:01.719Z",
+          "url": "https://inferencex.semianalysis.com/api/v1/gpu-metrics-point?id=448824"
+        },
+        "reasons": [],
+        "recovery": {
+          "runId": 47192298516,
+          "runAttempt": 1,
+          "artifactNames": [
+            "power_audit_glm5.3_tp8_conc1_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-c96d145d3f8a6d9beb59"
+          ]
+        }
+      },
+      {
+        "identity": {
+          "hardware": "b300",
+          "framework": "sglang",
+          "model": "glm5.3",
+          "precision": "fp4",
+          "spec_method": "mtp",
+          "disagg": false,
+          "is_multinode": false,
+          "prefill_tp": 8,
+          "prefill_ep": 1,
+          "prefill_dp_attention": false,
+          "prefill_num_workers": 0,
+          "decode_tp": 8,
+          "decode_ep": 1,
+          "decode_dp_attention": false,
+          "decode_num_workers": 0,
+          "num_prefill_gpu": 8,
+          "num_decode_gpu": 8,
+          "benchmark_type": "agentic_traces",
+          "isl": null,
+          "osl": null,
+          "conc": 10,
+          "offload_mode": "off",
+          "recipe_fingerprint": "70e5f14a5699865cc35a12e2e70d6715b28c918fed0323a54c2b6c6e9b2ea7b7",
+          "image": "lmsysorg/sglang:v0.5.22-cu130@sha256:e3a4f06001a29542fc4a8638536d9ffc5eb9c9942b08603c09b19a56eae4a1ae",
+          "run_url": ""
+        },
+        "artifactNames": [
+          "power_audit_glm5.3_tp8_conc10_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-4889f93ab5b3ae026296"
+        ],
+        "produced": true,
+        "key": "[\"b300\",\"sglang\",\"glm5.3\",\"fp4\",\"mtp\",false,false,8,1,false,0,8,1,false,0,8,8,\"agentic_traces\",null,null,10,\"off\",\"70e5f14a5699865cc35a12e2e70d6715b28c918fed0323a54c2b6c6e9b2ea7b7\"]",
+        "benchmarkResultId": 448821,
+        "series": [
+          {
+            "id": 7233,
+            "artifactName": "power_audit_glm5.3_tp8_conc10_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-4889f93ab5b3ae026296",
+            "fileName": "LOGS/power/samples.csv#dsxe-sa-b300-prd0-gpu-04",
+            "sampleCount": 37816
+          }
+        ],
+        "storage": {
+          "status": "complete",
+          "expectedSeries": [
+            {
+              "artifactName": "power_audit_glm5.3_tp8_conc10_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-4889f93ab5b3ae026296",
+              "fileName": "LOGS/power/samples.csv#dsxe-sa-b300-prd0-gpu-04",
+              "sampleCount": 37816
+            }
+          ]
+        },
+        "linkedSeriesIds": [
+          7233
+        ],
+        "api": {
+          "status": "readable",
+          "checkedAt": "2026-12-03T23:07:03.097Z",
+          "url": "https://inferencex.semianalysis.com/api/v1/gpu-metrics-point?id=448821"
+        },
+        "reasons": [],
+        "recovery": {
+          "runId": 47192298516,
+          "runAttempt": 1,
+          "artifactNames": [
+            "power_audit_glm5.3_tp8_conc10_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-4889f93ab5b3ae026296"
+          ]
+        }
+      },
+      {
+        "identity": {
+          "hardware": "b300",
+          "framework": "sglang",
+          "model": "glm5.3",
+          "precision": "fp4",
+          "spec_method": "mtp",
+          "disagg": false,
+          "is_multinode": false,
+          "prefill_tp": 8,
+          "prefill_ep": 1,
+          "prefill_dp_attention": false,
+          "prefill_num_workers": 0,
+          "decode_tp": 8,
+          "decode_ep": 1,
+          "decode_dp_attention": false,
+          "decode_num_workers": 0,
+          "num_prefill_gpu": 8,
+          "num_decode_gpu": 8,
+          "benchmark_type": "agentic_traces",
+          "isl": null,
+          "osl": null,
+          "conc": 13,
+          "offload_mode": "off",
+          "recipe_fingerprint": "70e5f14a5699865cc35a12e2e70d6715b28c918fed0323a54c2b6c6e9b2ea7b7",
+          "image": "lmsysorg/sglang:v0.5.22-cu130@sha256:e3a4f06001a29542fc4a8638536d9ffc5eb9c9942b08603c09b19a56eae4a1ae",
+          "run_url": ""
+        },
+        "artifactNames": [
+          "power_audit_glm5.3_tp8_conc13_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-a8a3da17bf839fb7f006"
+        ],
+        "produced": true,
+        "key": "[\"b300\",\"sglang\",\"glm5.3\",\"fp4\",\"mtp\",false,false,8,1,false,0,8,1,false,0,8,8,\"agentic_traces\",null,null,13,\"off\",\"70e5f14a5699865cc35a12e2e70d6715b28c918fed0323a54c2b6c6e9b2ea7b7\"]",
+        "benchmarkResultId": 448822,
+        "series": [
+          {
+            "id": 7234,
+            "artifactName": "power_audit_glm5.3_tp8_conc13_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-a8a3da17bf839fb7f006",
+            "fileName": "LOGS/power/samples.csv#dsxe-sa-b300-prd0-gpu-05",
+            "sampleCount": 39272
+          }
+        ],
+        "storage": {
+          "status": "complete",
+          "expectedSeries": [
+            {
+              "artifactName": "power_audit_glm5.3_tp8_conc13_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-a8a3da17bf839fb7f006",
+              "fileName": "LOGS/power/samples.csv#dsxe-sa-b300-prd0-gpu-05",
+              "sampleCount": 39272
+            }
+          ]
+        },
+        "linkedSeriesIds": [
+          7234
+        ],
+        "api": {
+          "status": "readable",
+          "checkedAt": "2026-12-03T23:07:04.121Z",
+          "url": "https://inferencex.semianalysis.com/api/v1/gpu-metrics-point?id=448822"
+        },
+        "reasons": [],
+        "recovery": {
+          "runId": 47192298516,
+          "runAttempt": 1,
+          "artifactNames": [
+            "power_audit_glm5.3_tp8_conc13_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-a8a3da17bf839fb7f006"
+          ]
+        }
+      },
+      {
+        "identity": {
+          "hardware": "b300",
+          "framework": "sglang",
+          "model": "glm5.3",
+          "precision": "fp4",
+          "spec_method": "mtp",
+          "disagg": false,
+          "is_multinode": false,
+          "prefill_tp": 8,
+          "prefill_ep": 1,
+          "prefill_dp_attention": false,
+          "prefill_num_workers": 0,
+          "decode_tp": 8,
+          "decode_ep": 1,
+          "decode_dp_attention": false,
+          "decode_num_workers": 0,
+          "num_prefill_gpu": 8,
+          "num_decode_gpu": 8,
+          "benchmark_type": "agentic_traces",
+          "isl": null,
+          "osl": null,
+          "conc": 14,
+          "offload_mode": "off",
+          "recipe_fingerprint": "70e5f14a5699865cc35a12e2e70d6715b28c918fed0323a54c2b6c6e9b2ea7b7",
+          "image": "lmsysorg/sglang:v0.5.22-cu130@sha256:e3a4f06001a29542fc4a8638536d9ffc5eb9c9942b08603c09b19a56eae4a1ae",
+          "run_url": ""
+        },
+        "artifactNames": [
+          "power_audit_glm5.3_tp8_conc14_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-1be2cf1b32807213e92f"
+        ],
+        "produced": true,
+        "key": "[\"b300\",\"sglang\",\"glm5.3\",\"fp4\",\"mtp\",false,false,8,1,false,0,8,1,false,0,8,8,\"agentic_traces\",null,null,14,\"off\",\"70e5f14a5699865cc35a12e2e70d6715b28c918fed0323a54c2b6c6e9b2ea7b7\"]",
+        "benchmarkResultId": 448823,
+        "series": [
+          {
+            "id": 7235,
+            "artifactName": "power_audit_glm5.3_tp8_conc14_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-1be2cf1b32807213e92f",
+            "fileName": "LOGS/power/samples.csv#dsxe-sa-b300-prd0-gpu-02",
+            "sampleCount": 39696
+          }
+        ],
+        "storage": {
+          "status": "complete",
+          "expectedSeries": [
+            {
+              "artifactName": "power_audit_glm5.3_tp8_conc14_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-1be2cf1b32807213e92f",
+              "fileName": "LOGS/power/samples.csv#dsxe-sa-b300-prd0-gpu-02",
+              "sampleCount": 39696
+            }
+          ]
+        },
+        "linkedSeriesIds": [
+          7235
+        ],
+        "api": {
+          "status": "readable",
+          "checkedAt": "2026-12-03T23:07:05.437Z",
+          "url": "https://inferencex.semianalysis.com/api/v1/gpu-metrics-point?id=448823"
+        },
+        "reasons": [],
+        "recovery": {
+          "runId": 47192298516,
+          "runAttempt": 1,
+          "artifactNames": [
+            "power_audit_glm5.3_tp8_conc14_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-1be2cf1b32807213e92f"
+          ]
+        }
+      },
+      {
+        "identity": {
+          "hardware": "b300",
+          "framework": "sglang",
+          "model": "glm5.3",
+          "precision": "fp4",
+          "spec_method": "mtp",
+          "disagg": false,
+          "is_multinode": false,
+          "prefill_tp": 8,
+          "prefill_ep": 1,
+          "prefill_dp_attention": false,
+          "prefill_num_workers": 0,
+          "decode_tp": 8,
+          "decode_ep": 1,
+          "decode_dp_attention": false,
+          "decode_num_workers": 0,
+          "num_prefill_gpu": 8,
+          "num_decode_gpu": 8,
+          "benchmark_type": "agentic_traces",
+          "isl": null,
+          "osl": null,
+          "conc": 22,
+          "offload_mode": "on",
+          "recipe_fingerprint": "3e70e89a5c049f4d9af94f986f3bfd862575282c9a0edbc2f70320985e015f76",
+          "image": "lmsysorg/sglang:v0.5.22-cu130@sha256:e3a4f06001a29542fc4a8638536d9ffc5eb9c9942b08603c09b19a56eae4a1ae",
+          "run_url": ""
+        },
+        "artifactNames": [
+          "power_audit_glm5.3_tp8_conc22_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-1a58d055aed72f7fdd20"
+        ],
+        "produced": true,
+        "key": "[\"b300\",\"sglang\",\"glm5.3\",\"fp4\",\"mtp\",false,false,8,1,false,0,8,1,false,0,8,8,\"agentic_traces\",null,null,22,\"on\",\"3e70e89a5c049f4d9af94f986f3bfd862575282c9a0edbc2f70320985e015f76\"]",
+        "benchmarkResultId": 448825,
+        "series": [
+          {
+            "id": 7237,
+            "artifactName": "power_audit_glm5.3_tp8_conc22_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-1a58d055aed72f7fdd20",
+            "fileName": "LOGS/power/samples.csv#dsxe-sa-b300-prd0-gpu-00",
+            "sampleCount": 41760
+          }
+        ],
+        "storage": {
+          "status": "complete",
+          "expectedSeries": [
+            {
+              "artifactName": "power_audit_glm5.3_tp8_conc22_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-1a58d055aed72f7fdd20",
+              "fileName": "LOGS/power/samples.csv#dsxe-sa-b300-prd0-gpu-00",
+              "sampleCount": 41760
+            }
+          ]
+        },
+        "linkedSeriesIds": [
+          7237
+        ],
+        "api": {
+          "status": "readable",
+          "checkedAt": "2026-12-03T23:07:06.722Z",
+          "url": "https://inferencex.semianalysis.com/api/v1/gpu-metrics-point?id=448825"
+        },
+        "reasons": [],
+        "recovery": {
+          "runId": 47192298516,
+          "runAttempt": 1,
+          "artifactNames": [
+            "power_audit_glm5.3_tp8_conc22_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-1a58d055aed72f7fdd20"
+          ]
+        }
+      },
+      {
+        "identity": {
+          "hardware": "b300",
+          "framework": "sglang",
+          "model": "glm5.3",
+          "precision": "fp4",
+          "spec_method": "mtp",
+          "disagg": false,
+          "is_multinode": false,
+          "prefill_tp": 8,
+          "prefill_ep": 1,
+          "prefill_dp_attention": false,
+          "prefill_num_workers": 0,
+          "decode_tp": 8,
+          "decode_ep": 1,
+          "decode_dp_attention": false,
+          "decode_num_workers": 0,
+          "num_prefill_gpu": 8,
+          "num_decode_gpu": 8,
+          "benchmark_type": "agentic_traces",
+          "isl": null,
+          "osl": null,
+          "conc": 24,
+          "offload_mode": "on",
+          "recipe_fingerprint": "3e70e89a5c049f4d9af94f986f3bfd862575282c9a0edbc2f70320985e015f76",
+          "image": "lmsysorg/sglang:v0.5.22-cu130@sha256:e3a4f06001a29542fc4a8638536d9ffc5eb9c9942b08603c09b19a56eae4a1ae",
+          "run_url": ""
+        },
+        "artifactNames": [
+          "power_audit_glm5.3_tp8_conc24_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-cfc14bc8f86ac0531731"
+        ],
+        "produced": true,
+        "key": "[\"b300\",\"sglang\",\"glm5.3\",\"fp4\",\"mtp\",false,false,8,1,false,0,8,1,false,0,8,8,\"agentic_traces\",null,null,24,\"on\",\"3e70e89a5c049f4d9af94f986f3bfd862575282c9a0edbc2f70320985e015f76\"]",
+        "benchmarkResultId": 448826,
+        "series": [
+          {
+            "id": 7238,
+            "artifactName": "power_audit_glm5.3_tp8_conc24_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-cfc14bc8f86ac0531731",
+            "fileName": "LOGS/power/samples.csv#dsxe-sa-b300-prd0-gpu-03",
+            "sampleCount": 41848
+          }
+        ],
+        "storage": {
+          "status": "complete",
+          "expectedSeries": [
+            {
+              "artifactName": "power_audit_glm5.3_tp8_conc24_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-cfc14bc8f86ac0531731",
+              "fileName": "LOGS/power/samples.csv#dsxe-sa-b300-prd0-gpu-03",
+              "sampleCount": 41848
+            }
+          ]
+        },
+        "linkedSeriesIds": [
+          7238
+        ],
+        "api": {
+          "status": "readable",
+          "checkedAt": "2026-12-03T23:07:08.081Z",
+          "url": "https://inferencex.semianalysis.com/api/v1/gpu-metrics-point?id=448826"
+        },
+        "reasons": [],
+        "recovery": {
+          "runId": 47192298516,
+          "runAttempt": 1,
+          "artifactNames": [
+            "power_audit_glm5.3_tp8_conc24_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-cfc14bc8f86ac0531731"
+          ]
+        }
+      },
+      {
+        "identity": {
+          "hardware": "b300",
+          "framework": "sglang",
+          "model": "glm5.3",
+          "precision": "fp4",
+          "spec_method": "mtp",
+          "disagg": false,
+          "is_multinode": false,
+          "prefill_tp": 8,
+          "prefill_ep": 1,
+          "prefill_dp_attention": false,
+          "prefill_num_workers": 0,
+          "decode_tp": 8,
+          "decode_ep": 1,
+          "decode_dp_attention": false,
+          "decode_num_workers": 0,
+          "num_prefill_gpu": 8,
+          "num_decode_gpu": 8,
+          "benchmark_type": "agentic_traces",
+          "isl": null,
+          "osl": null,
+          "conc": 25,
+          "offload_mode": "on",
+          "recipe_fingerprint": "3e70e89a5c049f4d9af94f986f3bfd862575282c9a0edbc2f70320985e015f76",
+          "image": "lmsysorg/sglang:v0.5.22-cu130@sha256:e3a4f06001a29542fc4a8638536d9ffc5eb9c9942b08603c09b19a56eae4a1ae",
+          "run_url": ""
+        },
+        "artifactNames": [
+          "power_audit_glm5.3_tp8_conc25_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-fdb7804d9a2da1534432"
+        ],
+        "produced": true,
+        "key": "[\"b300\",\"sglang\",\"glm5.3\",\"fp4\",\"mtp\",false,false,8,1,false,0,8,1,false,0,8,8,\"agentic_traces\",null,null,25,\"on\",\"3e70e89a5c049f4d9af94f986f3bfd862575282c9a0edbc2f70320985e015f76\"]",
+        "benchmarkResultId": 448827,
+        "series": [
+          {
+            "id": 7239,
+            "artifactName": "power_audit_glm5.3_tp8_conc25_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-fdb7804d9a2da1534432",
+            "fileName": "LOGS/power/samples.csv#dsxe-sa-b300-prd0-gpu-07",
+            "sampleCount": 41888
+          }
+        ],
+        "storage": {
+          "status": "complete",
+          "expectedSeries": [
+            {
+              "artifactName": "power_audit_glm5.3_tp8_conc25_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-fdb7804d9a2da1534432",
+              "fileName": "LOGS/power/samples.csv#dsxe-sa-b300-prd0-gpu-07",
+              "sampleCount": 41888
+            }
+          ]
+        },
+        "linkedSeriesIds": [
+          7239
+        ],
+        "api": {
+          "status": "readable",
+          "checkedAt": "2026-12-03T23:07:09.341Z",
+          "url": "https://inferencex.semianalysis.com/api/v1/gpu-metrics-point?id=448827"
+        },
+        "reasons": [],
+        "recovery": {
+          "runId": 47192298516,
+          "runAttempt": 1,
+          "artifactNames": [
+            "power_audit_glm5.3_tp8_conc25_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-fdb7804d9a2da1534432"
+          ]
+        }
+      },
+      {
+        "identity": {
+          "hardware": "b300",
+          "framework": "sglang",
+          "model": "glm5.3",
+          "precision": "fp4",
+          "spec_method": "mtp",
+          "disagg": false,
+          "is_multinode": false,
+          "prefill_tp": 8,
+          "prefill_ep": 1,
+          "prefill_dp_attention": false,
+          "prefill_num_workers": 0,
+          "decode_tp": 8,
+          "decode_ep": 1,
+          "decode_dp_attention": false,
+          "decode_num_workers": 0,
+          "num_prefill_gpu": 8,
+          "num_decode_gpu": 8,
+          "benchmark_type": "agentic_traces",
+          "isl": null,
+          "osl": null,
+          "conc": 28,
+          "offload_mode": "on",
+          "recipe_fingerprint": "3e70e89a5c049f4d9af94f986f3bfd862575282c9a0edbc2f70320985e015f76",
+          "image": "lmsysorg/sglang:v0.5.22-cu130@sha256:e3a4f06001a29542fc4a8638536d9ffc5eb9c9942b08603c09b19a56eae4a1ae",
+          "run_url": ""
+        },
+        "artifactNames": [
+          "power_audit_glm5.3_tp8_conc28_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-3f4a769a52fc334236c1"
+        ],
+        "produced": true,
+        "key": "[\"b300\",\"sglang\",\"glm5.3\",\"fp4\",\"mtp\",false,false,8,1,false,0,8,1,false,0,8,8,\"agentic_traces\",null,null,28,\"on\",\"3e70e89a5c049f4d9af94f986f3bfd862575282c9a0edbc2f70320985e015f76\"]",
+        "benchmarkResultId": 448828,
+        "series": [
+          {
+            "id": 7240,
+            "artifactName": "power_audit_glm5.3_tp8_conc28_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-3f4a769a52fc334236c1",
+            "fileName": "LOGS/power/samples.csv#dsxe-sa-b300-prd0-gpu-01",
+            "sampleCount": 42376
+          }
+        ],
+        "storage": {
+          "status": "complete",
+          "expectedSeries": [
+            {
+              "artifactName": "power_audit_glm5.3_tp8_conc28_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-3f4a769a52fc334236c1",
+              "fileName": "LOGS/power/samples.csv#dsxe-sa-b300-prd0-gpu-01",
+              "sampleCount": 42376
+            }
+          ]
+        },
+        "linkedSeriesIds": [
+          7240
+        ],
+        "api": {
+          "status": "readable",
+          "checkedAt": "2026-12-03T23:07:10.741Z",
+          "url": "https://inferencex.semianalysis.com/api/v1/gpu-metrics-point?id=448828"
+        },
+        "reasons": [],
+        "recovery": {
+          "runId": 47192298516,
+          "runAttempt": 1,
+          "artifactNames": [
+            "power_audit_glm5.3_tp8_conc28_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-3f4a769a52fc334236c1"
+          ]
+        }
+      },
+      {
+        "identity": {
+          "hardware": "b300",
+          "framework": "sglang",
+          "model": "glm5.3",
+          "precision": "fp4",
+          "spec_method": "mtp",
+          "disagg": false,
+          "is_multinode": false,
+          "prefill_tp": 8,
+          "prefill_ep": 1,
+          "prefill_dp_attention": false,
+          "prefill_num_workers": 0,
+          "decode_tp": 8,
+          "decode_ep": 1,
+          "decode_dp_attention": false,
+          "decode_num_workers": 0,
+          "num_prefill_gpu": 8,
+          "num_decode_gpu": 8,
+          "benchmark_type": "agentic_traces",
+          "isl": null,
+          "osl": null,
+          "conc": 4,
+          "offload_mode": "off",
+          "recipe_fingerprint": "2aa196263a89a19be2584e9bfb7b0edf84de7f50b854bc018197bc4673fd5bde",
+          "image": "lmsysorg/sglang:v0.5.22-cu130@sha256:e3a4f06001a29542fc4a8638536d9ffc5eb9c9942b08603c09b19a56eae4a1ae",
+          "run_url": ""
+        },
+        "artifactNames": [
+          "power_audit_glm5.3_tp8_conc4_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-cfbf9cf3ccd785929c94"
+        ],
+        "produced": true,
+        "key": "[\"b300\",\"sglang\",\"glm5.3\",\"fp4\",\"mtp\",false,false,8,1,false,0,8,1,false,0,8,8,\"agentic_traces\",null,null,4,\"off\",\"2aa196263a89a19be2584e9bfb7b0edf84de7f50b854bc018197bc4673fd5bde\"]",
+        "benchmarkResultId": 448829,
+        "series": [
+          {
+            "id": 7241,
+            "artifactName": "power_audit_glm5.3_tp8_conc4_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-cfbf9cf3ccd785929c94",
+            "fileName": "LOGS/power/samples.csv#dsxe-sa-b300-prd0-gpu-08",
+            "sampleCount": 36296
+          }
+        ],
+        "storage": {
+          "status": "complete",
+          "expectedSeries": [
+            {
+              "artifactName": "power_audit_glm5.3_tp8_conc4_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-cfbf9cf3ccd785929c94",
+              "fileName": "LOGS/power/samples.csv#dsxe-sa-b300-prd0-gpu-08",
+              "sampleCount": 36296
+            }
+          ]
+        },
+        "linkedSeriesIds": [
+          7241
+        ],
+        "api": {
+          "status": "readable",
+          "checkedAt": "2026-12-03T23:07:12.562Z",
+          "url": "https://inferencex.semianalysis.com/api/v1/gpu-metrics-point?id=448829"
+        },
+        "reasons": [],
+        "recovery": {
+          "runId": 47192298516,
+          "runAttempt": 1,
+          "artifactNames": [
+            "power_audit_glm5.3_tp8_conc4_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-cfbf9cf3ccd785929c94"
+          ]
+        }
+      },
+      {
+        "identity": {
+          "hardware": "b300",
+          "framework": "sglang",
+          "model": "glm5.3",
+          "precision": "fp4",
+          "spec_method": "mtp",
+          "disagg": false,
+          "is_multinode": false,
+          "prefill_tp": 8,
+          "prefill_ep": 1,
+          "prefill_dp_attention": false,
+          "prefill_num_workers": 0,
+          "decode_tp": 8,
+          "decode_ep": 1,
+          "decode_dp_attention": false,
+          "decode_num_workers": 0,
+          "num_prefill_gpu": 8,
+          "num_decode_gpu": 8,
+          "benchmark_type": "agentic_traces",
+          "isl": null,
+          "osl": null,
+          "conc": 8,
+          "offload_mode": "off",
+          "recipe_fingerprint": "70e5f14a5699865cc35a12e2e70d6715b28c918fed0323a54c2b6c6e9b2ea7b7",
+          "image": "lmsysorg/sglang:v0.5.22-cu130@sha256:e3a4f06001a29542fc4a8638536d9ffc5eb9c9942b08603c09b19a56eae4a1ae",
+          "run_url": ""
+        },
+        "artifactNames": [
+          "power_audit_glm5.3_tp8_conc8_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-5c36bf86071828d23a47"
+        ],
+        "produced": true,
+        "key": "[\"b300\",\"sglang\",\"glm5.3\",\"fp4\",\"mtp\",false,false,8,1,false,0,8,1,false,0,8,8,\"agentic_traces\",null,null,8,\"off\",\"70e5f14a5699865cc35a12e2e70d6715b28c918fed0323a54c2b6c6e9b2ea7b7\"]",
+        "benchmarkResultId": 448830,
+        "series": [
+          {
+            "id": 7242,
+            "artifactName": "power_audit_glm5.3_tp8_conc8_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-5c36bf86071828d23a47",
+            "fileName": "LOGS/power/samples.csv#dsxe-sa-b300-prd0-gpu-06",
+            "sampleCount": 37712
+          }
+        ],
+        "storage": {
+          "status": "complete",
+          "expectedSeries": [
+            {
+              "artifactName": "power_audit_glm5.3_tp8_conc8_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-5c36bf86071828d23a47",
+              "fileName": "LOGS/power/samples.csv#dsxe-sa-b300-prd0-gpu-06",
+              "sampleCount": 37712
+            }
+          ]
+        },
+        "linkedSeriesIds": [
+          7242
+        ],
+        "api": {
+          "status": "readable",
+          "checkedAt": "2026-12-03T23:07:13.723Z",
+          "url": "https://inferencex.semianalysis.com/api/v1/gpu-metrics-point?id=448830"
+        },
+        "reasons": [],
+        "recovery": {
+          "runId": 47192298516,
+          "runAttempt": 1,
+          "artifactNames": [
+            "power_audit_glm5.3_tp8_conc8_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-5c36bf86071828d23a47"
+          ]
+        }
+      }
+    ],
+    "counts": {
+      "expectedPoints": 10,
+      "producedPoints": 10,
+      "productionUnknownPoints": 0,
+      "storedPoints": 10,
+      "linkedPoints": 10,
+      "storageUnknownPoints": 0,
+      "notCollectedPoints": 0,
+      "apiReadablePoints": 10,
+      "apiCompletePoints": 10,
+      "apiUnknownPoints": 0,
+      "producedArtifacts": 10,
+      "storedSeries": 10,
+      "storedSamples": 394264
+    }
+  }
+}

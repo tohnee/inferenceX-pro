@@ -1,0 +1,112 @@
+{
+  "utc": "2026-12-05T13:16:31.422890+00:00",
+  "source": {
+    "id": 47192298516,
+    "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/47192298516",
+    "run_attempt": 1,
+    "name": "Run Sweep - fix(nvidia): update GLM-5.3 FP4 B300 SGLang AgentX image to v0.5.22",
+    "display_title": "Run Sweep - fix(nvidia): update GLM-5.3 FP4 B300 SGLang AgentX image to v0.5.22",
+    "head_sha": "c652792a995dd59b9b6b5dbbf63e28dceaffab6b",
+    "created_at": "2026-12-03T20:06:17Z",
+    "run_started_at": "2026-12-03T20:06:17Z",
+    "updated_at": "2026-12-03T22:59:28Z",
+    "conclusion": "success"
+  },
+  "trigger": {
+    "id": 47223955139,
+    "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/47223955139",
+    "run_attempt": 1,
+    "name": "Merge Ingest - fix(nvidia): update GLM-5.3 FP4 B300 SGLang AgentX image to v0.5.22 (#5375)\n\n* fix(nvidia): update GLM-5.3 FP4 B300 SGLang AgentX image to v0.5.22\n\nSGLang v0.5.20 attaches the glm47 EBNF grammar to every chat request, which\nends AgentX turns before the trace's output length despite ignore_eos.\nv0.5.22 applies the grammar only to requests with tools.\n\n* chore: set the changelog PR link",
+    "display_title": "Merge Ingest - fix(nvidia): update GLM-5.3 FP4 B300 SGLang AgentX image to v0.5.22 (#5375)\n\n* fix(nvidia): update GLM-5.3 FP4 B300 SGLang AgentX image to v0.5.22\n\nSGLang v0.5.20 attaches the glm47 EBNF grammar to every chat request, which\nends AgentX turns before the trace's output length despite ignore_eos.\nv0.5.22 applies the grammar only to requests with tools.\n\n* chore: set the changelog PR link",
+    "head_sha": "ebf5ad13a39e58d4d5a930c9648b4ff550e920c6",
+    "created_at": "2026-12-03T23:05:02Z",
+    "run_started_at": "2026-12-03T23:05:02Z",
+    "updated_at": "2026-12-03T23:05:30Z",
+    "conclusion": "success"
+  },
+  "ingest": {
+    "id": 47224036656,
+    "html_url": "https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/47224036656",
+    "run_attempt": 1,
+    "name": "Ingest Benchmark Results",
+    "display_title": "ingest-agentic-results",
+    "head_sha": "6537736218358ea9a08d83cf951d5e4d5896fbf2",
+    "created_at": "2026-12-03T23:05:31Z",
+    "run_started_at": "2026-12-03T23:05:31Z",
+    "updated_at": "2026-12-03T23:08:26Z",
+    "conclusion": "success"
+  },
+  "production": {
+    "id": 8302988420,
+    "sha": "3aa13aded9b8636c8c1ef3594f8a75303415ee7f",
+    "created_at": "2026-12-05T03:07:29Z",
+    "environment": "Production",
+    "statuses_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX-app/deployments/8302988420/statuses"
+  },
+  "production_statuses": [
+    {
+      "id": 24003744478,
+      "state": "success",
+      "description": "Deployment has completed",
+      "environment_url": "https://inferencemax-lramn0mjy-semianalysisai.vercel.app",
+      "created_at": "2026-12-05T03:07:30Z"
+    }
+  ],
+  "latest_production_at_capture": {
+    "id": 8302988420,
+    "sha": "3aa13aded9b8636c8c1ef3594f8a75303415ee7f",
+    "created_at": "2026-12-05T03:07:29Z",
+    "environment": "Production",
+    "statuses_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX-app/deployments/8302988420/statuses"
+  },
+  "blobs": {
+    "packages/db/src/ingest-ci-run.ts": {
+      "6537736218358ea9a08d83cf951d5e4d5896fbf2": "7c22391a684373db34e9733269ec45a4b1d83acc",
+      "3aa13aded9b8636c8c1ef3594f8a75303415ee7f": "7c22391a684373db34e9733269ec45a4b1d83acc"
+    },
+    "packages/db/src/etl/workflow-run.ts": {
+      "6537736218358ea9a08d83cf951d5e4d5896fbf2": "d4f3195e45b174ea9c82f52093bfc57c0da99a05",
+      "3aa13aded9b8636c8c1ef3594f8a75303415ee7f": "d4f3195e45b174ea9c82f52093bfc57c0da99a05"
+    },
+    "packages/db/src/etl/agentic-v3-flatten.ts": {
+      "6537736218358ea9a08d83cf951d5e4d5896fbf2": "f6deaa1ce818ef513f8e9240898e50e539dd3345",
+      "3aa13aded9b8636c8c1ef3594f8a75303415ee7f": "f6deaa1ce818ef513f8e9240898e50e539dd3345"
+    },
+    "packages/db/src/etl/benchmark-mapper.ts": {
+      "6537736218358ea9a08d83cf951d5e4d5896fbf2": "e926d531596f19dc8c7b992fdeb7f9800966b7aa",
+      "3aa13aded9b8636c8c1ef3594f8a75303415ee7f": "e926d531596f19dc8c7b992fdeb7f9800966b7aa"
+    },
+    "packages/db/src/etl/full-response-interactivity.ts": {
+      "6537736218358ea9a08d83cf951d5e4d5896fbf2": "2066a41d1e80e855af8a736ebc1ed3d47205babd",
+      "3aa13aded9b8636c8c1ef3594f8a75303415ee7f": "2066a41d1e80e855af8a736ebc1ed3d47205babd"
+    },
+    "packages/app/src/lib/benchmarks/benchmark-transform.ts": {
+      "6537736218358ea9a08d83cf951d5e4d5896fbf2": "626b0d2361ddc48b6edb0a1f7ea706b6c7f04da5",
+      "3aa13aded9b8636c8c1ef3594f8a75303415ee7f": "626b0d2361ddc48b6edb0a1f7ea706b6c7f04da5"
+    },
+    "packages/app/src/lib/views-api/series.ts": {
+      "6537736218358ea9a08d83cf951d5e4d5896fbf2": "be206204e6c4881eff7cc83614d5e10f2aa0c570",
+      "3aa13aded9b8636c8c1ef3594f8a75303415ee7f": "be206204e6c4881eff7cc83614d5e10f2aa0c570"
+    },
+    "packages/app/src/app/api/v1/views/inference/route.ts": {
+      "6537736218358ea9a08d83cf951d5e4d5896fbf2": "2e6e36b46aa9c8156abe4d50beb8ba3ce8814eb6",
+      "3aa13aded9b8636c8c1ef3594f8a75303415ee7f": "2e6e36b46aa9c8156abe4d50beb8ba3ce8814eb6"
+    },
+    "packages/db/src/etl/compute-request-timeline.ts": {
+      "6537736218358ea9a08d83cf951d5e4d5896fbf2": "a60af75544c8812c4cc163f0dd1d7f2b01503a88",
+      "3aa13aded9b8636c8c1ef3594f8a75303415ee7f": "a60af75544c8812c4cc163f0dd1d7f2b01503a88"
+    },
+    "packages/db/src/queries/request-chart-data.ts": {
+      "6537736218358ea9a08d83cf951d5e4d5896fbf2": "9b782e5febb15becad404a1b588142a594ecaa43",
+      "3aa13aded9b8636c8c1ef3594f8a75303415ee7f": "9b782e5febb15becad404a1b588142a594ecaa43"
+    },
+    "packages/app/src/hooks/api/use-request-chart-data.ts": {
+      "6537736218358ea9a08d83cf951d5e4d5896fbf2": "279bcf8c85e20852b4a2ba2bcd2c09057a835042",
+      "3aa13aded9b8636c8c1ef3594f8a75303415ee7f": "279bcf8c85e20852b4a2ba2bcd2c09057a835042"
+    },
+    "packages/app/src/components/inference/agentic-point/time-series-math.ts": {
+      "6537736218358ea9a08d83cf951d5e4d5896fbf2": "2277e4de494d1a322fa3a9ab7256fe031470e19b",
+      "3aa13aded9b8636c8c1ef3594f8a75303415ee7f": "2277e4de494d1a322fa3a9ab7256fe031470e19b"
+    }
+  }
+}

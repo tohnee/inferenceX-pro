@@ -1,0 +1,178 @@
+diff --git a/docs/ingesting-runs.md b/docs/ingesting-runs.md
+index beccefc75..463cecb17 100644
+--- a/docs/ingesting-runs.md
++++ b/docs/ingesting-runs.md
+@@ -25,6 +25,8 @@ Migration 030 adds a nullable `benchmark_results.agentx_source_sha256`. Run it b
+ 
+ The database permits a conflicting AgentX update only for a matching, non-null fingerprint. The comparison runs inside the upsert and only accepted IDs reach the attachment linkers. A per-job row and a rollup have different source identities. Existing rows with an unknown origin, changed inputs and unbound writers such as direct GCS restore cannot overwrite a conflicting point. CI records a warning and a `source_conflict` decision with the attempted fingerprint. Other points in the batch continue. Repeating the exact same bundle can finish an interrupted attachment write. Adding a previously absent file changes the hash and needs a separate, audited correction. Never backfill a source hash by assuming an old point came from the latest attempt.
+ 
++When the incoming bundle has the same fingerprint, the benchmark upsert keeps its stored server CPU and GPU cache hit rates. If that trace supplied the full-response latency and interactivity statistics missing from the aggregate, the upsert also preserves those statistics and their public aliases. The fields survive the upsert itself because the trace linker skips linked rows on subsequent passes. Independent fields, including power data, can still refresh. Rows missing a trace still go through the normal linker. Existing values affected by an earlier ingest require separate verification and correction.
++
+ This check is specific to the benchmark ingestion upsert. It cannot repair previously mixed points or protect an independent SQL writer. Upgrade all ingestion workers together and review administrative imports or backfills separately.
+ 
+ ## Set up a clean checkout
+diff --git a/packages/db/src/etl/benchmark-ingest-upsert.test.ts b/packages/db/src/etl/benchmark-ingest-upsert.test.ts
+index c483609dc..c46e71adf 100644
+--- a/packages/db/src/etl/benchmark-ingest-upsert.test.ts
++++ b/packages/db/src/etl/benchmark-ingest-upsert.test.ts
+@@ -1,3 +1,4 @@
++import { prepareTraceReplay, persistPreparedTraceReplay } from './trace-replay-ingest';
+ import type { PGlite } from '@electric-sql/pglite';
+ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'bun:test';
+ 
+@@ -176,3 +177,108 @@ describe('AgentX source conflicts', () => {
+     ).toEqual([{ t: 1 }, { t: 3 }]);
+   });
+ });
++
++describe('same-source AgentX re-ingest', () => {
++  const original = {
++    median_itl: 0.03,
++    median_intvty: 33.33,
++    server_cpu_cache_hit_rate: 0.11111,
++    server_gpu_cache_hit_rate: 0.95631,
++    tput_per_gpu: 123,
++  };
++  const save = (input: BenchmarkPersistenceInput = row({ metrics: original })) =>
++    bulkIngestBenchmarkRows(sql, [input], 1, '2026-09-11');
++  const read = async () => (await sql`select * from benchmark_results`)[0]!;
++  const prepare = async () => ({
++    ...(await prepareTraceReplay(
++      Buffer.from(
++        [10, 20, 30]
++          .map((ms) =>
++            JSON.stringify({
++              metrics: { full_response_inter_token_latency: { unit: 'ms', value: ms } },
++            }),
++          )
++          .join('\n'),
++      ),
++      null,
++    )),
++    cacheHitRates: { gpu: 0.9657529368224487, cpu: 1 / 9 },
++  });
++  it('keeps all trace-derived keys and exact values at the second and third SQL upserts', async () => {
++    const prepared = await prepare();
++    const first = await save();
++    await insertServerLog(sql, first.insertedIds, 'server log');
++    await persistPreparedTraceReplay(sql, first.insertedIds, prepared);
++    const expected = await read();
++    expect(expected.metrics).toMatchObject({
++      median_full_response_itl: 0.02,
++      median_itl: 0.02,
++      median_intvty: 50,
++      server_gpu_cache_hit_rate: 0.9657529368224487,
++      server_cpu_cache_hit_rate: 1 / 9,
++    });
++    for (let i = 0; i < 2; i++) {
++      const next = await save();
++      expect(await read()).toEqual(expected);
++      await insertServerLog(sql, next.insertedIds, 'server log');
++      await persistPreparedTraceReplay(sql, next.insertedIds, prepared);
++      expect(await read()).toEqual(expected);
++    }
++  });
++
++  it('keeps previously derived metrics while a lost trace link awaits repair', async () => {
++    const prepared = await prepare();
++    const first = await save();
++    await persistPreparedTraceReplay(sql, first.insertedIds, prepared);
++    const expected = await read();
++    await sql`update benchmark_results set trace_replay_id = null`;
++
++    const retry = await save();
++    expect(retry.insertedIds).toEqual(first.insertedIds);
++    // If the worker stops after the upsert, these metrics remain visible.
++    expect(await read()).toEqual({ ...expected, trace_replay_id: null });
++    await persistPreparedTraceReplay(sql, retry.insertedIds, prepared);
++    const repaired = await read();
++    expect(repaired.trace_replay_id).not.toBeNull();
++    expect(repaired.metrics).toEqual(expected.metrics);
++  });
++
++  it('refreshes independent aggregate fields while retaining trace cache precision', async () => {
++    const rates = {
++      ...(await prepare()),
++      fullResponseMetrics: {},
++      cacheHitRates: { cpu: null, gpu: 0.9285930687281296 },
++    };
++    const first = await save(row({ metrics: { ...original, obsolete: 42 } }));
++    await persistPreparedTraceReplay(sql, first.insertedIds, rates);
++    await save(row({ metrics: { ...original, power_valid: 0, median_itl: 0.05 } }));
++    const got = (await read()).metrics;
++    expect(got).toMatchObject({
++      power_valid: 0,
++      median_itl: 0.05,
++      server_gpu_cache_hit_rate: 0.9285930687281296,
++    });
++    expect(got).not.toHaveProperty('obsolete');
++  });
++
++  it.each(['log', 'trace', 'both'])(
++    'finishes a same-source interrupted %s attachment',
++    async (missing) => {
++      const prepared = await prepare();
++      const first = await save();
++      if (missing === 'trace') await insertServerLog(sql, first.insertedIds, 'server log');
++      if (missing === 'log') await persistPreparedTraceReplay(sql, first.insertedIds, prepared);
++      const before = await read();
++      const next = await save();
++      expect(next.insertedIds).toEqual(first.insertedIds);
++      await insertServerLog(sql, next.insertedIds, 'server log');
++      await persistPreparedTraceReplay(sql, next.insertedIds, prepared);
++      const got = await read();
++      expect(got.metrics).toMatchObject({ median_itl: 0.02, server_cpu_cache_hit_rate: 1 / 9 });
++      for (const k of ['server_log_id', 'trace_replay_id']) {
++        expect(got[k]).not.toBeNull();
++        if (before[k] !== null) expect(got[k]).toBe(before[k]);
++      }
++    },
++  );
++});
+diff --git a/packages/db/src/etl/benchmark-ingest.ts b/packages/db/src/etl/benchmark-ingest.ts
+index 760887635..13d98f3a7 100644
+--- a/packages/db/src/etl/benchmark-ingest.ts
++++ b/packages/db/src/etl/benchmark-ingest.ts
+@@ -8,6 +8,7 @@ import {
+   type ServerLogFilePath,
+ } from './server-log-artifacts';
+ import type { BenchmarkType, PowerAudit, WorkerPower } from './benchmark-mapper';
++import { FULL_RESPONSE_STAT_KEYS } from './full-response-interactivity';
+ import { redactText } from './log-redaction';
+ import { kvCachePoolTokensFromServerLog } from './server-log-metrics';
+ import { serverLogBlocksEnabled, writeTextAsBlocks } from './server-log-block-writer';
+@@ -17,6 +18,12 @@ import {
+   type CappedServerLogText,
+ } from './server-log-limits';
+ 
++// Keys emitted together by fullResponseMetricsFromSamples, including the
++// aliases selected by preferFullResponseMetrics. Keep unrelated metrics fresh.
++const fullResponseOverlayKeys = [...FULL_RESPONSE_STAT_KEYS, 'std'].flatMap((stat) =>
++  ['full_response_itl', 'full_response_intvty', 'itl', 'intvty'].map((key) => `${stat}_${key}`),
++);
++
+ type Sql = ReturnType<typeof postgres>;
+ 
+ export interface BenchmarkPersistenceInput {
+@@ -124,7 +131,20 @@ export async function bulkIngestBenchmarkRows(
+       -- upsert from the aggregated results_bmk artifact would silently wipe it.
+       metrics = excluded.metrics || jsonb_strip_nulls(
+         jsonb_build_object('kv_cache_pool_tokens', benchmark_results.metrics->'kv_cache_pool_tokens')
+-      ),
++      ) || case
++        -- The source guard below checks the same fingerprint. Linked traces
++        -- skip their metric writers. Keep their values in this update, even
++        -- while a missing link awaits repair by the normal linker.
++        when excluded.benchmark_type = 'agentic_traces'
++        then coalesce((
++          select jsonb_object_agg(k, v) from jsonb_each(benchmark_results.metrics) as metric(k, v)
++          where k in ('server_cpu_cache_hit_rate', 'server_gpu_cache_hit_rate')
++             or (benchmark_results.metrics ? 'median_full_response_itl'
++                 and not (excluded.metrics ? 'median_full_response_itl')
++                 and k = any(${fullResponseOverlayKeys}::text[]))
++        ), '{}'::jsonb)
++        else '{}'::jsonb
++      end,
+       image = excluded.image,
+       workers = excluded.workers,
+       -- Like workers, the fresh artifact is authoritative for provenance: a

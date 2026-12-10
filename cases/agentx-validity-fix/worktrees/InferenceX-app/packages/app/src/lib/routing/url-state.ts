@@ -1,0 +1,520 @@
+import { LIFECYCLE_DEFAULTS } from '@/components/calculator/lifecycle';
+import { OVERVIEW_SEARCH_ORDER } from '@/lib/overview/overview-search-keys';
+import {
+  dashboardRouteForPathname,
+  getDashboardRoute,
+  shareLiveParamsFor,
+} from '@/lib/routing/dashboard-routes';
+import { routeModelForPathname, tabDefaultModelForPathname } from '@/lib/routing/model-routes';
+import { replaceClientPathname } from '@/lib/routing/client-navigation';
+import { getInferenceNavigationModel } from '@/lib/routing/inference-navigation-state';
+import {
+  PROFIT_ROUTE_PARAMS,
+  profitRouteParams,
+  profitRoutePathname,
+  profitRouteSearch,
+} from '@/lib/routing/profit-estimator-routes';
+import { isUnofficialRunParam } from '@/lib/routing/unofficial-run-param';
+
+const URL_STATE_KEYS = [
+  'g_model',
+  'g_rundate',
+  'g_runid',
+  'g_tco',
+  'g_chips',
+  'g_engine',
+  'i_seq',
+  'i_prec',
+  'i_metric',
+  'i_revenue',
+  'i_pctl',
+  'i_mstat',
+  'i_tokens',
+  'i_pbview',
+  'i_pbpoint',
+  'i_xmetric',
+  'i_e2e_xmetric',
+  'i_xmode',
+  'i_scale',
+  'i_gpus',
+  'i_dates',
+  'i_dstart',
+  'i_dend',
+  'i_optimal',
+  'i_best',
+  'i_label',
+  'i_nolabel',
+  'i_hc',
+  'i_log',
+  'i_legend',
+  'i_advlabel',
+  'i_conclabel',
+  'i_offloadlabel',
+  'i_frameworklabel',
+  'i_gradlabel',
+  'i_frontier',
+  'i_linelabel',
+  'i_active',
+  'i_vendor',
+  'i_fw',
+  'i_disagg',
+  'i_spec',
+  'i_power',
+  'i_topology',
+  'i_ptlines',
+  'i_ptaxis',
+  'i_ptwindow',
+  'i_ptfocus',
+  'i_ptutility',
+  'i_ptraw',
+  'i_ptconc',
+  'i_rulers',
+  'i_pcompare',
+  'i_role',
+  'i_at',
+  'i_szat',
+  'i_szhr',
+  'i_szgpu',
+  'i_overview_current',
+  'i_overview_baseline',
+  'e_rundate',
+  'e_bench',
+  'e_hc',
+  'e_labels',
+  'e_legend',
+  'e_active',
+  'r_range',
+  'r_pct',
+  'r_hc',
+  'r_legend',
+  'r_active',
+  'c_mw',
+  'c_costcap',
+  'c_price',
+  'c_oprice',
+  'c_ramp',
+  'c_cache',
+  'c_ly',
+  'c_mtbi',
+  'c_rec',
+  'c_life',
+  'c_power',
+  'c_ivmin',
+  'c_ttft',
+  'c_cfg',
+  'c_recipe',
+  'c_ivtarget',
+  'c_chmode',
+] as const;
+
+export type UrlStateKey = (typeof URL_STATE_KEYS)[number];
+export type UrlStateParams = Partial<Record<UrlStateKey, string>>;
+
+export const DEFAULT_Y_AXIS_METRIC = 'y_tokensPerDollarH';
+
+export const DEFAULT_FLEET_MW = '10';
+export const DEFAULT_LIFECYCLE_RAMP_MONTHS = String(LIFECYCLE_DEFAULTS.rampMonths);
+
+export const PARAM_DEFAULTS: Record<UrlStateKey, string> = {
+  g_model: 'DeepSeek-V4-Pro',
+  g_rundate: '',
+  g_runid: '',
+  g_tco: 'internal',
+  g_chips: 'pool',
+  g_engine: '',
+  i_seq: '',
+  i_prec: '',
+  i_metric: '',
+  i_revenue: 'normalized',
+  i_pctl: 'p90',
+  i_mstat: 'median',
+  i_tokens: 'total',
+  i_pbview: 'area',
+  i_pbpoint: '',
+  i_xmetric: 'p90_ttft',
+  i_e2e_xmetric: 'p90_ttft',
+  i_xmode: '',
+  i_scale: 'auto',
+  i_gpus: '',
+  i_dates: '',
+  i_dstart: '',
+  i_dend: '',
+  i_optimal: '',
+  i_best: '',
+  i_label: '',
+  i_nolabel: '',
+  i_hc: '',
+  i_log: '',
+  i_legend: '',
+  i_advlabel: '',
+  i_conclabel: '',
+  i_offloadlabel: '0',
+  i_frameworklabel: '1',
+  i_gradlabel: '',
+  i_frontier: '',
+  i_linelabel: '',
+  i_active: '',
+  i_vendor: '',
+  i_fw: '',
+  i_disagg: '',
+  i_spec: '',
+  i_power: '',
+  i_topology: '',
+  i_ptlines: '',
+  i_ptaxis: '',
+  i_ptwindow: '',
+  i_ptfocus: '',
+  i_ptutility: '',
+  i_ptraw: '',
+  i_ptconc: '',
+  i_rulers: '',
+  i_pcompare: '',
+  i_role: '',
+  i_at: '',
+  i_szat: '',
+  i_szhr: '',
+  i_szgpu: '',
+  i_overview_current: '',
+  i_overview_baseline: '',
+  e_rundate: '',
+  e_bench: '',
+  e_hc: '',
+  e_labels: '',
+  e_legend: '',
+  e_active: '',
+  r_range: 'last-3-months',
+  r_pct: '',
+  r_hc: '',
+  r_legend: '',
+  r_active: '',
+  c_mw: DEFAULT_FLEET_MW,
+  c_costcap: '',
+  c_price: '',
+  c_oprice: '',
+  c_life: '',
+  c_power: 'provisioned',
+  c_ivmin: '',
+  c_ttft: '',
+  c_cfg: '',
+  c_recipe: '',
+  c_ivtarget: '',
+  c_chmode: '',
+  c_ly: '',
+  c_ramp: DEFAULT_LIFECYCLE_RAMP_MONTHS,
+  c_cache: '10',
+  c_mtbi: '24',
+  c_rec: '12',
+};
+
+const currentState: Record<string, string> = {};
+
+const _initialParams: UrlStateParams = {};
+const explicitUrlParams: UrlStateParams = {};
+if (typeof window !== 'undefined') {
+  const searchParams = profitRouteSearch(window.location.pathname, window.location.search);
+  for (const key of URL_STATE_KEYS) {
+    const value = searchParams.get(key);
+    if (value !== null) {
+      _initialParams[key] = value;
+      explicitUrlParams[key] = value;
+      currentState[key] = value;
+    }
+  }
+}
+
+export function readUrlParams(): UrlStateParams {
+  flushPendingParams();
+  return _initialParams;
+}
+
+interface NavigationUrlParams {
+  /** Values present in the URL. The page reports these through `hasExplicitUrlParam`. */
+  explicit: UrlStateParams;
+  /** Keys a profit route drops when its URL omits them. Other routes keep remembered values. */
+  cleared: UrlStateKey[];
+}
+
+function navigationUrlParams(pathname: string, search: string): NavigationUrlParams {
+  const searchParams = profitRouteSearch(pathname, search);
+  const onProfitRoute = profitRouteParams(pathname) !== null;
+  const explicit: UrlStateParams = {};
+  const cleared: UrlStateKey[] = [];
+  for (const key of URL_STATE_KEYS) {
+    const value = searchParams.get(key);
+    if (value !== null) explicit[key] = value;
+    else if (onProfitRoute) cleared.push(key);
+  }
+  return { explicit, cleared };
+}
+
+export function refreshUrlParams(): UrlStateParams {
+  if (typeof window === 'undefined') return _initialParams;
+  return applyNavigationUrlParams(window.location.pathname, window.location.search);
+}
+
+function applyNavigationUrlParams(pathname: string, search: string): UrlStateParams {
+  flushPendingParams();
+  const { explicit, cleared } = navigationUrlParams(pathname, search);
+  for (const key of URL_STATE_KEYS) delete explicitUrlParams[key];
+  for (const key of cleared) {
+    delete _initialParams[key];
+    delete currentState[key];
+  }
+  for (const [key, value] of Object.entries(explicit) as [UrlStateKey, string][]) {
+    explicitUrlParams[key] = value;
+    _initialParams[key] = value;
+    currentState[key] = value;
+  }
+  return _initialParams;
+}
+
+/**
+ * The URL state a client navigation to `pathname` and `search` would hand the page, without
+ * applying it. `params` is what `getUrlParam` returns there, remembered values included.
+ * `explicit` is what `hasExplicitUrlParam` reports.
+ */
+export function peekNavigationUrlParams(
+  pathname: string,
+  search: string,
+): { params: UrlStateParams; explicit: UrlStateParams } {
+  const { explicit, cleared } = navigationUrlParams(pathname, search);
+  const params: UrlStateParams = { ...readUrlParams() };
+  for (const key of cleared) delete params[key];
+  return { params: { ...params, ...explicit }, explicit };
+}
+
+let lastRefreshedPathname: string | null = null;
+
+/**
+ * Applies the URL state of a client navigation the app is about to start. The destination page
+ * renders before the browser URL changes, so its own refresh would read the previous page's query.
+ */
+export function prepareNavigationUrlParams(href: string): void {
+  if (typeof window === 'undefined') return;
+  const url = new URL(href, window.location.origin);
+  applyNavigationUrlParams(url.pathname, url.search);
+  lastRefreshedPathname = url.pathname;
+}
+
+export function refreshUrlParamsOnNavigation(pathname: string): boolean {
+  if (lastRefreshedPathname === pathname) return false;
+  lastRefreshedPathname = pathname;
+  refreshUrlParams();
+  return true;
+}
+
+export function hasExplicitUrlParam(key: UrlStateKey): boolean {
+  return explicitUrlParams[key] !== undefined;
+}
+
+export function hasAnyUrlParams(): boolean {
+  if (typeof window === 'undefined') return false;
+  const searchParams = new URLSearchParams(window.location.search);
+  return URL_STATE_KEYS.some((key) => searchParams.has(key));
+}
+
+let writeTimer: ReturnType<typeof setTimeout> | null = null;
+let pendingParams: UrlStateParams = {};
+let liveAddressBar = false;
+
+/**
+ * Opt a page into a live address bar: every URL-state write also lands in the location
+ * (replaceState, no history entry), so the active tab and options survive a reload or a
+ * copied address. Pages that never call this keep the address bar until Share.
+ */
+export function setLiveAddressBar(enabled: boolean): void {
+  liveAddressBar = enabled;
+}
+
+export function writeUrlParams(params: UrlStateParams): void {
+  Object.assign(pendingParams, params);
+
+  if (writeTimer !== null) {
+    clearTimeout(writeTimer);
+  }
+
+  writeTimer = setTimeout(() => {
+    flushPendingParams();
+    if (liveAddressBar) rememberChartStateInUrl();
+    else syncProfitRoute();
+  }, 150);
+}
+
+function syncProfitRoute(): void {
+  if (typeof window === 'undefined') return;
+  const params = collectTabParams();
+  const pathname = profitRoutePathname(window.location.pathname, params);
+  if (pathname === null) return;
+  replaceClientPathname(pathname, [
+    ...URL_STATE_KEYS,
+    'percentile',
+    ...[...new URLSearchParams(window.location.search).keys()].filter((key) =>
+      isUnofficialRunParam(key),
+    ),
+  ]);
+}
+
+/**
+ * A tab with its own default model (PowerX) keeps a pick of the global default in the URL and
+ * drops its own default, so that default never follows the reader to other tabs.
+ */
+function defaultParamValue(key: UrlStateKey): string {
+  const tabModel =
+    key === 'g_model' && typeof window !== 'undefined'
+      ? tabDefaultModelForPathname(window.location.pathname)
+      : null;
+  return tabModel ?? PARAM_DEFAULTS[key];
+}
+
+function flushPendingParams(): void {
+  if (Object.keys(pendingParams).length === 0) return;
+
+  for (const [key, value] of Object.entries(pendingParams)) {
+    const urlKey = key as UrlStateKey;
+    const defaultValue = defaultParamValue(urlKey);
+
+    if (value === undefined || value === defaultValue) {
+      delete currentState[urlKey];
+      delete _initialParams[urlKey];
+    } else {
+      currentState[urlKey] = value;
+      _initialParams[urlKey] = value;
+    }
+  }
+
+  pendingParams = {};
+  writeTimer = null;
+}
+
+function collectTabParams(): URLSearchParams {
+  flushPendingParams();
+
+  const route = dashboardRouteForPathname(window.location.pathname);
+  const prefixes = route?.shareParamScopes ?? getDashboardRoute('inference').shareParamScopes;
+  const filtered = new URLSearchParams();
+  const onProfitRoute = profitRouteParams(window.location.pathname) !== null;
+  const profitKeys: readonly string[] = Object.values(PROFIT_ROUTE_PARAMS);
+  for (const [key, value] of Object.entries(currentState)) {
+    if (
+      route?.key !== 'video' &&
+      prefixes.some((p) => key.startsWith(p)) &&
+      (!onProfitRoute || key === 'g_model' || profitKeys.includes(key))
+    ) {
+      filtered.set(key, value);
+    }
+  }
+
+  // Bare inference now has a different entry default than the retained legacy model.
+  const enPathname = window.location.pathname.replace(/^\/zh(?=\/)/u, '').replace(/\/$/u, '');
+  if (enPathname === getDashboardRoute('inference').path) {
+    const model = getInferenceNavigationModel();
+    if (model) filtered.set('g_model', model);
+  }
+
+  if (routeModelForPathname(window.location.pathname) === filtered.get('g_model')) {
+    filtered.delete('g_model');
+  }
+
+  const liveParams = profitRouteSearch(window.location.pathname, window.location.search);
+  // Video controls own their URL state; share every registered video scope
+  // from the live address bar, including the results view's r_ parameters.
+  if (prefixes.some((prefix) => prefix === 'v_')) {
+    for (const [key, value] of liveParams) {
+      if (prefixes.some((prefix) => key.startsWith(prefix))) filtered.set(key, value);
+    }
+  }
+
+  // Pages such as OperatorX keep their selections in plain address-bar params.
+  for (const key of shareLiveParamsFor(route)) {
+    const value = liveParams.get(key);
+    if (value) filtered.set(key, value);
+  }
+
+  // Carry over any unofficial-run IDs currently reflected in the address bar.
+  // Only the first match is forwarded and it's always emitted under the plural
+  // `unofficialruns` key — the canonical form the app writes on dismiss/load
+  // and the one we want shared links to use going forward.
+  for (const [key, value] of liveParams) {
+    if (isUnofficialRunParam(key) && value) {
+      filtered.set('unofficialruns', value);
+      break;
+    }
+  }
+
+  return filtered;
+}
+
+export function buildShareUrl(): string {
+  const { origin, pathname, hash } = window.location;
+  if (/^(?:\/zh)?\/overview\/?$/u.test(pathname)) {
+    const live = new URLSearchParams(window.location.search);
+    const shared = new URLSearchParams();
+    for (const key of OVERVIEW_SEARCH_ORDER) {
+      const value = live.get(key);
+      if (value) shared.set(key, value);
+    }
+    const search = shared.toString();
+    return `${origin}${pathname}${search ? `?${search}` : ''}${hash}`;
+  }
+  const params = collectTabParams();
+  const profitPath = profitRoutePathname(window.location.pathname, params);
+  if (profitPath !== null) {
+    return `${window.location.origin}${profitPath}${window.location.hash}`;
+  }
+  const search = params.toString();
+  return `${window.location.origin}${window.location.pathname}${search ? `?${search}` : ''}${window.location.hash}`;
+}
+
+export function currentChartSearch(): string {
+  if (typeof window === 'undefined') return '';
+  return collectTabParams().toString();
+}
+
+export function rememberChartStateInUrl(): string {
+  if (typeof window === 'undefined') return '';
+  if (profitRouteParams(window.location.pathname) !== null) {
+    syncProfitRoute();
+    return collectTabParams().toString();
+  }
+  const { pathname, hash, search: liveSearch } = window.location;
+  const chartParams = collectTabParams();
+
+  const merged = new URLSearchParams(liveSearch);
+  for (const key of URL_STATE_KEYS) merged.delete(key);
+  const unofficialKeys: string[] = [];
+  for (const key of merged.keys()) {
+    if (isUnofficialRunParam(key)) unofficialKeys.push(key);
+  }
+  for (const key of unofficialKeys) merged.delete(key);
+  for (const [key, value] of chartParams) merged.set(key, value);
+
+  const search = merged.toString();
+  window.history.replaceState(
+    window.history.state,
+    '',
+    `${pathname}${search ? `?${search}` : ''}${hash}`,
+  );
+  return chartParams.toString();
+}
+
+export function chartStateHref(overrides: Record<string, string>): string {
+  const { origin, pathname, hash, search } = window.location;
+  const merged = new URLSearchParams(search);
+  for (const key of URL_STATE_KEYS) merged.delete(key);
+  const staleRunKeys = [...merged.keys()].filter((key) => isUnofficialRunParam(key));
+  for (const key of staleRunKeys) merged.delete(key);
+  for (const [key, value] of collectTabParams()) merged.set(key, value);
+  // An empty override drops the key, as an empty URL-state value does.
+  for (const [key, value] of Object.entries(overrides)) {
+    if (value) merged.set(key, value);
+    else merged.delete(key);
+  }
+  const query = merged.toString();
+  return `${origin}${pathname}${query ? `?${query}` : ''}${hash}`;
+}
+
+export function withChartState(href: string): string {
+  const search = currentChartSearch();
+  if (!search) return href;
+  return `${href}${href.includes('?') ? '&' : '?'}${search}`;
+}

@@ -1,0 +1,206 @@
+bun test v1.4.4 (38afee6c8)
+
+etl/benchmark-ingest-upsert.test.ts:
+(pass) bulkIngestBenchmarkRows — power_audit on conflict > keeps an agentic audit across a copy without one and lets a carried audit replace it [99.40ms]
+(pass) bulkIngestBenchmarkRows — power_audit on conflict > still clears a single-turn audit when the fresh artifact carries none [27.14ms]
+(pass) insertServerLog > publishes log presence for the rows it links [33.47ms]
+(pass) insertServerLogFiles sanitization > stores sanitized text in the primary, child rows and their blocks [39.73ms]
+138 |       await insertServerLog(sql,first.insertedIds,'log from A');
+139 |       const trace=await sql`insert into agentic_trace_replay(request_count) values (3) returning id`;
+140 |       await sql`update benchmark_results set trace_replay_id=${trace[0].id}`;
+141 |       const before=await sql`select * from benchmark_results`;
+142 |       const result=await save(candidate(incoming,2));
+143 |       expect(await sql`select * from benchmark_results`).toEqual(before);
+                                                               ^
+error: expect(received).toEqual(expected)
+
+  [
+    {
+      "benchmark_type": "agentic_traces",
+      "conc": 48,
+      "config_id": 1,
+      "date": 2026-09-11T00:00:00.000Z,
+      "error": null,
+      "id": "1",
+      "image": "img",
+      "isl": null,
+      "metrics": {
+-       "tput_per_gpu": 1,
++       "tput_per_gpu": 2,
+      },
+      "offload_mode": "off",
+      "osl": null,
+      "power_audit": null,
+      "power_invalid_reasons": null,
+      "recipe_fingerprint": "recipe-a",
+      "server_log_id": "2",
+      "trace_replay_id": "1",
+      "workers": null,
+      "workflow_run_id": "1",
+    },
+  ]
+
+- Expected  - 1
++ Received  + 1
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-mixed-provenance/worktrees/InferenceX-app/packages/db/src/etl/benchmark-ingest-upsert.test.ts:143:58)
+(fail) AgentX source conflicts > does not mix fresh metrics into a different or unknown source (aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb) [31.93ms]
+138 |       await insertServerLog(sql,first.insertedIds,'log from A');
+139 |       const trace=await sql`insert into agentic_trace_replay(request_count) values (3) returning id`;
+140 |       await sql`update benchmark_results set trace_replay_id=${trace[0].id}`;
+141 |       const before=await sql`select * from benchmark_results`;
+142 |       const result=await save(candidate(incoming,2));
+143 |       expect(await sql`select * from benchmark_results`).toEqual(before);
+                                                               ^
+error: expect(received).toEqual(expected)
+
+  [
+    {
+      "benchmark_type": "agentic_traces",
+      "conc": 48,
+      "config_id": 1,
+      "date": 2026-09-11T00:00:00.000Z,
+      "error": null,
+      "id": "1",
+      "image": "img",
+      "isl": null,
+      "metrics": {
+-       "tput_per_gpu": 1,
++       "tput_per_gpu": 2,
+      },
+      "offload_mode": "off",
+      "osl": null,
+      "power_audit": null,
+      "power_invalid_reasons": null,
+      "recipe_fingerprint": "recipe-a",
+      "server_log_id": "3",
+      "trace_replay_id": "2",
+      "workers": null,
+      "workflow_run_id": "1",
+    },
+  ]
+
+- Expected  - 1
++ Received  + 1
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-mixed-provenance/worktrees/InferenceX-app/packages/db/src/etl/benchmark-ingest-upsert.test.ts:143:58)
+(fail) AgentX source conflicts > does not mix fresh metrics into a different or unknown source (aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, %s) [28.36ms]
+138 |       await insertServerLog(sql,first.insertedIds,'log from A');
+139 |       const trace=await sql`insert into agentic_trace_replay(request_count) values (3) returning id`;
+140 |       await sql`update benchmark_results set trace_replay_id=${trace[0].id}`;
+141 |       const before=await sql`select * from benchmark_results`;
+142 |       const result=await save(candidate(incoming,2));
+143 |       expect(await sql`select * from benchmark_results`).toEqual(before);
+                                                               ^
+error: expect(received).toEqual(expected)
+
+  [
+    {
+      "benchmark_type": "agentic_traces",
+      "conc": 48,
+      "config_id": 1,
+      "date": 2026-09-11T00:00:00.000Z,
+      "error": null,
+      "id": "1",
+      "image": "img",
+      "isl": null,
+      "metrics": {
+-       "tput_per_gpu": 1,
++       "tput_per_gpu": 2,
+      },
+      "offload_mode": "off",
+      "osl": null,
+      "power_audit": null,
+      "power_invalid_reasons": null,
+      "recipe_fingerprint": "recipe-a",
+      "server_log_id": "4",
+      "trace_replay_id": "3",
+      "workers": null,
+      "workflow_run_id": "1",
+    },
+  ]
+
+- Expected  - 1
++ Received  + 1
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-mixed-provenance/worktrees/InferenceX-app/packages/db/src/etl/benchmark-ingest-upsert.test.ts:143:58)
+(fail) AgentX source conflicts > does not mix fresh metrics into a different or unknown source (%s, aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) [22.00ms]
+138 |       await insertServerLog(sql,first.insertedIds,'log from A');
+139 |       const trace=await sql`insert into agentic_trace_replay(request_count) values (3) returning id`;
+140 |       await sql`update benchmark_results set trace_replay_id=${trace[0].id}`;
+141 |       const before=await sql`select * from benchmark_results`;
+142 |       const result=await save(candidate(incoming,2));
+143 |       expect(await sql`select * from benchmark_results`).toEqual(before);
+                                                               ^
+error: expect(received).toEqual(expected)
+
+  [
+    {
+      "benchmark_type": "agentic_traces",
+      "conc": 48,
+      "config_id": 1,
+      "date": 2026-09-11T00:00:00.000Z,
+      "error": null,
+      "id": "1",
+      "image": "img",
+      "isl": null,
+      "metrics": {
+-       "tput_per_gpu": 1,
++       "tput_per_gpu": 2,
+      },
+      "offload_mode": "off",
+      "osl": null,
+      "power_audit": null,
+      "power_invalid_reasons": null,
+      "recipe_fingerprint": "recipe-a",
+      "server_log_id": "5",
+      "trace_replay_id": "4",
+      "workers": null,
+      "workflow_run_id": "1",
+    },
+  ]
+
+- Expected  - 1
++ Received  + 1
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-mixed-provenance/worktrees/InferenceX-app/packages/db/src/etl/benchmark-ingest-upsert.test.ts:143:58)
+(fail) AgentX source conflicts > does not mix fresh metrics into a different or unknown source (%s, %s) [22.75ms]
+145 |       expect(result.sourceConflicts).toHaveLength(1);
+146 |       expect(result.dupCount).toBe(0);
+147 |   });
+148 |   it('will not authorize late linkers for a different source even before the first linker runs',async ()=>{
+149 |     await save(candidate(A));
+150 |     expect((await save(candidate(B))).insertedIds).toEqual([]);
+                                                         ^
+error: expect(received).toEqual(expected)
+
+- []
++ [
++   "1",
++ ]
+
+- Expected  - 1
++ Received  + 3
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-mixed-provenance/worktrees/InferenceX-app/packages/db/src/etl/benchmark-ingest-upsert.test.ts:150:52)
+(fail) AgentX source conflicts > will not authorize late linkers for a different source even before the first linker runs [16.86ms]
+(pass) AgentX source conflicts > returns the same ID when the complete source is unchanged [22.08ms]
+156 |     expect(repeat.dupCount).toBe(1);
+157 |   });
+158 |   it('refuses only the conflicting key in a two-row batch', async ()=>{
+159 |     const first=await save(candidate(A));
+160 |     const result=await save(candidate(B,2),candidate(B,3,56));
+161 |     expect(result.insertedIds).toHaveLength(1);
+                                     ^
+error: expect(received).toHaveLength(expected)
+
+Expected length: 1
+Received length: 2
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-mixed-provenance/worktrees/InferenceX-app/packages/db/src/etl/benchmark-ingest-upsert.test.ts:161:32)
+(fail) AgentX source conflicts > refuses only the conflicting key in a two-row batch [21.34ms]
+
+ 5 pass
+ 6 fail
+ 18 expect() calls
+Ran 11 tests across 1 file. [791.00ms]

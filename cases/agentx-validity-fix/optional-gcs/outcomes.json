@@ -1,0 +1,296 @@
+{
+  "main_only": {
+    "events": [],
+    "rows": {
+      "439242": {
+        "aggregate": 8983562945,
+        "completed": 456,
+        "marker": false,
+        "raw": 8983565236,
+        "tput": 2602.39471
+      },
+      "439301": {
+        "aggregate": 9014448604,
+        "completed": 130,
+        "marker": false,
+        "raw": 9014449911,
+        "tput": 778.46172
+      },
+      "439555": {
+        "aggregate": 9142068017,
+        "completed": 309,
+        "marker": false,
+        "raw": 9142069279,
+        "tput": 3170.30237
+      },
+      "439560": {
+        "aggregate": 9139381002,
+        "completed": 167,
+        "marker": false,
+        "raw": 9139381918,
+        "tput": 2115.26933
+      },
+      "439567": {
+        "aggregate": 9139393084,
+        "completed": 167,
+        "marker": false,
+        "raw": 9139393996,
+        "tput": 4240.80449
+      },
+      "440062": {
+        "aggregate": 9210205002,
+        "completed": 842,
+        "marker": false,
+        "raw": 9210205845,
+        "tput": 10015.67539
+      },
+      "445010": {
+        "aggregate": 11868197219,
+        "completed": 1,
+        "marker": false,
+        "raw": 11868038479,
+        "tput": 0.0
+      }
+    }
+  },
+  "optional": {
+    "events": [
+      {
+        "conc": 8,
+        "event": "agentx_submission",
+        "file": "bmk_agentic_glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_08_9210205002.zip",
+        "raw_summary": "agentic_glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_08_9210205845.zip/aiperf_artifacts/profile_export_aiperf.json",
+        "runId": 31765309673,
+        "source": "raw",
+        "submission_invalid_reasons": [
+          "insufficient_profile_metric_coverage"
+        ],
+        "submission_valid": false
+      },
+      {
+        "conc": 16,
+        "event": "agentx_submission",
+        "file": "bmk_agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_04_8983562945.zip",
+        "raw_summary": "agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_04_8983565236.zip/aiperf_artifacts/profile_export_aiperf.json",
+        "runId": 31141585420,
+        "source": "raw",
+        "submission_invalid_reasons": [
+          "insufficient_profile_metric_coverage"
+        ],
+        "submission_valid": false
+      },
+      {
+        "conc": 2,
+        "event": "agentx_submission",
+        "file": "bmk_agentic_glm5.2_tp8_conc2_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc2_mi325x-amds_03_9014448604.zip",
+        "raw_summary": "agentic_glm5.2_tp8_conc2_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc2_mi325x-amds_03_9014449911.zip/aiperf_artifacts/profile_export_aiperf.json",
+        "runId": 31229823255,
+        "source": "raw",
+        "submission_invalid_reasons": [
+          "insufficient_profile_metric_coverage"
+        ],
+        "submission_valid": false
+      },
+      {
+        "conc": 24,
+        "event": "agentx_submission",
+        "file": "bmk_agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7_11868197219.zip",
+        "raw_summary": "agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7_11868038479.zip/aiperf_artifacts/profile_export_aiperf.json",
+        "runId": 38451594384,
+        "source": "raw",
+        "submission_invalid_reasons": [
+          "run_cancelled"
+        ],
+        "submission_valid": false
+      },
+      {
+        "conc": 1,
+        "event": "agentx_submission",
+        "file": "bmk_agentic_minimaxm3_tp2_conc1_kvnone_spec-mtp_fp4_vllm_tp2-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_03_9139393084.zip",
+        "raw_summary": "agentic_minimaxm3_tp2_conc1_kvnone_spec-mtp_fp4_vllm_tp2-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_03_9139393996.zip/aiperf_artifacts/profile_export_aiperf.json",
+        "runId": 31558297538,
+        "source": "raw",
+        "submission_invalid_reasons": [
+          "insufficient_profile_metric_coverage"
+        ],
+        "submission_valid": false
+      },
+      {
+        "conc": 1,
+        "event": "agentx_submission",
+        "file": "bmk_agentic_minimaxm3_tp4_conc1_kvnone_spec-mtp_fp4_vllm_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_07_9139381002.zip",
+        "raw_summary": "agentic_minimaxm3_tp4_conc1_kvnone_spec-mtp_fp4_vllm_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_07_9139381918.zip/aiperf_artifacts/profile_export_aiperf.json",
+        "runId": 31558297538,
+        "source": "raw",
+        "submission_invalid_reasons": [
+          "insufficient_profile_metric_coverage"
+        ],
+        "submission_valid": false
+      },
+      {
+        "conc": 4,
+        "event": "agentx_submission",
+        "file": "bmk_agentic_minimaxm3_tp4_conc4_kvnone_spec-mtp_fp4_vllm_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc4_mi355x-amds_04_9142068017.zip",
+        "raw_summary": "agentic_minimaxm3_tp4_conc4_kvnone_spec-mtp_fp4_vllm_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc4_mi355x-amds_04_9142069279.zip/aiperf_artifacts/profile_export_aiperf.json",
+        "runId": 31558297538,
+        "source": "raw",
+        "submission_invalid_reasons": [
+          "insufficient_profile_metric_coverage"
+        ],
+        "submission_valid": false
+      }
+    ],
+    "rows": {}
+  },
+  "optional_retries": {
+    "events": [
+      {
+        "conc": 8,
+        "event": "agentx_submission",
+        "file": "bmk_agentic_glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_00_9211895828.zip",
+        "raw_summary": "agentic_glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_00_9211896755.zip/aiperf_artifacts/profile_export_aiperf.json",
+        "runId": 31765309673,
+        "source": "raw",
+        "submission_invalid_reasons": [],
+        "submission_valid": true
+      },
+      {
+        "conc": 8,
+        "event": "agentx_submission",
+        "file": "bmk_agentic_glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_08_9210205002.zip",
+        "raw_summary": "agentic_glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_08_9210205845.zip/aiperf_artifacts/profile_export_aiperf.json",
+        "runId": 31765309673,
+        "source": "raw",
+        "submission_invalid_reasons": [
+          "insufficient_profile_metric_coverage"
+        ],
+        "submission_valid": false
+      },
+      {
+        "conc": 16,
+        "event": "agentx_submission",
+        "file": "bmk_agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_03_9007218124.zip",
+        "raw_summary": null,
+        "runId": 31141585420,
+        "source": "unknown",
+        "submission_invalid_reasons": [],
+        "submission_valid": null
+      },
+      {
+        "conc": 16,
+        "event": "agentx_submission",
+        "file": "bmk_agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_04_8983562945.zip",
+        "raw_summary": "agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_04_8983565236.zip/aiperf_artifacts/profile_export_aiperf.json",
+        "runId": 31141585420,
+        "source": "raw",
+        "submission_invalid_reasons": [
+          "insufficient_profile_metric_coverage"
+        ],
+        "submission_valid": false
+      },
+      {
+        "conc": 16,
+        "event": "agentx_submission",
+        "file": "bmk_agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_05_9012455535.zip",
+        "raw_summary": "agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_05_9012457399.zip/aiperf_artifacts/profile_export_aiperf.json",
+        "runId": 31141585420,
+        "source": "raw",
+        "submission_invalid_reasons": [],
+        "submission_valid": true
+      },
+      {
+        "conc": 2,
+        "event": "agentx_submission",
+        "file": "bmk_agentic_glm5.2_tp8_conc2_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc2_mi325x-amds_03_9014448604.zip",
+        "raw_summary": "agentic_glm5.2_tp8_conc2_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc2_mi325x-amds_03_9014449911.zip/aiperf_artifacts/profile_export_aiperf.json",
+        "runId": 31229823255,
+        "source": "raw",
+        "submission_invalid_reasons": [
+          "insufficient_profile_metric_coverage"
+        ],
+        "submission_valid": false
+      },
+      {
+        "conc": 24,
+        "event": "agentx_submission",
+        "file": "bmk_agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7_11868197219.zip",
+        "raw_summary": "agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7_11868038479.zip/aiperf_artifacts/profile_export_aiperf.json",
+        "runId": 38451594384,
+        "source": "raw",
+        "submission_invalid_reasons": [
+          "run_cancelled"
+        ],
+        "submission_valid": false
+      },
+      {
+        "conc": 24,
+        "event": "agentx_submission",
+        "file": "bmk_agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31_11874035970.zip",
+        "raw_summary": "agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31_11874120780.zip/aiperf_artifacts/profile_export_aiperf.json",
+        "runId": 38451594384,
+        "source": "raw",
+        "submission_invalid_reasons": [],
+        "submission_valid": true
+      },
+      {
+        "conc": 1,
+        "event": "agentx_submission",
+        "file": "bmk_agentic_minimaxm3_tp2_conc1_kvnone_spec-mtp_fp4_vllm_tp2-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_03_9139393084.zip",
+        "raw_summary": "agentic_minimaxm3_tp2_conc1_kvnone_spec-mtp_fp4_vllm_tp2-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_03_9139393996.zip/aiperf_artifacts/profile_export_aiperf.json",
+        "runId": 31558297538,
+        "source": "raw",
+        "submission_invalid_reasons": [
+          "insufficient_profile_metric_coverage"
+        ],
+        "submission_valid": false
+      },
+      {
+        "conc": 1,
+        "event": "agentx_submission",
+        "file": "bmk_agentic_minimaxm3_tp4_conc1_kvnone_spec-mtp_fp4_vllm_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_07_9139381002.zip",
+        "raw_summary": "agentic_minimaxm3_tp4_conc1_kvnone_spec-mtp_fp4_vllm_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_07_9139381918.zip/aiperf_artifacts/profile_export_aiperf.json",
+        "runId": 31558297538,
+        "source": "raw",
+        "submission_invalid_reasons": [
+          "insufficient_profile_metric_coverage"
+        ],
+        "submission_valid": false
+      },
+      {
+        "conc": 4,
+        "event": "agentx_submission",
+        "file": "bmk_agentic_minimaxm3_tp4_conc4_kvnone_spec-mtp_fp4_vllm_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc4_mi355x-amds_04_9142068017.zip",
+        "raw_summary": "agentic_minimaxm3_tp4_conc4_kvnone_spec-mtp_fp4_vllm_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc4_mi355x-amds_04_9142069279.zip/aiperf_artifacts/profile_export_aiperf.json",
+        "runId": 31558297538,
+        "source": "raw",
+        "submission_invalid_reasons": [
+          "insufficient_profile_metric_coverage"
+        ],
+        "submission_valid": false
+      }
+    ],
+    "rows": {
+      "439242": {
+        "aggregate": 9012455535,
+        "completed": 655,
+        "marker": true,
+        "raw": 9012457399,
+        "tput": 2977.1751
+      },
+      "440062": {
+        "aggregate": 9211895828,
+        "completed": 1046,
+        "marker": true,
+        "raw": 9211896755,
+        "tput": 9651.09687
+      },
+      "445010": {
+        "aggregate": 11874035970,
+        "completed": 2543,
+        "marker": true,
+        "raw": 11874120780,
+        "tput": 11984.78628
+      }
+    }
+  }
+}

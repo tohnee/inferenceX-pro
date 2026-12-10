@@ -1,0 +1,135 @@
+{
+  "/api/v1/benchmarks?model=glm5.2&runId=31141585420&exactRun=true": {
+    "bytes": 19322,
+    "fetched_utc": "2026-12-06T02:04:05.546066+00:00",
+    "sha256": "88790515e1d60ff383f145fb88ebc7299015599d82069822fc4de0660512ae2d",
+    "status": 200,
+    "url": "https://inferencex.semianalysis.com/api/v1/benchmarks?model=glm5.2&runId=31141585420&exactRun=true"
+  },
+  "/api/v1/benchmarks?model=glm5.2&runId=31229823255&exactRun=true": {
+    "bytes": 22617,
+    "fetched_utc": "2026-12-06T02:04:05.714922+00:00",
+    "sha256": "6512317e23f1b6fd6ad4d1321f3fc903b617ca0359ee687e77b18bfa1c495537",
+    "status": 200,
+    "url": "https://inferencex.semianalysis.com/api/v1/benchmarks?model=glm5.2&runId=31229823255&exactRun=true"
+  },
+  "/api/v1/benchmarks?model=glm5.2&runId=31765309673&exactRun=true": {
+    "bytes": 23659,
+    "fetched_utc": "2026-12-06T02:04:05.633867+00:00",
+    "sha256": "07782d790138c962029ceb00b01178132c26d8f24c208186177e34e1dcdd9305",
+    "status": 200,
+    "url": "https://inferencex.semianalysis.com/api/v1/benchmarks?model=glm5.2&runId=31765309673&exactRun=true"
+  },
+  "/api/v1/benchmarks?model=kimik3&runId=38451594384&exactRun=true": {
+    "bytes": 29491,
+    "fetched_utc": "2026-12-06T02:04:05.542958+00:00",
+    "sha256": "71355f46beb58c4324abeb03fc07bb0e5baa2b5dfa2ebf82b7d2b8b377750325",
+    "status": 200,
+    "url": "https://inferencex.semianalysis.com/api/v1/benchmarks?model=kimik3&runId=38451594384&exactRun=true"
+  },
+  "/api/v1/benchmarks?model=minimaxm3&runId=31558297538&exactRun=true": {
+    "bytes": 56614,
+    "fetched_utc": "2026-12-06T02:04:06.479038+00:00",
+    "sha256": "d3017c1bb4cf051745c48fcf459ffa2a4d4e87e3992b09f4b4b40b21beb29a55",
+    "status": 200,
+    "url": "https://inferencex.semianalysis.com/api/v1/benchmarks?model=minimaxm3&runId=31558297538&exactRun=true"
+  },
+  "/api/v1/request-chart-data?id=439242": {
+    "bytes": 50276,
+    "fetched_utc": "2026-12-06T02:04:06.038848+00:00",
+    "sha256": "c621606e400fea7740d936585b2d3eac005b5c3fbcac71df27b503fe2a56c03e",
+    "status": 200,
+    "url": "https://inferencex.semianalysis.com/api/v1/request-chart-data?id=439242"
+  },
+  "/api/v1/request-chart-data?id=439301": {
+    "bytes": 9247,
+    "fetched_utc": "2026-12-06T02:04:06.162558+00:00",
+    "sha256": "7e0730ad1cccd5f3fdf224a15a50dcf403c25a852fa6ffa4c4f8777706abf0fd",
+    "status": 200,
+    "url": "https://inferencex.semianalysis.com/api/v1/request-chart-data?id=439301"
+  },
+  "/api/v1/request-chart-data?id=439555": {
+    "bytes": 20335,
+    "fetched_utc": "2026-12-06T02:04:06.199954+00:00",
+    "sha256": "03028ef042e0f98c42c3834a914ac19441cd0dabb6221480936f64287a6d0ee4",
+    "status": 200,
+    "url": "https://inferencex.semianalysis.com/api/v1/request-chart-data?id=439555"
+  },
+  "/api/v1/request-chart-data?id=439560": {
+    "bytes": 10582,
+    "fetched_utc": "2026-12-06T02:04:06.685890+00:00",
+    "sha256": "da775870cff60b4717816952a322725b1d3cf8957a1377c428d7c52eaf7a8463",
+    "status": 200,
+    "url": "https://inferencex.semianalysis.com/api/v1/request-chart-data?id=439560"
+  },
+  "/api/v1/request-chart-data?id=439567": {
+    "bytes": 10644,
+    "fetched_utc": "2026-12-06T02:04:06.655007+00:00",
+    "sha256": "73863d6fe9b28589c752c546999144a39aa702ea438e2f107d8268f2f7382ef2",
+    "status": 200,
+    "url": "https://inferencex.semianalysis.com/api/v1/request-chart-data?id=439567"
+  },
+  "/api/v1/request-chart-data?id=440062": {
+    "bytes": 65355,
+    "fetched_utc": "2026-12-06T02:04:06.766536+00:00",
+    "sha256": "38864c5a80234fea61af4b99d0f2cbf70dfda7cffb5dcc5d99f2622459beae51",
+    "status": 200,
+    "url": "https://inferencex.semianalysis.com/api/v1/request-chart-data?id=440062"
+  },
+  "/api/v1/request-chart-data?id=445010": {
+    "bytes": 17620,
+    "fetched_utc": "2026-12-06T02:04:06.962625+00:00",
+    "sha256": "78b992a8ed2644fe1fe49f32d3b171ee78cbb88e401bf8e08d91604a42befd46",
+    "status": 200,
+    "url": "https://inferencex.semianalysis.com/api/v1/request-chart-data?id=445010"
+  },
+  "/api/v1/request-timeline?id=439242": {
+    "bytes": 321681,
+    "fetched_utc": "2026-12-06T02:04:07.085131+00:00",
+    "sha256": "b36aadef83642aa7772c8acf78dec0d0bf3bcc63acbde83792335bbcf2bc965b",
+    "status": 200,
+    "url": "https://inferencex.semianalysis.com/api/v1/request-timeline?id=439242"
+  },
+  "/api/v1/request-timeline?id=439301": {
+    "bytes": 58155,
+    "fetched_utc": "2026-12-06T02:04:07.060178+00:00",
+    "sha256": "25e747952e37b15399f7d6f610909700b18f3687353a25d224105b636125a1be",
+    "status": 200,
+    "url": "https://inferencex.semianalysis.com/api/v1/request-timeline?id=439301"
+  },
+  "/api/v1/request-timeline?id=439555": {
+    "bytes": 137705,
+    "fetched_utc": "2026-12-06T02:04:07.213292+00:00",
+    "sha256": "61f1c1a52a8c0e61a714bafa2df001807bcdd9169e943c79d58c990f3f7823f1",
+    "status": 200,
+    "url": "https://inferencex.semianalysis.com/api/v1/request-timeline?id=439555"
+  },
+  "/api/v1/request-timeline?id=439560": {
+    "bytes": 68017,
+    "fetched_utc": "2026-12-06T02:04:07.280538+00:00",
+    "sha256": "0525f1ea799fa7e719fcf79584fdc533c9f32a04c041235b9eeb1f9a681152d5",
+    "status": 200,
+    "url": "https://inferencex.semianalysis.com/api/v1/request-timeline?id=439560"
+  },
+  "/api/v1/request-timeline?id=439567": {
+    "bytes": 67908,
+    "fetched_utc": "2026-12-06T02:04:07.371866+00:00",
+    "sha256": "e8ad43fed39cc0a944063bbb7d4ea1bad89ddcd0f72278fb8da17165ee7bf622",
+    "status": 200,
+    "url": "https://inferencex.semianalysis.com/api/v1/request-timeline?id=439567"
+  },
+  "/api/v1/request-timeline?id=440062": {
+    "bytes": 445136,
+    "fetched_utc": "2026-12-06T02:04:07.591188+00:00",
+    "sha256": "52b7f45872945876b9d72d504deadbb9c44bb9381997f1ff318e09ed7ad9b3bb",
+    "status": 200,
+    "url": "https://inferencex.semianalysis.com/api/v1/request-timeline?id=440062"
+  },
+  "/api/v1/request-timeline?id=445010": {
+    "bytes": 102543,
+    "fetched_utc": "2026-12-06T02:04:07.577674+00:00",
+    "sha256": "947ae4c7d50049dc817e5be98d2820aeca37d1f2e3ad04077861267f14686922",
+    "status": 200,
+    "url": "https://inferencex.semianalysis.com/api/v1/request-timeline?id=445010"
+  }
+}

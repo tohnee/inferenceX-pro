@@ -1,0 +1,151 @@
+[
+  {
+    "point_id": 439242,
+    "receipt": {
+      "agenticSubmissions": [
+        {
+          "concurrency": 16,
+          "decision": "written",
+          "objectIndex": 0,
+          "path": "bmk_agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_05/glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_05.json",
+          "raw_summary": "agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_05/aiperf_artifacts/profile_export_aiperf.json",
+          "sha256": "8681de2c056b950f4e1dee60a2949e6ae4d52da4505c09705ea40890e8d1d43e",
+          "source": "raw",
+          "submission_invalid_reasons": [],
+          "submission_valid": true
+        }
+      ],
+      "errors": [],
+      "runAttempt": 3,
+      "runId": 31141585420,
+      "version": 1,
+      "warnings": []
+    },
+    "role": "replacement"
+  },
+  {
+    "point_id": 440062,
+    "receipt": {
+      "agenticSubmissions": [
+        {
+          "concurrency": 8,
+          "decision": "written",
+          "objectIndex": 0,
+          "path": "bmk_agentic_glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_00/glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_00.json",
+          "raw_summary": "agentic_glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_00/aiperf_artifacts/profile_export_aiperf.json",
+          "sha256": "897a220006749f4671b164a8566f2d5cff4b014c52633bd95c477ad85239f6be",
+          "source": "raw",
+          "submission_invalid_reasons": [],
+          "submission_valid": true
+        }
+      ],
+      "errors": [],
+      "runAttempt": 2,
+      "runId": 31765309673,
+      "version": 1,
+      "warnings": []
+    },
+    "role": "replacement"
+  },
+  {
+    "point_id": 445010,
+    "receipt": {
+      "agenticSubmissions": [
+        {
+          "concurrency": 24,
+          "decision": "written",
+          "objectIndex": 0,
+          "path": "bmk_agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31/kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31.json",
+          "raw_summary": "agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31/aiperf_artifacts/profile_export_aiperf.json",
+          "sha256": "d45872ec3b26dcefebc296d52f9b3b76bbd6de58d3fdb35eafe660729692a9d5",
+          "source": "raw",
+          "submission_invalid_reasons": [],
+          "submission_valid": true
+        }
+      ],
+      "errors": [],
+      "runAttempt": 3,
+      "runId": 38451594384,
+      "version": 1,
+      "warnings": []
+    },
+    "role": "replacement"
+  },
+  {
+    "point_id": 439242,
+    "receipt": {
+      "errors": [],
+      "runAttempt": 3,
+      "runId": 31141585420,
+      "version": 1,
+      "warnings": []
+    },
+    "role": "original"
+  },
+  {
+    "point_id": 439301,
+    "receipt": {
+      "errors": [],
+      "runAttempt": 1,
+      "runId": 31229823255,
+      "version": 1,
+      "warnings": []
+    },
+    "role": "original"
+  },
+  {
+    "point_id": 439555,
+    "receipt": {
+      "errors": [],
+      "runAttempt": 1,
+      "runId": 31558297538,
+      "version": 1,
+      "warnings": []
+    },
+    "role": "original"
+  },
+  {
+    "point_id": 439560,
+    "receipt": {
+      "errors": [],
+      "runAttempt": 1,
+      "runId": 31558297538,
+      "version": 1,
+      "warnings": []
+    },
+    "role": "original"
+  },
+  {
+    "point_id": 439567,
+    "receipt": {
+      "errors": [],
+      "runAttempt": 1,
+      "runId": 31558297538,
+      "version": 1,
+      "warnings": []
+    },
+    "role": "original"
+  },
+  {
+    "point_id": 440062,
+    "receipt": {
+      "errors": [],
+      "runAttempt": 2,
+      "runId": 31765309673,
+      "version": 1,
+      "warnings": []
+    },
+    "role": "original"
+  },
+  {
+    "point_id": 445010,
+    "receipt": {
+      "errors": [],
+      "runAttempt": 3,
+      "runId": 38451594384,
+      "version": 1,
+      "warnings": []
+    },
+    "role": "original"
+  }
+]

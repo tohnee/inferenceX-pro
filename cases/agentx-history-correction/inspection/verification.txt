@@ -1,0 +1,24 @@
+2026-12-06 10:12:19 +0800
+psql (PostgreSQL) 17.11 (Homebrew)
+1.4.4
+Python 3.11.7
+bash verify.sh --full
+7 mapped originals, 3 replacements, 4 withdrawals, 568 untouched neighbors, 450 GETs, 15 negative cases, parallel idempotence OK
+10 journal images match approved row and link hashes
+four database trace observations match the two archived profiles exactly
+GET verified 6 phases × 75 routes, 30 archived projections, 568 unchanged control points, 5931 requests in 8 linked profiles.
+10 journal images match approved row and link hashes
+Verified public rows, tuple versions, sequences and projections
+Verified 2 concurrent apply + 2 concurrent rollback
+GET verified 6 phases × 75 routes, 30 archived projections, 568 unchanged control points, 5931 requests in 8 linked profiles.
+7 mapped originals, 3 replacements, 4 withdrawals, 568 untouched neighbors, 450 GETs, 15 negative cases, parallel idempotence OK
+7 mapped originals, 3 replacements, 4 withdrawals, 568 untouched neighbors, 450 GETs, 15 negative cases, parallel idempotence OK
+7 mapped originals, 3 replacements, 4 withdrawals, 568 untouched neighbors, 450 GETs, 15 negative cases, parallel idempotence OK
+Independent cluster reproduced mapping, all GETs, artifact bindings and state comparisons.
+10 journal images match approved row and link hashes
+four database trace observations match the two archived profiles exactly
+GET verified 6 phases × 75 routes, 30 archived projections, 568 unchanged control points, 5931 requests in 8 linked profiles.
+历史纠正、回滚和幂等性复核通过。
+InferenceX clean 86b4838bee9107d22b839914aee3bf01a3b823d7
+InferenceX-app clean 3aa13aded9b8636c8c1ef3594f8a75303415ee7f
+agentx-harness clean 18015a2d77a6077bee9750c6929a889d52c7df54

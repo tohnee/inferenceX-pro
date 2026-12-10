@@ -1,0 +1,163 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+___________ test_batch_generation_raises_the_generators_own_failure ____________
+<PROJECT>/InferenceX/inferencex-e2e/infx/matrix/revision.py:211: in generate_each
+    return list(pool.map(run, range(len(requests)), requests))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py:619: in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py:317: in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+/opt/homebrew/Cellar/python@3.12/3.12.1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/thread.py:58: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<PROJECT>/InferenceX/inferencex-e2e/infx/matrix/revision.py:206: in run
+    return self.generate(*request)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+<PROJECT>/InferenceX/inferencex-e2e/infx/matrix/revision.py:163: in generate
+    result = subprocess.run(
+/opt/homebrew/Cellar/python@3.12/3.12.1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py:571: in run
+    raise CalledProcessError(retcode, process.args,
+E   subprocess.CalledProcessError: Command '['/private/tmp/ix-valid-fix-up/env/bin/python', '-m', 'infx.matrix.generate', 'test-config', '--config-keys', 'absent', '--config-files', '/private/var/folders/hs/3fxf8css3s9674glz5n2vc0c0000gn/T/infx-revision-xa1pjd5i/configs/amd-master.yaml', '/private/var/folders/hs/3fxf8css3s9674glz5n2vc0c0000gn/T/infx-revision-xa1pjd5i/configs/nvidia-master.yaml', '--runner-config', '/private/var/folders/hs/3fxf8css3s9674glz5n2vc0c0000gn/T/infx-revision-xa1pjd5i/configs/runners.yaml', '--no-evals']' returned non-zero exit status 1.
+
+During handling of the above exception, another exception occurred:
+/opt/homebrew/Cellar/python@3.12/3.12.1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:595: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+<PROJECT>/InferenceX/inferencex-e2e/infx/matrix/revision.py:284: in __exit__
+    self.kill()
+<PROJECT>/InferenceX/inferencex-e2e/infx/matrix/revision.py:279: in kill
+    os.killpg(self._process.pid, signal.SIGKILL)
+E   PermissionError: [Errno 1] Operation not permitted
+
+During handling of the above exception, another exception occurred:
+<PROJECT>/InferenceX/inferencex-e2e/infx/tests/matrix/test_revision.py:124: in test_batch_generation_raises_the_generators_own_failure
+    inputs.generate_each(requests, 2)
+<PROJECT>/InferenceX/inferencex-e2e/infx/matrix/revision.py:185: in generate_each
+    with tempfile.TemporaryDirectory(prefix="infx-generate-") as outputs, ExitStack() as stack:
+/opt/homebrew/Cellar/python@3.12/3.12.1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:610: in __exit__
+    raise exc_details[1]
+/opt/homebrew/Cellar/python@3.12/3.12.1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:595: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+<PROJECT>/InferenceX/inferencex-e2e/infx/matrix/revision.py:284: in __exit__
+    self.kill()
+<PROJECT>/InferenceX/inferencex-e2e/infx/matrix/revision.py:279: in kill
+    os.killpg(self._process.pid, signal.SIGKILL)
+E   PermissionError: [Errno 1] Operation not permitted
+_ test_batch_generation_fails_like_each_run_when_an_import_writes_to_stdout[False] _
+<PROJECT>/InferenceX/inferencex-e2e/infx/matrix/revision.py:211: in generate_each
+    return list(pool.map(run, range(len(requests)), requests))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py:619: in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py:317: in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+/opt/homebrew/Cellar/python@3.12/3.12.1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/thread.py:58: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<PROJECT>/InferenceX/inferencex-e2e/infx/matrix/revision.py:206: in run
+    return self.generate(*request)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+<PROJECT>/InferenceX/inferencex-e2e/infx/matrix/revision.py:166: in generate
+    return json.loads(result.stdout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/decoder.py:337: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/decoder.py:355: in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+<PROJECT>/InferenceX/inferencex-e2e/infx/tests/matrix/test_revision.py:140: in test_batch_generation_fails_like_each_run_when_an_import_writes_to_stdout
+    inputs.generate_each([(["fixture"], ["--no-evals"], None)] * 3, 1)
+<PROJECT>/InferenceX/inferencex-e2e/infx/matrix/revision.py:185: in generate_each
+    with tempfile.TemporaryDirectory(prefix="infx-generate-") as outputs, ExitStack() as stack:
+/opt/homebrew/Cellar/python@3.12/3.12.1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:610: in __exit__
+    raise exc_details[1]
+/opt/homebrew/Cellar/python@3.12/3.12.1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:595: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+<PROJECT>/InferenceX/inferencex-e2e/infx/matrix/revision.py:284: in __exit__
+    self.kill()
+<PROJECT>/InferenceX/inferencex-e2e/infx/matrix/revision.py:279: in kill
+    os.killpg(self._process.pid, signal.SIGKILL)
+E   PermissionError: [Errno 1] Operation not permitted
+_ test_batch_generation_fails_like_each_run_when_an_import_writes_to_stdout[True] _
+<PROJECT>/InferenceX/inferencex-e2e/infx/matrix/revision.py:211: in generate_each
+    return list(pool.map(run, range(len(requests)), requests))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py:619: in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py:317: in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+/opt/homebrew/Cellar/python@3.12/3.12.1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/thread.py:58: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<PROJECT>/InferenceX/inferencex-e2e/infx/matrix/revision.py:206: in run
+    return self.generate(*request)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+<PROJECT>/InferenceX/inferencex-e2e/infx/matrix/revision.py:166: in generate
+    return json.loads(result.stdout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/decoder.py:337: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/decoder.py:355: in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+<PROJECT>/InferenceX/inferencex-e2e/infx/tests/matrix/test_revision.py:140: in test_batch_generation_fails_like_each_run_when_an_import_writes_to_stdout
+    inputs.generate_each([(["fixture"], ["--no-evals"], None)] * 3, 1)
+<PROJECT>/InferenceX/inferencex-e2e/infx/matrix/revision.py:185: in generate_each
+    with tempfile.TemporaryDirectory(prefix="infx-generate-") as outputs, ExitStack() as stack:
+/opt/homebrew/Cellar/python@3.12/3.12.1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:610: in __exit__
+    raise exc_details[1]
+/opt/homebrew/Cellar/python@3.12/3.12.1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:595: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+<PROJECT>/InferenceX/inferencex-e2e/infx/matrix/revision.py:284: in __exit__
+    self.kill()
+<PROJECT>/InferenceX/inferencex-e2e/infx/matrix/revision.py:279: in kill
+    os.killpg(self._process.pid, signal.SIGKILL)
+E   PermissionError: [Errno 1] Operation not permitted
+__ test_a_base_with_the_same_code_and_recipes_still_reports_every_difference ___
+inferencex-e2e/infx/tests/matrix/test_changed.py:207: in test_a_base_with_the_same_code_and_recipes_still_reports_every_difference
+    assert "HEAD could not generate its matrix" in untracked.stderr
+E   assert 'HEAD could not generate its matrix' in 'Traceback (most recent call last):\n  File "<TEMP>/pytest...e 279, in kill\n    os.killpg(self._process.pid, signal.SIGKILL)\nPermissionError: [Errno 1] Operation not permitted\n'
+E    +  where 'Traceback (most recent call last):\n  File "<TEMP>/pytest...e 279, in kill\n    os.killpg(self._process.pid, signal.SIGKILL)\nPermissionError: [Errno 1] Operation not permitted\n' = CompletedProcess(args=['/private/tmp/ix-valid-fix-up/env/bin/python', '-m', 'infx.matrix.changed', '--base', 'HEAD'], ... 279, in kill\n    os.killpg(self._process.pid, signal.SIGKILL)\nPermissionError: [Errno 1] Operation not permitted\n').stderr
+=========================== short test summary info ============================
+FAILED inferencex-e2e/infx/tests/matrix/test_revision.py::test_batch_generation_raises_the_generators_own_failure
+FAILED inferencex-e2e/infx/tests/matrix/test_revision.py::test_batch_generation_fails_like_each_run_when_an_import_writes_to_stdout[False]
+FAILED inferencex-e2e/infx/tests/matrix/test_revision.py::test_batch_generation_fails_like_each_run_when_an_import_writes_to_stdout[True]
+FAILED inferencex-e2e/infx/tests/matrix/test_changed.py::test_a_base_with_the_same_code_and_recipes_still_reports_every_difference
+4 failed in 66.86s (0:01:06)

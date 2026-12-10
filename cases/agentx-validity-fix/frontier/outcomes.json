@@ -1,0 +1,2388 @@
+{
+  "sources": 549,
+  "workflows": 75,
+  "appendOnly": [],
+  "snapshotDate": "2026-12-05",
+  "baselineChecks": 30,
+  "files": {
+    "database": {
+      "439301": "b15830d1cf15a074328d655cbb03014e8d602912c6210d1b91bebf67a85870b6",
+      "440062": "02c8f4ceb55e7abc1f6b1889764cdd671718bb26b5d65e41bac27a1f8ed6f85c"
+    },
+    "selectedRuns": {
+      "439301": "35142b12a2bcb4d23f5c2acd76441ebcc9a4931891582c292586738fd703502f",
+      "440062": "f4e9459594febb88af461095cecc17875e827f6c1db9498a92a67dd516638bc6"
+    },
+    "regenerated": {
+      "439301": "9206f69ed315faa988a766e79564ac744d41577b89404b47876d5ef4d5c7fc0d",
+      "440062": "b5b1fc8f3bf3908a58e97ed4b3f8394a981397790707c7a08e08984674d073d0"
+    }
+  },
+  "targets": {
+    "439301": {
+      "original": [
+        "439301",
+        2,
+        3675.18519,
+        130,
+        27086182,
+        152469,
+        20.712510356255176,
+        778.46172
+      ],
+      "historicalDate": "2026-08-08",
+      "scenarios": {
+        "public": {
+          "projection": "53d376fc573a56fb1572b9ef1ebd96254470aa69c5a7769c4ff8fb528b18f3ef",
+          "sameMeasurement": true,
+          "selected": [
+            "439301",
+            2,
+            3675.18519,
+            130,
+            27086182,
+            152469,
+            20.712510356255176,
+            778.46172
+          ],
+          "runPoints": 7,
+          "views": {
+            "historical-rows": {
+              "n": 17,
+              "found": true
+            },
+            "historical-all": {
+              "n": 7,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "historical-front": {
+              "n": 3,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "historical-model-throughput": {
+              "n": 12,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "historical-model-rental": {
+              "n": 12,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 2547692.901818182,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "historical-api-defaults": {
+              "n": 12,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 2547692.901818182,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "latest-rows": {
+              "n": 171,
+              "found": false
+            },
+            "latest-all": {
+              "n": 7,
+              "picked": null
+            },
+            "latest-front": {
+              "n": 3,
+              "picked": null
+            },
+            "latest-model-throughput": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-model-rental": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-api-defaults": {
+              "n": 60,
+              "picked": null
+            },
+            "run-rows": {
+              "n": 7,
+              "found": true
+            },
+            "run-all": {
+              "n": 7,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "run-front": {
+              "n": 3,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            }
+          }
+        },
+        "database/true": {
+          "projection": "53d376fc573a56fb1572b9ef1ebd96254470aa69c5a7769c4ff8fb528b18f3ef",
+          "sameMeasurement": true,
+          "selected": [
+            "439301",
+            2,
+            3675.18519,
+            130,
+            27086182,
+            152469,
+            20.712510356255176,
+            778.46172
+          ],
+          "runPoints": 7,
+          "views": {
+            "historical-rows": {
+              "n": 17,
+              "found": true
+            },
+            "historical-all": {
+              "n": 7,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "historical-front": {
+              "n": 3,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "historical-model-throughput": {
+              "n": 12,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "historical-model-rental": {
+              "n": 12,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 2547692.901818182,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "historical-api-defaults": {
+              "n": 12,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 2547692.901818182,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "latest-rows": {
+              "n": 171,
+              "found": false
+            },
+            "latest-all": {
+              "n": 7,
+              "picked": null
+            },
+            "latest-front": {
+              "n": 3,
+              "picked": null
+            },
+            "latest-model-throughput": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-model-rental": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-api-defaults": {
+              "n": 60,
+              "picked": null
+            },
+            "run-rows": {
+              "n": 7,
+              "found": true
+            },
+            "run-all": {
+              "n": 7,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "run-front": {
+              "n": 3,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            }
+          }
+        },
+        "database/false": {
+          "projection": "08a3a8388bacee1e6768e3c3756274b15a40af7663c4173c6a2e5cb841d54ca1",
+          "sameMeasurement": false,
+          "selected": null,
+          "runPoints": 6,
+          "views": {
+            "historical-rows": {
+              "n": 16,
+              "found": false
+            },
+            "historical-all": {
+              "n": 6,
+              "picked": null
+            },
+            "historical-front": {
+              "n": 2,
+              "picked": null
+            },
+            "historical-model-throughput": {
+              "n": 11,
+              "picked": null
+            },
+            "historical-model-rental": {
+              "n": 11,
+              "picked": null
+            },
+            "historical-api-defaults": {
+              "n": 11,
+              "picked": null
+            },
+            "latest-rows": {
+              "n": 171,
+              "found": false
+            },
+            "latest-all": {
+              "n": 7,
+              "picked": null
+            },
+            "latest-front": {
+              "n": 3,
+              "picked": null
+            },
+            "latest-model-throughput": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-model-rental": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-api-defaults": {
+              "n": 60,
+              "picked": null
+            },
+            "run-rows": {
+              "n": 6,
+              "found": false
+            },
+            "run-all": {
+              "n": 6,
+              "picked": null
+            },
+            "run-front": {
+              "n": 2,
+              "picked": null
+            }
+          }
+        },
+        "database/missing": {
+          "projection": "53d376fc573a56fb1572b9ef1ebd96254470aa69c5a7769c4ff8fb528b18f3ef",
+          "sameMeasurement": true,
+          "selected": [
+            "439301",
+            2,
+            3675.18519,
+            130,
+            27086182,
+            152469,
+            20.712510356255176,
+            778.46172
+          ],
+          "runPoints": 7,
+          "views": {
+            "historical-rows": {
+              "n": 17,
+              "found": true
+            },
+            "historical-all": {
+              "n": 7,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "historical-front": {
+              "n": 3,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "historical-model-throughput": {
+              "n": 12,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "historical-model-rental": {
+              "n": 12,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 2547692.901818182,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "historical-api-defaults": {
+              "n": 12,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 2547692.901818182,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "latest-rows": {
+              "n": 171,
+              "found": false
+            },
+            "latest-all": {
+              "n": 7,
+              "picked": null
+            },
+            "latest-front": {
+              "n": 3,
+              "picked": null
+            },
+            "latest-model-throughput": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-model-rental": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-api-defaults": {
+              "n": 60,
+              "picked": null
+            },
+            "run-rows": {
+              "n": 7,
+              "found": true
+            },
+            "run-all": {
+              "n": 7,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "run-front": {
+              "n": 3,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            }
+          }
+        },
+        "selectedRuns/true": {
+          "projection": "53d376fc573a56fb1572b9ef1ebd96254470aa69c5a7769c4ff8fb528b18f3ef",
+          "sameMeasurement": true,
+          "selected": [
+            "439301",
+            2,
+            3675.18519,
+            130,
+            27086182,
+            152469,
+            20.712510356255176,
+            778.46172
+          ],
+          "runPoints": 7,
+          "views": {
+            "historical-rows": {
+              "n": 17,
+              "found": true
+            },
+            "historical-all": {
+              "n": 7,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "historical-front": {
+              "n": 3,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "historical-model-throughput": {
+              "n": 12,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "historical-model-rental": {
+              "n": 12,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 2547692.901818182,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "historical-api-defaults": {
+              "n": 12,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 2547692.901818182,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "latest-rows": {
+              "n": 171,
+              "found": false
+            },
+            "latest-all": {
+              "n": 7,
+              "picked": null
+            },
+            "latest-front": {
+              "n": 3,
+              "picked": null
+            },
+            "latest-model-throughput": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-model-rental": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-api-defaults": {
+              "n": 60,
+              "picked": null
+            },
+            "run-rows": {
+              "n": 7,
+              "found": true
+            },
+            "run-all": {
+              "n": 7,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "run-front": {
+              "n": 3,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            }
+          }
+        },
+        "selectedRuns/false": {
+          "projection": "08a3a8388bacee1e6768e3c3756274b15a40af7663c4173c6a2e5cb841d54ca1",
+          "sameMeasurement": false,
+          "selected": null,
+          "runPoints": 6,
+          "views": {
+            "historical-rows": {
+              "n": 16,
+              "found": false
+            },
+            "historical-all": {
+              "n": 6,
+              "picked": null
+            },
+            "historical-front": {
+              "n": 2,
+              "picked": null
+            },
+            "historical-model-throughput": {
+              "n": 11,
+              "picked": null
+            },
+            "historical-model-rental": {
+              "n": 11,
+              "picked": null
+            },
+            "historical-api-defaults": {
+              "n": 11,
+              "picked": null
+            },
+            "latest-rows": {
+              "n": 171,
+              "found": false
+            },
+            "latest-all": {
+              "n": 7,
+              "picked": null
+            },
+            "latest-front": {
+              "n": 3,
+              "picked": null
+            },
+            "latest-model-throughput": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-model-rental": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-api-defaults": {
+              "n": 60,
+              "picked": null
+            },
+            "run-rows": {
+              "n": 6,
+              "found": false
+            },
+            "run-all": {
+              "n": 6,
+              "picked": null
+            },
+            "run-front": {
+              "n": 2,
+              "picked": null
+            }
+          }
+        },
+        "selectedRuns/missing": {
+          "projection": "53d376fc573a56fb1572b9ef1ebd96254470aa69c5a7769c4ff8fb528b18f3ef",
+          "sameMeasurement": true,
+          "selected": [
+            "439301",
+            2,
+            3675.18519,
+            130,
+            27086182,
+            152469,
+            20.712510356255176,
+            778.46172
+          ],
+          "runPoints": 7,
+          "views": {
+            "historical-rows": {
+              "n": 17,
+              "found": true
+            },
+            "historical-all": {
+              "n": 7,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "historical-front": {
+              "n": 3,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "historical-model-throughput": {
+              "n": 12,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "historical-model-rental": {
+              "n": 12,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 2547692.901818182,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "historical-api-defaults": {
+              "n": 12,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 2547692.901818182,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "latest-rows": {
+              "n": 171,
+              "found": false
+            },
+            "latest-all": {
+              "n": 7,
+              "picked": null
+            },
+            "latest-front": {
+              "n": 3,
+              "picked": null
+            },
+            "latest-model-throughput": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-model-rental": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-api-defaults": {
+              "n": 60,
+              "picked": null
+            },
+            "run-rows": {
+              "n": 7,
+              "found": true
+            },
+            "run-all": {
+              "n": 7,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "run-front": {
+              "n": 3,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            }
+          }
+        },
+        "regenerated/true": {
+          "projection": "53d376fc573a56fb1572b9ef1ebd96254470aa69c5a7769c4ff8fb528b18f3ef",
+          "sameMeasurement": true,
+          "selected": [
+            "439301",
+            2,
+            3675.18519,
+            130,
+            27086182,
+            152469,
+            20.712510356255176,
+            778.46172
+          ],
+          "runPoints": 7,
+          "views": {
+            "historical-rows": {
+              "n": 17,
+              "found": true
+            },
+            "historical-all": {
+              "n": 7,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "historical-front": {
+              "n": 3,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "historical-model-throughput": {
+              "n": 12,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "historical-model-rental": {
+              "n": 12,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 2547692.901818182,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "historical-api-defaults": {
+              "n": 12,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 2547692.901818182,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "latest-rows": {
+              "n": 171,
+              "found": false
+            },
+            "latest-all": {
+              "n": 7,
+              "picked": null
+            },
+            "latest-front": {
+              "n": 3,
+              "picked": null
+            },
+            "latest-model-throughput": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-model-rental": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-api-defaults": {
+              "n": 60,
+              "picked": null
+            },
+            "run-rows": {
+              "n": 7,
+              "found": true
+            },
+            "run-all": {
+              "n": 7,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "run-front": {
+              "n": 3,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            }
+          }
+        },
+        "regenerated/false": {
+          "projection": "08a3a8388bacee1e6768e3c3756274b15a40af7663c4173c6a2e5cb841d54ca1",
+          "sameMeasurement": false,
+          "selected": null,
+          "runPoints": 6,
+          "views": {
+            "historical-rows": {
+              "n": 16,
+              "found": false
+            },
+            "historical-all": {
+              "n": 6,
+              "picked": null
+            },
+            "historical-front": {
+              "n": 2,
+              "picked": null
+            },
+            "historical-model-throughput": {
+              "n": 11,
+              "picked": null
+            },
+            "historical-model-rental": {
+              "n": 11,
+              "picked": null
+            },
+            "historical-api-defaults": {
+              "n": 11,
+              "picked": null
+            },
+            "latest-rows": {
+              "n": 171,
+              "found": false
+            },
+            "latest-all": {
+              "n": 7,
+              "picked": null
+            },
+            "latest-front": {
+              "n": 3,
+              "picked": null
+            },
+            "latest-model-throughput": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-model-rental": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-api-defaults": {
+              "n": 60,
+              "picked": null
+            },
+            "run-rows": {
+              "n": 6,
+              "found": false
+            },
+            "run-all": {
+              "n": 6,
+              "picked": null
+            },
+            "run-front": {
+              "n": 2,
+              "picked": null
+            }
+          }
+        },
+        "regenerated/missing": {
+          "projection": "53d376fc573a56fb1572b9ef1ebd96254470aa69c5a7769c4ff8fb528b18f3ef",
+          "sameMeasurement": true,
+          "selected": [
+            "439301",
+            2,
+            3675.18519,
+            130,
+            27086182,
+            152469,
+            20.712510356255176,
+            778.46172
+          ],
+          "runPoints": 7,
+          "views": {
+            "historical-rows": {
+              "n": 17,
+              "found": true
+            },
+            "historical-all": {
+              "n": 7,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "historical-front": {
+              "n": 3,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "historical-model-throughput": {
+              "n": 12,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "historical-model-rental": {
+              "n": 12,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 2547692.901818182,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "historical-api-defaults": {
+              "n": 12,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 2547692.901818182,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "latest-rows": {
+              "n": 171,
+              "found": false
+            },
+            "latest-all": {
+              "n": 7,
+              "picked": null
+            },
+            "latest-front": {
+              "n": 3,
+              "picked": null
+            },
+            "latest-model-throughput": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-model-rental": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-api-defaults": {
+              "n": 60,
+              "picked": null
+            },
+            "run-rows": {
+              "n": 7,
+              "found": true
+            },
+            "run-all": {
+              "n": 7,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            },
+            "run-front": {
+              "n": 3,
+              "picked": {
+                "id": "439301",
+                "x": 20.712510356255176,
+                "y": 778.46172,
+                "hwKey": "mi325x_sglang",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "440062": {
+      "original": [
+        "440062",
+        8,
+        2401.23881,
+        842,
+        112439468,
+        704779,
+        69.93006993006993,
+        10015.67539
+      ],
+      "historicalDate": "2026-08-19",
+      "scenarios": {
+        "public": {
+          "projection": "898388010c0a78e63d3b413d5f08fd6d9b2484dac7fcdbd3112ec042dffa7499",
+          "sameMeasurement": true,
+          "selected": [
+            "440062",
+            8,
+            2401.23881,
+            842,
+            112439468,
+            704779,
+            69.93006993006993,
+            10015.67539
+          ],
+          "runPoints": 7,
+          "views": {
+            "historical-rows": {
+              "n": 47,
+              "found": true
+            },
+            "historical-all": {
+              "n": 17,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 10015.67539,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-front": {
+              "n": 6,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 10015.67539,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-model-throughput": {
+              "n": 32,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 10015.67539,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-model-rental": {
+              "n": 32,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 24037620.936,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-api-defaults": {
+              "n": 32,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 24037620.936,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "latest-rows": {
+              "n": 171,
+              "found": false
+            },
+            "latest-all": {
+              "n": 39,
+              "picked": null
+            },
+            "latest-front": {
+              "n": 7,
+              "picked": null
+            },
+            "latest-model-throughput": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-model-rental": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-api-defaults": {
+              "n": 60,
+              "picked": null
+            },
+            "run-rows": {
+              "n": 7,
+              "found": true
+            },
+            "run-all": {
+              "n": 7,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 10015.67539,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "run-front": {
+              "n": 6,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 10015.67539,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            }
+          }
+        },
+        "database/true": {
+          "projection": "898388010c0a78e63d3b413d5f08fd6d9b2484dac7fcdbd3112ec042dffa7499",
+          "sameMeasurement": true,
+          "selected": [
+            "440062",
+            8,
+            2401.23881,
+            842,
+            112439468,
+            704779,
+            69.93006993006993,
+            10015.67539
+          ],
+          "runPoints": 7,
+          "views": {
+            "historical-rows": {
+              "n": 47,
+              "found": true
+            },
+            "historical-all": {
+              "n": 17,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 10015.67539,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-front": {
+              "n": 6,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 10015.67539,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-model-throughput": {
+              "n": 32,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 10015.67539,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-model-rental": {
+              "n": 32,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 24037620.936,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-api-defaults": {
+              "n": 32,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 24037620.936,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "latest-rows": {
+              "n": 171,
+              "found": false
+            },
+            "latest-all": {
+              "n": 39,
+              "picked": null
+            },
+            "latest-front": {
+              "n": 7,
+              "picked": null
+            },
+            "latest-model-throughput": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-model-rental": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-api-defaults": {
+              "n": 60,
+              "picked": null
+            },
+            "run-rows": {
+              "n": 7,
+              "found": true
+            },
+            "run-all": {
+              "n": 7,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 10015.67539,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "run-front": {
+              "n": 6,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 10015.67539,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            }
+          }
+        },
+        "database/false": {
+          "projection": "3461af4abb073c4710d48456ba2932bf69cbdd04984b590d937de8f8a7a2fe2f",
+          "sameMeasurement": false,
+          "selected": null,
+          "runPoints": 6,
+          "views": {
+            "historical-rows": {
+              "n": 46,
+              "found": false
+            },
+            "historical-all": {
+              "n": 16,
+              "picked": null
+            },
+            "historical-front": {
+              "n": 5,
+              "picked": null
+            },
+            "historical-model-throughput": {
+              "n": 31,
+              "picked": null
+            },
+            "historical-model-rental": {
+              "n": 31,
+              "picked": null
+            },
+            "historical-api-defaults": {
+              "n": 31,
+              "picked": null
+            },
+            "latest-rows": {
+              "n": 171,
+              "found": false
+            },
+            "latest-all": {
+              "n": 39,
+              "picked": null
+            },
+            "latest-front": {
+              "n": 7,
+              "picked": null
+            },
+            "latest-model-throughput": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-model-rental": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-api-defaults": {
+              "n": 60,
+              "picked": null
+            },
+            "run-rows": {
+              "n": 6,
+              "found": false
+            },
+            "run-all": {
+              "n": 6,
+              "picked": null
+            },
+            "run-front": {
+              "n": 5,
+              "picked": null
+            }
+          }
+        },
+        "database/missing": {
+          "projection": "898388010c0a78e63d3b413d5f08fd6d9b2484dac7fcdbd3112ec042dffa7499",
+          "sameMeasurement": true,
+          "selected": [
+            "440062",
+            8,
+            2401.23881,
+            842,
+            112439468,
+            704779,
+            69.93006993006993,
+            10015.67539
+          ],
+          "runPoints": 7,
+          "views": {
+            "historical-rows": {
+              "n": 47,
+              "found": true
+            },
+            "historical-all": {
+              "n": 17,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 10015.67539,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-front": {
+              "n": 6,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 10015.67539,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-model-throughput": {
+              "n": 32,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 10015.67539,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-model-rental": {
+              "n": 32,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 24037620.936,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-api-defaults": {
+              "n": 32,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 24037620.936,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "latest-rows": {
+              "n": 171,
+              "found": false
+            },
+            "latest-all": {
+              "n": 39,
+              "picked": null
+            },
+            "latest-front": {
+              "n": 7,
+              "picked": null
+            },
+            "latest-model-throughput": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-model-rental": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-api-defaults": {
+              "n": 60,
+              "picked": null
+            },
+            "run-rows": {
+              "n": 7,
+              "found": true
+            },
+            "run-all": {
+              "n": 7,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 10015.67539,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "run-front": {
+              "n": 6,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 10015.67539,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            }
+          }
+        },
+        "selectedRuns/true": {
+          "projection": "4426382893c95642f2f248794e12cb1a64bb54cde6adebc29fd21f82cb4d1861",
+          "sameMeasurement": false,
+          "selected": [
+            "9000003",
+            8,
+            3608.22158,
+            1046,
+            156309841,
+            1130257,
+            74.29420505200595,
+            9651.09687
+          ],
+          "runPoints": 7,
+          "views": {
+            "historical-rows": {
+              "n": 47,
+              "found": true
+            },
+            "historical-all": {
+              "n": 17,
+              "picked": {
+                "id": "9000003",
+                "x": 74.29420505200595,
+                "y": 9651.09687,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-front": {
+              "n": 6,
+              "picked": {
+                "id": "9000003",
+                "x": 74.29420505200595,
+                "y": 9651.09687,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-model-throughput": {
+              "n": 32,
+              "picked": {
+                "id": "9000003",
+                "x": 74.29420505200595,
+                "y": 9651.09687,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-model-rental": {
+              "n": 32,
+              "picked": {
+                "id": "9000003",
+                "x": 74.29420505200595,
+                "y": 23162632.488,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-api-defaults": {
+              "n": 32,
+              "picked": {
+                "id": "9000003",
+                "x": 74.29420505200595,
+                "y": 23162632.488,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "latest-rows": {
+              "n": 171,
+              "found": false
+            },
+            "latest-all": {
+              "n": 39,
+              "picked": null
+            },
+            "latest-front": {
+              "n": 7,
+              "picked": null
+            },
+            "latest-model-throughput": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-model-rental": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-api-defaults": {
+              "n": 60,
+              "picked": null
+            },
+            "run-rows": {
+              "n": 7,
+              "found": true
+            },
+            "run-all": {
+              "n": 7,
+              "picked": {
+                "id": "9000003",
+                "x": 74.29420505200595,
+                "y": 9651.09687,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "run-front": {
+              "n": 6,
+              "picked": {
+                "id": "9000003",
+                "x": 74.29420505200595,
+                "y": 9651.09687,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            }
+          }
+        },
+        "selectedRuns/false": {
+          "projection": "4426382893c95642f2f248794e12cb1a64bb54cde6adebc29fd21f82cb4d1861",
+          "sameMeasurement": false,
+          "selected": [
+            "9000003",
+            8,
+            3608.22158,
+            1046,
+            156309841,
+            1130257,
+            74.29420505200595,
+            9651.09687
+          ],
+          "runPoints": 7,
+          "views": {
+            "historical-rows": {
+              "n": 47,
+              "found": true
+            },
+            "historical-all": {
+              "n": 17,
+              "picked": {
+                "id": "9000003",
+                "x": 74.29420505200595,
+                "y": 9651.09687,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-front": {
+              "n": 6,
+              "picked": {
+                "id": "9000003",
+                "x": 74.29420505200595,
+                "y": 9651.09687,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-model-throughput": {
+              "n": 32,
+              "picked": {
+                "id": "9000003",
+                "x": 74.29420505200595,
+                "y": 9651.09687,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-model-rental": {
+              "n": 32,
+              "picked": {
+                "id": "9000003",
+                "x": 74.29420505200595,
+                "y": 23162632.488,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-api-defaults": {
+              "n": 32,
+              "picked": {
+                "id": "9000003",
+                "x": 74.29420505200595,
+                "y": 23162632.488,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "latest-rows": {
+              "n": 171,
+              "found": false
+            },
+            "latest-all": {
+              "n": 39,
+              "picked": null
+            },
+            "latest-front": {
+              "n": 7,
+              "picked": null
+            },
+            "latest-model-throughput": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-model-rental": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-api-defaults": {
+              "n": 60,
+              "picked": null
+            },
+            "run-rows": {
+              "n": 7,
+              "found": true
+            },
+            "run-all": {
+              "n": 7,
+              "picked": {
+                "id": "9000003",
+                "x": 74.29420505200595,
+                "y": 9651.09687,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "run-front": {
+              "n": 6,
+              "picked": {
+                "id": "9000003",
+                "x": 74.29420505200595,
+                "y": 9651.09687,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            }
+          }
+        },
+        "selectedRuns/missing": {
+          "projection": "4426382893c95642f2f248794e12cb1a64bb54cde6adebc29fd21f82cb4d1861",
+          "sameMeasurement": false,
+          "selected": [
+            "9000003",
+            8,
+            3608.22158,
+            1046,
+            156309841,
+            1130257,
+            74.29420505200595,
+            9651.09687
+          ],
+          "runPoints": 7,
+          "views": {
+            "historical-rows": {
+              "n": 47,
+              "found": true
+            },
+            "historical-all": {
+              "n": 17,
+              "picked": {
+                "id": "9000003",
+                "x": 74.29420505200595,
+                "y": 9651.09687,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-front": {
+              "n": 6,
+              "picked": {
+                "id": "9000003",
+                "x": 74.29420505200595,
+                "y": 9651.09687,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-model-throughput": {
+              "n": 32,
+              "picked": {
+                "id": "9000003",
+                "x": 74.29420505200595,
+                "y": 9651.09687,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-model-rental": {
+              "n": 32,
+              "picked": {
+                "id": "9000003",
+                "x": 74.29420505200595,
+                "y": 23162632.488,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-api-defaults": {
+              "n": 32,
+              "picked": {
+                "id": "9000003",
+                "x": 74.29420505200595,
+                "y": 23162632.488,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "latest-rows": {
+              "n": 171,
+              "found": false
+            },
+            "latest-all": {
+              "n": 39,
+              "picked": null
+            },
+            "latest-front": {
+              "n": 7,
+              "picked": null
+            },
+            "latest-model-throughput": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-model-rental": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-api-defaults": {
+              "n": 60,
+              "picked": null
+            },
+            "run-rows": {
+              "n": 7,
+              "found": true
+            },
+            "run-all": {
+              "n": 7,
+              "picked": {
+                "id": "9000003",
+                "x": 74.29420505200595,
+                "y": 9651.09687,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "run-front": {
+              "n": 6,
+              "picked": {
+                "id": "9000003",
+                "x": 74.29420505200595,
+                "y": 9651.09687,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            }
+          }
+        },
+        "regenerated/true": {
+          "projection": "898388010c0a78e63d3b413d5f08fd6d9b2484dac7fcdbd3112ec042dffa7499",
+          "sameMeasurement": true,
+          "selected": [
+            "440062",
+            8,
+            2401.23881,
+            842,
+            112439468,
+            704779,
+            69.93006993006993,
+            10015.67539
+          ],
+          "runPoints": 7,
+          "views": {
+            "historical-rows": {
+              "n": 47,
+              "found": true
+            },
+            "historical-all": {
+              "n": 17,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 10015.67539,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-front": {
+              "n": 6,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 10015.67539,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-model-throughput": {
+              "n": 32,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 10015.67539,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-model-rental": {
+              "n": 32,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 24037620.936,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-api-defaults": {
+              "n": 32,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 24037620.936,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "latest-rows": {
+              "n": 171,
+              "found": false
+            },
+            "latest-all": {
+              "n": 39,
+              "picked": null
+            },
+            "latest-front": {
+              "n": 7,
+              "picked": null
+            },
+            "latest-model-throughput": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-model-rental": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-api-defaults": {
+              "n": 60,
+              "picked": null
+            },
+            "run-rows": {
+              "n": 7,
+              "found": true
+            },
+            "run-all": {
+              "n": 7,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 10015.67539,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "run-front": {
+              "n": 6,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 10015.67539,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            }
+          }
+        },
+        "regenerated/false": {
+          "projection": "3461af4abb073c4710d48456ba2932bf69cbdd04984b590d937de8f8a7a2fe2f",
+          "sameMeasurement": false,
+          "selected": null,
+          "runPoints": 6,
+          "views": {
+            "historical-rows": {
+              "n": 46,
+              "found": false
+            },
+            "historical-all": {
+              "n": 16,
+              "picked": null
+            },
+            "historical-front": {
+              "n": 5,
+              "picked": null
+            },
+            "historical-model-throughput": {
+              "n": 31,
+              "picked": null
+            },
+            "historical-model-rental": {
+              "n": 31,
+              "picked": null
+            },
+            "historical-api-defaults": {
+              "n": 31,
+              "picked": null
+            },
+            "latest-rows": {
+              "n": 171,
+              "found": false
+            },
+            "latest-all": {
+              "n": 39,
+              "picked": null
+            },
+            "latest-front": {
+              "n": 7,
+              "picked": null
+            },
+            "latest-model-throughput": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-model-rental": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-api-defaults": {
+              "n": 60,
+              "picked": null
+            },
+            "run-rows": {
+              "n": 6,
+              "found": false
+            },
+            "run-all": {
+              "n": 6,
+              "picked": null
+            },
+            "run-front": {
+              "n": 5,
+              "picked": null
+            }
+          }
+        },
+        "regenerated/missing": {
+          "projection": "898388010c0a78e63d3b413d5f08fd6d9b2484dac7fcdbd3112ec042dffa7499",
+          "sameMeasurement": true,
+          "selected": [
+            "440062",
+            8,
+            2401.23881,
+            842,
+            112439468,
+            704779,
+            69.93006993006993,
+            10015.67539
+          ],
+          "runPoints": 7,
+          "views": {
+            "historical-rows": {
+              "n": 47,
+              "found": true
+            },
+            "historical-all": {
+              "n": 17,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 10015.67539,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-front": {
+              "n": 6,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 10015.67539,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-model-throughput": {
+              "n": 32,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 10015.67539,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-model-rental": {
+              "n": 32,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 24037620.936,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "historical-api-defaults": {
+              "n": 32,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 24037620.936,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "latest-rows": {
+              "n": 171,
+              "found": false
+            },
+            "latest-all": {
+              "n": 39,
+              "picked": null
+            },
+            "latest-front": {
+              "n": 7,
+              "picked": null
+            },
+            "latest-model-throughput": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-model-rental": {
+              "n": 71,
+              "picked": null
+            },
+            "latest-api-defaults": {
+              "n": 60,
+              "picked": null
+            },
+            "run-rows": {
+              "n": 7,
+              "found": true
+            },
+            "run-all": {
+              "n": 7,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 10015.67539,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            },
+            "run-front": {
+              "n": 6,
+              "picked": {
+                "id": "440062",
+                "x": 69.93006993006993,
+                "y": 10015.67539,
+                "hwKey": "mi355x_atom",
+                "frontier": true,
+                "bestPerSku": true,
+                "conc": 8
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

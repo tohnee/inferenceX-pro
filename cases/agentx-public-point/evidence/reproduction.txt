@@ -1,0 +1,5 @@
+通过。GitHub 工件、配方、运行与数据库点身份一致。
+通过。两个测点的指标复算与保存结果一致。
+通过。公开主图、详情时序和生产回执与存档一致。
+通过。历史配置矩阵中唯一配方指纹匹配。
+Verified receipt, producer controls, local database and query results.

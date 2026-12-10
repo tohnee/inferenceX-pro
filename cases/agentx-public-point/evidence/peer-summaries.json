@@ -1,0 +1,282 @@
+[
+  {
+    "artifact_id": 15780858967,
+    "artifact_name": "agentic_glm5.3_tp8_conc22_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-1a58d055aed72f7fdd20",
+    "run_id": 47192298516,
+    "archive_digest": "sha256:ec8665519d86f6aa4740e097e4b8f8df2712c50176b256578cd9263b377922b6",
+    "member": "aiperf_artifacts/profile_export_aiperf.json",
+    "member_sha256": "22592b64c5279aa40b702f6d01345e0322e6178a7997f9cca6651fdb7758b955",
+    "metadata": {
+      "dataset": {
+        "source_type": "public_dataset",
+        "loader": "semianalysis_cc_traces_weka_062126",
+        "hf_dataset_name": "semianalysisai/cc-traces-weka-062126",
+        "hf_split": "train",
+        "num_dataset_entries": 393
+      },
+      "metric_duration_coverage": [
+        {
+          "phase_name": "profiling",
+          "expected_duration_seconds": 3600.0,
+          "required_ratio": 0.95,
+          "ttft_ratio": 0.9995363324444444,
+          "inter_token_latency_ratio": 1.0
+        }
+      ],
+      "scenario": "agentx",
+      "submission_valid": true
+    }
+  },
+  {
+    "artifact_id": 15778175350,
+    "artifact_name": "agentic_glm5.3_tp8_conc4_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-cfbf9cf3ccd785929c94",
+    "run_id": 47192298516,
+    "archive_digest": "sha256:b0261dd14d430fdbdbbf2a78debac56233bc87e0c5f692dd3c1f89fa64c50e91",
+    "member": "aiperf_artifacts/profile_export_aiperf.json",
+    "member_sha256": "353c65b5d0d18dc434db3de99b417355fa53da053f088b0cc45b2f1f3c221dc4",
+    "metadata": {
+      "dataset": {
+        "source_type": "public_dataset",
+        "loader": "semianalysis_cc_traces_weka_062126",
+        "hf_dataset_name": "semianalysisai/cc-traces-weka-062126",
+        "hf_split": "train",
+        "num_dataset_entries": 393
+      },
+      "metric_duration_coverage": [
+        {
+          "phase_name": "profiling",
+          "expected_duration_seconds": 3600.0,
+          "required_ratio": 0.95,
+          "ttft_ratio": 0.9997951138844444,
+          "inter_token_latency_ratio": 1.0
+        }
+      ],
+      "scenario": "agentx",
+      "submission_valid": true
+    }
+  },
+  {
+    "artifact_id": 15776847240,
+    "artifact_name": "agentic_glm5.3_tp8_conc13_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-a8a3da17bf839fb7f006",
+    "run_id": 47192298516,
+    "archive_digest": "sha256:bf34bea1091a84bed3e4becbf4e7aed7aa7567cb45d22a6dbc69c4ecacbb3ef2",
+    "member": "aiperf_artifacts/profile_export_aiperf.json",
+    "member_sha256": "109ce3d9083e4da40371328be4ab24d87616a1ef9e60dbd6ce72c45ded1e0edb",
+    "metadata": {
+      "dataset": {
+        "source_type": "public_dataset",
+        "loader": "semianalysis_cc_traces_weka_062126",
+        "hf_dataset_name": "semianalysisai/cc-traces-weka-062126",
+        "hf_split": "train",
+        "num_dataset_entries": 393
+      },
+      "metric_duration_coverage": [
+        {
+          "phase_name": "profiling",
+          "expected_duration_seconds": 3600.0,
+          "required_ratio": 0.95,
+          "ttft_ratio": 0.9999940372622222,
+          "inter_token_latency_ratio": 1.0
+        }
+      ],
+      "scenario": "agentx",
+      "submission_valid": true
+    }
+  },
+  {
+    "artifact_id": 15776709211,
+    "artifact_name": "agentic_glm5.3_tp8_conc24_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-cfc14bc8f86ac0531731",
+    "run_id": 47192298516,
+    "archive_digest": "sha256:22473c3ef3f5186c8f128e19876a2f613a129726e19bfd3fbe54dd8adbd3eb0b",
+    "member": "aiperf_artifacts/profile_export_aiperf.json",
+    "member_sha256": "2b9a151a9b34eda8f168d49f9e5197f94a6d73ddb86f1cbeacccb088f7498b65",
+    "metadata": {
+      "dataset": {
+        "source_type": "public_dataset",
+        "loader": "semianalysis_cc_traces_weka_062126",
+        "hf_dataset_name": "semianalysisai/cc-traces-weka-062126",
+        "hf_split": "train",
+        "num_dataset_entries": 393
+      },
+      "metric_duration_coverage": [
+        {
+          "phase_name": "profiling",
+          "expected_duration_seconds": 3600.0,
+          "required_ratio": 0.95,
+          "ttft_ratio": 1.0,
+          "inter_token_latency_ratio": 1.0
+        }
+      ],
+      "scenario": "agentx",
+      "submission_valid": true
+    }
+  },
+  {
+    "artifact_id": 15776674279,
+    "artifact_name": "agentic_glm5.3_tp8_conc25_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-fdb7804d9a2da1534432",
+    "run_id": 47192298516,
+    "archive_digest": "sha256:3f321075e382fc3c09d48bf9439ec4de5fb2dccf3601a896583429cc3608c663",
+    "member": "aiperf_artifacts/profile_export_aiperf.json",
+    "member_sha256": "ed11ba6be6bbf90040c3a9fb1cd285c945b7a89e2e3f514e7852c84baada27a9",
+    "metadata": {
+      "dataset": {
+        "source_type": "public_dataset",
+        "loader": "semianalysis_cc_traces_weka_062126",
+        "hf_dataset_name": "semianalysisai/cc-traces-weka-062126",
+        "hf_split": "train",
+        "num_dataset_entries": 393
+      },
+      "metric_duration_coverage": [
+        {
+          "phase_name": "profiling",
+          "expected_duration_seconds": 3600.0,
+          "required_ratio": 0.95,
+          "ttft_ratio": 0.9995903090488889,
+          "inter_token_latency_ratio": 1.0
+        }
+      ],
+      "scenario": "agentx",
+      "submission_valid": true
+    }
+  },
+  {
+    "artifact_id": 15775311728,
+    "artifact_name": "agentic_glm5.3_tp8_conc8_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-5c36bf86071828d23a47",
+    "run_id": 47192298516,
+    "archive_digest": "sha256:912a61486479dfda76565bc64a14e892c437e9980a66e4ad6f1e0c9346510df4",
+    "member": "aiperf_artifacts/profile_export_aiperf.json",
+    "member_sha256": "a2de233fcb35b348bf7fb7573118c0b5cc7c8f513b8db756022319f90bb49da7",
+    "metadata": {
+      "dataset": {
+        "source_type": "public_dataset",
+        "loader": "semianalysis_cc_traces_weka_062126",
+        "hf_dataset_name": "semianalysisai/cc-traces-weka-062126",
+        "hf_split": "train",
+        "num_dataset_entries": 393
+      },
+      "metric_duration_coverage": [
+        {
+          "phase_name": "profiling",
+          "expected_duration_seconds": 3600.0,
+          "required_ratio": 0.95,
+          "ttft_ratio": 0.9961378006755556,
+          "inter_token_latency_ratio": 1.0
+        }
+      ],
+      "scenario": "agentx",
+      "submission_valid": true
+    }
+  },
+  {
+    "artifact_id": 15775021980,
+    "artifact_name": "agentic_glm5.3_tp8_conc10_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-4889f93ab5b3ae026296",
+    "run_id": 47192298516,
+    "archive_digest": "sha256:3c49744fdc32706edc88f197621b9f80a28aa4db7c52ce1e2b2dbafdea2c0ebd",
+    "member": "aiperf_artifacts/profile_export_aiperf.json",
+    "member_sha256": "296c5a907f14eb959ba908887024121e030fd140c8c44cd64fe139ac0de3819e",
+    "metadata": {
+      "dataset": {
+        "source_type": "public_dataset",
+        "loader": "semianalysis_cc_traces_weka_062126",
+        "hf_dataset_name": "semianalysisai/cc-traces-weka-062126",
+        "hf_split": "train",
+        "num_dataset_entries": 393
+      },
+      "metric_duration_coverage": [
+        {
+          "phase_name": "profiling",
+          "expected_duration_seconds": 3600.0,
+          "required_ratio": 0.95,
+          "ttft_ratio": 0.9994662993777778,
+          "inter_token_latency_ratio": 1.0
+        }
+      ],
+      "scenario": "agentx",
+      "submission_valid": true
+    }
+  },
+  {
+    "artifact_id": 15774943995,
+    "artifact_name": "agentic_glm5.3_tp8_conc28_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_sp-3f4a769a52fc334236c1",
+    "run_id": 47192298516,
+    "archive_digest": "sha256:286359eb83377704186cd49a31e15ccd143e5b1f4ecb29c93615b120be4b46b0",
+    "member": "aiperf_artifacts/profile_export_aiperf.json",
+    "member_sha256": "5e74728849d0c18a8d4e1ef08ba6e220863ba6bd39c84f5b3fcb0f4e2e3e7c74",
+    "metadata": {
+      "dataset": {
+        "source_type": "public_dataset",
+        "loader": "semianalysis_cc_traces_weka_062126",
+        "hf_dataset_name": "semianalysisai/cc-traces-weka-062126",
+        "hf_split": "train",
+        "num_dataset_entries": 393
+      },
+      "metric_duration_coverage": [
+        {
+          "phase_name": "profiling",
+          "expected_duration_seconds": 3600.0,
+          "required_ratio": 0.95,
+          "ttft_ratio": 1.0,
+          "inter_token_latency_ratio": 1.0
+        }
+      ],
+      "scenario": "agentx",
+      "submission_valid": true
+    }
+  },
+  {
+    "artifact_id": 15774792674,
+    "artifact_name": "agentic_glm5.3_tp8_conc14_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_c-1be2cf1b32807213e92f",
+    "run_id": 47192298516,
+    "archive_digest": "sha256:0c55f78b6b2438244c3eec1ea4e0589fe102173b4269002f8d71c5fdd2ced2c5",
+    "member": "aiperf_artifacts/profile_export_aiperf.json",
+    "member_sha256": "8f6eb8c06c48dd736bc1df7045d8a556a3cfd5c239c9666308558d2fa5b16279",
+    "metadata": {
+      "dataset": {
+        "source_type": "public_dataset",
+        "loader": "semianalysis_cc_traces_weka_062126",
+        "hf_dataset_name": "semianalysisai/cc-traces-weka-062126",
+        "hf_split": "train",
+        "num_dataset_entries": 393
+      },
+      "metric_duration_coverage": [
+        {
+          "phase_name": "profiling",
+          "expected_duration_seconds": 3600.0,
+          "required_ratio": 0.95,
+          "ttft_ratio": 0.9999874826666667,
+          "inter_token_latency_ratio": 1.0
+        }
+      ],
+      "scenario": "agentx",
+      "submission_valid": true
+    }
+  },
+  {
+    "artifact_id": 15774731626,
+    "artifact_name": "agentic_glm5.3_tp8_conc1_kvnone_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_co-c96d145d3f8a6d9beb59",
+    "run_id": 47192298516,
+    "archive_digest": "sha256:c4e480b2eebc7de74135060b563cba39719e9fbeb1a56e7688685776b560639a",
+    "member": "aiperf_artifacts/profile_export_aiperf.json",
+    "member_sha256": "38d80d8de3d7e330be3da2f5bbe56c9ada7fe3c6de6a92e3e9d6773defd5e65a",
+    "metadata": {
+      "dataset": {
+        "source_type": "public_dataset",
+        "loader": "semianalysis_cc_traces_weka_062126",
+        "hf_dataset_name": "semianalysisai/cc-traces-weka-062126",
+        "hf_split": "train",
+        "num_dataset_entries": 393
+      },
+      "metric_duration_coverage": [
+        {
+          "phase_name": "profiling",
+          "expected_duration_seconds": 3600.0,
+          "required_ratio": 0.95,
+          "ttft_ratio": 0.9964075960177777,
+          "inter_token_latency_ratio": 0.9993254375822223
+        }
+      ],
+      "scenario": "agentx",
+      "submission_valid": true
+    }
+  }
+]

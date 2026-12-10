@@ -1,0 +1,44 @@
+{
+  "InferenceX": {
+    "base_commit": "86b4838bee9107d22b839914aee3bf01a3b823d7",
+    "base_tree": "c9744ac0f2114a69087f2309e535ed546a9c7507",
+    "base_source": "https://github.com/SemiAnalysisAI/InferenceX/tree/86b4838bee9107d22b839914aee3bf01a3b823d7",
+    "local_commit": "0251afebf1efd906478c4b74f8dd906d71fcf334",
+    "patched_tree": "550cfff64882ac3510e17908407f962df71db64c",
+    "files": [
+      "inferencex-e2e/infx/results/agentic/__init__.py",
+      "inferencex-e2e/infx/tests/results/agentic/test_process_agentic_result.py"
+    ],
+    "patch_sha256": "f39b25fc8c9bfb4d198e805a82ad796962f31b36036c158ef56eb4b14d4ea326"
+  },
+  "agentx-harness": {
+    "base_commit": "18015a2d77a6077bee9750c6929a889d52c7df54",
+    "base_tree": "980075222344e19f562aac36017d4a4fbd636183",
+    "base_source": "https://github.com/SemiAnalysisAI/agentx-harness/tree/18015a2d77a6077bee9750c6929a889d52c7df54"
+  },
+  "InferenceX-app": {
+    "base_commit": "3aa13aded9b8636c8c1ef3594f8a75303415ee7f",
+    "base_tree": "7d6a345e0fbe551ffddc44c16d1c293baa8d7a4d",
+    "base_source": "https://github.com/SemiAnalysisAI/InferenceX-app/tree/3aa13aded9b8636c8c1ef3594f8a75303415ee7f",
+    "local_commit": "b219002268eec783f471365758efb3a05498cda3",
+    "patched_tree": "d8cb16e8bea74819f6f1b92e9d2bb7135c7ece26",
+    "files": [
+      ".github/workflows/ingest-results.yml",
+      "docs/ingesting-runs.md",
+      "packages/db/src/etl/agentx-submission.ts",
+      "packages/db/src/etl/benchmark-artifacts.ts",
+      "packages/db/src/etl/benchmark-mapper.ts",
+      "packages/db/src/etl/ingest-receipts.ts",
+      "packages/db/src/etl/retry-copies.test.ts",
+      "packages/db/src/etl/retry-copies.ts",
+      "packages/db/src/ingest-ci-run-pglite.test.ts",
+      "packages/db/src/ingest-ci-run.ts",
+      "packages/db/src/lib/agentic-upload-plan.ts",
+      "packages/db/src/lib/ci-artifact-preparation.test.ts",
+      "packages/db/src/lib/ci-artifact-preparation.ts",
+      "packages/db/src/lib/github-artifacts.test.ts",
+      "packages/db/src/lib/github-artifacts.ts"
+    ],
+    "patch_sha256": "27bba0a6154fb6a8cd1a9870f8c1845a73fafaeb3cd8800cf8971be43d61e5e6"
+  }
+}

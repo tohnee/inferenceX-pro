@@ -1,0 +1,11 @@
+Prior source-fingerprint patch and new SQL assertions
+ 13 pass
+ 4 fail
+ 49 expect() calls
+Ran 17 tests across 1 file. [1.68s]
+DB typecheck with workspace libraries passed
+Incremental patch, all native DB tests
+ 1879 pass
+ 0 fail
+ 9857 expect() calls
+Ran 1879 tests across 141 files. [39.50s]

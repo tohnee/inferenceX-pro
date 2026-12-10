@@ -1,0 +1,13 @@
+E           PermissionError: [Errno 1] Operation not permitted
+<PROJECT>/cases/agentx-validity-fix/worktrees/InferenceX/inferencex-e2e/infx/matrix/revision.py:279: PermissionError
+E           PermissionError: [Errno 1] Operation not permitted
+<PROJECT>/cases/agentx-validity-fix/worktrees/InferenceX/inferencex-e2e/infx/matrix/revision.py:279: PermissionError
+E           PermissionError: [Errno 1] Operation not permitted
+<PROJECT>/cases/agentx-validity-fix/worktrees/InferenceX/inferencex-e2e/infx/matrix/revision.py:279: PermissionError
+E           PermissionError: [Errno 1] Operation not permitted
+<PROJECT>/cases/agentx-validity-fix/worktrees/InferenceX/inferencex-e2e/infx/matrix/revision.py:279: PermissionError
+FAILED inferencex-e2e/infx/tests/matrix/test_revision.py::test_batch_generation_raises_the_generators_own_failure
+FAILED inferencex-e2e/infx/tests/matrix/test_revision.py::test_batch_generation_fails_like_each_run_when_an_import_writes_to_stdout[False]
+FAILED inferencex-e2e/infx/tests/matrix/test_revision.py::test_batch_generation_fails_like_each_run_when_an_import_writes_to_stdout[True]
+FAILED inferencex-e2e/infx/tests/matrix/test_changed.py::test_a_base_with_the_same_code_and_recipes_still_reports_every_difference
+4 failed, 4120 passed, 6 skipped, 4 warnings, 499 subtests passed in 317.66s (0:05:17)

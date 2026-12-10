@@ -1,0 +1,72 @@
+diff --git a/inferencex-e2e/infx/results/agentic/__init__.py b/inferencex-e2e/infx/results/agentic/__init__.py
+index 857500774..213522212 100644
+--- a/inferencex-e2e/infx/results/agentic/__init__.py
++++ b/inferencex-e2e/infx/results/agentic/__init__.py
+@@ -257,10 +257,21 @@ def build_result(
+         agg["kv_p2p_transfer"] = kv_p2p_transfer
+ 
+     metadata = aggregate.get("metadata")
+-    if isinstance(metadata, dict):
+-        dataset = metadata.get("dataset")
+-        if isinstance(dataset, dict):
+-            agg["dataset"] = dataset
++    if not isinstance(metadata, dict):
++        metadata = {}
++    dataset = metadata.get("dataset")
++    if isinstance(dataset, dict):
++        agg["dataset"] = dataset
++
++    # Preserve the harness verdict so ingestion can filter individual retry candidates.
++    valid = metadata.get("submission_valid")
++    reasons = metadata.get("submission_invalid_reasons")
++    agg["submission_valid"] = valid if isinstance(valid, bool) else None
++    agg["submission_invalid_reasons"] = (
++        [reason for reason in reasons if isinstance(reason, str)]
++        if isinstance(reasons, list)
++        else []
++    )
+ 
+     request_flat, request_nested = compute_request_metrics(records, aggregate, traces=traces)
+     _, server_nested, warnings = compute_server_metrics(
+diff --git a/inferencex-e2e/infx/tests/results/agentic/test_process_agentic_result.py b/inferencex-e2e/infx/tests/results/agentic/test_process_agentic_result.py
+index 567b3c930..558fbd852 100644
+--- a/inferencex-e2e/infx/tests/results/agentic/test_process_agentic_result.py
++++ b/inferencex-e2e/infx/tests/results/agentic/test_process_agentic_result.py
+@@ -2519,3 +2519,37 @@ def test_expected_output_tokens_ignore_out_of_range_trace_turns(invalid_turn):
+     _, metrics = compute_request_metrics(records, traces=traces)
+     assert metrics["tokens"]["output_expected"]["mean"] == 20
+     assert metrics["tokens"]["output_expected"]["std"] == 9
++
++
++@pytest.mark.parametrize(
++    ("metadata", "valid", "reasons"),
++    [
++        (
++            {"submission_valid": False, "submission_invalid_reasons": ["run_cancelled"]},
++            False,
++            ["run_cancelled"],
++        ),
++        (
++            {"submission_valid": True, "submission_invalid_reasons": ["prior_reason"]},
++            True,
++            ["prior_reason"],
++        ),
++        ({"submission_invalid_reasons": ["prior_reason"]}, None, ["prior_reason"]),
++        ({"submission_valid": True}, True, []),
++        ({"submission_valid": False}, False, []),
++        ({"submission_valid": None}, None, []),
++        ({"submission_valid": "false", "submission_invalid_reasons": "run_cancelled"}, None, []),
++        (
++            {"submission_valid": 0, "submission_invalid_reasons": ["a", 0, None, "b"]},
++            None,
++            ["a", "b"],
++        ),
++        ({}, None, []),
++        (None, None, []),
++    ],
++)
++def test_agentic_result_carries_harness_verdict(metadata, valid, reasons):
++    row = build_result([], {"metadata": metadata}, {}, {"KV_OFFLOADING": "none", "GPU_COUNT": "1"})
++
++    assert row.get("submission_valid", "absent") is valid
++    assert row.get("submission_invalid_reasons") == reasons

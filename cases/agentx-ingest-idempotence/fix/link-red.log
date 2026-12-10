@@ -1,0 +1,100 @@
+bun test v1.4.4 (38afee6c8)
+
+etl/benchmark-ingest-upsert.test.ts:
+(pass) bulkIngestBenchmarkRows — power_audit on conflict > keeps a same-source agentic audit across a copy without one and lets a carried audit replace it [296.01ms]
+(pass) bulkIngestBenchmarkRows — power_audit on conflict > still clears a single-turn audit when the fresh artifact carries none [88.69ms]
+(pass) insertServerLog > publishes log presence for the rows it links [124.83ms]
+(pass) insertServerLogFiles sanitization > stores sanitized text in the primary, child rows and their blocks [111.36ms]
+(pass) AgentX source conflicts > does not mix fresh metrics into a different or unknown source (aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb) [97.23ms]
+(pass) AgentX source conflicts > does not mix fresh metrics into a different or unknown source (aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, %s) [55.18ms]
+(pass) AgentX source conflicts > does not mix fresh metrics into a different or unknown source (%s, aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) [66.42ms]
+(pass) AgentX source conflicts > does not mix fresh metrics into a different or unknown source (%s, %s) [54.66ms]
+(pass) AgentX source conflicts > will not authorize late linkers for a different source even before the first linker runs [48.94ms]
+(pass) AgentX source conflicts > returns the same ID when the complete source is unchanged [36.16ms]
+(pass) AgentX source conflicts > refuses only the conflicting key in a two-row batch [30.77ms]
+(pass) same-source AgentX re-ingest > keeps all trace-derived keys and exact values at the second and third SQL upserts [118.59ms]
+234 |     await sql`update benchmark_results set trace_replay_id = null`;
+235 | 
+236 |     const retry = await save();
+237 |     expect(retry.insertedIds).toEqual(first.insertedIds);
+238 |     // If the worker stops after the upsert, these metrics remain visible.
+239 |     expect(await read()).toEqual({ ...expected, trace_replay_id: null });
+                               ^
+error: expect(received).toEqual(expected)
+
+  {
+    "agentx_source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "benchmark_type": "agentic_traces",
+    "conc": 48,
+    "config_id": 1,
+    "date": 2026-09-11T00:00:00.000Z,
+    "error": null,
+    "id": "1",
+    "image": "img",
+    "isl": null,
+    "metrics": {
+-     "mean_full_response_intvty": 50,
+-     "mean_full_response_itl": 0.02,
+-     "mean_intvty": 50,
+-     "mean_itl": 0.02,
+-     "median_full_response_intvty": 50,
+-     "median_full_response_itl": 0.02,
+-     "median_intvty": 50,
+-     "median_itl": 0.02,
+-     "p75_full_response_intvty": 40,
+-     "p75_full_response_itl": 0.025,
+-     "p75_intvty": 40,
+-     "p75_itl": 0.025,
+-     "p90_full_response_intvty": 35.714285714285715,
+-     "p90_full_response_itl": 0.027999999999999997,
+-     "p90_intvty": 35.714285714285715,
+-     "p90_itl": 0.027999999999999997,
+-     "p95_full_response_intvty": 34.48275862068966,
+-     "p95_full_response_itl": 0.028999999999999998,
+-     "p95_intvty": 34.48275862068966,
+-     "p95_itl": 0.028999999999999998,
+-     "p99.9_full_response_intvty": 33.3555703802535,
+-     "p99.9_full_response_itl": 0.02998,
+-     "p99.9_intvty": 33.3555703802535,
+-     "p99.9_itl": 0.02998,
+-     "p99_full_response_intvty": 33.557046979865774,
+-     "p99_full_response_itl": 0.0298,
+-     "p99_intvty": 33.557046979865774,
+-     "p99_itl": 0.0298,
+-     "server_cpu_cache_hit_rate": 0.1111111111111111,
+-     "server_gpu_cache_hit_rate": 0.9657529368224487,
+-     "std_full_response_intvty": 28.327886186626582,
+-     "std_full_response_itl": 0.00816496580927726,
+-     "std_intvty": 28.327886186626582,
+-     "std_itl": 0.00816496580927726,
++     "median_intvty": 33.33,
++     "median_itl": 0.03,
++     "server_cpu_cache_hit_rate": 0.11111,
++     "server_gpu_cache_hit_rate": 0.95631,
+      "tput_per_gpu": 123,
+    },
+    "offload_mode": "off",
+    "osl": null,
+    "power_audit": null,
+    "power_invalid_reasons": null,
+    "recipe_fingerprint": "recipe-a",
+    "server_log_id": null,
+    "trace_replay_id": null,
+    "workers": null,
+    "workflow_run_id": "1",
+  }
+
+- Expected  - 34
++ Received  + 4
+
+      at <anonymous> (/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-ingest-idempotence/worktrees/InferenceX-app/packages/db/src/etl/benchmark-ingest-upsert.test.ts:239:26)
+(fail) same-source AgentX re-ingest > keeps previously derived metrics while a lost trace link awaits repair [68.13ms]
+(pass) same-source AgentX re-ingest > refreshes independent aggregate fields while retaining trace cache precision [82.97ms]
+(pass) same-source AgentX re-ingest > finishes a same-source interrupted log attachment [142.20ms]
+(pass) same-source AgentX re-ingest > finishes a same-source interrupted trace attachment [101.35ms]
+(pass) same-source AgentX re-ingest > finishes a same-source interrupted both attachment [64.08ms]
+
+ 16 pass
+ 1 fail
+ 56 expect() calls
+Ran 17 tests across 1 file. [2.28s]

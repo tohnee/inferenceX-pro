@@ -1,0 +1,308 @@
+{
+  "chromiumVersion": "148.0.7778.96",
+  "playwright": "1.60.0",
+  "viewport": [
+    1440,
+    1040
+  ],
+  "points": [
+    {
+      "id": 448824,
+      "capturedUtc": "2026-12-05T13:16:08.178162+00:00",
+      "url": "https://inferencex.semianalysis.com/zh/infx/inference/glm-5-3?i_gpus=b300_sglang&i_seq=agentic-traces&i_prec=fp4&i_metric=y_tpPerGpu&i_best=0&i_optimal=0&i_xmode=interactivity&g_runid=47192298516&g_rundate=2026-12-03",
+      "hoverText": "B300 (SGLang)\nFP4 · 并发 1\n2806 tok/s/chip\n319 P90 tok/s/user\n8 芯片 · TP8 · MTP\nKV cache 命中率\n98.2%\n芯片 98.2%\n理论 98.2%\n点击查看完整信息",
+      "selectedText": "B300 SGLang · FP4\n\n2026年12月3日\n\n每芯片 token 吞吐量（tok/s/chip）\n2806\n2805.977\nP90 交互性 (tok/s/user)\n319\n319.489\n单节点聚合 · 8 芯片 · TP8 · 并发 1\nTP 8\n每芯片输入 token 吞吐量：\n2786.737\n每芯片输出 token 吞吐量：\n19.24\n\t中位\tP90\nTTFT s\t0.29\t0.77\n端到端延迟 s\t2.94\t15.4\n交互性 tok/s/user\t356\t319\n归一化交互性 tok/s/user\t—\t185\nKV cache 命中率\n98.2%\n芯片 98.2%\n理论 98.2%\n投机解码：\nMTP (原生)\nToken 数\n81.14M\n提示 token 80,584,574\n生成 token 553,733\n功耗测量：\n已验证（采用当前 PowerX 方法）\n芯片实测功耗 平均 388 W · P75 523 W · P90 535 W\n实测能耗 20.179 J/输出 token · 0.138 J/总 token · 0.139 J/输入 token · 39,623.114 J/请求\n各 Worker 实测功耗\nagg[0] · 8 芯片 · 387.976 W · dsxe-sa-b300-prd0-gpu-00\n镜像\n\nlmsysorg/sglang:v0.5.22-cu130@sha256:e3a4f06001a29542fc4a8638536d9ffc5eb9c9942b08603c09b19a56eae4a1ae\n\nGitHub Actions 运行记录\n查看图表\n查看日志\n复现",
+      "links": [
+        "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/47192298516/attempts/1",
+        "https://inferencex.semianalysis.com/zh/infx/inference/agentic/448824?g_rundate=2026-12-03&g_runid=47192298516&i_seq=agentic-traces&i_prec=fp4&i_metric=y_tpPerGpu&i_xmode=interactivity&i_gpus=b300_sglang&i_optimal=0&i_best=0&g_model=GLM-5.2",
+        "https://inferencex.semianalysis.com/zh/infx/inference/agentic/448824?g_rundate=2026-12-03&g_runid=47192298516&i_seq=agentic-traces&i_prec=fp4&i_metric=y_tpPerGpu&i_xmode=interactivity&i_gpus=b300_sglang&i_optimal=0&i_best=0&g_model=GLM-5.2&view=logs"
+      ],
+      "chartScreenshot": "chart-448824.png",
+      "tickCoordinates": [
+        {
+          "axis": "x",
+          "value": 0,
+          "x": 117.5,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 50,
+          "x": 269.5,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 100,
+          "x": 421.5,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 150,
+          "x": 573.5,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 200,
+          "x": 725.5,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 250,
+          "x": 877.5,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 300,
+          "x": 1029.5,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 350,
+          "x": 1181.5,
+          "y": 760
+        },
+        {
+          "axis": "y",
+          "value": 0,
+          "x": 117,
+          "y": 760.5
+        },
+        {
+          "axis": "y",
+          "value": 2000,
+          "x": 117,
+          "y": 713.5909118652344
+        },
+        {
+          "axis": "y",
+          "value": 4000,
+          "x": 117,
+          "y": 666.6818237304688
+        },
+        {
+          "axis": "y",
+          "value": 6000,
+          "x": 117,
+          "y": 619.7727355957031
+        },
+        {
+          "axis": "y",
+          "value": 8000,
+          "x": 117,
+          "y": 572.8636474609375
+        },
+        {
+          "axis": "y",
+          "value": 10000,
+          "x": 117,
+          "y": 525.9545593261719
+        },
+        {
+          "axis": "y",
+          "value": 12000,
+          "x": 117,
+          "y": 479.0454559326172
+        },
+        {
+          "axis": "y",
+          "value": 14000,
+          "x": 117,
+          "y": 432.13636779785156
+        },
+        {
+          "axis": "y",
+          "value": 16000,
+          "x": 117,
+          "y": 385.22727966308594
+        },
+        {
+          "axis": "y",
+          "value": 18000,
+          "x": 117,
+          "y": 338.3181838989258
+        },
+        {
+          "axis": "y",
+          "value": 20000,
+          "x": 117,
+          "y": 291.4090919494629
+        },
+        {
+          "axis": "y",
+          "value": 22000,
+          "x": 117,
+          "y": 244.5
+        }
+      ],
+      "clickedPixel": [
+        1088.7460063897763,
+        694.6870956981818
+      ],
+      "detailUrl": "https://inferencex.semianalysis.com/zh/infx/inference/agentic/448824?g_rundate=2026-12-03&g_runid=47192298516&i_seq=agentic-traces&i_prec=fp4&i_metric=y_tpPerGpu&i_xmode=interactivity&i_gpus=b300_sglang&i_optimal=0&i_best=0&g_model=GLM-5.2",
+      "detailScreenshot": "detail-448824.png",
+      "detailTopText": "InferenceX\n来自\n首页\n总览\n仪表板\nAgentX\nuBenchX\n关于\nStar\n2,153\nEN\n推理性能\n利润估算\n准确率评估\n提交记录\nOperatorX 算子\n返回\n·\n推理图表\nB300 · GLM-5.3 · FP4 · SGLang\n本次运行共 10 个数据点 · 2026年12月3日\n排序方式\n默认顺序\n上一个\n下一个\nTP8 · c=1\nTP8 · c=4\nTP8 · c=8\nTP8 · c=10\nTP8 · c=13\nTP8 · c=14\nTP8 · c=22 · off=ON\nTP8 · c=24 · off=ON\nTP8 · c=25 · off=ON\nTP8 · c=28 · off=ON\n\n已选数据点 · spec=mtp\n\n查看此配置的前缀缓存复用 →\nGitHub Actions 运行记录 →\noffload 类型\n无\n并发数\n1\n芯片 cache 命中率\n98.15%\n单点\n请求时间线\n跨配置聚合\n日志\n阶段\nprofiling\nwarmup\n输入序列长度分布\n分布\n在途请求平均值\n282 个请求 · 范围 471–570,629 token · 对数刻度\n0\n20\n40\n60\n80\n100\n471\n1,000\n10,000\n100,000\n570,629\n数值（token，对数刻度）\n数量\np50 323,298\np75 406,805\np90 516,513\np95 545,098\n输出序列长度分布\n分布\n在途请求平均值\n282 个请求 · 范围 9–17,710 token · 对数刻度\n0\n10\n20\n30\n40\n50\n9\n100\n1,000\n17,710\n数值（token，对数刻度）\n数量\np50 801\np75 2,737\np90 5,092\np95 6,889\n交互性随时间变化\n282 个数据点\nP75\nP90\n0\n100\n200\n300\n400\n0s\n14m 59s\n29m 59s\n44m 58s\n59m 58s\n时间\n交互性 (tok/s/user)\nP90（滚动窗口：50 个请求）\n截至当前全部请求的 P90 TPOT 倒数\nTTFT 随时间变化\nTTFT\nE2E\n282 个数据点\nP75\nP90\n0s",
+      "detailRunLinks": [
+        "https://inferencex.semianalysis.com/infx/inference/agentic/448824?g_rundate=2026-12-03&g_runid=47192298516&i_seq=agentic-traces&i_prec=fp4&i_metric=y_tpPerGpu&i_xmode=interactivity&i_gpus=b300_sglang&i_optimal=0&i_best=0&g_model=GLM-5.2",
+        "https://inferencex.semianalysis.com/zh/infx/inference/glm-5-3?g_rundate=2026-12-03&g_runid=47192298516&i_seq=agentic-traces&i_prec=fp4&i_metric=y_tpPerGpu&i_xmode=interactivity&i_gpus=b300_sglang&i_optimal=0&i_best=0",
+        "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/47192298516/attempts/1"
+      ],
+      "seriesNearEndText": "交互性随时间变化\n282 个数据点\nP75\nP90\n0\n100\n200\n300\n400\n0s\n14m 59s\n29m 59s\n44m 58s\n59m 58s\n时间\n交互性 (tok/s/user)\nP90（滚动窗口：50 个请求）\n截至当前全部请求的 P90 TPOT 倒数\n59m 52s\n347\nP90（滚动窗口：50 个请求）\n319.1\n截至当前全部请求的 P90 TPOT 倒数",
+      "seriesScreenshot": "series-448824.png"
+    },
+    {
+      "id": 448827,
+      "capturedUtc": "2026-12-05T13:16:14.192987+00:00",
+      "url": "https://inferencex.semianalysis.com/zh/infx/inference/glm-5-3?i_gpus=b300_sglang&i_seq=agentic-traces&i_prec=fp4&i_metric=y_tpPerGpu&i_best=0&i_optimal=0&i_xmode=interactivity&g_runid=47192298516&g_rundate=2026-12-03",
+      "hoverText": "B300 (SGLang)\nFP4 · 并发 25\n19.6K tok/s/chip\n87.7 P90 tok/s/user\n8 芯片 · TP8 · MTP\nKV cache 命中率 · HiCache → DRAM\n97.4%\n芯片 87.0%\nCPU 10.4%\n理论 97.7%\n点击查看完整信息",
+      "selectedText": "B300 SGLang · FP4\n\n2026年12月3日\n\n每芯片 token 吞吐量（tok/s/chip）\n19.6K\n19,576.459\nP90 交互性 (tok/s/user)\n87.7\n87.719\n单节点聚合 · 8 芯片 · TP8 · 并发 25\nTP 8\n每芯片输入 token 吞吐量：\n19,451.07\n每芯片输出 token 吞吐量：\n125.389\n\t中位\tP90\nTTFT s\t0.27\t1.29\n端到端延迟 s\t3.27\t20.5\n交互性 tok/s/user\t150\t87.7\n归一化交互性 tok/s/user\t—\t61.4\nKV cache 命中率 · HiCache → DRAM\n97.4%\n芯片 87.0%\nCPU 10.4%\n理论 97.7%\noffload 类型：\nDRAM\nKV offload 引擎：\nHiCache\n外部 Cache 命中率：\n10.4%\n投机解码：\nMTP (原生)\nToken 数\n566.42M\n提示 token 562,796,276\n生成 token 3,625,543\n功耗测量：\n已验证（采用当前 PowerX 方法）\n芯片实测功耗 平均 743 W · P75 813 W · P90 888 W\n实测能耗 5.929 J/输出 token · 0.038 J/总 token · 0.038 J/输入 token · 5841.053 J/请求\n各 Worker 实测功耗\nagg[0] · 8 芯片 · 743.4 W · dsxe-sa-b300-prd0-gpu-07\n镜像\n\nlmsysorg/sglang:v0.5.22-cu130@sha256:e3a4f06001a29542fc4a8638536d9ffc5eb9c9942b08603c09b19a56eae4a1ae\n\nGitHub Actions 运行记录\n查看图表\n查看日志\n复现",
+      "links": [
+        "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/47192298516/attempts/1",
+        "https://inferencex.semianalysis.com/zh/infx/inference/agentic/448827?g_rundate=2026-12-03&g_runid=47192298516&i_seq=agentic-traces&i_prec=fp4&i_metric=y_tpPerGpu&i_xmode=interactivity&i_gpus=b300_sglang&i_optimal=0&i_best=0&g_model=GLM-5.2",
+        "https://inferencex.semianalysis.com/zh/infx/inference/agentic/448827?g_rundate=2026-12-03&g_runid=47192298516&i_seq=agentic-traces&i_prec=fp4&i_metric=y_tpPerGpu&i_xmode=interactivity&i_gpus=b300_sglang&i_optimal=0&i_best=0&g_model=GLM-5.2&view=logs"
+      ],
+      "chartScreenshot": "chart-448827.png",
+      "tickCoordinates": [
+        {
+          "axis": "x",
+          "value": 0,
+          "x": 117.5,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 50,
+          "x": 269.5,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 100,
+          "x": 421.5,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 150,
+          "x": 573.5,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 200,
+          "x": 725.5,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 250,
+          "x": 877.5,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 300,
+          "x": 1029.5,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 350,
+          "x": 1181.5,
+          "y": 760
+        },
+        {
+          "axis": "y",
+          "value": 0,
+          "x": 117,
+          "y": 760.5
+        },
+        {
+          "axis": "y",
+          "value": 2000,
+          "x": 117,
+          "y": 713.5909118652344
+        },
+        {
+          "axis": "y",
+          "value": 4000,
+          "x": 117,
+          "y": 666.6818237304688
+        },
+        {
+          "axis": "y",
+          "value": 6000,
+          "x": 117,
+          "y": 619.7727355957031
+        },
+        {
+          "axis": "y",
+          "value": 8000,
+          "x": 117,
+          "y": 572.8636474609375
+        },
+        {
+          "axis": "y",
+          "value": 10000,
+          "x": 117,
+          "y": 525.9545593261719
+        },
+        {
+          "axis": "y",
+          "value": 12000,
+          "x": 117,
+          "y": 479.0454559326172
+        },
+        {
+          "axis": "y",
+          "value": 14000,
+          "x": 117,
+          "y": 432.13636779785156
+        },
+        {
+          "axis": "y",
+          "value": 16000,
+          "x": 117,
+          "y": 385.22727966308594
+        },
+        {
+          "axis": "y",
+          "value": 18000,
+          "x": 117,
+          "y": 338.3181838989258
+        },
+        {
+          "axis": "y",
+          "value": 20000,
+          "x": 117,
+          "y": 291.4090919494629
+        },
+        {
+          "axis": "y",
+          "value": 22000,
+          "x": 117,
+          "y": 244.5
+        }
+      ],
+      "clickedPixel": [
+        384.16666666666663,
+        301.34306356909093
+      ],
+      "detailUrl": "https://inferencex.semianalysis.com/zh/infx/inference/agentic/448827?g_rundate=2026-12-03&g_runid=47192298516&i_seq=agentic-traces&i_prec=fp4&i_metric=y_tpPerGpu&i_xmode=interactivity&i_gpus=b300_sglang&i_optimal=0&i_best=0&g_model=GLM-5.2",
+      "seriesNearEndText": "交互性随时间变化\n3,678 个数据点\nP75\nP90\n0\n50\n100\n150\n200\n250\n0s\n15m 4s\n30m 7s\n45m 11s\n60m 14s\n时间\n交互性 (tok/s/user)\nP90（滚动窗口：50 个请求）\n截至当前全部请求的 P90 TPOT 倒数\n60m 8s\n119.6\nP90（滚动窗口：50 个请求）\n87.8\n截至当前全部请求的 P90 TPOT 倒数",
+      "seriesScreenshot": "series-448827.png"
+    }
+  ],
+  "fileSha256": {
+    "chart-448824.png": "6787d76e97018067694d1b88a02467550cc53bf7aa52616626f42e5e387787e8",
+    "chart-448827.png": "8356aecdf3e5d1f9889d99b62ce713f63ef8ee23edb130dd54da0b728ad7d943",
+    "detail-448824.png": "451f585f9e28cc4aff2c64da67c4089a07e1e5400e99c1d6f51eb216775768d3",
+    "series-448824.png": "54045899550c01d58f1521228d4163023921bfaf4de93f4ade3d311bedfb80a1",
+    "series-448827.png": "7f74ed3c9e6574865583c033406be1db88efd3789df5b64fb779e55c84b3d277"
+  }
+}

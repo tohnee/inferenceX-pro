@@ -1,0 +1,337 @@
+{
+  "apps": {
+    "439242": {
+      "artifact_count": 0,
+      "artifacts": [],
+      "job": {
+        "completed_at": "2026-08-08T01:34:00Z",
+        "conclusion": "success",
+        "created_at": "2026-08-08T01:32:17Z",
+        "head_branch": "master",
+        "head_sha": "4097c8c8cc39eee541da2aaeed59434d9638f05a",
+        "html_url": "https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/31232878647/job/93040000897",
+        "id": 93040000897,
+        "name": "Ingest agentic benchmark results",
+        "run_attempt": 1,
+        "started_at": "2026-08-08T01:32:45Z",
+        "status": "completed",
+        "steps": []
+      },
+      "job_log_http": 410,
+      "job_log_sha256": null,
+      "merge_run_id": "31232842323",
+      "run": {
+        "conclusion": "success",
+        "created_at": "2026-08-08T01:32:17Z",
+        "display_title": "ingest-agentic-results",
+        "event": "repository_dispatch",
+        "head_branch": "master",
+        "head_sha": "4097c8c8cc39eee541da2aaeed59434d9638f05a",
+        "html_url": "https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/31232878647",
+        "id": 31232878647,
+        "name": "Ingest Agentic Benchmark Results",
+        "path": ".github/workflows/ingest-agentic-results.yml",
+        "run_attempt": 1,
+        "status": "completed",
+        "updated_at": "2026-08-08T01:34:00Z"
+      },
+      "run_log_http": 410,
+      "source_run_id": "31141585420"
+    },
+    "440062": {
+      "artifact_count": 0,
+      "artifacts": [],
+      "job": {
+        "completed_at": "2026-08-19T02:33:46Z",
+        "conclusion": "success",
+        "created_at": "2026-08-19T02:32:09Z",
+        "head_branch": "master",
+        "head_sha": "28e8173332944b4b77869390ee883c4764eb6bf8",
+        "html_url": "https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/32208902847/job/95937462264",
+        "id": 95937462264,
+        "name": "Ingest agentic benchmark results",
+        "run_attempt": 1,
+        "started_at": "2026-08-19T02:32:19Z",
+        "status": "completed",
+        "steps": []
+      },
+      "job_log_http": 410,
+      "job_log_sha256": null,
+      "merge_run_id": "32208849279",
+      "run": {
+        "conclusion": "success",
+        "created_at": "2026-08-19T02:32:09Z",
+        "display_title": "ingest-agentic-results",
+        "event": "repository_dispatch",
+        "head_branch": "master",
+        "head_sha": "28e8173332944b4b77869390ee883c4764eb6bf8",
+        "html_url": "https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/32208902847",
+        "id": 32208902847,
+        "name": "Ingest Agentic Benchmark Results",
+        "path": ".github/workflows/ingest-agentic-results.yml",
+        "run_attempt": 1,
+        "status": "completed",
+        "updated_at": "2026-08-19T02:33:46Z"
+      },
+      "run_log_http": 410,
+      "source_run_id": "31765309673"
+    },
+    "445010": {
+      "artifact_count": 1,
+      "artifacts": [
+        {
+          "created_at": "2026-10-15T18:48:53Z",
+          "digest": "sha256:173e5574ff8ad1ea5cb91b2c6dfa28bf89580b43f6894379891f9cfed3b83776",
+          "expired": false,
+          "expires_at": "2027-01-13T18:45:59Z",
+          "id": 11999465519,
+          "name": "power-publication-38451594384"
+        }
+      ],
+      "job": {
+        "completed_at": "2026-10-15T18:48:57Z",
+        "conclusion": "success",
+        "created_at": "2026-10-15T18:46:00Z",
+        "head_branch": "master",
+        "head_sha": "b13806f86e03eeb7d5aa436463505c1b60e14c83",
+        "html_url": "https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/38788334369/job/116606047684",
+        "id": 116606047684,
+        "name": "Ingest benchmark results",
+        "run_attempt": 1,
+        "started_at": "2026-10-15T18:46:08Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-10-15T18:46:11Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-10-15T18:46:09Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-10-15T18:46:11Z",
+            "conclusion": "success",
+            "name": "Set up runner",
+            "number": 2,
+            "started_at": "2026-10-15T18:46:11Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-10-15T18:46:11Z",
+            "conclusion": "skipped",
+            "name": "Wait for source run to finish",
+            "number": 3,
+            "started_at": "2026-10-15T18:46:11Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-10-15T18:46:20Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 4,
+            "started_at": "2026-10-15T18:46:11Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-10-15T18:46:22Z",
+            "conclusion": "success",
+            "name": "Setup Bun",
+            "number": 5,
+            "started_at": "2026-10-15T18:46:20Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-10-15T18:46:23Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+            "number": 6,
+            "started_at": "2026-10-15T18:46:22Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-10-15T18:46:26Z",
+            "conclusion": "success",
+            "name": "Cache Bun packages",
+            "number": 7,
+            "started_at": "2026-10-15T18:46:23Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-10-15T18:46:27Z",
+            "conclusion": "success",
+            "name": "Install dependencies",
+            "number": 8,
+            "started_at": "2026-10-15T18:46:26Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-10-15T18:46:27Z",
+            "conclusion": "success",
+            "name": "Select ingest target",
+            "number": 9,
+            "started_at": "2026-10-15T18:46:27Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-10-15T18:47:35Z",
+            "conclusion": "success",
+            "name": "Prepare artifacts from InferenceX",
+            "number": 10,
+            "started_at": "2026-10-15T18:46:27Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-10-15T18:47:36Z",
+            "conclusion": "success",
+            "name": "Run migrations",
+            "number": 11,
+            "started_at": "2026-10-15T18:47:35Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-10-15T18:48:31Z",
+            "conclusion": "success",
+            "name": "Ingest results to DB",
+            "number": 12,
+            "started_at": "2026-10-15T18:47:36Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-10-15T18:48:31Z",
+            "conclusion": "success",
+            "name": "Apply run overrides",
+            "number": 13,
+            "started_at": "2026-10-15T18:48:31Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-10-15T18:48:48Z",
+            "conclusion": "success",
+            "name": "Verify database",
+            "number": 14,
+            "started_at": "2026-10-15T18:48:31Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-10-15T18:48:49Z",
+            "conclusion": "success",
+            "name": "Invalidate Vercel cache",
+            "number": 15,
+            "started_at": "2026-10-15T18:48:48Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-10-15T18:48:52Z",
+            "conclusion": "success",
+            "name": "Verify PowerX source, database and public API",
+            "number": 16,
+            "started_at": "2026-10-15T18:48:49Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-10-15T18:48:53Z",
+            "conclusion": "success",
+            "name": "Retain PowerX publication receipt",
+            "number": 17,
+            "started_at": "2026-10-15T18:48:52Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-10-15T18:48:53Z",
+            "conclusion": "success",
+            "name": "Check for unmapped entities",
+            "number": 18,
+            "started_at": "2026-10-15T18:48:53Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-10-15T18:48:53Z",
+            "conclusion": "skipped",
+            "name": "Notify Slack on unmapped entities",
+            "number": 19,
+            "started_at": "2026-10-15T18:48:53Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-10-15T18:48:53Z",
+            "conclusion": "skipped",
+            "name": "Notify Slack on failure",
+            "number": 20,
+            "started_at": "2026-10-15T18:48:53Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-10-15T18:48:53Z",
+            "conclusion": "success",
+            "name": "Post Cache Bun packages",
+            "number": 36,
+            "started_at": "2026-10-15T18:48:53Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-10-15T18:48:53Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+            "number": 37,
+            "started_at": "2026-10-15T18:48:53Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-10-15T18:48:53Z",
+            "conclusion": "success",
+            "name": "Post Setup Bun",
+            "number": 38,
+            "started_at": "2026-10-15T18:48:53Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-10-15T18:48:54Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 39,
+            "started_at": "2026-10-15T18:48:53Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-10-15T18:48:54Z",
+            "conclusion": "success",
+            "name": "Complete runner",
+            "number": 40,
+            "started_at": "2026-10-15T18:48:54Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-10-15T18:48:54Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 41,
+            "started_at": "2026-10-15T18:48:54Z",
+            "status": "completed"
+          }
+        ]
+      },
+      "job_log_http": 200,
+      "job_log_sha256": "5bee658fa76e38d6edd0b51abf0e74f141f98d49808d25655a5b220d3ca23243",
+      "merge_run_id": "38788276037",
+      "run": {
+        "conclusion": "success",
+        "created_at": "2026-10-15T18:45:59Z",
+        "display_title": "ingest-agentic-results",
+        "event": "repository_dispatch",
+        "head_branch": "master",
+        "head_sha": "b13806f86e03eeb7d5aa436463505c1b60e14c83",
+        "html_url": "https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/38788334369",
+        "id": 38788334369,
+        "name": "Ingest Benchmark Results",
+        "path": ".github/workflows/ingest-results.yml",
+        "run_attempt": 1,
+        "status": "completed",
+        "updated_at": "2026-10-15T18:48:58Z"
+      },
+      "run_log_http": 200,
+      "source_run_id": "38451594384"
+    }
+  },
+  "fetched_utc": "2026-12-06T02:20:17.209431+00:00"
+}

@@ -1,0 +1,8 @@
+id,source_run,raw_artifact,bmk_artifact,submission_valid,reason,isolated_before,isolated_after,before_native,after_native,native_before_run_rows,native_after_run_rows,original_tput,before_tput,after_tput,original_receipt_decision
+439242,31141585420,8983565236,8983562945,False,insufficient_profile_metric_coverage,1,0,replacement,replacement,5,5,2602.39471,2977.1751,2977.1751,submission_invalid
+439301,31229823255,9014449911,9014448604,False,insufficient_profile_metric_coverage,1,0,original,absent,7,6,778.46172,778.46172,,submission_invalid
+439555,31558297538,9142069279,9142068017,False,insufficient_profile_metric_coverage,1,0,original,absent,17,14,3170.30237,3170.30237,,submission_invalid
+439560,31558297538,9139381918,9139381002,False,insufficient_profile_metric_coverage,1,0,original,absent,17,14,2115.26933,2115.26933,,submission_invalid
+439567,31558297538,9139393996,9139393084,False,insufficient_profile_metric_coverage,1,0,original,absent,17,14,4240.80449,4240.80449,,submission_invalid
+440062,31765309673,9210205845,9210205002,False,insufficient_profile_metric_coverage,1,0,replacement,replacement,7,7,10015.67539,9651.09687,9651.09687,submission_invalid
+445010,38451594384,11868038479,11868197219,False,run_cancelled,1,0,replacement,replacement,9,9,0.0,11984.78628,11984.78628,submission_invalid

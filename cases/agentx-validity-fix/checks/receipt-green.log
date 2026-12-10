@@ -1,0 +1,13 @@
+bun test v1.4.4 (38afee6c8)
+
+packages/db/src/ingest-ci-run-pglite.test.ts:
+(pass) ingest-ci-run writes a tiny bundle to the database > succeeds, and its receipt lists only the unreadable server metrics as a warning [3.98ms]
+(pass) ingest-ci-run writes a tiny bundle to the database > links the trace with profile stats and leaves the server-derived stats empty [1.44ms]
+(pass) ingest-ci-run writes a tiny bundle to the database > writes the workflow run from the GitHub run [0.80ms]
+(pass) ingest-ci-run writes a tiny bundle to the database > writes one config and every benchmark point under it [1.58ms]
+(pass) ingest-ci-run writes a tiny bundle to the database > writes availability, run stats, the eval and the changelog [4.42ms]
+
+ 5 pass
+ 0 fail
+ 11 expect() calls
+Ran 5 tests across 1 file. [1010.00ms]

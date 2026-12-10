@@ -1,0 +1,251 @@
+export interface HwEntry {
+  vendor: string;
+  arch: string;
+  label: string;
+  badgeLabel?: string;
+  sort: number;
+  tdp: number;
+  /** All-in kW per GPU; null when no modeled value is published. */
+  power: number | null;
+  /** $/GPU/hr owning at hyperscaler volume; null when unpublished. */
+  costh: number | null;
+  /** $/GPU/hr renting on a 3-year commit; null when unpublished. */
+  costr: number | null;
+}
+
+/** A registry entry whose all-in power and both cost tiers are published. */
+export type PublishedHwEntry = HwEntry & { power: number; costh: number; costr: number };
+
+export function isPublishedHwEntry(entry: HwEntry): entry is PublishedHwEntry {
+  return entry.power !== null && entry.costh !== null && entry.costr !== null;
+}
+
+export const HW_REGISTRY: Record<string, HwEntry> = {
+  vr200: {
+    vendor: 'NVIDIA',
+    arch: 'Vera Rubin',
+    label: 'Vera Rubin NVL72',
+    sort: -1,
+    tdp: 1800,
+    power: 3.3,
+    costh: 3.61,
+    costr: 8.5,
+  },
+  h100: {
+    vendor: 'NVIDIA',
+    arch: 'Hopper',
+    label: 'H100',
+    sort: 7,
+    tdp: 700,
+    power: 1.37,
+    costh: 1.17,
+    costr: 2,
+  },
+  a100: {
+    vendor: 'NVIDIA',
+    arch: 'Ampere',
+    label: 'A100',
+    sort: 7.5,
+    tdp: 400,
+    // No published all-in power or 3-year rental rate yet.
+    power: null,
+    costh: 0.78,
+    costr: null,
+  },
+  h200: {
+    vendor: 'NVIDIA',
+    arch: 'Hopper',
+    label: 'H200',
+    sort: 5,
+    tdp: 700,
+    power: 1.37,
+    costh: 1.22,
+    costr: 2.9,
+  },
+  b200: {
+    vendor: 'NVIDIA',
+    arch: 'Blackwell',
+    label: 'B200',
+    sort: 3,
+    tdp: 1000,
+    power: 1.71,
+    costh: 1.73,
+    costr: 3.7,
+  },
+  b300: {
+    vendor: 'NVIDIA',
+    arch: 'Blackwell',
+    label: 'B300',
+    sort: 2,
+    tdp: 1100,
+    power: 1.9,
+    costh: 2.26,
+    costr: 4.25,
+  },
+  gb200: {
+    vendor: 'NVIDIA',
+    arch: 'Blackwell',
+    label: 'GB200 NVL72',
+    sort: 1,
+    tdp: 1200,
+    power: 1.87,
+    costh: 1.86,
+    costr: 4,
+  },
+  gb300: {
+    vendor: 'NVIDIA',
+    arch: 'Blackwell',
+    label: 'GB300 NVL72',
+    sort: 0,
+    tdp: 1400,
+    power: 2.12,
+    costh: 2.31,
+    costr: 5,
+  },
+  mi300x: {
+    vendor: 'AMD',
+    arch: 'CDNA 3',
+    label: 'MI300X',
+    sort: 8,
+    tdp: 750,
+    power: 1.39,
+    costh: 0.95,
+    costr: 1.3,
+  },
+  mi325x: {
+    vendor: 'AMD',
+    arch: 'CDNA 3',
+    label: 'MI325X',
+    sort: 6,
+    tdp: 1000,
+    power: 1.69,
+    costh: 1.1,
+    costr: 1.6,
+  },
+  mi355x: {
+    vendor: 'AMD',
+    arch: 'CDNA 4',
+    label: 'MI355X',
+    sort: 4,
+    tdp: 1400,
+    power: 2.09,
+    costh: 1.5,
+    costr: 2.9,
+  },
+  rtx6000pro: {
+    vendor: 'NVIDIA',
+    arch: 'Blackwell',
+    label: 'RTX PRO 6000',
+    sort: 9,
+    tdp: 600,
+    power: 0.975,
+    costh: 0.68,
+    costr: 0.52,
+  },
+  rtx5090: {
+    vendor: 'NVIDIA',
+    arch: 'Blackwell',
+    label: 'RTX 5090',
+    sort: 9.1,
+    tdp: 575,
+    power: null,
+    costh: null,
+    costr: null,
+  },
+  rtx4090: {
+    vendor: 'NVIDIA',
+    arch: 'Ada Lovelace',
+    label: 'RTX 4090',
+    sort: 9.2,
+    tdp: 450,
+    power: null,
+    costh: null,
+    costr: null,
+  },
+  jalapeno: {
+    vendor: 'OpenAI',
+    arch: 'Jalapeño',
+    label: 'Jalapeño',
+    badgeLabel: 'Jalapeño (OpenAI)',
+    sort: 10,
+    tdp: 700,
+    power: 1.125,
+    costh: 1.27,
+    costr: 1.27,
+  },
+  tpuv7: {
+    vendor: 'Google',
+    arch: 'Ironwood',
+    label: 'TPU7x',
+    badgeLabel: 'TPU7x',
+    sort: 11,
+    tdp: 980,
+    power: 1.5,
+    costh: 1.21,
+    costr: 2,
+  },
+  trn3: {
+    vendor: 'AWS',
+    arch: 'Trainium3',
+    label: 'Trainium3 PDS',
+    badgeLabel: 'Trn3',
+    sort: 12,
+    // TDP is an unverified placeholder, per adding-entities.md.
+    tdp: 9.99,
+    power: 1.2,
+    costh: 1.05,
+    costr: 1.05,
+  },
+};
+
+export const GPU_KEYS = new Set(Object.keys(HW_REGISTRY));
+
+/**
+ * Runner names that differ from their canonical GPU key. Benchmark artifacts and
+ * changelog config keys carry the runner name (`vrnvl72`); stored rows, chart
+ * points and the legend use the GPU key (`vr200`).
+ */
+export const GPU_RUNNER_ALIASES: Record<string, string> = {
+  vrnvl72: 'vr200',
+};
+
+export const GPU_VENDORS: Record<string, string> = Object.fromEntries(
+  Object.entries(HW_REGISTRY).map(([k, v]) => [k, v.vendor]),
+);
+
+export const GOOGLE_BLUE = '#4285F4';
+export const AWS_ORANGE = '#FF9900';
+
+export const HUAWEI_CHART_PALETTE = {
+  colors: { light: '#946A00', dark: '#EBC04A' },
+  oklch: { start: 80, end: 100, chroma: { light: 0.14, dark: 0.16 } },
+  // iwanthue uses CIE Lab hue, not OKLCH.
+  lab: { hmin: 75, hmax: 100 },
+  reservedLab: { hmin: 60, hmax: 115 },
+} as const;
+
+export const HUAWEI_CHART_COLORS = HUAWEI_CHART_PALETTE.colors;
+
+export const VENDOR_OKLCH_ZONES: Record<
+  string,
+  { start: number; end: number; chroma: { light: number; dark: number } }
+> = {
+  huawei: HUAWEI_CHART_PALETTE.oklch,
+  amd: { start: 12, end: 42, chroma: { light: 0.18, dark: 0.22 } },
+  nvidia: { start: 120, end: 170, chroma: { light: 0.15, dark: 0.15 } },
+  openai: { start: 290, end: 330, chroma: { light: 0.16, dark: 0.18 } },
+  google: { start: 250, end: 275, chroma: { light: 0.16, dark: 0.18 } },
+  aws: { start: 60, end: 75, chroma: { light: 0.17, dark: 0.18 } },
+  unknown: { start: 185, end: 235, chroma: { light: 0.12, dark: 0.14 } },
+};
+
+export const VENDOR_HSL_ZONES: Record<string, { start: number; span: number }[]> = {
+  nvidia: [{ start: 40, span: 140 }],
+  openai: [{ start: 255, span: 45 }],
+  amd: [
+    { start: 300, span: 60 },
+    { start: 0, span: 40 },
+  ],
+  google: [{ start: 205, span: 30 }],
+  unknown: [{ start: 180, span: 25 }],
+};

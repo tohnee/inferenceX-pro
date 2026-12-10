@@ -1,0 +1,7 @@
+381 2026-12-03T23:05:53.6952152Z Selected ingest target: production
+423 2026-12-03T23:05:56.9013571Z Source run: 47192298516 (attempt 1)
+424 2026-12-03T23:05:56.9014479Z Merge run:  47223955139 (attempt 1)
+899 2026-12-03T23:06:52.7895654Z   Trace replay: 10 rows linked, 0 agentic point(s) missing sibling artifact
+918 2026-12-03T23:06:59.2544750Z   Benchmark results: 10 new, 0 duplicate (ON CONFLICT updates)
+1119 2026-12-03T23:07:14.9035749Z         "benchmarkResultId": 448824,
+1144 2026-12-03T23:07:14.9041555Z           "url": "https://inferencex.semianalysis.com/api/v1/gpu-metrics-point?id=448824"

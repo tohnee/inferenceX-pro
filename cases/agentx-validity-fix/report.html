@@ -1,0 +1,633 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AgentX 有效性修复 · 七个历史测点</title><style>*{box-sizing:border-box}body{--ink:#183632;--green:#0d6056;--muted:#476761;color:var(--ink);margin:0;background:#fafaf4;font:16px/1.8 system-ui,-apple-system,'PingFang SC',sans-serif}header{background:#173c38;color:#fff}header>div,main{max-width:1260px;margin:auto;padding:0 26px}header>div{padding-block:13px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}header b{margin-right:auto;font-size:15px;letter-spacing:.025em}header a{color:#d7f7e7;font-size:14px}header .explore{padding:4px 13px;border:1px solid #98c3b2;border-radius:5px;text-decoration:none}main{display:grid;grid-template-columns:190px minmax(0,1fr);gap:32px;padding-block:32px}article{min-width:0;overflow-wrap:anywhere}a{color:var(--green);text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible{outline:3px solid #bd6629;outline-offset:3px}nav{font-size:14px;align-self:start;position:sticky;top:20px}nav a{display:block;padding:6px 10px;text-decoration:none}nav a:hover,nav a[aria-current]{background:#e1eee4;border-radius:4px}nav span{display:inline-block;margin-right:8px;font:12px ui-monospace,monospace;opacity:.75}nav b,nav small{display:block;margin:4px 9px 9px}nav small{color:var(--muted);margin-top:16px}h1,h2,h3,h4{line-height:1.42}h1{font-size:clamp(27px,3.25vw,40px);letter-spacing:-.025em;margin:0 0 .55em}h2{font-size:24px;margin:32px 0 14px;border-top:2px solid #318275;padding-top:15px}h3{font-size:20px;margin:28px 0 12px}section+section{margin-top:3.2em}section+section>h2:first-child{font-size:28px}li{margin:.42em 0}img{max-width:100%;height:auto}code,pre{background:#edf0e8;font: .86em/1.65 ui-monospace,SFMono-Regular,monospace}code{padding:1px 2px}pre{padding:13px;overflow-x:auto;border-radius:4px}pre>code{font-size:1em}blockquote{margin:1.4em 0;padding:2px 17px;background:#e7f1e9;border-left:3px solid var(--green)}.tablewrap{max-width:100%;overflow-x:auto;border:1px solid #bdcbc4;border-radius:5px}table{width:100%;background:white;border-collapse:collapse;font-size:14px;line-height:1.65;font-variant-numeric:tabular-nums}th,td{min-width:76px;text-align:left;padding:8px 10px;border:1px solid #d2ddd7}th{background:#e0ece4}tr:nth-child(2n) td{background:#f6f9f6}dialog{width:min(900px,94vw);border:0;border-radius:8px;background:#fafbf4;color:var(--ink)}dialog strong{display:block;overflow-wrap:anywhere;line-height:1.5;font-size:14px}dialog::backdrop{background:rgba(10,28,31,.78)}dialog button{cursor:pointer;float:right;margin-left:12px;padding:5px 12px;border:1px solid #a9bdb3;border-radius:4px;background:#fff}dialog pre{max-height:59vh;font-size:13px}footer{margin-top:3em;border-top:1px solid #91ab9f;padding:15px 0;font-size:14px}@media(max-width:780px){main{display:block;padding:15px}header>div{padding-inline:15px;gap:10px}nav{position:static;padding-bottom:18px}nav b,nav small{display:none}nav a{display:inline-block;padding:4px 8px}h2{font-size:21px}.tablewrap th{white-space:nowrap}}@media print{nav,header,footer,dialog{display:none}body{font-size:11px;background:#fff}main{display:block;max-width:none}.tablewrap{overflow:visible}td,th{min-width:0;padding:3px}table{font-size:10px}pre{white-space:pre-wrap}}</style></head><body><header><div><b>InferenceX　/　有效性修复</b><a class="explore" href="frontier/explore.html">比较修复前后前沿 →</a><a href="report.md">Markdown</a><a href="verify.sh">复现脚本</a></div></header><main><nav aria-label="报告章节"><b>报告章节</b><a href="#README"><span>01</span>结论与逐点结果</a><a href="#upstream"><span>02</span>上游传递标记</a><a href="#app"><span>03</span>入库与重试筛选</a><a href="#regression"><span>04</span>七点回归实验</a><a href="#frontier"><span>05</span>两次测量的图表前沿</a><small>点击带行号的引用，可离线核对相应代码。</small></nav><article><section id="README"><h1 id="README-0">AgentX 入库修复与七个历史反例的回归</h1>
+<p>2026 年 12 月 6 日 · 以上一轮三仓提交为基线 · 本地 PostgreSQL 17.11 · 未连接生产库</p>
+<p><a href="regression/points.csv">逐点对照 CSV</a> · <a href="frontier/explore.html">前沿交互图</a> · <a href="patches/InferenceX.patch">InferenceX 补丁</a> · <a href="patches/InferenceX-app.patch">App 补丁</a> · <a href="verify.sh">复核脚本</a></p>
+<h2 id="README-1">核心结论</h2>
+<p><strong>【已证实事实】只提交七个原生标为 <code>false</code> 的测量时，旧代码写入 7 个，补丁写入 0 个。</strong> 对每个原件只把标记改成 <code>true</code> 或删除字段，两组都仍能写入 7 个。回执将删除字段的情况记录为 <code>null</code>。恢复五个源运行的完整批次后，七个目标槽位中有 <strong>3 个写入原生有效的重试，4 个不写入</strong>。旧代码在这 4 个槽位写入过无效原件。所有结果都来自隔离重放，线上历史点保持原状。</p>
+<p>这里的“原生”指历史工件原本携带的判定。七个反例中，六个原因为 <code>insufficient_profile_metric_coverage</code>，#445010 为 <code>run_cancelled</code>。沿用<a href="../agentx-current-replay/report.html">上次重放</a>的代码提交和<a href="../agentx-validity-history/report.html">原件身份</a>，用当时的判定检验传递与入库。部分旧日志按更新后的 harness 阈值可通过，重新评分会改变待检验的问题。</p>
+<h2 id="README-2">七个点的去向</h2>
+<p>七个历史 ID 用来定位原测量。表中“槽位”指软件以配置、基准类型、输入与输出长度、并发、offload 模式及配方指纹识别的同一测试条件。替代测量有独立的工件与本地主键。以下比较使用未改动的源工件，吞吐单位为 token/s/chip。</p>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>历史 ID</th>
+<th>只提交原件，修复前 → 后</th>
+<th>完整批次，修复前 → 后</th>
+<th style="text-align:right">修复后完成请求</th>
+<th style="text-align:right">修复后吞吐</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#439242</td>
+<td>写入 → 拒绝</td>
+<td>有效重试 → 同一重试</td>
+<td style="text-align:right">655</td>
+<td style="text-align:right">2,977.17510</td>
+</tr>
+<tr>
+<td>#439301</td>
+<td>写入 → 拒绝</td>
+<td>无效原件 → 无记录</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>#439555</td>
+<td>写入 → 拒绝</td>
+<td>无效原件 → 无记录</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>#439560</td>
+<td>写入 → 拒绝</td>
+<td>无效原件 → 无记录</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>#439567</td>
+<td>写入 → 拒绝</td>
+<td>无效原件 → 无记录</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>#440062</td>
+<td>写入 → 拒绝</td>
+<td>有效重试 → 同一重试</td>
+<td style="text-align:right">1,046</td>
+<td style="text-align:right">9,651.09687</td>
+</tr>
+<tr>
+<td>#445010</td>
+<td>写入 → 拒绝</td>
+<td>有效重试 → 同一重试</td>
+<td style="text-align:right">2,543</td>
+<td style="text-align:right">11,984.78628</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="regression/points.csv">逐点清单</a>、<a href="regression/before/trials.json">修复前试验</a>、<a href="regression/after/trials.json">修复后试验</a>和<a href="regression/after/receipts.jsonl.gz">逐行写入回执</a>可交叉核对。下游走官方准备、入库、覆盖规则、查询及回执检查，各阶段退出码单列。下载服务由本地已校验的工件归档替代。</p>
+<h3 id="README-3">#445010 能否回退</h3>
+<p><strong>能。</strong> 历史批次中的有效副本本来就较新。只调换两份逐任务聚合的上传时间，保持两个测量的内容和整批文件不变，才会暴露排序缺陷。旧代码选取消的副本（1 次完成，吞吐 0），修复后选有效副本（2,543 次完成，吞吐 11,984.78628）。使用有行内 <code>run_attempt</code> 的新聚合，也检验了较高尝试号无效的情况。把两份都设为 <code>false</code> 后，两份逐任务记录均被拒绝，原整批文件里的两个对应行均被跳过，并发 24 的槽位为空，另外 8 个测点仍入库。详见<a href="#regression">完整对照</a>。</p>
+<h3 id="README-4">#439301 和 #440062 的前沿有何变化</h3>
+<p>在 <a href="#frontier">GLM-5.2/5.3 的 549 个历史点、75 个运行</a>中，用正式 GET 处理器重放，固定原日期与同 GPU、精度，启用系列最优和每 SKU 最佳。<strong>#439301</strong> 在完整批次里没有合格替代，前沿从 <code>[439298, 439299, 439301]</code> 变为 <code>[439298, 439299]</code>。<strong>#440062</strong> 单独提交无效原件时，前沿从 6 点变为 5 点。恢复整批后，修复前后均选中 1,046 请求的有效重试，前沿仍为 6 点。两组固定原件退出时均无其他点补位。无日期的最新截面本来就没有这两个旧点。可在<a href="frontier/explore.html">交互图</a>切换输入范围和三态。</p>
+<h2 id="README-5">两个补丁改变的规则</h2>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>环节</th>
+<th>实施规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>评分与聚合</td>
+<td><a href="#upstream">harness 已产生两个字段</a>，保持评分阈值不变。InferenceX 将原始 <code>metadata</code> 中的布尔判定和字符串原因列表写到每个聚合行的顶层，收集整批时保留各份候选。</td>
+</tr>
+<tr>
+<td>兼容与排除</td>
+<td><a href="#app">App</a> 检查聚合，并读取能可靠配对的原始汇总。任一来源明确为布尔 <code>false</code> 就排除，冲突时 <code>false</code> 优先。原因合并去重，并保留来源。缺失、<code>null</code> 和非布尔值均不推断为有效。没有可用布尔判定时为未知，仍须通过已有校验。</td>
+</tr>
+<tr>
+<td>重试排序</td>
+<td>先排除无效行，再按原有顺序在合格副本中选择。未知行可参与排序，较新的未知副本也可能替代较早的 <code>true</code>。多并发文件按行处理。</td>
+</tr>
+<tr>
+<td>整批去重</td>
+<td>逐任务行即便被拒绝，其可识别的槽位仍由逐任务来源占据。整批文件中同槽位的行不能绕过拒绝或覆盖重试。没有逐任务对应项的独立槽位仍按该行判定处理。</td>
+</tr>
+<tr>
+<td>入库回执</td>
+<td><a data-src="0" href="worktrees/InferenceX-app/packages/db/src/etl/ingest-receipts.ts#L10-L29" title="查看固定提交的源码"><code>agenticSubmissions[]</code></a> 记录路径、聚合成员 SHA-256、对象序号、并发、判定、原因、证据来源及去向。<code>written</code> 在数据库 upsert 成功后记录。没有 AgentX 行时维持原回执格式。<a data-src="1" href="worktrees/InferenceX-app/.github/workflows/ingest-results.yml#L358-L365" title="查看固定提交的源码">工作流</a>增加留存 JSON 回执的步骤。</td>
+</tr>
+</tbody>
+</table></div>
+<p>没有数据库迁移，保留现有数值指标、图表算法和 API 契约。新字段用于资格判定和审计。拒绝一条测量不会自动令整个运行失败，其他检查仍独立执行。聚合端和入库端分别位于本地 <code>codex/agentx-validity-fix</code> 分支，原仓库默认分支未变。<a href="versions.json">版本清单</a>记录两份补丁的基线、提交、树、文件和 SHA-256，harness 沿用基线且未改动。</p>
+<h2 id="README-6">校验结果</h2>
+<p><a href="checks/validation.txt">独立复跑</a>从基线加导出的补丁构建代码。每版 85 次临时数据库试验，得到 87 条测点对照，同一次源运行包含三个目标点。每版全部 20 份结构化结果与回执和首次运行一致，图表的完整投影也一致。五次原生批次的总入库记录从 45 行降至 41 行，其余 41 行的指标保持不变。<a href="regression/experiments.csv">全部实验 CSV</a>和<a href="regression/summary.json">汇总 JSON</a>保留了三态与排序对照。</p>
+<ul>
+<li><a href="#upstream">上游</a>对 8 份汇总（七个原件和 #445010 有效副本）按三态、两个版本重聚合，共 48 次。10 个新增断言从失败变为通过，209 项 AgentX 结果测试通过。上游全量测试在本机有 4 项矩阵测试遇到 <code>os.killpg</code> 权限错误，未修复基线亦复现相同失败。其余 4,120 项通过，6 项跳过，另有 499 个子测试通过。功耗模型套件 401 项通过。</li>
+<li><a href="app/native-tests.txt">App</a>的 15 项新增筛选断言在基线均失败。补丁后数据库套件 1,856 项通过。回执专项也完成<a href="checks/receipt-red.log">失败</a>和<a href="checks/receipt-green.log">通过</a>两次运行。工作区类型检查所用的库配置下，DB 类型检查通过。独立 DB 配置缺 DOM 库，两个版本均有相同的 5 项诊断。未运行全站 Cypress。</li>
+<li>离线交互图已在 390 和 1,280 像素宽度实测。使用真实代码查询历史日期和默认视图，但未测试线上缓存与生产页面。</li>
+</ul>
+<h2 id="README-7">局限与兼容边界</h2>
+<ul>
+<li><strong>原件缺失或配对有歧义。</strong> 如果旧聚合未带判定，又无法唯一对应原始汇总，继续按未知处理，保留历史可读性。仅有未标记的旧逐任务聚合时，七个都能写入，回执的 <code>submission_valid</code> 均为 <code>null</code>。原始判定已经丢失的场景无法保证排除历史无效测量。若独立原因列表仍在，不用它推断真假。</li>
+<li><strong>非空数据库。</strong> 对 #439301 先用旧代码入库，再提供无效原件和未标记整批副本。<a href="checks/populated-before.json">旧代码</a>更新了已有行，<a href="checks/populated-after.json">补丁</a>没有更新该行，PostgreSQL 的行位置、事务号和指标摘要均保持不变。已有记录仍存在。上述前沿变化以重建目标运行的候选集为前提。</li>
+<li><strong>备份恢复。</strong> GCS 恢复有独立的读取路径。只安装主补丁时，恢复这七对历史聚合和原始 ZIP 仍会写入七个旧行。需要从备份恢复的使用方可额外应用<a href="optional-gcs/restore.patch">可选补丁</a>，其<a href="optional-gcs/README.md">实测结果</a>为七个原件均被拒绝。主补丁覆盖正式 CI 入库。</li>
+<li><strong>验证范围。</strong> 使用公开历史归档、本地数据库与正式代码。没有启动 GPU、远端 Actions、线上部署、缓存失效或生产删改。结果适用于这些工件和固定代码。回执中 <code>written</code> 仅表示该次 SQL 写入成功，具体是否可见还取决于查询与筛选。前沿按历史快照保留其他运行的竞争点，详见<a href="#frontier">图表实验</a>。</li>
+</ul>
+<h2 id="README-8">复现与应用</h2>
+<p>在本案例目录运行以下命令。验证使用前两份案例已有的归档、固定提交和依赖缓存，各轮数据库在本机新建后销毁，不读取生产连接配置。</p>
+<pre><code class="language-bash">bash verify.sh            # 核对封存证据、补丁与 Git 树、逐点结果和前沿
+bash verify.sh --full     # 重新聚合、分别重放两个版本、查询图表并测试备份恢复
+bash checks/receipt.sh    # 单独重现回执测试先失败后通过
+</code></pre>
+<p>需要 Python 3.11+、Git、Bun 1.4.4、PostgreSQL 17 工具、jq、unzip 和本地缓存。浏览器校验另需 Playwright、Chromium、markdown-it-py 和 beautifulsoup4，见<a href="../../reports/tools/reader-requirements.txt">依赖版本</a>。完整复现需解压较大日志，请预留至少 15 GB 临时空间，可用 <code>JOBS=1</code> 降低峰值需求。<a href="#upstream">上游测试</a>和<a href="#app">入库测试</a>另附原生套件运行方法。两个仓库的工作树已经包含补丁，若需移植到其他本地副本，按<a href="versions.json">基线</a>分别执行 <code>git apply --check &lt;对应补丁&gt;</code> 和 <code>git apply &lt;对应补丁&gt;</code>。建议先升级 App，再升级 InferenceX，回滚时顺序相反。版本交叉测试中，仅升级聚合端时，旧 App 仍接受无效行，还会把新标记当成数值指标。两端都升级后，监控回执中的拒绝与未知比例。历史数据若要修订，应单独列出受影响测点和有效替代件，并核对前沿变化。</p>
+</section><section id="upstream"><h2 id="upstream-0">聚合端补丁与真实工件回归</h2>
+<p><strong>【已证实事实】修复后，原始摘要中的有效性和原因在聚合后仍可读取。</strong> 7 个历史反例原样重建得到 7 个 false，#445010 第二次成功尝试原样重建得到 true。8 个候选均生成了聚合文件。各自改变标记为 true、false、缺失，在基线与补丁上共运行 48 次真实聚合。<strong>修复只改变两个顶层字段，原有指标、配置和尝试号保持不变。</strong> 生成和收集阶段保留候选及证据，正式写入前的逐行选择交给 App。见<a href="#regression">数据库回归</a>和<a href="#frontier">前沿回放</a>。</p>
+<h3 id="upstream-1">改动位置与字段语义</h3>
+<p><a href="patches/InferenceX.patch">InferenceX 生产补丁</a>基于 <a href="https://github.com/SemiAnalysisAI/InferenceX/tree/86b4838bee9107d22b839914aee3bf01a3b823d7">main 的固定提交 86b4838</a>，本地提交 <code>0251afebf1efd906478c4b74f8dd906d71fcf334</code>。只修改 <a data-src="2" href="worktrees/InferenceX/inferencex-e2e/infx/results/agentic/__init__.py#L259-L275" title="查看固定提交的源码">AgentX 聚合构造器</a>和<a data-src="3" href="worktrees/InferenceX/inferencex-e2e/infx/tests/results/agentic/test_process_agentic_result.py#L2525-L2555" title="查看固定提交的源码">对应测试</a>。<a data-src="4" href="https://github.com/SemiAnalysisAI/InferenceX/blob/86b4838bee9107d22b839914aee3bf01a3b823d7/inferencex-e2e/infx/results/agentic/__init__.py#L259-L266" title="查看固定提交的源码">基线构造器</a>仅从原始 metadata 透传数据集，导致后续行失去提交判定。修复后，字段在聚合顶层即可供逐任务文件和整批文件消费者读取。无需改动 Harness、重新测量 GPU 或更新任何数据库表。</p>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>原始摘要的 metadata</th>
+<th>聚合行顶层</th>
+<th>对候选的意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>submission_valid=false</code></td>
+<td>JSON 布尔 false</td>
+<td>明确无效，App 在选择重试之前排除</td>
+</tr>
+<tr>
+<td><code>submission_valid=true</code></td>
+<td>JSON 布尔 true</td>
+<td>有效性已知，仍须通过既有检查</td>
+</tr>
+<tr>
+<td>无键、null、其他类型或无 metadata</td>
+<td>JSON null</td>
+<td>有效性未知，保留旧件可用性，回执可区分</td>
+</tr>
+<tr>
+<td><code>submission_invalid_reasons</code> 是数组</td>
+<td>原数组中的字符串，保持顺序</td>
+<td>独立透传原因，不用它推断布尔值</td>
+</tr>
+<tr>
+<td>原因缺失或不是数组</td>
+<td><code>[]</code></td>
+<td>没有可用原因</td>
+</tr>
+</tbody>
+</table></div>
+<p>数字 0 和字符串 <code>"false"</code> 不会被强转为布尔值。按需求，唯一直接排除的状态是 JSON 布尔 false。原因存在而标记缺失时仍为未知。保留原因使单字段对照成立，也方便核查输入中的矛盾。旧的聚合行没有这些键时，App 可按同工件后缀与并发绑定原始摘要。两边都没有可确认的布尔值时记录未知。既有聚合与配套原件冲突时，任一明确 false 即拒绝。</p>
+<h3 id="upstream-2">为什么保留无效候选</h3>
+<p><a data-src="5" href="https://github.com/SemiAnalysisAI/InferenceX/blob/86b4838bee9107d22b839914aee3bf01a3b823d7/inferencex-e2e/infx/bench/agentic/run.py#L167-L187" title="查看固定提交的源码">评分入口</a>先写聚合，再返回作业状态。<a data-src="6" href="https://github.com/SemiAnalysisAI/InferenceX/blob/86b4838bee9107d22b839914aee3bf01a3b823d7/.github/workflows/benchmark-tmpl.yml#L413-L429" title="查看固定提交的源码">单节点</a>和<a data-src="7" href="https://github.com/SemiAnalysisAI/InferenceX/blob/86b4838bee9107d22b839914aee3bf01a3b823d7/.github/workflows/benchmark-multinode-tmpl.yml#L453-L465" title="查看固定提交的源码">多节点</a>在失败时也可上传结果。保留这些文件能追踪拒绝依据，并让下游知道哪些槽位已经有逐任务判定。如果在聚合端直接丢弃无效行，只有旧的整批副本留下，后续就缺少识别该槽位的证据。</p>
+<p>当前<a data-src="8" href="https://github.com/SemiAnalysisAI/InferenceX/blob/86b4838bee9107d22b839914aee3bf01a3b823d7/.github/workflows/benchmark-tmpl.yml#L277-L284" title="查看固定提交的源码">单节点工件名</a>和<a data-src="9" href="https://github.com/SemiAnalysisAI/InferenceX/blob/86b4838bee9107d22b839914aee3bf01a3b823d7/.github/workflows/benchmark-multinode-tmpl.yml#L294-L300" title="查看固定提交的源码">多节点工件名</a>都包含 <code>github.run_attempt</code>，过长时<a data-src="10" href="https://github.com/SemiAnalysisAI/InferenceX/blob/86b4838bee9107d22b839914aee3bf01a3b823d7/inferencex-e2e/infx/results/result_filename.py#L9-L29" title="查看固定提交的源码">以完整名称计算散列后截短</a>。<a data-src="11" href="https://github.com/SemiAnalysisAI/InferenceX/blob/86b4838bee9107d22b839914aee3bf01a3b823d7/inferencex-e2e/infx/results/collect_results.py#L6-L22" title="查看固定提交的源码">收集入口</a>将各目录里的 JSON 依次拼接，不按尝试择优。本地用 8 个原生工件分别在两个版本执行真实收集，两版都保留 8 行和 #445010 的两个尝试。补丁下标记为 7 个 false 和 1 个 true。另一端的 App 准备阶段还有独立的去重逻辑，需同步修复，否则可能在读到标记之前丢掉有效旧副本。若上传服务已经覆盖或删除原包，本补丁无法恢复未下载的字节。</p>
+<h3 id="upstream-3">真实输入与对照方法</h3>
+<p><a href="upstream/replay.py">回放脚本</a>用 <code>git archive</code> 在临时目录取固定基线，并对第二份快照应用独立补丁。原始 ZIP 来自<a href="../agentx-current-replay/upstream/results.json">上轮七例</a>和 <a href="../agentx-current-replay/retry/archives/11874120780.zip">#445010 成功重试 #11874120780</a>。核验原始 ZIP 的 SHA-256 后读取摘要、请求日志、服务器指标以及存在的服务器日志。每份输入仅改变标记字面量或删除该键，原始无效原因和其他数据不动。7 个原件的三态摘要哈希与上轮一致。真实 CLI <code>infx.results.agentic.process_agentic_result</code> 在每个版本执行 24 次。补丁的聚合行移除两个新键后与基线对照，逐点结果见<a href="upstream/before.json">基线</a>、<a href="upstream/after.json">修复</a>、<a href="upstream/aggregates.json">七点聚合</a>和<a href="upstream/retry-aggregates.json">重试聚合</a>。</p>
+<p>这里读取的是历史 Harness 的真实结论。#439301 的旧摘要明确写 false，尽管当前 Harness 按已放宽的规则重判会通过，本补丁保留当年的标记。#445010 的成功重试原生没有无效原因，若把它改为 false 做反事实实验，原因数组仍为空。未从真实原件中推断或伪造新原因。重建环境与<a href="../agentx-current-replay/upstream.md">上轮</a>一致，缺少精确主机内存和外部语料推导的预期输出长度。对比采用同一输入和环境，不会把这些差异计入补丁效果。</p>
+<h3 id="upstream-4">测试与复现</h3>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>测试</th>
+<th>实际结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 个生产端契约用例</td>
+<td><a href="upstream/tests/red.log">未改基线 10 个失败</a>，均缺字段。<a href="upstream/tests/green.log">修复后 10 个通过</a></td>
+</tr>
+<tr>
+<td>AgentX 结果处理目录</td>
+<td><a href="upstream/tests/agentic.log">209 个通过</a></td>
+</tr>
+<tr>
+<td>上游 CI 的 infx、CollectiveX、OperatorX、UBenchX</td>
+<td><a href="upstream/tests/full.log">4,120 个通过、4 个失败、6 个跳过，另有 499 个子测试通过和 4 个警告</a></td>
+</tr>
+<tr>
+<td>Power Model 测试</td>
+<td><a href="upstream/tests/power.log">401 个通过</a></td>
+</tr>
+<tr>
+<td>Ruff</td>
+<td>修改的生产模块通过检查与格式验证</td>
+</tr>
+</tbody>
+</table></div>
+<p>完整 CI 在 macOS 26.5.1 / Python 3.12.1 的四个失败均涉及<a data-src="12" href="https://github.com/SemiAnalysisAI/InferenceX/blob/86b4838bee9107d22b839914aee3bf01a3b823d7/inferencex-e2e/infx/matrix/revision.py#L276-L284" title="查看固定提交的源码">进程组清理</a>的 <code>os.killpg</code> 返回 <code>PermissionError</code>。在未改的固定基线上<a href="upstream/tests/baseline-1.log">重跑相同四项</a>也全部失败，另一次重跑其中一项偶尔通过。两个测试文件的具体用例如下。</p>
+<ul>
+<li><code>test_revision.py::test_batch_generation_raises_the_generators_own_failure</code></li>
+<li><code>test_revision.py::test_batch_generation_fails_like_each_run_when_an_import_writes_to_stdout[False]</code></li>
+<li><code>test_revision.py::test_batch_generation_fails_like_each_run_when_an_import_writes_to_stdout[True]</code></li>
+<li><code>test_changed.py::test_a_base_with_the_same_code_and_recipes_still_reports_every_difference</code></li>
+</ul>
+<p>在案例目录执行 <code>bash upstream/verify.sh</code> 即可复查全部真实输入，两版重建后逐字节核对归档。仅需 Python 3.11+ 和 git，以及之前的本地仓库及工件。执行 <code>bash upstream/test-producer.sh</code> 可复现失败到通过的测试过程，需本地提交的工作树、uv 缓存和 Python 3.12。加 <code>--full</code> 可运行两个完整 CI 测试命令，上述四项在本平台可能导致非零退出。脚本不变更线上数据，也不会推送提交。</p>
+</section><section id="app"><h2 id="app-0">App 怎样在选重试前排除无效测量</h2>
+<p><strong>【已证实事实】本地补丁把 AgentX 的有效性检查放在两次可能丢掉旧副本的操作之前。</strong> 下载阶段保留候选，读取阶段先判断每一行是否明确为 <code>false</code>，然后用现有的 attempt、时间和工件 ID 规则选重试。被拒绝行仍为对应测点保留身份，整批里同键的旧行无法补回。字段未知继续参与原来的发布流程，回执保留 <code>null</code>。不增加数据库列，不改已有生产记录。</p>
+<p>基线为 <a href="https://github.com/SemiAnalysisAI/InferenceX-app/commit/3aa13aded9b8636c8c1ef3594f8a75303415ee7f">App <code>3aa13ade</code></a>，本地提交为 <code>b219002268eec783f471365758efb3a05498cda3</code>。以下源码链接指向<a href="worktrees/InferenceX-app/docs/ingesting-runs.md">独立工作树</a>。<a href="patches/InferenceX-app.patch">可移植补丁</a>可用于不持有本地提交的同一基线。七例真实工件的前后对照见<a href="#README">主报告</a>，本节说明实现与兼容边界。</p>
+<h3 id="app-1">1. 三态按每一行判定</h3>
+<p>输入包括聚合行顶层和确切配套的原始 <code>profile_export_aiperf.json</code> 中的 <code>metadata</code>。只接受 JSON 布尔值。不存在、<code>null</code>、字符串和数字均不提供布尔证据。原因仅接受数组中的字符串，按照聚合、原始汇总的顺序合并并去重，缺失时保留空数组。原因文本不自行改变布尔判定。<a data-src="13" href="worktrees/InferenceX-app/packages/db/src/etl/agentx-submission.ts#L22-L89" title="查看固定提交的源码">解析与路径选择</a>执行下表。</p>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>聚合判定</th>
+<th>原始判定</th>
+<th>最终判定</th>
+<th>后续处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>false</td>
+<td>任意</td>
+<td>false</td>
+<td>拒绝</td>
+</tr>
+<tr>
+<td>任意</td>
+<td>false</td>
+<td>false</td>
+<td>拒绝，包含聚合明确为 true 的冲突</td>
+</tr>
+<tr>
+<td>true</td>
+<td>true 或未知</td>
+<td>true</td>
+<td>进入已有检查</td>
+</tr>
+<tr>
+<td>未知</td>
+<td>true</td>
+<td>true</td>
+<td>旧聚合由原始汇总补全</td>
+</tr>
+<tr>
+<td>未知</td>
+<td>未知或原始汇总不可关联</td>
+<td>null</td>
+<td>维持历史资格，保留未知</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>原始汇总必须属于这份候选。</strong> 对 <code>bmk_agentic_&lt;suffix&gt;</code> 的单点，查找 <code>agentic_&lt;suffix&gt;</code> 下的摘要。优先选 <code>conc_&lt;N&gt;/</code>，然后看根目录。两种布局中依次看 <code>aiperf_artifacts/</code>、<code>trace_replay/</code>、当前目录，因此新旧导出同时存在时优先原始 aiperf 汇总。核对可用的 <code>input_config.phases[].concurrency</code>。同目录同并发有多行时不配对。未标明并发的根摘要仅限目录中只有一行时使用。不能跨后缀、跨整个运行借其他测量的布尔值。预期位置的 JSON 损坏会使该次读取报错，避免把解析错误当成普通缺失。整批行只读自身显式标记。</p>
+<h3 id="app-2">2. 从下载到 SQL 的四道检查</h3>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>行为与原因</th>
+<th>实现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 下载前保全候选</td>
+<td>手工下载保留不同 runner 的 AgentX 后缀。对于源运行中多次上传且名称完全相同的 <code>bmk_agentic_*</code> 或 <code>agentic_*</code>，按各自的 GitHub 工件 ID 分开解压，同一个名称也不会在查看内容前只挑最新。新生产者的名称带 attempt。对历史同名上传，没有证据建立一一对应时不配对其 raw，仍读各聚合自身的声明。</td>
+<td><a href="worktrees/InferenceX-app/packages/db/src/lib/agentic-upload-plan.ts">临时目录命名</a>、<a data-src="14" href="worktrees/InferenceX-app/packages/db/src/lib/ci-artifact-preparation.ts#L27-L47" title="查看固定提交的源码">CI 计划</a>、<a data-src="15" href="worktrees/InferenceX-app/packages/db/src/lib/github-artifacts.ts#L31-L51" title="查看固定提交的源码">手工下载</a></td>
+</tr>
+<tr>
+<td>② 原始判定进入行级决策</td>
+<td>判断对象包含判定、原因、来源、原始摘要路径。明确无效时清空 <code>mapped</code>，保留用于比较的 <code>identity</code>。对于已被零成功或失败状态拒绝的无效行，额外计算测点键，只用于阻止整批覆盖，不会变成可写行。共享 mapper 对直接调用者也拒绝显式 false，避免布尔与原因进入数值指标。</td>
+<td><a data-src="16" href="worktrees/InferenceX-app/packages/db/src/etl/benchmark-artifacts.ts#L50-L115" title="查看固定提交的源码">读取与排除</a>、<a data-src="17" href="worktrees/InferenceX-app/packages/db/src/etl/benchmark-mapper.ts#L152-L173" title="查看固定提交的源码">直接映射</a></td>
+</tr>
+<tr>
+<td>③ 在剩余候选中选重试</td>
+<td>只有仍可映射的行参与重试排序。已知有效和未知同属候选，未知若更新仍可能胜出。混合并发工件若因无效行让一部分并发需要回退，则在解压根目录写临时 <code>agentx-retry-selection.json</code>，只排除被替代的行，保留文件原件、SHA 和有效邻点。普通完整重试继续移除被完全替代的旧目录。</td>
+<td><a data-src="18" href="worktrees/InferenceX-app/packages/db/src/etl/retry-copies.ts#L69-L166" title="查看固定提交的源码">排序与按行保留</a></td>
+</tr>
+<tr>
+<td>④ 阻止整批补写</td>
+<td>测点键由配置、基准类型、ISL、OSL、并发、offload 和配方指纹组成。逐任务行的身份即使被拒绝也为该键保留位置。同键 <code>results_*</code> 跳过，其余测点照常。所有逐任务副本都无效时该键写入零行。只有整批、没有逐任务证据时依该行自己的三态判断。</td>
+<td><a data-src="19" href="worktrees/InferenceX-app/packages/db/src/etl/benchmark-artifacts.ts#L10-L22" title="查看固定提交的源码">测点键</a>、<a data-src="20" href="worktrees/InferenceX-app/packages/db/src/etl/retry-copies.ts#L43-L54" title="查看固定提交的源码">逐任务占用</a>、<a data-src="21" href="worktrees/InferenceX-app/packages/db/src/ingest-ci-run.ts#L577-L626" title="查看固定提交的源码">摄取分支</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>为什么需要单独保留被拒行的身份。</strong> 如果只在 mapper 中返回空值，默认的占用键集合看不见这条逐任务行。后续整批缺少原始标记时就会被当成普通旧点写入。这里把“没有可写值”与“已经知道该键有逐任务候选”分别表示。对一个运行只判定它自己的工件，测点键与既有重试逻辑一致。新的备用选择也不会绕过功耗、删除名单、模型映射等独立规则。</p>
+<h3 id="app-3">3. 回执能证明什么</h3>
+<p><a data-src="22" href="worktrees/InferenceX-app/packages/db/src/ingest-ci-run.ts#L577-L615" title="查看固定提交的源码">摄取循环</a>为进入读取阶段的每个 AgentX 对象记录 <code>path</code>、<code>sha256</code>、<code>objectIndex</code>、<code>concurrency</code>、<code>submission_valid</code>、<code>submission_invalid_reasons</code>、<code>source</code> 和 <code>raw_summary</code>。来源为 <code>aggregate</code>、<code>raw</code>、<code>both</code> 或 <code>unknown</code>，SHA 是聚合 JSON 成员的摘要。决定包含 <code>submission_invalid</code>、<code>superseded</code>、<code>covered_by_per_job</code>、<code>not_written</code> 或 <code>written</code>。有效或未知的候选还要经历后续的配置解析与 SQL 写入，最终回执在<a data-src="23" href="worktrees/InferenceX-app/packages/db/src/ingest-ci-run.ts#L686-L768" title="查看固定提交的源码">数据库写回位置</a>更新。准备阶段已经整个删除的普通旧重试可在准备日志查看，逐行回执覆盖进入摄取阶段的候选，被拒绝的无效候选始终保留供审计。</p>
+<p><a href="worktrees/InferenceX-app/packages/db/src/etl/ingest-receipts.ts">数据库写入回执</a>为版本 1 增加可选字段，非 AgentX 旧消费者仍可按原有字段读取。<a data-src="24" href="worktrees/InferenceX-app/.github/workflows/ingest-results.yml#L350-L364" title="查看固定提交的源码">工作流</a>在检查写入后以 <code>database-writes-&lt;source-run-id&gt;</code> 保留该文件。测试仅在本地生成回执，未触发该工作流的上传步骤，未调用生产发布或改动线上数据。</p>
+<h3 id="app-4">4. 验证与复现</h3>
+<p>在本案例目录运行 <a href="app/test.sh">app/test.sh</a>。需要 Git、tar 和与该工作区匹配的 Bun 1.4.4，可通过 <code>BUN=/absolute/path/to/bun</code> 指定。默认离线使用 Bun 的依赖缓存，首次安装可设置 <code>ONLINE_INSTALL=1</code>。脚本在临时目录导出干净基线，应用最终补丁，按官方锁文件只安装 DB 工作区依赖，并在退出时清理。无需连接外部数据库。</p>
+<pre><code class="language-sh">bash app/test.sh
+</code></pre>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>核验</th>
+<th>观测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>先写缺陷测试</td>
+<td>初次 <a href="app/red-retry.log">9 条失败</a>，实现后<a href="app/green-retry.log">对应文件 18/18</a>。增加<a href="app/red-edges.log">同名、独立失败、双目录等 5 个边界</a>和<a href="app/red-neighbor.log">邻点 attempt 污染</a>后再次分别观测红灯。</td>
+</tr>
+<tr>
+<td>成品补丁回放</td>
+<td>在未修复基线上移入三个专项测试文件，原有 32 条通过，新加 15 条全部失败。应用补丁后原生 <code>packages/db</code> 套件 1,856/1,856 通过，覆盖 140 个文件。包括真实临时目录、混合并发、独立失败和 PGlite SQL 回执测试。见<a href="app/native-tests.txt">原生命令记录</a>。</td>
+</tr>
+<tr>
+<td>类型检查</td>
+<td>TypeScript 6.0.3 按工作区声明的 ESNext + DOM + DOM.Iterable 对 DB 无报错。直接使用 DB 子包自己的 tsconfig 时，基线与补丁都在 <code>telemetry-receipt.ts</code> 有相同的 5 条既存诊断，脚本逐字比较。</td>
+</tr>
+<tr>
+<td>验证范围</td>
+<td>此处运行 DB 工作区的完整原生命令。7 个真实点的 PostgreSQL 回放和前沿查询由<a href="regression/run.sh">集成脚本</a>与<a href="#frontier">前沿实验</a>单独验证。未执行站点 Cypress UI 测试。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="app-5">5. 兼容边界与建议</h3>
+<p><strong>【已证实事实】此补丁治理新输入。</strong> 对已存记录不执行 <code>DELETE</code> 或历史回填。同名上传、缺失的原始包、没有明确对应关系的原始汇总，以及只有旧整批的缺字段行，均可能落入未知类。保留未知可继续读取旧基准，也意味着无法声称所有发布点都得到有效性肯定。旧生产者若将工件误用同一后缀且并发恰好一致，目录约定本身无法证明测量身份。未来应继续使用按 attempt 隔离的名称。</p>
+<p>主补丁的原始汇总恢复适用于正式 CI 与手工下载的普通配套目录，没有专门遍历服务器日志的压缩内层。GCS 历史恢复脚本走独立的摄取路径，直接标为 false 的新聚合受共享 mapper 保护，只有原始包保留判定的旧聚合需<a href="optional-gcs/README.md">单独的 GCS 可选扩展</a>。已有数据库间的复制也不会自动重判。若考虑回填，建议先把拒绝回执与现有点 ID 对照，区分保留、替换、撤回三类，再单独制定迁移计划。</p>
+</section><section id="regression"><h2 id="regression-0">数据库重放与重试选择</h2>
+<p><strong>【已证实事实】七份无效原件单独提交，补丁后全部被拒绝。保留每个运行的全部候选时，三个测试条件仍有有效结果，另四个留空。</strong> 两种输入回答不同的问题。单独提交检验判定有没有传到数据库。完整批次还检验拒绝原件后是否选对重试，以及能否挡住旧批量文件中的副本。所有结论均来自本地数据库重放，测量本身沿用历史工件。</p>
+<h3 id="regression-1">先区分原件与同条件的替代测量</h3>
+<p><a href="regression/points.csv">逐点清单</a>记录七个看板 ID 对应的原始 ZIP、逐任务聚合 ZIP、判定、原因、原始吞吐和最终吞吐。新数据库为入库行分配本地主键。判断是否恢复历史原件，要核对测试配置和数值。只看到同一并发度仍有点，无法判定写入了哪次测量。</p>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>源运行 ID</th>
+<th>原始看板 ID</th>
+<th style="text-align:right">完整运行写入行数，修复前 → 后</th>
+<th>修复后原条件的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>31141585420</td>
+<td>439242</td>
+<td style="text-align:right">5 → 5</td>
+<td>仍选重试，吞吐 2,977.17510</td>
+</tr>
+<tr>
+<td>31229823255</td>
+<td>439301</td>
+<td style="text-align:right">7 → 6</td>
+<td>没有合格替代</td>
+</tr>
+<tr>
+<td>31558297538</td>
+<td>439555、439560、439567</td>
+<td style="text-align:right">17 → 14</td>
+<td>三个条件均没有合格替代</td>
+</tr>
+<tr>
+<td>31765309673</td>
+<td>440062</td>
+<td style="text-align:right">7 → 7</td>
+<td>仍选重试，吞吐 9,651.09687</td>
+</tr>
+<tr>
+<td>38451594384</td>
+<td>445010</td>
+<td style="text-align:right">9 → 9</td>
+<td>仍选重试，吞吐 11,984.78628</td>
+</tr>
+</tbody>
+</table></div>
+<p>吞吐单位为 token/s/chip。原生批次共写入 45 → 41 行。以运行去重计数，三条来自同一运行的测量只计一次批次。比较数据库读回结果时去掉本地生成的测点、配置和运行主键，其余 41 行逐字段相同。修复后七条被拒原件的回执均为 <code>submission_invalid</code>，聚合成员的 SHA-256 与<a href="../agentx-validity-history/matching/siblings/manifest.json">原件清单</a>逐条一致。#439301 的运行少了一行，#440062 的运行保留有效重试，二者在图表上呈现不同结果，见<a href="#frontier">前沿分析</a>。</p>
+<h3 id="regression-2">隔离同一个布尔字段的作用</h3>
+<p><a href="regression/runner.py">试验输入构建</a>在临时副本上替换原始汇总中唯一的 <code>metadata.submission_valid</code> 布尔值，或删除该键。以 JSON 解析和移除该键后的内容摘要检查其余字段一致。原始 ZIP、原因列表、请求数与延迟统计均保留。新格式聚合由<a href="#upstream">生产聚合器实际生成</a>。下面每组三态依次为原始 <code>false</code>、人工改成 <code>true</code>、人工移除字段，单元格为七个测试条件中写入的数量。</p>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>试验名</th>
+<th>送入准备阶段的测量材料</th>
+<th>修复前</th>
+<th>修复后</th>
+<th>修复后判定依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>database</code></td>
+<td>旧逐任务聚合与对应原始汇总</td>
+<td>7 / 7 / 7</td>
+<td>0 / 7 / 7</td>
+<td>原始汇总</td>
+</tr>
+<tr>
+<td><code>regenerated</code></td>
+<td>新逐任务聚合与对应原始汇总</td>
+<td>7 / 7 / 7</td>
+<td>0 / 7 / 7</td>
+<td>两份材料一致</td>
+</tr>
+<tr>
+<td><code>modern-only</code></td>
+<td>新逐任务聚合，省去原始汇总</td>
+<td>7 / 7 / 7</td>
+<td>0 / 7 / 7</td>
+<td>聚合行顶层</td>
+</tr>
+<tr>
+<td><code>legacy-only</code></td>
+<td>旧逐任务聚合，省去原始汇总</td>
+<td>仅未知 7</td>
+<td>仅未知 7</td>
+<td>无可用判定</td>
+</tr>
+</tbody>
+</table></div>
+<p>旧聚合配原始汇总的实验检验升级 App 后可否处理历史发布材料。只有新聚合的实验检验生产端传递的两个字段能否独立支撑判定。两条路径结果一致。删除标记时回执中的值为 <code>null</code>，其余可读到的原因仍保留。人工改为 <code>true</code> 时同样保留原来的原因，用来证明是否拒绝取决于明确的布尔值。人工干预仅用于定位行为，不能据此重新评价测量质量。对于原件和标记都已遗失的旧聚合，兼容策略允许未知继续走原有校验。这七个历史例子全部放行，量化了证据缺失带来的局限。</p>
+<h3 id="regression-3">#445010 的原生批次掩盖了排序缺陷</h3>
+<p>运行 38451594384 的并发 24 有两份测量。取消的那份，原始工件 11868038479、聚合 11868197219，只有 1 个请求完成，吞吐 0，判定 <code>false</code>，原因为 <code>run_cancelled</code>。有效的一份，原始工件 11874120780、聚合 11874035970，完成 2,543 个请求，吞吐 11,984.78628。有效工件原本较新，因此旧代码碰巧选中有效测量。以下对照在完整库存内有控制地修改排序信息或判定，批量工件的原始摘要保持不变。</p>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>输入变化</th>
+<th>修复前并发 24</th>
+<th>修复后并发 24</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>selected</code></td>
+<td>保留原生顺序与判定</td>
+<td>有效，2,543 次</td>
+<td>有效，2,543 次</td>
+</tr>
+<tr>
+<td><code>swap-times</code></td>
+<td>只交换两份旧逐任务聚合的上传时间</td>
+<td>取消，1 次</td>
+<td>回退到较早的有效测量</td>
+</tr>
+<tr>
+<td><code>modern-swap</code></td>
+<td>新格式聚合，令无效测量尝试号为 2、有效为 1，同时交换上传时间</td>
+<td>取消，1 次</td>
+<td>回退到尝试 1</td>
+</tr>
+<tr>
+<td><code>modern-same-name</code></td>
+<td>在上一组基础上，两个原始工件同名，两个聚合也同名，工件 ID 各异</td>
+<td>取消，1 次</td>
+<td>通过行内判定回退到尝试 1</td>
+</tr>
+<tr>
+<td><code>both-false</code></td>
+<td>在原生顺序下将有效原件的标记改为 false，保留旧聚合与整批文件</td>
+<td>2,543 次</td>
+<td>无行，其他 8 行保留</td>
+</tr>
+<tr>
+<td><code>modern-both-false</code></td>
+<td>上组改用带判定的新逐任务聚合</td>
+<td>2,543 次</td>
+<td>无行，其他 8 行保留</td>
+</tr>
+<tr>
+<td><code>invert-flags</code></td>
+<td>原生顺序，两份原始标记互换，原因和性能值不变</td>
+<td>2,543 次</td>
+<td>写入人工标为 true 的 1 次完成测量</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>swap-times</code> 是对“较新无效能否回退”最直接的检验。两个测量的汇总和逐任务聚合内容均未修改。两份均无效时，<a href="regression/after/receipts.jsonl.gz">回执</a>对该并发记录两次 <code>submission_invalid</code> 和两次 <code>covered_by_per_job</code>。后两条来自整批文件，其同条件副本不能填补被拒后留下的空位。只检查整批总行数会漏掉“用错误测量填回原条件”的情况，因此还逐条检查来源、判定、数值、写入决策与发布查询。最后一组说明补丁信任生产端的判定，无法识别被故意写错的 <code>true</code>。是否需要重新评价旧日志应另行决定。</p>
+<h3 id="regression-4">试验分母与复核方式</h3>
+<p>每个版本有 85 次独立建库试验。上表单点组合占 70 次，五次完整原生运行与对 #439301、#440062 的四次额外标记干预占 9 次，#445010 六次人工对照占 6 次。一个原生运行有三个目标，因此每版产生 87 条目标观察，两版共 170 次独立试验、87 条配对比较。这是针对七个已知反例的回归集，不能推算线上无效率。</p>
+<p><a href="regression/run.sh">运行脚本</a>从固定提交提取 App 对应包，修复版额外施加导出的补丁。Bun 1.4.4 在默认离线模式安装锁定依赖，PostgreSQL 17.11 仅监听本机。每次试验从已迁移的空模板创建独立数据库。复用<a href="../agentx-current-replay/pipeline.md">上次冻结的运行库存</a>与本地下载适配器，逐次执行迁移检查、准备工件、入库、覆盖规则、数据库读回和写入回执检查。脚本在退出时停止临时数据库并清理其目录。数据库目标选用正式路径对应的代码分支，连接地址始终是本机。没有启动 GPU、提交 CI 作业或验证线上对象存储的实时状态。</p>
+<p>在本案例目录运行以下命令。第一条检查已归档证据。第二条从两版代码重新运行数据库矩阵。完整前沿、非空库和其他验证见<a href="verify.sh">总入口</a>。</p>
+<pre><code class="language-bash">python3 -B regression/check.py
+bash regression/verify.sh
+</code></pre>
+<p><a href="regression/experiments.csv">87 条对照</a>与<a href="regression/summary.json">汇总</a>便于筛选。完整记录包含<a href="regression/before/trials.json">修复前各阶段退出码</a>、<a href="regression/after/trials.json">修复后各阶段退出码</a>、<a href="regression/before/receipts.jsonl.gz">修复前回执</a>、<a href="regression/after/receipts.jsonl.gz">修复后回执</a>和<a href="regression/after/selectedRuns.json">完整运行读回行</a>。<a href="regression/check.py">断言脚本</a>校验每个目标在历史查询和最新查询中的可见性、指标、判定来源和决策，所有新回执中的 <code>written</code> 数均与实际写入行数对应。入库操作可以成功且写入零条测量，须查看逐行回执判断某条是否被拒。新建空库的结果不能解释已有无效行是否会消失，参见<a href="checks/populated-after.json">非空库实测</a>。</p>
+</section><section id="frontier"><h2 id="frontier-0">排除无效候选后，两个历史图表前沿怎么变</h2>
+<p><a href="frontier/explore.html">打开前后对照图</a> · <a href="frontier/comparison.csv">18 行逐场景比较</a> · <a href="frontier/sets.json.gz">每种视图的增减集合</a> · <a href="frontier/projections.json.gz">修复后所有竞争点的坐标</a> · <a href="../agentx-current-replay/frontier/projections.json.gz">修复前的同口径坐标</a></p>
+<p><strong>【已证实事实】完整批次按原始标记回放，#439301 退出双筛前沿，#440062 的槽位仍由有效重试占据。</strong> 两个原测量单独回放时，修复前 <code>false</code> 都能进入前沿，修复后都被拒绝。打开重试选择后，情况不同。MI325X 并发 2 没有其他副本，去掉 #439301 使前沿从 3 点缩到 2 点。MI355X 并发 8 有一个较新的原生 <code>true</code> 副本，修复前的整批回放就已经选中了它，修复后仍由它入选。<strong>后一例的曲线外观几乎不变，回执里的拒绝记录才能表明旧件已被识别为无效。</strong> 以下均为临时库内重建，历史生产记录保持原样。</p>
+<h3 id="frontier-1">1. 明确为 false 时，退出与补位的逐点结果</h3>
+<p>两例位于 GLM-5.2/5.3 模型组的 Agentic Traces 场景。横轴为 P90 用户速度，单位 tok/s/user。纵轴为每芯片总吞吐，单位 tok/s/chip。按 <code>date</code> 查询截至原测量日仍有效的曲线。筛选 GPU 基础型号和精度，纳入所有框架。双筛表示同时要求该点处于系列内前沿（<code>optimal=true</code>），其系列也要成为同 SKU 的最佳系列（<code>best=true</code>）。</p>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>测点及入库方式</th>
+<th style="text-align:right">修复前 → 修复后，SKU/精度候选数</th>
+<th style="text-align:right">修复前 → 修复后，双筛点数</th>
+<th>谁退出，谁补位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#439301，2026-08-08 MI325X FP8，固定旧件或重新聚合</td>
+<td style="text-align:right">7 → 6</td>
+<td style="text-align:right">3 → 2</td>
+<td>原点退出，无新增</td>
+</tr>
+<tr>
+<td>#439301，同运行完整批次</td>
+<td style="text-align:right">7 → 6</td>
+<td style="text-align:right">3 → 2</td>
+<td>只剩 #439298、#439299，无新增</td>
+</tr>
+<tr>
+<td>#440062，2026-08-19 MI355X FP4，固定旧件或重新聚合</td>
+<td style="text-align:right">17 → 16</td>
+<td style="text-align:right">6 → 5</td>
+<td>原点退出，无新增，ATOM 仍是最佳系列</td>
+</tr>
+<tr>
+<td>#440062，同运行完整批次</td>
+<td style="text-align:right">17 → 17</td>
+<td style="text-align:right">6 → 6</td>
+<td>两版都选择同一有效重试，前沿集合不变</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>#439301 的完整运行只有一件被拒绝。</strong> <a href="https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31229823255">来源运行</a> 共 7 个候选。修复后的回执对并发 2 记为 <code>submission_invalid</code>，其余 6 个均为 <code>written</code>。原点的坐标为 (20.712510, 778.46172)，两侧的 #439298 和 #439299 分别为 (16.78697, 813.031) 和 (27.08559, 688.241)。原点消失后，其他竞争者仍被两侧的点支配，未产生新前沿点。整个模型组该日期的 SQL 结果从 17 点变为 16 点，在仅设模型、AgentX 和日期的默认视图中从 12 点变为 11 点。</p>
+<p><strong>#440062 要以测量身份判断。</strong> <a href="https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673">来源运行</a> 在同槽位有两次上传。单独回放旧件，原坐标 (69.930070, 10015.67539) 被移除，ATOM 余下 #440061、#440064、#440065、#440066、#440067。SGLang 的 10 个候选也参与比较。移除旧件后 ATOM 的前沿面积从 1,168,536.659 降至 1,146,848.470，仍超过 SGLang 的 780,849.841，故没有换框架。整个模型组的 SQL 结果从 47 点降到 46 点，默认 AgentX 视图从 32 点降到 31 点。</p>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>同是 MI355X、ATOM、FP4、TP4、并发 8</th>
+<th style="text-align:right">原 #440062</th>
+<th style="text-align:right">重试测量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原始摘要工件 / 配套聚合工件</td>
+<td style="text-align:right">9210205845 / 9210205002</td>
+<td style="text-align:right">9211896755 / 9211895828</td>
+</tr>
+<tr>
+<td>生成作业</td>
+<td style="text-align:right"><a href="https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/attempts/1">尝试 1</a></td>
+<td style="text-align:right"><a href="https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94694700848">尝试 2</a></td>
+</tr>
+<tr>
+<td>原生标记 / 完成请求</td>
+<td style="text-align:right">false / 842</td>
+<td style="text-align:right">true / 1046</td>
+</tr>
+<tr>
+<td>横轴 / 纵轴</td>
+<td style="text-align:right">69.930070 / 10015.67539</td>
+<td style="text-align:right">74.294205 / 9651.09687</td>
+</tr>
+<tr>
+<td>修复后完整批次的判定</td>
+<td style="text-align:right">submission_invalid</td>
+<td style="text-align:right">written</td>
+</tr>
+</tbody>
+</table></div>
+<p>完整运行的 8 个候选中只拒绝旧件，其他 7 个进入数据库。把旧件设为 <code>true</code> 或删除字段，较新重试仍胜出。两版在这一批的原生状态下返回相同的 6 点双筛集合，重试与其余 5 个 ATOM 点共同入选。为防止误把重试称为 #440062，图中对它使用明确标注的本地模拟编号 9000003。详见<a href="../agentx-current-replay/pipeline/provenance.json">配对工件与上传作业</a>、<a href="regression/after/selectedRuns.json">完整批次入库行</a>和<a href="regression/after/receipts.jsonl.gz">逐候选回执</a>。</p>
+<h3 id="frontier-2">2. 标记与重试的效果分开检查</h3>
+<div aria-label="可横向滚动的表格" class="tablewrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>实验输入</th>
+<th>标记</th>
+<th>#439301 的原测量</th>
+<th>#440062 的原测量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>固定旧聚合配套原始件，或重新聚合</td>
+<td>false</td>
+<td>入选 → 拒绝</td>
+<td>入选 → 拒绝</td>
+</tr>
+<tr>
+<td>同上</td>
+<td>true</td>
+<td>两版均入选</td>
+<td>两版均入选</td>
+</tr>
+<tr>
+<td>同上</td>
+<td>缺字段</td>
+<td>两版均入选，修复后标记未知</td>
+<td>两版均入选，修复后标记未知</td>
+</tr>
+<tr>
+<td>完整批次，仅改变目标旧件</td>
+<td>false</td>
+<td>入选 → 拒绝</td>
+<td>两版均由有效重试占位</td>
+</tr>
+<tr>
+<td>同上</td>
+<td>true 或缺字段</td>
+<td>两版均入选</td>
+<td>两版均由有效重试占位</td>
+</tr>
+</tbody>
+</table></div>
+<p>此处“入选”同时核对了 SQL 结果、未过滤曲线与两项筛选后的曲线。精确运行查询也得到相同的目标身份。默认视图仅指定模型、AgentX 和日期，纵轴为每美元 token 数，与上述总吞吐图分开计数。<strong>不设日期时</strong>，冻结的最新截面有 171 个模型组 AgentX 点，两个旧 ID 在修复前已被后续批次替换。修复前后最新 SQL 点集保持一致。因此仅比较最新首页看不出这次修复有没有成功。</p>
+<h3 id="frontier-3">3. 回放实证与适用范围</h3>
+<ol>
+<li><strong>先做失败测试。</strong> 重新执行修复前实际入库结果的图表 GET，将其交给要求排除明确 <code>false</code> 的<a href="frontier/check.py">回归断言</a>。<a href="frontier/red.txt">失败日志</a>显示原测量仍在 SQL 和前沿。随后同一组断言在修复后的实际入库行上<a href="frontier/green.txt">通过</a>。</li>
+<li><strong>保留真实竞争。</strong> 复用 <a href="../agentx-current-replay/frontier/public/http.json">2026-12-05 的公开快照</a>，含两个模型键、549 个物理点、75 个运行。迁移临时 PostgreSQL 17.11，按原日期与运行排序还原公开候选。先对照 30 组线上基线，核对所有 AgentX 点 ID、点坐标、系列、两个筛选标记与生效精度。单点实验只替换该点，完整运行实验替换该运行的全部已入库成员。其他运行保持冻结状态，以便识别因本次修复直接引起的增减。这次检验仅覆盖目标运行重新入库的影响。<a href="regression/before/database.json">其余 5 个反例</a>中，#439242 同属 GLM 模型组，硬件为 B200，另 4 个属于 MiniMax 或 Kimi 模型组，均在两个目标的 SKU 比较范围之外。</li>
+<li><strong>实际执行原版查询和筛选。</strong> <a href="frontier/replay.ts">回放程序</a>调用 <a data-src="25" href="../../InferenceX-app/packages/app/src/app/api/v1/benchmarks/route.ts#L12-L25" title="查看固定提交的源码">数据 GET</a>与<a data-src="26" href="../../InferenceX-app/packages/app/src/app/api/v1/views/inference/route.ts#L349-L398" title="查看固定提交的源码">图表 GET</a>。<a data-src="27" href="../../InferenceX-app/packages/db/src/queries/benchmarks.ts#L268-L325" title="查看固定提交的源码">历史 SQL</a>限定日期或运行，<a data-src="28" href="../../InferenceX-app/packages/db/src/queries/benchmarks.ts#L379-L459" title="查看固定提交的源码">最新 SQL</a>读取当前曲线。随后<a data-src="29" href="../../InferenceX-app/packages/app/src/lib/views-api/series.ts#L275-L341" title="查看固定提交的源码">选场景、映射坐标</a>，<a data-src="30" href="../../InferenceX-app/packages/app/src/lib/views-api/series.ts#L374-L450" title="查看固定提交的源码">计算前沿并选出 SKU 最佳</a>。<a data-src="31" href="../../InferenceX-app/packages/app/src/components/inference/utils/best-series-per-sku.ts#L450-L467" title="查看固定提交的源码">面积公式</a>在本例等于按 x 降序累加 x 乘以新增覆盖的 y。修复发生在写入前，图表代码无需改变。</li>
+<li><strong>区分新建与存量。</strong> 这里将候选集重新建库，因此被拒绝的行不再出现在该次实验。对已有旧行执行修复后的再次入库，跳过候选不会删除已存在的生产行。<a href="checks/populated-after.json">非空数据库对照</a>专门验证了这一边界。图表读数属于冻结负载和当前查询口径，无法用来推断部署后的历史记录已被删除或未来排名。</li>
+</ol>
+<pre><code class="language-bash"># 在案例根目录运行，使用已冻结的实际入库输出
+out=$(mktemp -d)
+bash frontier/run.sh "$out" regression/after
+python3 frontier/check.py "$out"
+python3 frontier/check_browser.py "$out"  # 可选，需要 Playwright 和 Chromium
+# 在同一断言上复现修复前的失败
+BASE_ONLY=1 bash frontier/run.sh "$out/before" ../agentx-current-replay/pipeline
+python3 frontier/check.py "$out/before"  # 预期失败
+</code></pre>
+<p><a href="frontier/run.sh">图表回放脚本</a>默认离线，使用锁定的 Bun 1.4.4、临时源码、临时数据库和随机本地端口，结束后清理。无需生产权限。可查看<a href="#regression">原始入库回归</a>了解如何从 ZIP 重新生成输入。交互图已在离线 Chromium 的 390 和 1280 像素宽度检查切换版本、测点、标记、日期和双筛。</p>
+</section><footer><a href="#README">返回结论</a></footer></article></main><dialog aria-labelledby="source-title"><button>关闭</button><strong id="source-title"></strong><pre></pre><a>打开完整文件</a></dialog><script type="application/json" id="sources">[["worktrees/InferenceX-app/packages/db/src/etl/ingest-receipts.ts · L10–L29", "   10  export type AgenticSubmissionDecision = NonNullable\u003cBenchmarkArtifactRow['submission']> & {\n   11    path: string;\n   12    sha256: string;\n   13    objectIndex: number;\n   14    concurrency: number | null;\n   15    decision: 'submission_invalid' | 'superseded' | 'covered_by_per_job' | 'not_written' | 'written';\n   16  };\n   17  \n   18  export interface DatabaseWriteReceipt {\n   19    agenticSubmissions?: AgenticSubmissionDecision[];\n   20    version: 1;\n   21    runId: number;\n   22    runAttempt: number;\n   23    errors: DbWriteFailure[];\n   24    warnings: DbWriteFailure[];\n   25  }\n   26  \n   27  export interface IngestReceiptInput {\n   28    agenticSubmissions?: AgenticSubmissionDecision[];\n   29    runId: number;"], ["worktrees/InferenceX-app/.github/workflows/ingest-results.yml · L358–L365", "  358        - name: Retain database write receipt\n  359          if: always()\n  360          uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7\n  361          with:\n  362            name: database-writes-${{ steps.artifacts.outputs.source-run-id }}\n  363            path: database-writes.json\n  364            if-no-files-found: ignore\n  365  "], ["worktrees/InferenceX/inferencex-e2e/infx/results/agentic/__init__.py · L259–L275", "  259      metadata = aggregate.get(\"metadata\")\n  260      if not isinstance(metadata, dict):\n  261          metadata = {}\n  262      dataset = metadata.get(\"dataset\")\n  263      if isinstance(dataset, dict):\n  264          agg[\"dataset\"] = dataset\n  265  \n  266      # Preserve the harness verdict so ingestion can filter individual retry candidates.\n  267      valid = metadata.get(\"submission_valid\")\n  268      reasons = metadata.get(\"submission_invalid_reasons\")\n  269      agg[\"submission_valid\"] = valid if isinstance(valid, bool) else None\n  270      agg[\"submission_invalid_reasons\"] = (\n  271          [reason for reason in reasons if isinstance(reason, str)]\n  272          if isinstance(reasons, list)\n  273          else []\n  274      )\n  275  "], ["worktrees/InferenceX/inferencex-e2e/infx/tests/results/agentic/test_process_agentic_result.py · L2525–L2555", " 2525      (\"metadata\", \"valid\", \"reasons\"),\n 2526      [\n 2527          (\n 2528              {\"submission_valid\": False, \"submission_invalid_reasons\": [\"run_cancelled\"]},\n 2529              False,\n 2530              [\"run_cancelled\"],\n 2531          ),\n 2532          (\n 2533              {\"submission_valid\": True, \"submission_invalid_reasons\": [\"prior_reason\"]},\n 2534              True,\n 2535              [\"prior_reason\"],\n 2536          ),\n 2537          ({\"submission_invalid_reasons\": [\"prior_reason\"]}, None, [\"prior_reason\"]),\n 2538          ({\"submission_valid\": True}, True, []),\n 2539          ({\"submission_valid\": False}, False, []),\n 2540          ({\"submission_valid\": None}, None, []),\n 2541          ({\"submission_valid\": \"false\", \"submission_invalid_reasons\": \"run_cancelled\"}, None, []),\n 2542          (\n 2543              {\"submission_valid\": 0, \"submission_invalid_reasons\": [\"a\", 0, None, \"b\"]},\n 2544              None,\n 2545              [\"a\", \"b\"],\n 2546          ),\n 2547          ({}, None, []),\n 2548          (None, None, []),\n 2549      ],\n 2550  )\n 2551  def test_agentic_result_carries_harness_verdict(metadata, valid, reasons):\n 2552      row = build_result([], {\"metadata\": metadata}, {}, {\"KV_OFFLOADING\": \"none\", \"GPU_COUNT\": \"1\"})\n 2553  \n 2554      assert row.get(\"submission_valid\", \"absent\") is valid\n 2555      assert row.get(\"submission_invalid_reasons\") == reasons"], ["InferenceX · 86b4838bee · inferencex-e2e/infx/results/agentic/__init__.py · L259–L266", "  259      metadata = aggregate.get(\"metadata\")\n  260      if isinstance(metadata, dict):\n  261          dataset = metadata.get(\"dataset\")\n  262          if isinstance(dataset, dict):\n  263              agg[\"dataset\"] = dataset\n  264  \n  265      request_flat, request_nested = compute_request_metrics(records, aggregate, traces=traces)\n  266      _, server_nested, warnings = compute_server_metrics("], ["InferenceX · 86b4838bee · inferencex-e2e/infx/bench/agentic/run.py · L167–L187", "  167  def _score(plan: Plan, python: str, env: Mapping[str, str], replay_rc: int) -> int:\n  168      \"\"\"Aggregate, audit power, and validate; return the first failure by precedence.\"\"\"\n  169      result_dir, artifacts = str(plan.result_dir), str(plan.replay.artifact_dir)\n  170      aggregate_rc = _results(python, env, \"agentic.process_agentic_result\")\n  171      audit = _power_audit(plan, replay_rc)\n  172      power_rc = _power_adapter(plan, python, env, *audit) if audit else 0\n  173      _results(python, env, \"agentic.analyze_benchmark_distributions\", artifacts, \"-o\", result_dir)\n  174      threshold = [\"--failed-request-threshold\", FAILED_REQUEST_THRESHOLD]\n  175      validation_rc = _results(python, env, \"agentic.validate_agentic_result\", artifacts, *threshold)\n  176      for failed, message in (\n  177          (replay_rc, f\"agentic trace replay exited with code {replay_rc} after writing results\"),\n  178          (aggregate_rc, f\"AgentX aggregation exited with code {aggregate_rc}\"),\n  179          (validation_rc, \"agentic trace replay produced invalid results\"),\n  180          (power_rc, \"AgentX power validation failed after writing audit artifacts\"),\n  181      ):\n  182          if failed:\n  183              print(f\"ERROR: {message}\", file=sys.stderr)\n  184              return failed\n  185      _check_server_metrics(plan.replay.artifact_dir, plan.required_metric_prefix)\n  186      return 0\n  187  "], ["InferenceX · 86b4838bee · .github/workflows/benchmark-tmpl.yml · L413–L429", "  413        - name: Upload agentic aggregated result\n  414          if: ${{ always() && inputs.scenario-type == 'agentic-coding' }}\n  415          uses: $/.github/actions/upload-artifact-retry\n  416          with:\n  417            name: bmk_agentic_${{ env.RESULT_FILENAME }}\n  418            path: ${{ env.INFERENCEX_E2E_ROOT }}/${{ env.RESULT_FILENAME }}.json\n  419  \n  420        - name: Upload agentic raw results\n  421          if: ${{ always() && inputs.scenario-type == 'agentic-coding' }}\n  422          uses: $/.github/actions/upload-artifact-retry\n  423          with:\n  424            name: agentic_${{ env.RESULT_FILENAME }}\n  425            path: |\n  426              ${{ env.INFERENCEX_E2E_ROOT }}/results/**\n  427              !${{ env.INFERENCEX_E2E_ROOT }}/results/aiperf_artifacts/inputs.json\n  428              !${{ env.INFERENCEX_E2E_ROOT }}/results/aiperf_artifacts/profile_export_raw.jsonl\n  429            if-no-files-found: ignore"], ["InferenceX · 86b4838bee · .github/workflows/benchmark-multinode-tmpl.yml · L453–L465", "  453        - name: Upload agentic aggregated result\n  454          if: ${{ always() && !inputs.eval-only && inputs.scenario-type == 'agentic-coding' }}\n  455          uses: $/.github/actions/upload-artifact-retry\n  456          with:\n  457            name: bmk_agentic_${{ env.RESULT_FILENAME }}\n  458            path: ${{ env.INFERENCEX_E2E_ROOT }}/${{ env.RESULT_FILENAME }}_conc*.json\n  459  \n  460        - name: Upload agentic raw results\n  461          if: ${{ always() && inputs.scenario-type == 'agentic-coding' }}\n  462          uses: $/.github/actions/upload-artifact-retry\n  463          with:\n  464            name: agentic_${{ env.RESULT_FILENAME }}\n  465            path: |"], ["InferenceX · 86b4838bee · .github/workflows/benchmark-tmpl.yml · L277–L284", "  277            RUNNER_TYPE: ${{ inputs.runner }}\n  278            JOB_CHECK_RUN_ID: ${{ job.check_run_id }}\n  279            RESULT_FILENAME_BASE: ${{ env.EXP_NAME }}_${{ env.PRECISION }}_${{ env.FRAMEWORK }}_tp${{ env.TP }}-pp${{ env.PP_SIZE }}-dcp${{ env.DCP_SIZE }}-pcp${{ env.PCP_SIZE }}-ep${{ env.EP_SIZE }}-dpa${{ env.DP_ATTENTION }}_disagg-${{ env.DISAGG }}_spec-${{ env.SPEC_DECODING }}_conc${{ env.CONC }}_a${{ github.run_attempt }}_${{ runner.name }}\n  280            GITHUB_STEP_SUMMARY: ''\n  281          run: |\n  282            if [[ -f inferencex-e2e/configs/runners.yaml ]]; then cd inferencex-e2e; fi\n  283            export GITHUB_WORKSPACE=\"$PWD\"\n  284            echo \"INFERENCEX_E2E_ROOT=$PWD\" >> \"$GITHUB_ENV\""], ["InferenceX · 86b4838bee · .github/workflows/benchmark-multinode-tmpl.yml · L294–L300", "  294            RUNNER_TYPE: ${{ inputs.runner }}\n  295            JOB_CHECK_RUN_ID: ${{ job.check_run_id }}\n  296            RESULT_FILENAME_BASE: ${{ env.EXP_NAME }}_${{ env.PRECISION }}_${{ env.FRAMEWORK }}_prefill-tp${{ env.PREFILL_TP }}-pp${{ env.PREFILL_PP_SIZE }}-dcp${{ env.PREFILL_DCP_SIZE }}-pcp${{ env.PREFILL_PCP_SIZE }}${{ env.DWDP_ARTIFACT_SUFFIX }}-ep${{ env.PREFILL_EP }}-dp${{ env.PREFILL_DP_ATTN }}-nw${{ env.PREFILL_NUM_WORKERS }}_decode-tp${{ env.DECODE_TP }}-pp${{ env.DECODE_PP_SIZE }}-dcp${{ env.DECODE_DCP_SIZE }}-pcp${{ env.DECODE_PCP_SIZE }}-ep${{ env.DECODE_EP }}-dp${{ env.DECODE_DP_ATTN }}-nw${{ env.DECODE_NUM_WORKERS }}_disagg-${{ env.DISAGG }}_spec-${{ env.SPEC_DECODING }}_conc${{ join(fromJson(inputs.conc-list), 'x') }}_a${{ github.run_attempt }}_${{ runner.name }}\n  297          run: |\n  298            if [[ -f inferencex-e2e/configs/runners.yaml ]]; then cd inferencex-e2e; fi\n  299            export GITHUB_WORKSPACE=\"$PWD\"\n  300            echo \"INFERENCEX_E2E_ROOT=$PWD\" >> \"$GITHUB_ENV\""], ["InferenceX · 86b4838bee · inferencex-e2e/infx/results/result_filename.py · L9–L29", "    9  \n   10  def compact(value: str, budget: int) -> str:\n   11      \"\"\"Return ``value`` if it fits ``budget`` UTF-8 bytes, else a truncated prefix plus a hash suffix.\n   12  \n   13      Raises ValueError for empty values, path separators or a budget too small for the suffix.\n   14      \"\"\"\n   15      if not value or any(char in value for char in \"/\\\\\\r\\n\\x00\"):\n   16          raise ValueError(\"Expected a nonempty filename component\")\n   17      encoded = value.encode(\"utf-8\")\n   18      if len(encoded) \u003c= budget:\n   19          return value\n   20      suffix = \"-\" + hashlib.sha256(encoded).hexdigest()[:20]\n   21      if budget \u003c len(suffix):\n   22          raise ValueError(\"Result suffix leaves no filename identity budget\")\n   23      return encoded[: budget - len(suffix)].decode(\"utf-8\", errors=\"ignore\") + suffix\n   24  \n   25  \n   26  def result_stem(base: str, fingerprint: str = \"\") -> str:\n   27      \"\"\"Return the result basename for ``base`` and an optional recipe ``fingerprint``, capped at 120 bytes.\"\"\"\n   28      value = base + (f\"_recipe-{fingerprint}\" if fingerprint else \"\")\n   29      return compact(value, 120)"], ["InferenceX · 86b4838bee · inferencex-e2e/infx/results/collect_results.py · L6–L22", "    6  def main() -> None:\n    7      \"\"\"Concatenate every JSON result under the results dir in argv into agg_\u003cexp_name>.json.\"\"\"\n    8      results_dir = Path(sys.argv[1])\n    9      exp_name = sys.argv[2]\n   10  \n   11      agg_results = []\n   12      for result_path in sorted(results_dir.rglob(\"*.json\")):\n   13          with open(result_path) as f:\n   14              result = json.load(f)\n   15          agg_results.append(result)\n   16  \n   17      if not agg_results:\n   18          print(\"No benchmark JSON artifacts to aggregate.\")\n   19          return\n   20  \n   21      with open(f\"agg_{exp_name}.json\", \"w\") as f:\n   22          json.dump(agg_results, f, indent=2)"], ["InferenceX · 86b4838bee · inferencex-e2e/infx/matrix/revision.py · L276–L284", "  276      def kill(self) -> None:\n  277          \"\"\"Kill the server and its forks, ignoring a server that already exited.\"\"\"\n  278          with suppress(ProcessLookupError):\n  279              os.killpg(self._process.pid, signal.SIGKILL)\n  280  \n  281      def __exit__(self, error_type: type[BaseException] | None, *_: object) -> None:\n  282          \"\"\"Close the server's stdin and wait for it to exit, killing it first on an error.\"\"\"\n  283          if error_type is not None:\n  284              self.kill()"], ["worktrees/InferenceX-app/packages/db/src/etl/agentx-submission.ts · L22–L89", "   22  export function resolveSubmission(\n   23    row: Record\u003cstring, unknown>,\n   24    summary?: SubmissionSummary | null,\n   25  ): SubmissionDecision {\n   26    const raw = object(object(summary?.data).metadata);\n   27    const aggregated = typeof row.submission_valid === 'boolean' ? row.submission_valid : null;\n   28    const original = typeof raw.submission_valid === 'boolean' ? raw.submission_valid : null;\n   29    const reasons = [row.submission_invalid_reasons, raw.submission_invalid_reasons].flatMap(\n   30      (value) =>\n   31        Array.isArray(value) ? value.filter((s): s is string => typeof s === 'string') : [],\n   32    );\n   33    return {\n   34      submission_valid: aggregated === false || original === false ? false : (aggregated ?? original),\n   35      submission_invalid_reasons: [...new Set(reasons)],\n   36      source:\n   37        aggregated === null\n   38          ? original === null\n   39            ? 'unknown'\n   40            : 'raw'\n   41          : original === null\n   42            ? 'aggregate'\n   43            : 'both',\n   44      raw_summary: summary?.path ?? null,\n   45    };\n   46  }\n   47  \n   48  function phaseConcurrencies(data: unknown): number[] {\n   49    const phases = object(object(data).input_config).phases;\n   50    if (!Array.isArray(phases)) return [];\n   51    return [\n   52      ...new Set(\n   53        phases\n   54          .map((p) => Number(object(p).concurrency))\n   55          .filter((c) => Number.isSafeInteger(c) && c > 0),\n   56      ),\n   57    ];\n   58  }\n   59  \n   60  export function summaryConcurrency(data: unknown): number | null {\n   61    const concs = phaseConcurrencies(data);\n   62    return concs.length === 1 ? concs[0]! : null;\n   63  }\n   64  \n   65  // A summary belongs to one point in one upload. Never match by model, by\n   66  // flattened retry identity, or by concurrency across suffixes.\n   67  export function siblingSummary(\n   68    root: string,\n   69    suffix: string,\n   70    conc: number,\n   71    singleRow: boolean,\n   72  ): SubmissionSummary | null {\n   73    const base = 'agentic_' + suffix;\n   74  \n   75    for (const scope of ['conc_' + conc, '']) {\n   76      for (const subdir of ['aiperf_artifacts', 'trace_replay', '']) {\n   77        const member = path.posix.join(base, scope, subdir, 'profile_export_aiperf.json');\n   78        const filename = path.join(root, member);\n   79        if (!fs.existsSync(filename)) continue;\n   80        // Fail preparation on corrupt JSON instead of passing it as a missing flag.\n   81        const data: unknown = JSON.parse(fs.readFileSync(filename, 'utf8'));\n   82        const declared = phaseConcurrencies(data);\n   83        if (declared.some((value) => value !== conc)) continue;\n   84        if (!scope && !singleRow && !declared.length) continue;\n   85        return { data, path: member };\n   86      }\n   87    }\n   88    return null;\n   89  }"], ["worktrees/InferenceX-app/packages/db/src/lib/ci-artifact-preparation.ts · L27–L47", "   27  export function buildArtifactPlan(\n   28    sourceRunId: string,\n   29    mergeRunId: string,\n   30    sourceArtifacts: readonly ArtifactMeta[],\n   31    mergeArtifacts: readonly ArtifactMeta[] = sourceArtifacts,\n   32  ): ArtifactPlan {\n   33    const reused = sourceRunId !== mergeRunId;\n   34    const selected = new Map\u003cstring, ArtifactMeta>();\n   35    for (const artifact of stageAgenticUploads(sourceArtifacts)) {\n   36      if (artifact.expired || (reused && artifact.name === CHANGELOG_ARTIFACT_NAME)) continue;\n   37      const current = selected.get(artifact.name);\n   38      if (!current || artifact.created_at > current.created_at) {\n   39        selected.set(artifact.name, artifact);\n   40      }\n   41    }\n   42  \n   43    if (selected.size === 0) {\n   44      throw new Error(`No unexpired artifacts found on source run ${sourceRunId}`);\n   45    }\n   46  \n   47    if (reused) {"], ["worktrees/InferenceX-app/packages/db/src/lib/github-artifacts.ts · L31–L51", "   31  }\n   32  \n   33  export function dedupeArtifactsByLogicalName(\n   34    artifacts: readonly ArtifactMeta[],\n   35    preserveAgentic = false,\n   36  ): Map\u003cstring, ArtifactMeta> {\n   37    const byLogical = new Map\u003cstring, ArtifactMeta>();\n   38    for (const a of preserveAgentic ? stageAgenticUploads(artifacts) : artifacts) {\n   39      const key =\n   40        preserveAgentic && isAgenticArtifact(a.name) ? a.name : a.name.replace(RUNNER_SUFFIX_RE, '');\n   41      const existing = byLogical.get(key);\n   42      if (!existing || a.created_at > existing.created_at) byLogical.set(key, a);\n   43    }\n   44    return byLogical;\n   45  }\n   46  \n   47  function isNewerArtifact(candidate: ArtifactMeta, existing: ArtifactMeta): boolean {\n   48    return (\n   49      candidate.created_at > existing.created_at ||\n   50      (candidate.created_at === existing.created_at && (candidate.id ?? 0) > (existing.id ?? 0))\n   51    );"], ["worktrees/InferenceX-app/packages/db/src/etl/benchmark-artifacts.ts · L50–L115", "   50  function exclude(row: BenchmarkArtifactRow, reason: NonNullable\u003cBenchmarkArtifactRow['excluded']>) {\n   51    row.identity = row.mapped ?? undefined;\n   52    row.mapped = null;\n   53    row.excluded = reason;\n   54    row.failed = true;\n   55  }\n   56  \n   57  function applySubmissionDecisions(\n   58    root: string,\n   59    files: BenchmarkArtifactFile[],\n   60    runId: string | number | null,\n   61  ) {\n   62    const selectionPath = path.join(root, ROW_SELECTION);\n   63    const superseded = new Map\u003cstring, string[]>(\n   64      fs.existsSync(selectionPath) ? JSON.parse(fs.readFileSync(selectionPath, 'utf8')) : [],\n   65    );\n   66    const counts = new Map\u003cstring, number>();\n   67    const blocked = new Set\u003cstring>();\n   68    for (const file of files) {\n   69      const dir = path.posix.dirname(file.path);\n   70      counts.set(dir, (counts.get(dir) ?? 0) + file.rows.length);\n   71      for (const row of file.rows) {\n   72        const key = dir + '/' + Number(row.raw.users ?? row.raw.conc);\n   73        counts.set(key, (counts.get(key) ?? 0) + 1);\n   74      }\n   75    }\n   76    for (const file of files) {\n   77      const dir = path.posix.dirname(file.path);\n   78      const perJob = dir.startsWith('bmk_');\n   79      const suffix = dir.replace(/^bmk_(?:agentic_)?/u, '');\n   80      for (const row of file.rows) {\n   81        if (!isAgenticRow(row.raw) && !dir.startsWith('bmk_agentic_')) continue;\n   82        const conc = Number(row.raw.users ?? row.raw.conc);\n   83        const summary =\n   84          perJob && Number.isSafeInteger(conc) && conc > 0 && counts.get(dir + '/' + conc) === 1\n   85            ? siblingSummary(root, suffix, conc, counts.get(dir) === 1)\n   86            : null;\n   87        row.submission = resolveSubmission(row.raw, summary);\n   88        const key = row.mapped && benchmarkPointKey(row.mapped);\n   89        if (row.submission.submission_valid === false) {\n   90          exclude(row, 'submission_invalid');\n   91          // Reconstruct a tombstone key only. This never restores row.mapped.\n   92          if (!row.identity)\n   93            row.identity =\n   94              mapBenchmarkRow(\n   95                {\n   96                  ...row.raw,\n   97                  submission_valid: undefined,\n   98                  benchmark_outcome: undefined,\n   99                  num_requests_successful: undefined,\n  100                },\n  101                createSkipTracker(),\n  102                undefined,\n  103                runId,\n  104              ) ?? undefined;\n  105          if (perJob && row.identity) blocked.add(benchmarkPointKey(row.identity));\n  106        } else if (key && perJob && superseded.get(suffix)?.includes(key)) {\n  107          exclude(row, 'superseded');\n  108        } else if (key && !perJob && blocked.has(key)) {\n  109          // Files are sorted, so every bmk_* is visited before any results_*.\n  110          exclude(row, 'covered_by_per_job');\n  111        }\n  112      }\n  113    }\n  114  }\n  115  "], ["worktrees/InferenceX-app/packages/db/src/etl/benchmark-mapper.ts · L152–L173", "  152  }\n  153  \n  154  export function mapBenchmarkRow(\n  155    row: Record\u003cstring, any>,\n  156    tracker: SkipTracker,\n  157    islOslFallback?: { isl: number; osl: number } | null,\n  158    runId?: string | number | null,\n  159    options: MapBenchmarkRowOptions = {},\n  160  ): BenchmarkParams | null {\n  161    if (isAgenticRow(row) && row.submission_valid === false) {\n  162      tracker.skips.failedRun++;\n  163      return null;\n  164    }\n  165    row = normalizeLegacyTpuRow(flattenAgenticAggRow(row), runId);\n  166    if (row.benchmark_outcome?.status === 'failed') {\n  167      tracker.skips.failedRun++;\n  168      return null;\n  169    }\n  170  \n  171    const modelKey =\n  172      resolveModelKey(row) ?? (options.allowUnregistered ? unregisteredModelKey(row) : null);\n  173    if (!modelKey) {"], ["worktrees/InferenceX-app/packages/db/src/etl/retry-copies.ts · L69–L166", "   69  function newer(a: CopyOrder, b: CopyOrder): boolean {\n   70    if (a.runAttempt !== undefined && b.runAttempt !== undefined && a.runAttempt !== b.runAttempt)\n   71      return a.runAttempt > b.runAttempt;\n   72    const at = Date.parse(a.created_at);\n   73    const bt = Date.parse(b.created_at);\n   74    return at === bt ? (a.id ?? 0) > (b.id ?? 0) : at > bt;\n   75  }\n   76  \n   77  export function dropSupersededJobCopies(\n   78    root: string,\n   79    artifacts: Iterable\u003cRetryArtifactMeta>,\n   80    runId: number | string | null = null,\n   81  ): RetryCopySelection {\n   82    const metaByName = new Map\u003cstring, RetryArtifactMeta>();\n   83    for (const artifact of artifacts) metaByName.set(artifact.name, artifact);\n   84  \n   85    const selectionPath = path.join(root, ROW_SELECTION);\n   86    fs.rmSync(selectionPath, { force: true });\n   87    const invalidPoints = new Set\u003cstring>();\n   88    const invalidSuffixes = new Set\u003cstring>();\n   89    const pointsBySuffix = new Map\u003cstring, Set\u003cstring>>();\n   90    const metaBySuffix = new Map\u003cstring, CopyOrder>();\n   91    for (const file of readBenchmarkArtifacts(root, { runId, tracker: createSkipTracker() })) {\n   92      const dir = file.path.split('/')[0]!;\n   93      const suffix = benchmarkSuffix(dir);\n   94      if (suffix === null) continue;\n   95      const meta = metaByName.get(dir);\n   96      const attempts = file.rows\n   97        .filter(({ excluded }) => excluded !== 'submission_invalid')\n   98        .map(({ raw }) => raw.run_attempt);\n   99      const runAttempt =\n  100        attempts.length > 0 && attempts.every((value) => Number.isInteger(value))\n  101          ? Math.max(...(attempts as number[]))\n  102          : undefined;\n  103      if (meta) metaBySuffix.set(suffix, { ...meta, runAttempt });\n  104      const points = pointsBySuffix.get(suffix) ?? new Set\u003cstring>();\n  105      for (const row of file.rows) {\n  106        if (row.excluded === 'submission_invalid') {\n  107          invalidSuffixes.add(suffix);\n  108          if (row.identity) invalidPoints.add(benchmarkPointKey(row.identity));\n  109        }\n  110        if (row.mapped) points.add(benchmarkPointKey(row.mapped));\n  111      }\n  112      pointsBySuffix.set(suffix, points);\n  113    }\n  114  \n  115    const suffixesByPoint = new Map\u003cstring, string[]>();\n  116    for (const [suffix, points] of pointsBySuffix) {\n  117      for (const point of points) {\n  118        const suffixes = suffixesByPoint.get(point) ?? [];\n  119        suffixes.push(suffix);\n  120        suffixesByPoint.set(point, suffixes);\n  121      }\n  122    }\n  123  \n  124    const winnerByPoint = new Map\u003cstring, string>();\n  125    const unordered: string[] = [];\n  126    for (const [point, suffixes] of suffixesByPoint) {\n  127      if (suffixes.length === 1) {\n  128        winnerByPoint.set(point, suffixes[0]!);\n  129        continue;\n  130      }\n  131      if (suffixes.some((suffix) => !metaBySuffix.has(suffix))) {\n  132        unordered.push(point);\n  133        continue;\n  134      }\n  135      let winner = suffixes[0]!;\n  136      for (const suffix of suffixes.slice(1)) {\n  137        if (newer(metaBySuffix.get(suffix)!, metaBySuffix.get(winner)!)) winner = suffix;\n  138      }\n  139      winnerByPoint.set(point, winner);\n  140    }\n  141  \n  142    const partial: [string, string[]][] = [];\n  143    const dropped = new Map\u003cstring, string>();\n  144    for (const [suffix, points] of pointsBySuffix) {\n  145      const winners = [...points]\n  146        .map((point) => winnerByPoint.get(point))\n  147        .filter((winner) => winner !== undefined);\n  148      const lost = winners.filter((winner) => winner !== suffix);\n  149      if (lost.length === 0) continue;\n  150      // Keep invalid rows for the receipt and to reserve their per-job slots.\n  151      // For a mixed sweep, exclude only the losing points, preserving file hashes.\n  152      if (\n  153        invalidSuffixes.has(suffix) ||\n  154        (lost.length !== points.size && [...points].some((point) => invalidPoints.has(point)))\n  155      ) {\n  156        partial.push([\n  157          suffix,\n  158          [...points].filter((p) => winnerByPoint.has(p) && winnerByPoint.get(p) !== suffix),\n  159        ]);\n  160        continue;\n  161      }\n  162      if (lost.length !== points.size) {\n  163        throw new Error(\n  164          `Retry copy ${suffix} lost only some of its points to newer copies; ` +\n  165            'cannot choose one attempt for the whole file',\n  166        );"], ["worktrees/InferenceX-app/packages/db/src/etl/benchmark-artifacts.ts · L10–L22", "   10  export function benchmarkPointKey(row: BenchmarkParams): string {\n   11    return JSON.stringify([\n   12      configCacheKey(row.config),\n   13      row.benchmarkType,\n   14      row.isl,\n   15      row.osl,\n   16      row.conc,\n   17      row.offloadMode,\n   18      row.recipeFingerprint,\n   19    ]);\n   20  }\n   21  \n   22  export const ROW_SELECTION = 'agentx-retry-selection.json';"], ["worktrees/InferenceX-app/packages/db/src/etl/retry-copies.ts · L43–L54", "   43  export function perJobPointKeys(files: readonly BenchmarkArtifactFile[]): Set\u003cstring> {\n   44    const keys = new Set\u003cstring>();\n   45    for (const file of files) {\n   46      if (!file.path.startsWith('bmk_')) continue;\n   47      for (const { mapped, identity } of file.rows) {\n   48        const point = mapped ?? identity;\n   49        if (point) keys.add(benchmarkPointKey(point));\n   50      }\n   51    }\n   52    return keys;\n   53  }\n   54  "], ["worktrees/InferenceX-app/packages/db/src/ingest-ci-run.ts · L577–L626", "  577        const decisions = new Map\u003cBenchmarkParams, AgenticSubmissionDecision>();\n  578        const rows = file.rows.flatMap((candidate, objectIndex) => {\n  579          const { raw, mapped, failed, submission, excluded, identity } = candidate;\n  580          const skip =\n  581            excluded ??\n  582            (mapped && aggregateFile && perJobPoints.has(benchmarkPointKey(mapped))\n  583              ? 'covered_by_per_job'\n  584              : undefined);\n  585          if (submission) {\n  586            const entry: AgenticSubmissionDecision = {\n  587              path: file.path,\n  588              sha256: file.sha256,\n  589              objectIndex,\n  590              concurrency: mapped?.conc ?? identity?.conc ?? null,\n  591              ...submission,\n  592              decision: skip ?? 'not_written',\n  593            };\n  594            agenticSubmissions.push(entry);\n  595            if (mapped) decisions.set(mapped, entry);\n  596          }\n  597          if (skip && skip !== 'covered_by_per_job') {\n  598            report.counts.benchmark.skipped++;\n  599            return [];\n  600          }\n  601          if (skip) {\n  602            coveredRows++;\n  603            return [];\n  604          }\n  605          if (mapped) return [mapped];\n  606          if (!failed) fileExpectationsUnknown = true;\n  607          if (failed) {\n  608            report.counts.benchmark.skipped++;\n  609            report.detail.failedRunRows++;\n  610          } else report.counts.benchmark.unmapped++;\n  611          const issue = unmappedPowerResultIssue(raw, failed, relativeFile);\n  612          if (issue) report.counts.power.unmapped++;\n  613          if (issue && 'error' in issue) powerPublicationErrors.push(issue.error);\n  614          else if (issue) powerPublicationWarnings.push(issue.warning);\n  615          return [];\n  616        });\n  617        if (fileExpectationsUnknown) telemetryExpectationsUnknown = true;\n  618  \n  619        console.log(`    mapped rows: ${rows.length}`);\n  620        report.counts.benchmark.skipped += coveredRows;\n  621        report.detail.coveredByPerJobFiles += coveredRows;\n  622        if (coveredRows > 0) {\n  623          console.log(`    skipped ${coveredRows} row(s) already held by per-job files`);\n  624        }\n  625        if (rows.length === 0) {\n  626          console.log(`    skipped; no mappable rows (${elapsed(fileStart)})`);"], ["worktrees/InferenceX-app/packages/db/src/ingest-ci-run.ts · L577–L615", "  577        const decisions = new Map\u003cBenchmarkParams, AgenticSubmissionDecision>();\n  578        const rows = file.rows.flatMap((candidate, objectIndex) => {\n  579          const { raw, mapped, failed, submission, excluded, identity } = candidate;\n  580          const skip =\n  581            excluded ??\n  582            (mapped && aggregateFile && perJobPoints.has(benchmarkPointKey(mapped))\n  583              ? 'covered_by_per_job'\n  584              : undefined);\n  585          if (submission) {\n  586            const entry: AgenticSubmissionDecision = {\n  587              path: file.path,\n  588              sha256: file.sha256,\n  589              objectIndex,\n  590              concurrency: mapped?.conc ?? identity?.conc ?? null,\n  591              ...submission,\n  592              decision: skip ?? 'not_written',\n  593            };\n  594            agenticSubmissions.push(entry);\n  595            if (mapped) decisions.set(mapped, entry);\n  596          }\n  597          if (skip && skip !== 'covered_by_per_job') {\n  598            report.counts.benchmark.skipped++;\n  599            return [];\n  600          }\n  601          if (skip) {\n  602            coveredRows++;\n  603            return [];\n  604          }\n  605          if (mapped) return [mapped];\n  606          if (!failed) fileExpectationsUnknown = true;\n  607          if (failed) {\n  608            report.counts.benchmark.skipped++;\n  609            report.detail.failedRunRows++;\n  610          } else report.counts.benchmark.unmapped++;\n  611          const issue = unmappedPowerResultIssue(raw, failed, relativeFile);\n  612          if (issue) report.counts.power.unmapped++;\n  613          if (issue && 'error' in issue) powerPublicationErrors.push(issue.error);\n  614          else if (issue) powerPublicationWarnings.push(issue.warning);\n  615          return [];"], ["worktrees/InferenceX-app/packages/db/src/ingest-ci-run.ts · L686–L768", "  686              : { ...plan.point, configId: await getOrCreateConfig(plan.point.config) };\n  687          resolved.push(point);\n  688          const decision = decisions.get(row);\n  689          if (decision) {\n  690            // bulkIngestBenchmarkRows keeps the last row per persistence key.\n  691            const key = benchmarkPointIngestKey(point);\n  692            const previous = pending.get(key);\n  693            if (previous) previous.decision = 'superseded';\n  694            pending.set(key, decision);\n  695          }\n  696        }\n  697        const attached = attachAgentxAudits(\n  698          windows,\n  699          resolved,\n  700          (point) =>\n  701            `conc ${point.conc}, offload ${point.offloadMode}, recipe ${point.recipeFingerprint ?? 'legacy'}`,\n  702        );\n  703        for (const refusal of attached.refused) {\n  704          tracker.recordTelemetryError(\n  705            `power audit for ${configKey}`,\n  706            new Error(\n  707              `retained window at concurrency ${refusal.concurrency} covers ` +\n  708                `${refusal.points.length} points (${refusal.points.join('; ')}); provenance withheld`,\n  709            ),\n  710          );\n  711        }\n  712        const toInsert = attached.points;\n  713        for (const point of toInsert) {\n  714          const publication = powerPublicationPoint(\n  715            point,\n  716            `https://github.com/${REPO}/actions/runs/${runIdNum}/attempts/${runAttemptNum}`,\n  717            { path: relativeFile, sha256: file.sha256 },\n  718          );\n  719          const identity = benchmarkPublicationIdentity(point);\n  720          const key = stablePowerPointIdentity(identity);\n  721          const sibling = parentDir.startsWith('bmk_');\n  722          if (publication) {\n  723            const id = publicationIdentity(publication.identity);\n  724            if (sibling || !powerPublicationPoints.has(id))\n  725              powerPublicationPoints.set(id, publication);\n  726          }\n  727          if (sibling || !telemetryObservations.has(key)) {\n  728            telemetryObservations.set(key, {\n  729              identity,\n  730              artifactNames: gpuMetricsArtifact\n  731                ? [gpuMetricsArtifact.artifactName]\n  732                : parentDir.startsWith('bmk_')\n  733                  ? expectedTelemetryArtifactNames(suffix)\n  734                  : [],\n  735              produced: parentDir.startsWith('bmk_') ? Boolean(gpuMetricsArtifact) : null,\n  736            });\n  737          }\n  738        }\n  739        console.log(`    rows with resolved configs: ${toInsert.length}`);\n  740  \n  741        if (toInsert.length > 0) {\n  742          try {\n  743            const insertStart = Date.now();\n  744            const { newCount, dupCount, insertedIds } = await bulkIngestBenchmarkRows(\n  745              sql,\n  746              toInsert,\n  747              workflowRunId,\n  748              date,\n  749            );\n  750            console.log(\n  751              `    benchmark rows: +${newCount} new, ${dupCount} dup, ` +\n  752                `${insertedIds.length} id(s) (${elapsed(insertStart)})`,\n  753            );\n  754            for (const entry of pending.values()) entry.decision = 'written';\n  755            totalNewBmk += newCount;\n  756            totalDupBmk += dupCount;\n  757            report.counts.benchmark.new += newCount;\n  758            report.counts.benchmark.duplicate += dupCount;\n  759            if (requiredPower) retainedPowerPoints.push(...toInsert);\n  760  \n  761            for (const r of toInsert) {\n  762              availRows.push({\n  763                model: r.config.model,\n  764                isl: r.isl,\n  765                osl: r.osl,\n  766                precision: r.config.precision,\n  767                hardware: r.config.hardware,\n  768                framework: r.config.framework,"], ["worktrees/InferenceX-app/.github/workflows/ingest-results.yml · L350–L364", "  350        # the write receipt is always reported.\n  351        - name: Check database writes\n  352          if: always()\n  353          id: database_writes\n  354          env:\n  355            DATABASE_WRITE_RECEIPT: ${{ github.workspace }}/database-writes.json\n  356          run: bash .github/scripts/check-database-writes.sh \"$DATABASE_WRITE_RECEIPT\"\n  357  \n  358        - name: Retain database write receipt\n  359          if: always()\n  360          uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7\n  361          with:\n  362            name: database-writes-${{ steps.artifacts.outputs.source-run-id }}\n  363            path: database-writes.json\n  364            if-no-files-found: ignore"], ["../../InferenceX-app/packages/app/src/app/api/v1/benchmarks/route.ts · L12–L25", "   12  const benchmarksResponse = cachedJsonResponse(loadBenchmarks, 'benchmarks-response-v1', {\n   13    compression: 'cdn',\n   14  });\n   15  \n   16  export async function GET(request: NextRequest) {\n   17    const query = parseBenchmarksQuery(request.nextUrl.searchParams);\n   18    if (query instanceof Response) return query;\n   19    try {\n   20      return await benchmarksResponse(request, query);\n   21    } catch (error) {\n   22      console.error('Error fetching benchmarks:', error);\n   23      return publicApiError(PUBLIC_API_ERRORS.internal, 500);\n   24    }\n   25  }"], ["../../InferenceX-app/packages/app/src/app/api/v1/views/inference/route.ts · L349–L398", "  349  export function GET(request: NextRequest) {\n  350    return runViewsRoute('inference', async () => {\n  351      validateViewParams(request.nextUrl.searchParams, VIEW_QUERY_PARAMS['inference']);\n  352      const search = request.nextUrl.searchParams;\n  353  \n  354      const { displayName, dbModelKeys } = resolveModelParam(search.get('model'));\n  355      const drafter = parseDrafterParam(displayName, search.get('engine'));\n  356      const scenario = parseScenarioParam(search, Scenario.EightK_OneK);\n  357      const precisions = parsePrecisionsParam(search.get('precisions'));\n  358      // The GPU role pins the metric the page pins and rewrites old role-specific metric keys.\n  359      const requestedMetric = parseMetricParam(search.get('metric'));\n  360      const powerRole = resolvePowerRoleParams(requestedMetric, search.get('role'));\n  361      const { metric } = powerRole;\n  362      const requestedXMode = parseEnumParam\u003cXAxisMode>(\n  363        search.get('xmode'),\n  364        'xmode',\n  365        X_AXIS_MODES,\n  366        defaultInferenceXAxisMode(displayName),\n  367      );\n  368      // The trace-derived mode has no server-side data source; resolve it to the\n  369      // interactivity chart (the dashboard applies the same fallback on fixed-seq).\n  370      const xmode: SeriesXMode =\n  371        requestedXMode === 'e2e-normalized-interactivity' && scenario !== Scenario.AgenticTraces\n  372          ? 'interactivity'\n  373          : requestedXMode;\n  374      const xstat = parseEnumParam(search.get('xstat'), 'xstat', ['mean', 'median'], 'median');\n  375      const xmetric = parseEnumParam(search.get('xmetric'), 'xmetric', XMETRIC_VALUES, 'p90_ttft');\n  376      const percentile = parseEnumParam(\n  377        search.get('percentile'),\n  378        'percentile',\n  379        PERCENTILE_OPTIONS,\n  380        Percentile.P90,\n  381      );\n  382      const date = parseDateParam(search.get('date'), 'date');\n  383      const runId = parseRunIdParam(search.get('runId'));\n  384      const gpus =\n  385        !search.has('gpus') && displayName === Model.Qwen3_5\n  386          ? [...defaultInferenceHardware(displayName, new Set(Object.keys(HW_REGISTRY)))]\n  387          : parseFreeListParam(search.get('gpus'));\n  388      const vendors = parseVendorsParam(search.get('vendors'));\n  389      const frameworks = parseFrameworkFamiliesParam(search.get('frameworks'));\n  390      const deployment = parseDeploymentParam(search.get('deployment'));\n  391      const spec = parseSpecModesParam(search.get('spec'));\n  392      const optimal = parseBoolParam(search.get('optimal'), 'optimal', true);\n  393      const best = parseBoolParam(\n  394        search.get('best'),\n  395        'best',\n  396        !isBestPerSkuDefaultOff(displayName as Model, scenario),\n  397      );\n  398      const format = parseFormatParam(search.get('format'));"], ["../../InferenceX-app/packages/db/src/queries/benchmarks.ts · L268–L325", "  268          variant.asOf === undefined\n  269            ? null\n  270            : 'startedAt' in variant.asOf\n  271              ? sqlPiece`${variant.asOf.startedAt}::timestamptz`\n  272              : sqlPiece`(SELECT lwr.run_started_at FROM latest_workflow_runs lwr WHERE lwr.github_run_id = ${variant.asOf.runId})`;\n  273        const asOfPredicate =\n  274          !variant.exact && asOfBound\n  275            ? sqlPiece`AND (\n  276                r.run_started_at IS NULL\n  277                OR r.run_started_at \u003c= COALESCE(${asOfBound}, 'infinity'::timestamptz)\n  278              )`\n  279            : sqlPiece``;\n  280        const seed = sqlPiece`\n  281          seed_runs AS (\n  282            SELECT DISTINCT ON (r.curve_scope)\n  283              r.*\n  284            FROM ranked_runs r\n  285            WHERE ${datePredicate}\n  286              ${asOfPredicate}\n  287            ORDER BY\n  288              r.curve_scope,\n  289              r.date DESC, r.run_started_at DESC NULLS LAST, r.workflow_run_id DESC\n  290          ), curve_runs AS (\n  291            SELECT\n  292              seed_runs.*,\n  293              seed_runs.line_images AS chain_images,\n  294              seed_runs.date AS snapshot_date,\n  295              seed_runs.workflow_run_id AS snapshot_workflow_run_id\n  296            FROM seed_runs`;\n  297        return executeRecursiveBenchmarkQuery(sql, modelKeys, {\n  298          runLineFilter: sqlPiece``,\n  299          seed,\n  300          pointIdentity,\n  301          pointOrder,\n  302          metricsExpression: rawMetrics,\n  303          resultOrder: sqlPiece`br.config_id, br.conc, br.isl, br.osl,\n  304            br.benchmark_type, br.offload_mode, br.recipe_fingerprint`,\n  305        });\n  306      }\n  307      case 'run': {\n  308        const seed = sqlPiece`\n  309          curve_runs AS (\n  310            SELECT\n  311              ranked_runs.*,\n  312              ranked_runs.line_images AS chain_images,\n  313              ranked_runs.date AS snapshot_date,\n  314              ranked_runs.workflow_run_id AS snapshot_workflow_run_id\n  315            FROM ranked_runs\n  316            WHERE github_run_id = ${variant.githubRunId}`;\n  317        return executeRecursiveBenchmarkQuery(sql, modelKeys, {\n  318          runLineFilter: sqlPiece``,\n  319          seed,\n  320          pointIdentity,\n  321          pointOrder,\n  322          metricsExpression: rawMetrics,\n  323          resultOrder: sqlPiece`br.config_id, br.conc, br.isl, br.osl, br.offload_mode,\n  324            br.benchmark_type, br.recipe_fingerprint`,\n  325        });"], ["../../InferenceX-app/packages/db/src/queries/benchmarks.ts · L379–L459", "  379     * GitHub run id to view the chart \"as of\" — restricts results to runs that\n  380     * started no later than this one, so selecting an earlier same-day run shows\n  381     * the state of the data at that point in time (later runs don't render yet).\n  382     * No-op when this is the latest run (the filter then includes everything).\n  383     * Only applied on the date-filtered (non-`exact`) path used by the main chart.\n  384     */\n  385    asOfRunId?: string | { startedAt: string | null },\n  386  ): Promise\u003cBenchmarkRow[]> {\n  387    const asOf: AsOf | undefined =\n  388      exact || !asOfRunId\n  389        ? undefined\n  390        : typeof asOfRunId === 'string'\n  391          ? { runId: Number(asOfRunId) }\n  392          : asOfRunId;\n  393  \n  394    const modelKeys = Array.isArray(modelKey) ? modelKey : [modelKey];\n  395    if (date) {\n  396      // The latest variant chooses one seed per line under the requested cutoff.\n  397      // Its recursive history remains unrestricted so an append-only seed can\n  398      // still reach the nearest earlier full snapshot.\n  399      const rows = await queryRecursiveBenchmarks(sql, modelKeys, {\n  400        kind: 'latest',\n  401        date,\n  402        exact: exact ?? false,\n  403        asOf,\n  404      });\n  405      return withStoredPerPoolBasis(rows as unknown as BenchmarkRow[]);\n  406    }\n  407  \n  408    const rows = await sql`\n  409      SELECT\n  410        lb.id,\n  411        c.hardware,\n  412        c.framework,\n  413        c.model,\n  414        c.precision,\n  415        c.spec_method,\n  416        c.disagg,\n  417        c.is_multinode,\n  418        c.prefill_tp,\n  419        c.prefill_ep,\n  420        c.prefill_dp_attention,\n  421        c.prefill_num_workers,\n  422        c.decode_tp,\n  423        c.decode_ep,\n  424        c.decode_dp_attention,\n  425        c.decode_num_workers,\n  426        c.num_prefill_gpu,\n  427        c.num_decode_gpu,\n  428        lb.benchmark_type,\n  429        lb.offload_mode,\n  430        lb.isl,\n  431        lb.osl,\n  432        lb.conc,\n  433        lb.image,\n  434        lb.recipe_fingerprint,\n  435        lb.metrics,\n  436        lb.workers,\n  437        lb.power_invalid_reasons,\n  438        lb.power_audit,\n  439        lb.date::text,\n  440        lb.workflow_run_id,\n  441        wr.run_started_at::text,\n  442        CASE WHEN wr.github_run_id \u003c 0 THEN wr.html_url WHEN wr.html_url IS NOT NULL THEN wr.html_url || '/attempts/' || wr.run_attempt ELSE NULL END AS run_url,\n  443        p.snapshot_date::text AS curve_date,\n  444        p.snapshot_workflow_run_id AS curve_workflow_run_id,\n  445        snapshot_wr.run_started_at::text AS curve_run_started_at\n  446      FROM latest_benchmark_points p\n  447      JOIN benchmark_results lb ON lb.id = p.id\n  448      JOIN configs c ON c.id = lb.config_id\n  449      JOIN workflow_runs wr ON wr.id = lb.workflow_run_id\n  450      JOIN workflow_runs snapshot_wr ON snapshot_wr.id = p.snapshot_workflow_run_id\n  451      WHERE p.model = ANY(${modelKeys}) AND c.model = ANY(${modelKeys})\n  452      ORDER BY lb.config_id, lb.conc, lb.isl, lb.osl, lb.date DESC,\n  453        lb.benchmark_type, lb.offload_mode, lb.recipe_fingerprint\n  454    `;\n  455    return withStoredPerPoolBasis(rows as unknown as BenchmarkRow[]);\n  456  }\n  457  \n  458  /**\n  459   * Fetch the curve snapshot represented by one workflow run. Ordinary runs return"], ["../../InferenceX-app/packages/app/src/lib/views-api/series.ts · L275–L341", "  275    const metricKey = metricConfigKey.slice(2) as MetricKey;\n  276    const registryEntry = METRIC_REGISTRY[metricKey];\n  277    const isAgentic = scenario === Scenario.AgenticTraces;\n  278  \n  279    // 1. Scope rows to the sequence and keep only each series' newest run.\n  280    const seqRows = rows.filter((row) => rowToScenario(row) === scenario);\n  281    const deduped = dedupeRowsToLatestPerConfig([...seqRows]);\n  282  \n  283    // 3. Pick the chart definition for the x mode (index order matches\n  284    //    `chartDefinitions`: [interactivity, e2e]).\n  285    const chartIndex = xmode === 'interactivity' || xmode === 'e2e-normalized-interactivity' ? 0 : 1;\n  286    const chartDef = chartDefinitions[chartIndex] as ChartDefinition;\n  287    const effectiveXMetric = xmode === 'e2e' ? null : xmetric;\n  288    const resolved = resolveXAxisField(chartDef, metricConfigKey, effectiveXMetric, {\n  289      isAgentic,\n  290      percentile,\n  291      xAxisMode: xmode,\n  292      fixedSequenceStatistic: options.fixedSequenceStatistic,\n  293    });\n  294  \n  295    // 4. Precision + scope filters (GPU picks and vendor/framework/deployment/spec pills).\n  296    //    The dashboard's GPU selector passes full hardware keys (`b200_trt`), but\n  297    //    API callers may pass base registry keys (`b200`), so expand base keys to\n  298    //    every matching hardware key before reusing the dashboard scope filter.\n  299    const precisionScoped = transformChartRowsForPrecisions(\n  300      deduped,\n  301      chartIndex,\n  302      new Set(precisions),\n  303      percentile,\n  304      options.tcoBasis,\n  305      options.chipBasis,\n  306      modelSystemPower,\n  307    );\n  308    const matchedHwKeys = [\n  309      ...new Set(\n  310        precisionScoped\n  311          .map((point) => String(point.hwKey))\n  312          .filter((hwKey) =>\n  313            gpus.some(\n  314              (g) => hwKey === g || hardwareKeyMatchesBase(GPU_ALIAS_TO_CANONICAL[hwKey] ?? hwKey, g),\n  315            ),\n  316          ),\n  317      ),\n  318    ];\n  319    // An empty expansion must stay a filter (match nothing), not become \"all\":\n  320    // fall back to the raw keys, which exact-match nothing by construction.\n  321    const expandedGpus =\n  322      gpus.length === 0 ? [] : matchedHwKeys.length > 0 ? matchedHwKeys : [...gpus];\n  323    let scoped = applyScopeFilters(precisionScoped, expandedGpus, quickFilters);\n  324    if (options.userCosts && (metricKey === 'costUser' || metricKey === 'tokensPerDollarUser'))\n  325      scoped = calculateCostsForGpus(scoped, options.userCosts);\n  326    if (options.userPowers && metricKey === 'powerUser')\n  327      scoped = calculatePowerForGpus(scoped, options.userPowers);\n  328    if (usesTokenSalePricing(metricConfigKey))\n  329      scoped = applyTokenRevenuePricing(scoped, options.pricing ?? null);\n  330  \n  331    // 5. Metric coverage filter, then remap x/y to the selected metric and x field.\n  332    const tokenType = tokenMetricTypeForConfigKey(metricConfigKey);\n  333    const remapped = scoped\n  334      .filter((point) => metricKey in point && supportsPointTokenMetric(point, tokenType))\n  335      .map((point) => remapInferencePoint(point, metricKey, resolved.xAxisField));\n  336    // 5b. GPU role: the page expands each disaggregated row per pool before clipping, then\n  337    //     draws only the role's pools; aggregated rows are listed, not drawn.\n  338    const powerRole = options.powerRole?.role === 'all' ? undefined : options.powerRole;\n  339    const roleView = powerRole ? powerRolePoints(remapped, powerRole) : null;\n  340    const plotLimits = (points: InferenceData[]) => {\n  341      let kept = options.allPoints"], ["../../InferenceX-app/packages/app/src/lib/views-api/series.ts · L374–L450", "  374    // Measured power represents load demand, so retain its upper boundary.\n  375    const isMeasuredPower = isPowerCurveMetric(metricConfigKey);\n  376    const maximizePowerX = direction !== null && paretoMaximizesX(direction);\n  377    const frontierDirection = isMeasuredPower\n  378      ? maximizePowerX\n  379        ? 'upper_right'\n  380        : 'upper_left'\n  381      : direction;\n  382    const frontierPoints = new Set\u003cInferenceData>();\n  383    if (direction) {\n  384      const frontierFn = paretoFrontForDirection(direction);\n  385      const byHwDate = new Map\u003cstring, InferenceData[]>();\n  386      let openBucket: InferenceData[] | undefined;\n  387      let openBucketPoint: InferenceData | undefined;\n  388      for (const point of mapped) {\n  389        if (\n  390          !openBucket ||\n  391          point.hwKey !== openBucketPoint!.hwKey ||\n  392          point.precision !== openBucketPoint!.precision ||\n  393          point.date !== openBucketPoint!.date ||\n  394          pointPowerRole(point) !== pointPowerRole(openBucketPoint!)\n  395        ) {\n  396          const key = `${point.hwKey}|${point.precision}|${point.date}|${pointPowerRole(point) ?? ''}`;\n  397          openBucket = byHwDate.get(key);\n  398          if (!openBucket) {\n  399            openBucket = [];\n  400            byHwDate.set(key, openBucket);\n  401          }\n  402          openBucketPoint = point;\n  403        }\n  404        openBucket.push(point);\n  405      }\n  406      for (const bucket of byHwDate.values()) {\n  407        const frontier = isMeasuredPower\n  408          ? upperPowerEnvelope(bucket, direction)\n  409          : frontierFn(bucket.filter(isFrontierEligible));\n  410        for (const point of frontier) {\n  411          frontierPoints.add(point);\n  412        }\n  413      }\n  414    }\n  415  \n  416    // 8. Best series per SKU over the full mapped point set.\n  417    const bestHwKeys = direction ? bestSeriesPerSkuOnce(mapped, direction) : new Set\u003cstring>();\n  418  \n  419    // 9. Group into series by hwKey (and GPU pool under a role: prefill before decode).\n  420    const byHwKey = new Map\u003cstring, Map\u003c'prefill' | 'decode' | null, InferenceData[]>>();\n  421    for (const point of mapped) {\n  422      let pools = byHwKey.get(point.hwKey);\n  423      if (!pools) {\n  424        pools = new Map();\n  425        byHwKey.set(point.hwKey, pools);\n  426      }\n  427      const pool = pointPowerRole(point);\n  428      const bucket = pools.get(pool);\n  429      if (bucket) bucket.push(point);\n  430      else pools.set(pool, [point]);\n  431    }\n  432  \n  433    const hwKeys = [...byHwKey.keys()].toSorted(\n  434      (a, b) => getModelSortIndex(a) - getModelSortIndex(b) || a.localeCompare(b),\n  435    );\n  436    const POOL_ORDER = [null, 'prefill', 'decode'] as const;\n  437    const groups = hwKeys.flatMap((hwKey) =>\n  438      POOL_ORDER.flatMap((pool) => {\n  439        const points = byHwKey.get(hwKey)!.get(pool);\n  440        return points ? [{ hwKey, pool, points }] : [];\n  441      }),\n  442    );\n  443  \n  444    const series: InferenceSeriesEntry[] = [];\n  445    for (const { hwKey, pool, points: allPoints } of groups) {\n  446      const seriesIsBest = bestHwKeys.has(hwKey);\n  447      if (best && bestHwKeys.size > 0 && !seriesIsBest) continue;\n  448  \n  449      const kept = optimal ? allPoints.filter((point) => frontierPoints.has(point)) : allPoints;\n  450      if (kept.length === 0) continue;"], ["../../InferenceX-app/packages/app/src/components/inference/utils/best-series-per-sku.ts · L450–L467", "  450      }\n  451      fx[len - 1] = x;\n  452      fy[len - 1] = y;\n  453    }\n  454  \n  455    const maximizeX = paretoMaximizesX(direction);\n  456    const maximizeY = ySign \u003c 0;\n  457    const reverse = maximizeX !== xSign \u003c 0;\n  458    let area = 0;\n  459    let coveredV = 0;\n  460    for (let k = 0; k \u003c len; k++) {\n  461      const at = reverse ? len - 1 - k : k;\n  462      const u = maximizeX ? fx[at] : 1 / fx[at];\n  463      const v = maximizeY ? fy[at] : 1 / fy[at];\n  464      if (!(Number.isFinite(u) && Number.isFinite(v) && u > 0 && v > 0) || v \u003c= coveredV) continue;\n  465      area += u * (v - coveredV);\n  466      coveredV = v;\n  467    }"]]</script><script>const d=document.querySelector('dialog'),source=JSON.parse(document.querySelector('#sources').textContent);
+d.querySelector('button').onclick=()=>d.close();
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-src]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();const [label,body]=source[a.dataset.src];d.querySelector('strong').textContent=label;const pre=d.querySelector('pre');pre.textContent=body;d.querySelector('a').href=a.href;d.showModal();pre.scrollTop=0;pre.scrollLeft=0});
+const list=[...document.querySelectorAll('article section')];function change(){const visible=list.filter(x=>x.getBoundingClientRect().top<window.innerHeight*.3).pop()||list[0];document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+visible.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
+window.addEventListener('scroll',change,{passive:true});change();</script></body></html>

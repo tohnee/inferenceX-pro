@@ -1,0 +1,65 @@
+{
+  "439242": {
+    "chart_equal": true,
+    "identical_metrics": true,
+    "local_requests": 832,
+    "metric_differences": [],
+    "public_requests": 832,
+    "timeline_equal": true,
+    "top_level_differences": []
+  },
+  "439301": {
+    "chart_equal": true,
+    "identical_metrics": true,
+    "local_requests": 152,
+    "metric_differences": [],
+    "public_requests": 152,
+    "timeline_equal": true,
+    "top_level_differences": []
+  },
+  "439555": {
+    "chart_equal": true,
+    "identical_metrics": true,
+    "local_requests": 353,
+    "metric_differences": [],
+    "public_requests": 353,
+    "timeline_equal": true,
+    "top_level_differences": []
+  },
+  "439560": {
+    "chart_equal": true,
+    "identical_metrics": true,
+    "local_requests": 178,
+    "metric_differences": [],
+    "public_requests": 178,
+    "timeline_equal": true,
+    "top_level_differences": []
+  },
+  "439567": {
+    "chart_equal": true,
+    "identical_metrics": true,
+    "local_requests": 178,
+    "metric_differences": [],
+    "public_requests": 178,
+    "timeline_equal": true,
+    "top_level_differences": []
+  },
+  "440062": {
+    "chart_equal": true,
+    "identical_metrics": true,
+    "local_requests": 1133,
+    "metric_differences": [],
+    "public_requests": 1133,
+    "timeline_equal": true,
+    "top_level_differences": []
+  },
+  "445010": {
+    "chart_equal": true,
+    "identical_metrics": true,
+    "local_requests": 289,
+    "metric_differences": [],
+    "public_requests": 289,
+    "timeline_equal": true,
+    "top_level_differences": []
+  }
+}

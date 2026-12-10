@@ -1,0 +1,23 @@
+{
+  "InferenceX-app": {
+    "base_commit": "b219002268eec783f471365758efb3a05498cda3",
+    "base_tree": "d8cb16e8bea74819f6f1b92e9d2bb7135c7ece26",
+    "base_source": "../agentx-validity-fix/versions.json",
+    "local_commit": "22bb3c0139f816011f32d4cec3c4546b7d615e22",
+    "patched_tree": "2f38247fad7b5b173bbf19e20dcd150af95c5dda",
+    "files": [
+      "docs/ingesting-runs.md",
+      "packages/db/migrations/030_agentx_source.sql",
+      "packages/db/src/etl/agentx-source.test.ts",
+      "packages/db/src/etl/agentx-source.ts",
+      "packages/db/src/etl/benchmark-ingest-upsert.test.ts",
+      "packages/db/src/etl/benchmark-ingest.test.ts",
+      "packages/db/src/etl/benchmark-ingest.ts",
+      "packages/db/src/etl/ingest-receipts.ts",
+      "packages/db/src/ingest-ci-run-pglite.test.ts",
+      "packages/db/src/ingest-ci-run.ts",
+      "packages/db/src/ingest-gcs-backup.ts"
+    ],
+    "patch_sha256": "1c4122df1ab00dc20a547e28e21c09188d8b68897edf07acf6a1ec5c2172b257"
+  }
+}

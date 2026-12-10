@@ -1,0 +1,10 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.1, pytest-9.2.0, pluggy-1.7.0
+rootdir: <PROJECT>/cases/agentx-validity-fix/worktrees/InferenceX/inferencex-e2e/infx/tests
+configfile: pytest.ini
+plugins: xdist-3.8.0, typeguard-4.6.0, anyio-4.16.0
+collected 136 items / 126 deselected / 10 selected
+
+infx/tests/results/agentic/test_process_agentic_result.py ..........     [100%]
+
+====================== 10 passed, 126 deselected in 0.14s ======================
