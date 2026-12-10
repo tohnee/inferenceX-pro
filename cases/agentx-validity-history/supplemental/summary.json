@@ -1,0 +1,165 @@
+{
+  "missing": 284,
+  "missing_with_candidate_count": 0,
+  "missing_with_candidates": [],
+  "gcs_dates": 134,
+  "start": "2026-07-25",
+  "end": "2026-12-05",
+  "gcs_artifacts": 8383,
+  "gcs_runs": 642,
+  "gcs_first": "2026-07-26",
+  "gcs_last": "2026-11-11",
+  "github_lists": 613,
+  "github_artifacts": 6682,
+  "github_active": 6682,
+  "unique_live_artifact_ids": 9775,
+  "missing_run": 32180077157,
+  "github_missing_run_artifact_count": 0,
+  "gcs_missing_run_log_count": 0,
+  "shared_fingerprint_runs": [
+    32424103771
+  ],
+  "pairs_with_equal_conc_and_fingerprint": 8,
+  "equal_ttft_pairs": 0,
+  "distinct_from_neighbor": [
+    {
+      "id": "440100",
+      "conc": 32,
+      "fingerprint": "b9e4910c1ce93e965743ba888d852076698a1500313e25ccf429dc75731293b6",
+      "ttft_s": 3.26285,
+      "similar": []
+    },
+    {
+      "id": "440101",
+      "conc": 16,
+      "fingerprint": "a295bb2c321dd5df3fdb8c66ab5832bc7a22e170f57f03ee1652deac41317160",
+      "ttft_s": 88.26077,
+      "similar": [
+        {
+          "id": "440180",
+          "date": "2026-08-21",
+          "ttft_s": 94.54635
+        }
+      ]
+    },
+    {
+      "id": "440102",
+      "conc": 40,
+      "fingerprint": "b9e4910c1ce93e965743ba888d852076698a1500313e25ccf429dc75731293b6",
+      "ttft_s": 4.08977,
+      "similar": [
+        {
+          "id": "440183",
+          "date": "2026-08-21",
+          "ttft_s": 4.05574
+        }
+      ]
+    },
+    {
+      "id": "440103",
+      "conc": 44,
+      "fingerprint": "b9e4910c1ce93e965743ba888d852076698a1500313e25ccf429dc75731293b6",
+      "ttft_s": 4.2485,
+      "similar": []
+    },
+    {
+      "id": "440104",
+      "conc": 16,
+      "fingerprint": "b9e4910c1ce93e965743ba888d852076698a1500313e25ccf429dc75731293b6",
+      "ttft_s": 2.90216,
+      "similar": []
+    },
+    {
+      "id": "440105",
+      "conc": 8,
+      "fingerprint": "b9e4910c1ce93e965743ba888d852076698a1500313e25ccf429dc75731293b6",
+      "ttft_s": 2.52672,
+      "similar": [
+        {
+          "id": "440188",
+          "date": "2026-08-21",
+          "ttft_s": 2.31836
+        }
+      ]
+    },
+    {
+      "id": "440106",
+      "conc": 1,
+      "fingerprint": "a295bb2c321dd5df3fdb8c66ab5832bc7a22e170f57f03ee1652deac41317160",
+      "ttft_s": 3.58785,
+      "similar": [
+        {
+          "id": "440187",
+          "date": "2026-08-21",
+          "ttft_s": 3.59497
+        }
+      ]
+    },
+    {
+      "id": "440107",
+      "conc": 36,
+      "fingerprint": "b9e4910c1ce93e965743ba888d852076698a1500313e25ccf429dc75731293b6",
+      "ttft_s": 3.75262,
+      "similar": []
+    },
+    {
+      "id": "440108",
+      "conc": 48,
+      "fingerprint": "b9e4910c1ce93e965743ba888d852076698a1500313e25ccf429dc75731293b6",
+      "ttft_s": 9.53237,
+      "similar": [
+        {
+          "id": "440182",
+          "date": "2026-08-21",
+          "ttft_s": 9.49151
+        }
+      ]
+    },
+    {
+      "id": "440109",
+      "conc": 4,
+      "fingerprint": "a295bb2c321dd5df3fdb8c66ab5832bc7a22e170f57f03ee1652deac41317160",
+      "ttft_s": 6.49209,
+      "similar": [
+        {
+          "id": "440179",
+          "date": "2026-08-21",
+          "ttft_s": 5.98743
+        }
+      ]
+    },
+    {
+      "id": "440110",
+      "conc": 24,
+      "fingerprint": "b9e4910c1ce93e965743ba888d852076698a1500313e25ccf429dc75731293b6",
+      "ttft_s": 2.94945,
+      "similar": []
+    },
+    {
+      "id": "440111",
+      "conc": 8,
+      "fingerprint": "a295bb2c321dd5df3fdb8c66ab5832bc7a22e170f57f03ee1652deac41317160",
+      "ttft_s": 33.54228,
+      "similar": [
+        {
+          "id": "440181",
+          "date": "2026-08-21",
+          "ttft_s": 33.65529
+        }
+      ]
+    },
+    {
+      "id": "440112",
+      "conc": 2,
+      "fingerprint": "a295bb2c321dd5df3fdb8c66ab5832bc7a22e170f57f03ee1652deac41317160",
+      "ttft_s": 3.86775,
+      "similar": [
+        {
+          "id": "440185",
+          "date": "2026-08-21",
+          "ttft_s": 4.25326
+        }
+      ]
+    }
+  ]
+}

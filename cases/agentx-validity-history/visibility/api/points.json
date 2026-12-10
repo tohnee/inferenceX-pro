@@ -1,0 +1,494 @@
+[
+  {
+    "id": "439242",
+    "urls": {
+      "exact": "https://inferencex.semianalysis.com/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=b200&precisions=fp4&best=false&optimal=false&runId=31141585420",
+      "asof": "https://inferencex.semianalysis.com/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=b200&precisions=fp4&best=false&optimal=false&date=2026-08-08",
+      "current": "https://inferencex.semianalysis.com/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=b200&precisions=fp4&best=false&optimal=false",
+      "filtered": "https://inferencex.semianalysis.com/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=b200&precisions=fp4&best=true&optimal=true&date=2026-08-08",
+      "detail": "https://inferencex.semianalysis.com/api/v1/benchmark-siblings?id=439242"
+    },
+    "source_run": 31141585420,
+    "model": "glm5.2",
+    "hardware": "b200",
+    "framework": "sglang",
+    "date": "2026-08-08",
+    "precision": "fp4",
+    "conc": 16,
+    "history_metrics": {
+      "tput_per_gpu": 2602.39471,
+      "p90_intvty": 10.154918046898151,
+      "p90_full_response_itl": 0.09847445300707797,
+      "p90_itl": 0.09847445300707797
+    },
+    "hwKey": "b200_sglang",
+    "exact": {
+      "id": 439242,
+      "precision": "fp4",
+      "x": 10.154918046898151,
+      "y": 2602.39471,
+      "concurrency": 16,
+      "topologyKey": "Single|GPU=8|DP=?|TP=8|EP=1|PP=?|DCP=1|PCP=1|DPA=0|offload=on",
+      "tp": 8,
+      "date": "2026-08-08",
+      "runId": 31141585420,
+      "frontier": false,
+      "bestPerSku": true,
+      "metrics": {
+        "tpPerGpu": 2602.39471,
+        "outputTputPerGpu": 19.98837,
+        "inputTputPerGpu": 2582.40634
+      }
+    },
+    "asof": {
+      "id": 439242,
+      "precision": "fp4",
+      "x": 10.154918046898151,
+      "y": 2602.39471,
+      "concurrency": 16,
+      "topologyKey": "Single|GPU=8|DP=?|TP=8|EP=1|PP=?|DCP=1|PCP=1|DPA=0|offload=on",
+      "tp": 8,
+      "date": "2026-08-08",
+      "runId": 31141585420,
+      "frontier": false,
+      "bestPerSku": true,
+      "metrics": {
+        "tpPerGpu": 2602.39471,
+        "outputTputPerGpu": 19.98837,
+        "inputTputPerGpu": 2582.40634
+      }
+    },
+    "current": null,
+    "filtered": null,
+    "detail": {
+      "source_run": 31141585420,
+      "idPresent": true
+    }
+  },
+  {
+    "id": "439301",
+    "urls": {
+      "exact": "https://inferencex.semianalysis.com/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi325x&precisions=fp8&best=false&optimal=false&runId=31229823255",
+      "asof": "https://inferencex.semianalysis.com/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi325x&precisions=fp8&best=false&optimal=false&date=2026-08-08",
+      "current": "https://inferencex.semianalysis.com/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi325x&precisions=fp8&best=false&optimal=false",
+      "filtered": "https://inferencex.semianalysis.com/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi325x&precisions=fp8&best=true&optimal=true&date=2026-08-08",
+      "detail": "https://inferencex.semianalysis.com/api/v1/benchmark-siblings?id=439301"
+    },
+    "source_run": 31229823255,
+    "model": "glm5.2",
+    "hardware": "mi325x",
+    "framework": "sglang",
+    "date": "2026-08-08",
+    "precision": "fp8",
+    "conc": 2,
+    "history_metrics": {
+      "tput_per_gpu": 778.46172,
+      "p90_intvty": 20.712510356255176,
+      "p90_full_response_itl": 0.04828,
+      "p90_itl": 0.04828
+    },
+    "hwKey": "mi325x_sglang",
+    "exact": {
+      "id": 439301,
+      "precision": "fp8",
+      "x": 20.712510356255176,
+      "y": 778.46172,
+      "concurrency": 2,
+      "topologyKey": "Single|GPU=8|DP=?|TP=8|EP=1|PP=?|DCP=1|PCP=1|DPA=0|offload=off",
+      "tp": 8,
+      "date": "2026-08-08",
+      "runId": 31229823255,
+      "frontier": true,
+      "bestPerSku": true,
+      "metrics": {
+        "tpPerGpu": 778.46172,
+        "outputTputPerGpu": 5.18501,
+        "inputTputPerGpu": 773.27671
+      }
+    },
+    "asof": {
+      "id": 439301,
+      "precision": "fp8",
+      "x": 20.712510356255176,
+      "y": 778.46172,
+      "concurrency": 2,
+      "topologyKey": "Single|GPU=8|DP=?|TP=8|EP=1|PP=?|DCP=1|PCP=1|DPA=0|offload=off",
+      "tp": 8,
+      "date": "2026-08-08",
+      "runId": 31229823255,
+      "frontier": true,
+      "bestPerSku": true,
+      "metrics": {
+        "tpPerGpu": 778.46172,
+        "outputTputPerGpu": 5.18501,
+        "inputTputPerGpu": 773.27671
+      }
+    },
+    "current": null,
+    "filtered": {
+      "id": 439301,
+      "precision": "fp8",
+      "x": 20.712510356255176,
+      "y": 778.46172,
+      "concurrency": 2,
+      "topologyKey": "Single|GPU=8|DP=?|TP=8|EP=1|PP=?|DCP=1|PCP=1|DPA=0|offload=off",
+      "tp": 8,
+      "date": "2026-08-08",
+      "runId": 31229823255,
+      "frontier": true,
+      "bestPerSku": true,
+      "metrics": {
+        "tpPerGpu": 778.46172,
+        "outputTputPerGpu": 5.18501,
+        "inputTputPerGpu": 773.27671
+      }
+    },
+    "detail": {
+      "source_run": 31229823255,
+      "idPresent": true
+    }
+  },
+  {
+    "id": "439555",
+    "urls": {
+      "exact": "https://inferencex.semianalysis.com/api/v1/views/inference?model=minimaxm3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=false&optimal=false&runId=31558297538",
+      "asof": "https://inferencex.semianalysis.com/api/v1/views/inference?model=minimaxm3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=false&optimal=false&date=2026-08-12",
+      "current": "https://inferencex.semianalysis.com/api/v1/views/inference?model=minimaxm3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=false&optimal=false",
+      "filtered": "https://inferencex.semianalysis.com/api/v1/views/inference?model=minimaxm3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=true&optimal=true&date=2026-08-12",
+      "detail": "https://inferencex.semianalysis.com/api/v1/benchmark-siblings?id=439555"
+    },
+    "source_run": 31558297538,
+    "model": "minimaxm3",
+    "hardware": "mi355x",
+    "framework": "vllm",
+    "date": "2026-08-12",
+    "precision": "fp4",
+    "conc": 4,
+    "history_metrics": {
+      "tput_per_gpu": 3170.30237,
+      "p90_intvty": 36.36363636363637,
+      "p90_full_response_itl": 0.0275,
+      "p90_itl": 0.0275
+    },
+    "hwKey": "mi355x_vllm",
+    "exact": {
+      "id": 439555,
+      "precision": "fp4",
+      "x": 36.36363636363637,
+      "y": 3170.30237,
+      "concurrency": 4,
+      "topologyKey": "Single|GPU=4|DP=?|TP=4|EP=1|PP=?|DCP=1|PCP=1|DPA=0|offload=off",
+      "tp": 4,
+      "date": "2026-08-12",
+      "runId": 31558297538,
+      "frontier": false,
+      "bestPerSku": true,
+      "metrics": {
+        "tpPerGpu": 3170.30237,
+        "outputTputPerGpu": 24.59747,
+        "inputTputPerGpu": 3145.70491
+      }
+    },
+    "asof": {
+      "id": 439555,
+      "precision": "fp4",
+      "x": 36.36363636363637,
+      "y": 3170.30237,
+      "concurrency": 4,
+      "topologyKey": "Single|GPU=4|DP=?|TP=4|EP=1|PP=?|DCP=1|PCP=1|DPA=0|offload=off",
+      "tp": 4,
+      "date": "2026-08-12",
+      "runId": 31558297538,
+      "frontier": false,
+      "bestPerSku": true,
+      "metrics": {
+        "tpPerGpu": 3170.30237,
+        "outputTputPerGpu": 24.59747,
+        "inputTputPerGpu": 3145.70491
+      }
+    },
+    "current": null,
+    "filtered": null,
+    "detail": {
+      "source_run": 31558297538,
+      "idPresent": true
+    }
+  },
+  {
+    "id": "439560",
+    "urls": {
+      "exact": "https://inferencex.semianalysis.com/api/v1/views/inference?model=minimaxm3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=false&optimal=false&runId=31558297538",
+      "asof": "https://inferencex.semianalysis.com/api/v1/views/inference?model=minimaxm3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=false&optimal=false&date=2026-08-12",
+      "current": "https://inferencex.semianalysis.com/api/v1/views/inference?model=minimaxm3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=false&optimal=false",
+      "filtered": "https://inferencex.semianalysis.com/api/v1/views/inference?model=minimaxm3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=true&optimal=true&date=2026-08-12",
+      "detail": "https://inferencex.semianalysis.com/api/v1/benchmark-siblings?id=439560"
+    },
+    "source_run": 31558297538,
+    "model": "minimaxm3",
+    "hardware": "mi355x",
+    "framework": "vllm",
+    "date": "2026-08-12",
+    "precision": "fp4",
+    "conc": 1,
+    "history_metrics": {
+      "tput_per_gpu": 2115.26933,
+      "p90_intvty": 52.57623554153523,
+      "p90_full_response_itl": 0.01902,
+      "p90_itl": 0.01902
+    },
+    "hwKey": "mi355x_vllm",
+    "exact": {
+      "id": 439560,
+      "precision": "fp4",
+      "x": 52.57623554153523,
+      "y": 2115.26933,
+      "concurrency": 1,
+      "topologyKey": "Single|GPU=4|DP=?|TP=4|EP=1|PP=?|DCP=1|PCP=1|DPA=0|offload=off",
+      "tp": 4,
+      "date": "2026-08-12",
+      "runId": 31558297538,
+      "frontier": false,
+      "bestPerSku": true,
+      "metrics": {
+        "tpPerGpu": 2115.26933,
+        "outputTputPerGpu": 15.87096,
+        "inputTputPerGpu": 2099.39837
+      }
+    },
+    "asof": {
+      "id": 439560,
+      "precision": "fp4",
+      "x": 52.57623554153523,
+      "y": 2115.26933,
+      "concurrency": 1,
+      "topologyKey": "Single|GPU=4|DP=?|TP=4|EP=1|PP=?|DCP=1|PCP=1|DPA=0|offload=off",
+      "tp": 4,
+      "date": "2026-08-12",
+      "runId": 31558297538,
+      "frontier": false,
+      "bestPerSku": true,
+      "metrics": {
+        "tpPerGpu": 2115.26933,
+        "outputTputPerGpu": 15.87096,
+        "inputTputPerGpu": 2099.39837
+      }
+    },
+    "current": null,
+    "filtered": null,
+    "detail": {
+      "source_run": 31558297538,
+      "idPresent": true
+    }
+  },
+  {
+    "id": "439567",
+    "urls": {
+      "exact": "https://inferencex.semianalysis.com/api/v1/views/inference?model=minimaxm3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=false&optimal=false&runId=31558297538",
+      "asof": "https://inferencex.semianalysis.com/api/v1/views/inference?model=minimaxm3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=false&optimal=false&date=2026-08-12",
+      "current": "https://inferencex.semianalysis.com/api/v1/views/inference?model=minimaxm3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=false&optimal=false",
+      "filtered": "https://inferencex.semianalysis.com/api/v1/views/inference?model=minimaxm3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=true&optimal=true&date=2026-08-12",
+      "detail": "https://inferencex.semianalysis.com/api/v1/benchmark-siblings?id=439567"
+    },
+    "source_run": 31558297538,
+    "model": "minimaxm3",
+    "hardware": "mi355x",
+    "framework": "vllm",
+    "date": "2026-08-12",
+    "precision": "fp4",
+    "conc": 1,
+    "history_metrics": {
+      "tput_per_gpu": 4240.80449,
+      "p90_intvty": 53.022269353128316,
+      "p90_full_response_itl": 0.01886,
+      "p90_itl": 0.01886
+    },
+    "hwKey": "mi355x_vllm",
+    "exact": {
+      "id": 439567,
+      "precision": "fp4",
+      "x": 53.022269353128316,
+      "y": 4240.80449,
+      "concurrency": 1,
+      "topologyKey": "Single|GPU=2|DP=?|TP=2|EP=1|PP=?|DCP=1|PCP=1|DPA=0|offload=off",
+      "tp": 2,
+      "date": "2026-08-12",
+      "runId": 31558297538,
+      "frontier": false,
+      "bestPerSku": true,
+      "metrics": {
+        "tpPerGpu": 4240.80449,
+        "outputTputPerGpu": 31.81904,
+        "inputTputPerGpu": 4208.98545
+      }
+    },
+    "asof": {
+      "id": 439567,
+      "precision": "fp4",
+      "x": 53.022269353128316,
+      "y": 4240.80449,
+      "concurrency": 1,
+      "topologyKey": "Single|GPU=2|DP=?|TP=2|EP=1|PP=?|DCP=1|PCP=1|DPA=0|offload=off",
+      "tp": 2,
+      "date": "2026-08-12",
+      "runId": 31558297538,
+      "frontier": false,
+      "bestPerSku": true,
+      "metrics": {
+        "tpPerGpu": 4240.80449,
+        "outputTputPerGpu": 31.81904,
+        "inputTputPerGpu": 4208.98545
+      }
+    },
+    "current": null,
+    "filtered": null,
+    "detail": {
+      "source_run": 31558297538,
+      "idPresent": true
+    }
+  },
+  {
+    "id": "440062",
+    "urls": {
+      "exact": "https://inferencex.semianalysis.com/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=false&optimal=false&runId=31765309673",
+      "asof": "https://inferencex.semianalysis.com/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=false&optimal=false&date=2026-08-19",
+      "current": "https://inferencex.semianalysis.com/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=false&optimal=false",
+      "filtered": "https://inferencex.semianalysis.com/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=true&optimal=true&date=2026-08-19",
+      "detail": "https://inferencex.semianalysis.com/api/v1/benchmark-siblings?id=440062"
+    },
+    "source_run": 31765309673,
+    "model": "glm5.2",
+    "hardware": "mi355x",
+    "framework": "atom",
+    "date": "2026-08-19",
+    "precision": "fp4",
+    "conc": 8,
+    "history_metrics": {
+      "tput_per_gpu": 10015.67539,
+      "p90_intvty": 69.93006993006993,
+      "p90_full_response_itl": 0.0143,
+      "p90_itl": 0.0143
+    },
+    "hwKey": "mi355x_atom",
+    "exact": {
+      "id": 440062,
+      "precision": "fp4",
+      "x": 69.93006993006993,
+      "y": 10015.67539,
+      "concurrency": 8,
+      "topologyKey": "Single|GPU=4|DP=?|TP=4|EP=1|PP=?|DCP=1|PCP=1|DPA=0|offload=on",
+      "tp": 4,
+      "date": "2026-08-19",
+      "runId": 31765309673,
+      "frontier": true,
+      "bestPerSku": true,
+      "metrics": {
+        "tpPerGpu": 10015.67539,
+        "outputTputPerGpu": 75.65782,
+        "inputTputPerGpu": 9940.01757
+      }
+    },
+    "asof": {
+      "id": 440062,
+      "precision": "fp4",
+      "x": 69.93006993006993,
+      "y": 10015.67539,
+      "concurrency": 8,
+      "topologyKey": "Single|GPU=4|DP=?|TP=4|EP=1|PP=?|DCP=1|PCP=1|DPA=0|offload=on",
+      "tp": 4,
+      "date": "2026-08-19",
+      "runId": 31765309673,
+      "frontier": true,
+      "bestPerSku": true,
+      "metrics": {
+        "tpPerGpu": 10015.67539,
+        "outputTputPerGpu": 75.65782,
+        "inputTputPerGpu": 9940.01757
+      }
+    },
+    "current": null,
+    "filtered": {
+      "id": 440062,
+      "precision": "fp4",
+      "x": 69.93006993006993,
+      "y": 10015.67539,
+      "concurrency": 8,
+      "topologyKey": "Single|GPU=4|DP=?|TP=4|EP=1|PP=?|DCP=1|PCP=1|DPA=0|offload=on",
+      "tp": 4,
+      "date": "2026-08-19",
+      "runId": 31765309673,
+      "frontier": true,
+      "bestPerSku": true,
+      "metrics": {
+        "tpPerGpu": 10015.67539,
+        "outputTputPerGpu": 75.65782,
+        "inputTputPerGpu": 9940.01757
+      }
+    },
+    "detail": {
+      "source_run": 31765309673,
+      "idPresent": true
+    }
+  },
+  {
+    "id": "445010",
+    "urls": {
+      "exact": "https://inferencex.semianalysis.com/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=false&optimal=false&runId=38451594384",
+      "asof": "https://inferencex.semianalysis.com/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=false&optimal=false&date=2026-10-15",
+      "current": "https://inferencex.semianalysis.com/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=false&optimal=false",
+      "filtered": "https://inferencex.semianalysis.com/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=true&optimal=true&date=2026-10-15",
+      "detail": "https://inferencex.semianalysis.com/api/v1/benchmark-siblings?id=445010"
+    },
+    "source_run": 38451594384,
+    "model": "kimik3",
+    "hardware": "mi355x",
+    "framework": "vllm",
+    "date": "2026-10-15",
+    "precision": "fp4",
+    "conc": 24,
+    "history_metrics": {
+      "tput_per_gpu": 0,
+      "p90_intvty": null,
+      "p90_full_response_itl": null,
+      "p90_itl": null
+    },
+    "hwKey": "mi355x_vllm",
+    "exact": {
+      "id": 445010,
+      "precision": "fp4",
+      "x": 0,
+      "y": 0,
+      "concurrency": 24,
+      "topologyKey": "Single|GPU=8|DP=?|TP=8|EP=1|PP=?|DCP=8|PCP=1|DPA=0|offload=on",
+      "tp": 8,
+      "date": "2026-10-15",
+      "runId": 38451594384,
+      "frontier": false,
+      "bestPerSku": true,
+      "metrics": {
+        "tpPerGpu": 0
+      }
+    },
+    "asof": {
+      "id": 445010,
+      "precision": "fp4",
+      "x": 0,
+      "y": 0,
+      "concurrency": 24,
+      "topologyKey": "Single|GPU=8|DP=?|TP=8|EP=1|PP=?|DCP=8|PCP=1|DPA=0|offload=on",
+      "tp": 8,
+      "date": "2026-10-15",
+      "runId": 38451594384,
+      "frontier": false,
+      "bestPerSku": false,
+      "metrics": {
+        "tpPerGpu": 0
+      }
+    },
+    "current": null,
+    "filtered": null,
+    "detail": {
+      "source_run": 38451594384,
+      "idPresent": true
+    }
+  }
+]

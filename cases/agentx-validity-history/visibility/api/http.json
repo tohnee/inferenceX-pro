@@ -1,0 +1,110 @@
+{
+  "https://inferencex.semianalysis.com/api/v1/benchmark-siblings?id=439242": {
+    "sha256": "58cdb4ed79d5af1a86348af06808782c35a79a43852d47e2fc49c01173ae98db",
+    "utc": "2026-12-05T13:38:49.443188+00:00"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmark-siblings?id=439301": {
+    "sha256": "6f5ebc70236efe7d5707a985d61efae151cb52169ee45405fc1727d3df492f29",
+    "utc": "2026-12-05T13:38:48.585170+00:00"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmark-siblings?id=439555": {
+    "sha256": "9ce82fce46012a6e5efb474f54afc4fc69f91ef2662ba07a43ec50a0538f6e6f",
+    "utc": "2026-12-05T13:38:48.717304+00:00"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmark-siblings?id=439560": {
+    "sha256": "bd13941da6a75064c9e0cd3caa31b0e6c91573abb1db7f85bcacd073297d25c2",
+    "utc": "2026-12-05T13:38:48.765923+00:00"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmark-siblings?id=439567": {
+    "sha256": "9327d32b751c66a062b190a128e26d01abe4ad21a669ea000feb00b97873cec9",
+    "utc": "2026-12-05T13:38:49.249995+00:00"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmark-siblings?id=440062": {
+    "sha256": "50a7e56250d1833fba2385fc040260c5aae7e53a9259c6f210ccc776aa68de93",
+    "utc": "2026-12-05T13:38:49.223279+00:00"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmark-siblings?id=445010": {
+    "sha256": "8aee92a6b0ab0b2f29df0c77514c0c8f5cc8ff425d0184e39b18ab616ccdb969",
+    "utc": "2026-12-05T13:38:49.199609+00:00"
+  },
+  "https://inferencex.semianalysis.com/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=b200&precisions=fp4&best=false&optimal=false": {
+    "sha256": "0ca270f8fee9531c35306e452b662cb1c096e810496ba06181f9aac27065ce5d",
+    "utc": "2026-12-05T13:38:49.804005+00:00"
+  },
+  "https://inferencex.semianalysis.com/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=b200&precisions=fp4&best=false&optimal=false&date=2026-08-08": {
+    "sha256": "adb6d270cd80b4e3b4ec96718a425d90ee449404d4e09f375ede250ccf71b347",
+    "utc": "2026-12-05T13:38:49.894366+00:00"
+  },
+  "https://inferencex.semianalysis.com/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=b200&precisions=fp4&best=false&optimal=false&runId=31141585420": {
+    "sha256": "62e6daddadb96360c2faf7b8061119544b35f6230925dbbda927db67478ade7e",
+    "utc": "2026-12-05T13:38:49.579079+00:00"
+  },
+  "https://inferencex.semianalysis.com/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=b200&precisions=fp4&best=true&optimal=true&date=2026-08-08": {
+    "sha256": "9a31b5642bcac6b19a509be05da7d6f6bb8c3a58b8708096738b273d709dceff",
+    "utc": "2026-12-05T13:38:50.231964+00:00"
+  },
+  "https://inferencex.semianalysis.com/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi325x&precisions=fp8&best=false&optimal=false": {
+    "sha256": "c6b6205cb0fc6560f7cb978658e35a6868ac7a96f75d2939a98fa2e17b4d6600",
+    "utc": "2026-12-05T13:38:50.030981+00:00"
+  },
+  "https://inferencex.semianalysis.com/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi325x&precisions=fp8&best=false&optimal=false&date=2026-08-08": {
+    "sha256": "e0880df9365a73e6c958f47f32245c023f264dcc633346b58082d42d0886d6c6",
+    "utc": "2026-12-05T13:38:50.632559+00:00"
+  },
+  "https://inferencex.semianalysis.com/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi325x&precisions=fp8&best=false&optimal=false&runId=31229823255": {
+    "sha256": "828007e9a9b66c0bc24fb8ae067609513b8527bf59f096953344167001e6f10b",
+    "utc": "2026-12-05T13:38:50.399567+00:00"
+  },
+  "https://inferencex.semianalysis.com/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi325x&precisions=fp8&best=true&optimal=true&date=2026-08-08": {
+    "sha256": "3a4af36b781e9db7e7860ba7b20038fb9e50dc8e6040628fa8589712e3a3e2bc",
+    "utc": "2026-12-05T13:38:50.887126+00:00"
+  },
+  "https://inferencex.semianalysis.com/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=false&optimal=false": {
+    "sha256": "9b5b2ec74d3345abbb06f440ed24ae8f9eded772ec145d3553e4779baf820f71",
+    "utc": "2026-12-05T13:38:51.732680+00:00"
+  },
+  "https://inferencex.semianalysis.com/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=false&optimal=false&date=2026-08-19": {
+    "sha256": "4748b8c9ca12e11ded2cb7ed4850daf649d8cbdb960d8bde384ecb71feec1278",
+    "utc": "2026-12-05T13:38:50.855045+00:00"
+  },
+  "https://inferencex.semianalysis.com/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=false&optimal=false&runId=31765309673": {
+    "sha256": "648312eac9ef369a6d3d48826bcee14f8df38360806eff17b9c5c2cec045179d",
+    "utc": "2026-12-05T13:38:51.375326+00:00"
+  },
+  "https://inferencex.semianalysis.com/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=true&optimal=true&date=2026-08-19": {
+    "sha256": "6fa959d929e678c7a948ff23ed5f1708c6277a4854bb03daefddc515eaa485b5",
+    "utc": "2026-12-05T13:38:52.757135+00:00"
+  },
+  "https://inferencex.semianalysis.com/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=false&optimal=false": {
+    "sha256": "2a53e15727a6d6167da922b14d13f545bb65812112fcb53c9ec3d813814632be",
+    "utc": "2026-12-05T13:38:51.730680+00:00"
+  },
+  "https://inferencex.semianalysis.com/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=false&optimal=false&date=2026-10-15": {
+    "sha256": "53f95ac61a4c69defc34a5b573b97f5cc3cd39e3597c43171e106cdce819a273",
+    "utc": "2026-12-05T13:38:52.181339+00:00"
+  },
+  "https://inferencex.semianalysis.com/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=false&optimal=false&runId=38451594384": {
+    "sha256": "24206aa440452c1f8612fca21d311245641ef520eed39ecc8fbad5f0297007f6",
+    "utc": "2026-12-05T13:38:52.152007+00:00"
+  },
+  "https://inferencex.semianalysis.com/api/v1/views/inference?model=kimik3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=true&optimal=true&date=2026-10-15": {
+    "sha256": "fc93c76e77b9fe7ebb5ab775d354025ad36b1f7d1ba0ffbdd903fae981e4265f",
+    "utc": "2026-12-05T13:38:52.881502+00:00"
+  },
+  "https://inferencex.semianalysis.com/api/v1/views/inference?model=minimaxm3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=false&optimal=false": {
+    "sha256": "fa8ace677f9e5e807cca81a3a50f6a4f1c95b56f7400b5b9248149999afc0679",
+    "utc": "2026-12-05T13:38:52.526095+00:00"
+  },
+  "https://inferencex.semianalysis.com/api/v1/views/inference?model=minimaxm3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=false&optimal=false&date=2026-08-12": {
+    "sha256": "21865d9de3662da4d9463a5839f8f68591519346a56d0b1993881493f44ff06a",
+    "utc": "2026-12-05T13:38:52.509032+00:00"
+  },
+  "https://inferencex.semianalysis.com/api/v1/views/inference?model=minimaxm3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=false&optimal=false&runId=31558297538": {
+    "sha256": "5215f88f9fef5c971cd860054fd87a051b99fbcec5c2d047f4c66ea4fdc1c5c8",
+    "utc": "2026-12-05T13:38:53.239289+00:00"
+  },
+  "https://inferencex.semianalysis.com/api/v1/views/inference?model=minimaxm3&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=true&optimal=true&date=2026-08-12": {
+    "sha256": "6276474428c5ecda858b33f4683040d9c65c6b114b867c6223f07eee1470ceb7",
+    "utc": "2026-12-05T13:38:53.287084+00:00"
+  }
+}

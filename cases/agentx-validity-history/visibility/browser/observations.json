@@ -1,0 +1,322 @@
+{
+  "chromiumVersion": "148.0.7778.96",
+  "playwright": "1.60.0",
+  "viewport": [
+    1440,
+    1040
+  ],
+  "points": [
+    {
+      "id": 439242,
+      "capturedUtc": "2026-12-05T13:39:22.460359+00:00",
+      "url": "https://inferencex.semianalysis.com/zh/infx/inference/glm-5-3?i_gpus=b200_sglang&i_seq=agentic-traces&i_prec=fp4&i_metric=y_tpPerGpu&i_best=0&i_optimal=0&i_xmode=interactivity&g_runid=31141585420&g_rundate=2026-08-08",
+      "hoverText": "B200 (SGLang)\nFP4 · 并发 16\n2602 tok/s/chip\n10.2 P90 tok/s/user\n8 芯片 · TP8 · MTP\nKV cache 命中率 · HiCache → DRAM\n32.6%\n芯片 17.8%\nCPU 14.8%\n理论 96.0%\n点击查看完整信息",
+      "selectedText": "B200 SGLang · FP4\n\n2026年8月8日\n\n每芯片 token 吞吐量（tok/s/chip）\n2602\n2602.395\nP90 交互性 (tok/s/user)\n10.2\n10.155\n单节点聚合 · 8 芯片 · TP8 · 并发 16\nTP 8\n每芯片输入 token 吞吐量：\n2582.406\n每芯片输出 token 吞吐量：\n19.988\n\t中位\tP90\nTTFT s\t64.2\t108\n端到端延迟 s\t87.7\t168\n交互性 tok/s/user\t61.4\t10.2\nKV cache 命中率 · HiCache → DRAM\n32.6%\n芯片 17.8%\nCPU 14.8%\n理论 96.0%\noffload 类型：\nDRAM\nKV offload 引擎：\nHiCache\n外部 Cache 命中率：\n7.6%\n投机解码：\nMTP (原生)\nToken 数\n94.53M\n提示 token 94,107,489\n生成 token 426,892\n镜像\n\nlmsysorg/sglang:v0.5.16-cu130\n\nGitHub Actions 运行记录\n查看图表\n查看日志\n复现",
+      "links": [
+        "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31141585420/attempts/3",
+        "https://inferencex.semianalysis.com/zh/infx/inference/agentic/439242?g_rundate=2026-08-08&g_runid=31141585420&i_seq=agentic-traces&i_prec=fp4&i_metric=y_tpPerGpu&i_xmode=interactivity&i_gpus=b200_sglang&i_optimal=0&i_best=0&g_model=GLM-5.2",
+        "https://inferencex.semianalysis.com/zh/infx/inference/agentic/439242?g_rundate=2026-08-08&g_runid=31141585420&i_seq=agentic-traces&i_prec=fp4&i_metric=y_tpPerGpu&i_xmode=interactivity&i_gpus=b200_sglang&i_optimal=0&i_best=0&g_model=GLM-5.2&view=logs"
+      ],
+      "chartScreenshot": "chart-439242.png",
+      "tickCoordinates": [
+        {
+          "axis": "x",
+          "value": 0,
+          "x": 117.5,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 50,
+          "x": 269.5,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 100,
+          "x": 421.5,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 150,
+          "x": 573.5,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 200,
+          "x": 725.5,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 250,
+          "x": 877.5,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 300,
+          "x": 1029.5,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 350,
+          "x": 1181.5,
+          "y": 760
+        },
+        {
+          "axis": "y",
+          "value": 2000,
+          "x": 117,
+          "y": 760.5
+        },
+        {
+          "axis": "y",
+          "value": 2500,
+          "x": 117,
+          "y": 708.8999938964844
+        },
+        {
+          "axis": "y",
+          "value": 3000,
+          "x": 117,
+          "y": 657.2999877929688
+        },
+        {
+          "axis": "y",
+          "value": 3500,
+          "x": 117,
+          "y": 605.7000122070312
+        },
+        {
+          "axis": "y",
+          "value": 4000,
+          "x": 117,
+          "y": 554.1000061035156
+        },
+        {
+          "axis": "y",
+          "value": 4500,
+          "x": 117,
+          "y": 502.5
+        },
+        {
+          "axis": "y",
+          "value": 5000,
+          "x": 117,
+          "y": 450.8999938964844
+        },
+        {
+          "axis": "y",
+          "value": 5500,
+          "x": 117,
+          "y": 399.3000030517578
+        },
+        {
+          "axis": "y",
+          "value": 6000,
+          "x": 117,
+          "y": 347.6999969482422
+        },
+        {
+          "axis": "y",
+          "value": 6500,
+          "x": 117,
+          "y": 296.0999984741211
+        },
+        {
+          "axis": "y",
+          "value": 7000,
+          "x": 117,
+          "y": 244.5
+        }
+      ],
+      "clickedPixel": [
+        148.37095086257037,
+        698.332865928
+      ]
+    },
+    {
+      "id": 439301,
+      "capturedUtc": "2026-12-05T13:39:26.007453+00:00",
+      "url": "https://inferencex.semianalysis.com/zh/infx/inference/glm-5-3?i_gpus=mi325x_sglang&i_seq=agentic-traces&i_prec=fp8&i_metric=y_tpPerGpu&i_best=1&i_optimal=1&i_xmode=interactivity&g_runid=31229823255&g_rundate=2026-08-08",
+      "hoverText": "MI325X (SGLang)\nFP8 · 并发 2\n778 tok/s/chip\n20.7 P90 tok/s/user\n8 芯片 · TP8 · MTP\nKV cache 命中率\n80.3%\n芯片 80.3%\n理论 96.0%\n点击查看完整信息",
+      "selectedText": "MI325X SGLang · FP8\n\n2026年8月8日\n\n每芯片 token 吞吐量（tok/s/chip）\n778\n778.462\nP90 交互性 (tok/s/user)\n20.7\n20.713\n单节点聚合 · 8 芯片 · TP8 · 并发 2\nTP 8\n每芯片输入 token 吞吐量：\n773.277\n每芯片输出 token 吞吐量：\n5.185\n\t中位\tP90\nTTFT s\t2.65\t12.9\n端到端延迟 s\t26.0\t123\n交互性 tok/s/user\t29.4\t20.7\nKV cache 命中率\n80.3%\n芯片 80.3%\n理论 96.0%\n投机解码：\nMTP (原生)\nToken 数\n27.24M\n提示 token 27,086,182\n生成 token 152,469\n镜像\n\nlmsysorg/sglang:v0.5.16-rocm720-mi30x\n\nGitHub Actions 运行记录\n查看图表\n查看日志\n复现",
+      "links": [
+        "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31229823255/attempts/1",
+        "https://inferencex.semianalysis.com/zh/infx/inference/agentic/439301?g_rundate=2026-08-08&g_runid=31229823255&i_seq=agentic-traces&i_prec=fp8&i_metric=y_tpPerGpu&i_xmode=interactivity&i_gpus=mi325x_sglang&g_model=GLM-5.2",
+        "https://inferencex.semianalysis.com/zh/infx/inference/agentic/439301?g_rundate=2026-08-08&g_runid=31229823255&i_seq=agentic-traces&i_prec=fp8&i_metric=y_tpPerGpu&i_xmode=interactivity&i_gpus=mi325x_sglang&g_model=GLM-5.2&view=logs"
+      ],
+      "chartScreenshot": "chart-439301.png",
+      "tickCoordinates": [
+        {
+          "axis": "x",
+          "value": 0,
+          "x": 117.5,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 2,
+          "x": 188.43333435058594,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 4,
+          "x": 259.3666687011719,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 6,
+          "x": 330.3000030517578,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 8,
+          "x": 401.23333740234375,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 10,
+          "x": 472.1666564941406,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 12,
+          "x": 543.1000061035156,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 14,
+          "x": 614.0333251953125,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 16,
+          "x": 684.9666748046875,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 18,
+          "x": 755.9000244140625,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 20,
+          "x": 826.8333129882812,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 22,
+          "x": 897.7666625976562,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 24,
+          "x": 968.7000122070312,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 26,
+          "x": 1039.6333618164062,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 28,
+          "x": 1110.566650390625,
+          "y": 760
+        },
+        {
+          "axis": "x",
+          "value": 30,
+          "x": 1181.5,
+          "y": 760
+        },
+        {
+          "axis": "y",
+          "value": 680,
+          "x": 117,
+          "y": 760.5
+        },
+        {
+          "axis": "y",
+          "value": 700,
+          "x": 117,
+          "y": 703.1666564941406
+        },
+        {
+          "axis": "y",
+          "value": 720,
+          "x": 117,
+          "y": 645.8333435058594
+        },
+        {
+          "axis": "y",
+          "value": 740,
+          "x": 117,
+          "y": 588.5
+        },
+        {
+          "axis": "y",
+          "value": 760,
+          "x": 117,
+          "y": 531.1666564941406
+        },
+        {
+          "axis": "y",
+          "value": 780,
+          "x": 117,
+          "y": 473.8333282470703
+        },
+        {
+          "axis": "y",
+          "value": 800,
+          "x": 117,
+          "y": 416.5
+        },
+        {
+          "axis": "y",
+          "value": 820,
+          "x": 117,
+          "y": 359.16666412353516
+        },
+        {
+          "axis": "y",
+          "value": 840,
+          "x": 117,
+          "y": 301.8333320617676
+        },
+        {
+          "axis": "y",
+          "value": 860,
+          "x": 117,
+          "y": 244.5
+        }
+      ],
+      "clickedPixel": [
+        852.1037006351836,
+        478.24306933333327
+      ]
+    }
+  ],
+  "fileSha256": {
+    "chart-439242.png": "7eecb97d47ce78f4ec0d42fb2ad9ccc1b81ce57951f1791e09382974fae21eec",
+    "chart-439301.png": "a2d6b1fbf4e093c3c1ad418c850458e14ba46f7395f9d5b054476a62038d6687"
+  }
+}
