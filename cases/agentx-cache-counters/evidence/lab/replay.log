@@ -1,0 +1,14 @@
+445706 0.95706 0.9503144441623055 0.9570308579143654 0.9570308579143654
+445708 0.99989 0.9467887017501686 None 0.9534668436439301
+445709 1.0026 0.947590945383572 None 0.9541782720565566
+445710 0.95314 0.9465523067638867 0.9531400350391792 0.9531400350391792
+  [WARN] auto-captured unexpected metric 'allocated_cpu_dram_gb' — add to METRIC_KEYS in constants/src/metric-keys.ts or NON_METRIC_KEYS in benchmark-mapper.ts
+  [WARN] auto-captured unexpected metric 'pp' — add to METRIC_KEYS in constants/src/metric-keys.ts or NON_METRIC_KEYS in benchmark-mapper.ts
+  [WARN] auto-captured unexpected metric 'kv_cache_pool_tokens' — add to METRIC_KEYS in constants/src/metric-keys.ts or NON_METRIC_KEYS in benchmark-mapper.ts
+Matched 8 archived production attachment hashes and all four independent reconstructions.
+Resolving dependencies
+Resolved, downloaded and extracted [1]
+base: 29 published peers, four real bundles
+fixed: 29 published peers, four real bundles
+unknown: 29 published peers, four real bundles
+Verified 60 point/stage rows, public parity on 8 panels, both read APIs, backfill, 29 peer rows and both repeat writes.

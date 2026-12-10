@@ -1,0 +1,210 @@
+{
+  "445706": {
+    "aggregate": {
+      "files": {
+        "aggregate.json": {
+          "bytes": 6934,
+          "member": "qwen3.5_tp8_conc16_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-788d104215cf97c833f0.json",
+          "sha256": "789355b5ee4d2a03a6822b4d49150c1865240176102638c1bcd927779bba98a6"
+        }
+      },
+      "zip_sha256": "f0c7a19eeb6360fb365c861dfc86e2e958e319c4ef6d585fd23c0b764f280b2a"
+    },
+    "raw": {
+      "files": {
+        "aiperf.log": {
+          "bytes": 182691,
+          "member": "aiperf_artifacts/logs/aiperf.log",
+          "sha256": "a677b93a5e50a1581b2dce6e8fdded8d0214c94375dd443836b247b4d7db2abb"
+        },
+        "benchmark.log": {
+          "bytes": 194465,
+          "member": "benchmark.log",
+          "sha256": "13caa87dbb5486fb6e864e5b30f46d7f551430c88252635aff1aa3e7ca1d9174"
+        },
+        "benchmark_command.txt": {
+          "bytes": 392,
+          "member": "benchmark_command.txt",
+          "sha256": "8f1b0f7107c74a006f59c9ca8cf61054210ddeeb7e43d0485fcb695baa755797"
+        },
+        "profile_export.jsonl": {
+          "bytes": 10137628,
+          "member": "aiperf_artifacts/profile_export.jsonl",
+          "sha256": "c33ca97a4e5c92bcc2f3215723936552d0491773bde606bdd1db2db951ad3e85"
+        },
+        "profile_export_aiperf.json": {
+          "bytes": 42041,
+          "member": "aiperf_artifacts/profile_export_aiperf.json",
+          "sha256": "bbd79cd24fe6c0262c82c2ca7f766dc4c01bec356f741b8c6d02f65f002e5bbf"
+        },
+        "server_metrics_export.csv": {
+          "bytes": 128617,
+          "member": "aiperf_artifacts/server_metrics_export.csv",
+          "sha256": "f41a2b6462c0d39e47fa6e66d9528d737a8e3bffcc68f3a272674041df3ec4fa"
+        },
+        "server_metrics_export.json": {
+          "bytes": 467394290,
+          "member": "aiperf_artifacts/server_metrics_export.json",
+          "sha256": "dbfcf2df89c46c7df93912f064013bc8016d4540662fb4440ae752eb0a29bb10"
+        }
+      },
+      "zip_sha256": "7e63de5db7ae370c492c01a39ce624d3568a4a40ea2f571f789a2f49844262d3"
+    }
+  },
+  "445708": {
+    "aggregate": {
+      "files": {
+        "aggregate.json": {
+          "bytes": 6921,
+          "member": "qwen3.5_tp8_conc20_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-fb0cf5a574757cab4cb8.json",
+          "sha256": "1452641e71065b48f68950c1f0f663f623ffae0982f3b99859683db8f4d86583"
+        }
+      },
+      "zip_sha256": "564af60ddcd977119cf230c71daf725db7148e2e06844b45bbd8412e00df1d8c"
+    },
+    "raw": {
+      "files": {
+        "aiperf.log": {
+          "bytes": 217268,
+          "member": "aiperf_artifacts/logs/aiperf.log",
+          "sha256": "bedc2f8b8f469c22f769b2f73a661fe18291a961f95962c5673e0a1918655c71"
+        },
+        "benchmark.log": {
+          "bytes": 226198,
+          "member": "benchmark.log",
+          "sha256": "73331e23338e9eb3b526b9b42555c5e51ec017f8bb8fe5ec44712633ccdcaa70"
+        },
+        "benchmark_command.txt": {
+          "bytes": 390,
+          "member": "benchmark_command.txt",
+          "sha256": "b416285f86ae773641a1e47c24a2177e3714695c56696050d04a3ea76550a0ea"
+        },
+        "profile_export.jsonl": {
+          "bytes": 12452090,
+          "member": "aiperf_artifacts/profile_export.jsonl",
+          "sha256": "d2ff33d0f6ea88f7598809323d26e4f87be705cea7eb0e3b16526816796d2274"
+        },
+        "profile_export_aiperf.json": {
+          "bytes": 42148,
+          "member": "aiperf_artifacts/profile_export_aiperf.json",
+          "sha256": "ed4ecc45fe1058a567a91f2edc0f82877e96ce965ae652406da1c95fa82498af"
+        },
+        "server_metrics_export.csv": {
+          "bytes": 126582,
+          "member": "aiperf_artifacts/server_metrics_export.csv",
+          "sha256": "d03db15a0b2405c9faf9d6817ebfd8b1d1d88024a79cf9db5bfe2a4098e290cc"
+        },
+        "server_metrics_export.json": {
+          "bytes": 468858596,
+          "member": "aiperf_artifacts/server_metrics_export.json",
+          "sha256": "59354be9d99905012638215299fb8ea321ef0c7b8b55340549ee0a5d3a791c1c"
+        }
+      },
+      "zip_sha256": "b888e1a770bd52f848e37f2e27cc25721c019437b3d78327eed70c4c20d4b886"
+    }
+  },
+  "445709": {
+    "aggregate": {
+      "files": {
+        "aggregate.json": {
+          "bytes": 6936,
+          "member": "qwen3.5_tp8_conc24_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-4d364b98a2d762439802.json",
+          "sha256": "a68f6154b9015780a1de423539c8e5e451297e24ad7c3066eea2689f38500d71"
+        }
+      },
+      "zip_sha256": "da2a9ba373b204fb7185ddf87e48afaeb67d1b1aefad2b62dd1c25375a29f8ca"
+    },
+    "raw": {
+      "files": {
+        "aiperf.log": {
+          "bytes": 186583,
+          "member": "aiperf_artifacts/logs/aiperf.log",
+          "sha256": "096d04fb7f8faf6de7225944383c58ba917a56ecd05898ffdd4acd1a1b3d13c3"
+        },
+        "benchmark.log": {
+          "bytes": 197896,
+          "member": "benchmark.log",
+          "sha256": "9af36c2308eb3dc6b66ff0ee086a16a8bfb6aa5d9c3e1e804710ad1fc1d9875b"
+        },
+        "benchmark_command.txt": {
+          "bytes": 390,
+          "member": "benchmark_command.txt",
+          "sha256": "55e8746b052613dbccfd13b2bb9da6e018fc4af9bcda86fb296ad4f06b386c8f"
+        },
+        "profile_export.jsonl": {
+          "bytes": 14313821,
+          "member": "aiperf_artifacts/profile_export.jsonl",
+          "sha256": "723902dc2cba77d4a6390854cd12c9ca1e82f9be9dbceec7e398517a4b4e800f"
+        },
+        "profile_export_aiperf.json": {
+          "bytes": 42333,
+          "member": "aiperf_artifacts/profile_export_aiperf.json",
+          "sha256": "e16ab9e35aa944fa83a4af74bfd72f4e6cadbbc3a52eed7847f086ee86864383"
+        },
+        "server_metrics_export.csv": {
+          "bytes": 126640,
+          "member": "aiperf_artifacts/server_metrics_export.csv",
+          "sha256": "6d6199724a85a2f3b63bc5be7dcc5cbd150feb1cb859094b0b743ef9a4cb5353"
+        },
+        "server_metrics_export.json": {
+          "bytes": 473205138,
+          "member": "aiperf_artifacts/server_metrics_export.json",
+          "sha256": "2c4f07327c5eb35f492a37edf6c1bfde36aac3960649697e2d18265885a05889"
+        }
+      },
+      "zip_sha256": "aaa7408e36645f761534bc56a29029905eedd79ade6ce9c0130f492471abf32d"
+    }
+  },
+  "445710": {
+    "aggregate": {
+      "files": {
+        "aggregate.json": {
+          "bytes": 6936,
+          "member": "qwen3.5_tp8_conc28_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-0f213ff61cd8dafc85a7.json",
+          "sha256": "1a0a1ad5dd53395a5fafdaa90b3cf5522bfe684469dcf45f3b98a49f07db42e3"
+        }
+      },
+      "zip_sha256": "d892c288384120c6a6b0f724495b3ea5a0ad58b26b493eb3977831d9b1abf1b1"
+    },
+    "raw": {
+      "files": {
+        "aiperf.log": {
+          "bytes": 190393,
+          "member": "aiperf_artifacts/logs/aiperf.log",
+          "sha256": "513a4b8468b5b4cbab898e9ed33c2cb2d82641073fc136d257aff3994b5ba185"
+        },
+        "benchmark.log": {
+          "bytes": 201482,
+          "member": "benchmark.log",
+          "sha256": "de2d3c1f51b29c98f30cb441c60e46d1dc69c5850504cbeec3ad4403c7eca2ad"
+        },
+        "benchmark_command.txt": {
+          "bytes": 390,
+          "member": "benchmark_command.txt",
+          "sha256": "3f7b42d448c6d2b69e9df3d3fc786ab60b3f64eec230313cc281fc756d27ee3a"
+        },
+        "profile_export.jsonl": {
+          "bytes": 16077203,
+          "member": "aiperf_artifacts/profile_export.jsonl",
+          "sha256": "e611d92b1c7ab8f6f80c47ac9410917f4c4e4d5c2c1eeccf31b9c2f7a1ed6a61"
+        },
+        "profile_export_aiperf.json": {
+          "bytes": 42051,
+          "member": "aiperf_artifacts/profile_export_aiperf.json",
+          "sha256": "cccb228c815ff5aae316f4a1557905cdb868a92f2141819c65917c27c138f883"
+        },
+        "server_metrics_export.csv": {
+          "bytes": 126633,
+          "member": "aiperf_artifacts/server_metrics_export.csv",
+          "sha256": "99668803e0368af8f191e84a3793464b083c7196edad7b17dac45c4f8c28a022"
+        },
+        "server_metrics_export.json": {
+          "bytes": 475850100,
+          "member": "aiperf_artifacts/server_metrics_export.json",
+          "sha256": "a7ebc9477d0548b364316cf3f6849af4adbd3416b9e691db56fec9568006b512"
+        }
+      },
+      "zip_sha256": "db50f3498a4d6ca3e204ff83088dcab6f1b6b9d7136a4083f55bc84cfca3a9c6"
+    }
+  }
+}

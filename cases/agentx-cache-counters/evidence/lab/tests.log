@@ -1,0 +1,65 @@
+bun test v1.4.4 (38afee6c8)
+
+src/etl/trace-replay-ingest.test.ts:
+(pass) cacheHitRatesFromPromptTokenTotals sanity > never exceeds 100% when a phase-boundary slice is shorter than a tick [4.77ms]
+(pass) cacheHitRatesFromPromptTokenTotals sanity > integrates rate-only slices by their duration [0.85ms]
+(pass) cacheHitRatesFromPromptTokenTotals sanity > keeps every random phase-boundary split within [0, 1] [3.49ms]
+(pass) cacheHitRatesFromPromptTokenTotals sanity > keeps the run rate when disaggregated endpoint roles are unidentified [0.06ms]
+(pass) cacheHitRatesFromPromptTokenTotals sanity > refuses rates above 100% instead of writing them [0.05ms]
+(pass) uploadTraceReplayPayloadChunks > bounds every Bind payload for the measured 90 MiB staging row [1.71ms]
+(pass) uploadTraceReplayPayloadChunks > does not issue a query for a missing payload [0.04ms]
+(pass) gzipTraceReplayInput > streams a file-backed trace and preserves its uncompressed bytes [11.65ms]
+(pass) prepareTraceReplay > stores the computed request timeline as gzip of its JSON text [8.68ms]
+(pass) persistPreparedTraceReplay > derives ATOM capacity from the stored startup log during ingestion [1.28ms]
+(pass) persistPreparedTraceReplay > rechecks links under a row lock and avoids creating an orphan after a concurrent ingest [0.10ms]
+(pass) persistPreparedTraceReplay > uploads every payload and links exactly the rows locked by the transaction [0.19ms]
+(pass) persistPreparedTraceReplay (PostgreSQL) > stores the gzip timeline, its chart columns, version and request count in their own columns [72.59ms]
+(pass) persistPreparedTraceReplay (PostgreSQL) > leaves every timeline column null when no timeline was computed [31.26ms]
+(pass) persistPreparedTraceReplay (PostgreSQL) > round-trips a chunked profile and exposes charts without a single oversized value [2265.87ms]
+(pass) TRT-LLM prefill cache-hit ingestion > prepares corrected row rates and chart data from trtllm_prompt_tokens [3.93ms]
+(pass) TRT-LLM prefill cache-hit ingestion > prepares corrected row rates and chart data from trtllm_prompt_tokens_total [0.64ms]
+(pass) SGLang device counts spanning warmup > requires the warmup hit spike and an independent prompt work balance [0.60ms]
+
+src/etl/prompt-token-totals-warmup.test.ts:
+(pass) prompt token totals with a warmup phase > keeps warmup slices in the chart series [0.55ms]
+(pass) prompt token totals with a warmup phase > counts only the profiling window in the totals behind the cache hit rates [0.18ms]
+(pass) prompt token totals with a warmup phase > excludes warmup slices that overlap the start of profiling [0.17ms]
+(pass) prompt token totals with a warmup phase > matches the totals of the profiling phase alone [0.29ms]
+
+src/etl/benchmark-ingest-upsert.test.ts:
+(pass) bulkIngestBenchmarkRows — power_audit on conflict > keeps an agentic audit across a copy without one and lets a carried audit replace it [66.79ms]
+(pass) bulkIngestBenchmarkRows — power_audit on conflict > still clears a single-turn audit when the fresh artifact carries none [26.78ms]
+(pass) insertServerLog > publishes log presence for the rows it links [38.67ms]
+(pass) insertServerLogFiles sanitization > stores sanitized text in the primary, child rows and their blocks [45.81ms]
+(pass) keeps only trace-adjudicated cache tiers across aggregate retries, including unknown [31.32ms]
+
+src/lib/backfill-chart-series-row.test.ts:
+(pass) writeChartSeriesBackfill > rolls back the chart version if updating rates fails, then repairs both on retry [29.91ms]
+(pass) writeChartSeriesBackfill > leaves both chart and row rates untouched when a newer parser has written the trace [3.09ms]
+(pass) writeChartSeriesBackfill > refreshes the chart without replacing row rates when counters cannot establish a rate [5.10ms]
+
+src/lib/postgres-driver.test.ts:
+(pass) benchmark ingest through postgres.js > stores JSON text arrays as jsonb objects and absent JSON as SQL null [42.47ms]
+(pass) benchmark ingest through postgres.js > links a server log to the rows by bigint[] and writes run stats and availability [45.92ms]
+(pass) benchmark ingest through postgres.js > stores changelog config keys as a text[] and its append-only flag as a boolean [19.88ms]
+(pass) agentic writers through postgres.js > writes AgentX audits as jsonb objects [37.58ms]
+(pass) agentic writers through postgres.js > finds, links and fills trace replay rows by bigint[] [41.71ms]
+(pass) agentic writers through postgres.js > reads ATOM capacity lines for rows selected by bigint[] [27.95ms]
+(pass) eval samples through postgres.js > stores booleans, numerics and jsonb objects from unnested arrays [18.56ms]
+(pass) gpu metrics through postgres.js > unnests samples, links points by bigint[] and replaces a retried point [44.64ms]
+(pass) postgres.js v4 parameter typing > needs a cast for a Date, boolean or bigint the query does not type [27.45ms]
+(pass) postgres.js v4 parameter typing > stores a JSON text array cast to jsonb[] as JSON strings, so writers cast text[] per element [15.81ms]
+(pass) jsonb writes through postgres.js > stores a write-back chart series as a jsonb object the source read serves [35.49ms]
+(pass) jsonb writes through postgres.js > stores write-back aggregate stats as a jsonb object [36.06ms]
+(pass) jsonb writes through postgres.js > stores a backfilled chart series as a jsonb object [39.53ms]
+(pass) jsonb writes through postgres.js > treats a legacy jsonb-string chart series as stale instead of failing the read [39.46ms]
+(pass) jsonb writes through postgres.js > stores eval result metrics as a jsonb object on insert and on re-ingest [32.18ms]
+(pass) jsonb writes through postgres.js > stores gpu series sidecars as a jsonb object [31.80ms]
+(pass) jsonb writes through postgres.js > stores the backfill and dataset scripts’ sql.json and jsonbParam binds as jsonb values [35.69ms]
+(pass) jsonb writes through postgres.js > stores CollectiveX runs, documents and changelog links as jsonb objects and arrays [33.59ms]
+(pass) jsonb writes through postgres.js > stores OperatorX runs, documents, comparisons and timelines as jsonb objects [42.36ms]
+
+ 49 pass
+ 0 fail
+ 217 expect() calls
+Ran 49 tests across 5 files. [4.89s]

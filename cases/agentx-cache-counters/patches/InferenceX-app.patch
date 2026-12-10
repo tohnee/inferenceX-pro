@@ -1,0 +1,471 @@
+diff --git a/docs/data-pipeline.md b/docs/data-pipeline.md
+index cc0c7fc4c..01ac601e9 100644
+--- a/docs/data-pipeline.md
++++ b/docs/data-pipeline.md
+@@ -481,6 +481,12 @@ series and linked row rates atomically; failure leaves the previous chart versio
+ retryable. Merging changes to this parser triggers the existing
+ `recompute-agentic-metrics.yml` stale-only repair and cache invalidation workflow.
+ 
++### SGLang device cache counts across warmup
++
++A single unified SGLang endpoint can export a profiling cache counter whose first positive bucket carries its whole warmup balance. The replay subtracts that balance when the device and prefill cache counts agree in both phases and the corrected hits plus corrected prefill work equal the measured profiling prompt count. A disputed measurement without that evidence leaves the cache tiers unknown. Older aggregates without trace evidence can still supply a rate within the unit interval.
++
++Migration 031 records the trace decision in the same transaction as the row metrics. A subsequent aggregate upsert retains the measured tier or its explicit withdrawal. Chart series version 24 makes older linked traces eligible for the existing stale backfill.
++
+ ### ATOM Server Metrics
+ 
+ ATOM exports aggregate `atom:` gauges and counters. KV usage and request queues
+diff --git a/packages/app/src/lib/api/api-documentation.ts b/packages/app/src/lib/api/api-documentation.ts
+index 9cbe43292..f7bfbf885 100644
+--- a/packages/app/src/lib/api/api-documentation.ts
++++ b/packages/app/src/lib/api/api-documentation.ts
+@@ -3429,8 +3429,8 @@ export const apiOperations: readonly ApiOperation[] = [
+     path: '/api/v1/trace-server-metrics',
+     summary: text('Read trace server metrics', '读取跟踪服务器指标'),
+     description: text(
+-      'Returns point metadata, including prefill/decode TP, EP, DP attention, worker counts, physical GPU counts and recipe_fingerprint for cache-reuse links, and chart-ready aggregate time series for cache usage, queue depth, prefill and decode throughput, and prompt-token sources. metricSources contains source descriptors; source-specific arrays are loaded by the point-detail UI only when selected. TokenSpeed exports device KV utilization and running/waiting request gauges; unavailable cache-hit and token-throughput measurements remain empty. Disaggregated TRT-LLM aggregate prompt and cache-hit series exclude identified decode endpoints; per-source drilldowns retain their own measurements. Source endpoint URLs, source ids and engine labels are sanitized like server logs: public addresses read ***REDACTED***, and ids that would then collide gain a #2, #3 suffix.',
+-      '返回数据点元数据（含 prefill/decode TP、EP、DP attention、worker 数、物理 GPU 数及 recipe_fingerprint，用于缓存复用链接），以及可直接用于图表的聚合时间序列，涵盖缓存使用率、队列深度、prefill/decode 吞吐量和 prompt token 来源。metricSources 包含各来源的描述信息；仅当用户在数据点详情界面选择某个来源时，才会加载该来源对应的数组。TokenSpeed 提供设备 KV 使用率以及运行中和排队请求数；未提供的缓存命中率和 token 吞吐量指标保留为空。分离式 TRT-LLM 的聚合 prompt 和缓存命中率序列不计入已识别的 decode 端点；按来源查看时，仍保留各端点自身的测量值。来源端点 URL、来源 ID 和引擎标签按服务器日志的规则脱敏：公网地址显示为 ***REDACTED***，脱敏后重复的 ID 会加上 #2、#3 后缀。',
++      'Returns point metadata, including prefill/decode TP, EP, DP attention, worker counts, physical GPU counts and recipe_fingerprint for cache-reuse links, and chart-ready aggregate time series for cache usage, queue depth, prefill and decode throughput, and prompt-token sources. metricSources contains source descriptors; source-specific arrays are loaded by the point-detail UI only when selected. TokenSpeed exports device KV utilization and running/waiting request gauges; unavailable cache-hit and token-throughput measurements remain empty. Disaggregated TRT-LLM aggregate prompt and cache-hit series exclude identified decode endpoints; per-source drilldowns retain their own measurements. For a unified SGLang run, a verified warmup carry is removed from the point cache rate. Conflicting counts that cannot be reconciled yield a null rate. Source endpoint URLs, source ids and engine labels are sanitized like server logs: public addresses read ***REDACTED***, and ids that would then collide gain a #2, #3 suffix.',
++      '返回数据点元数据（含 prefill/decode TP、EP、DP attention、worker 数、物理 GPU 数及 recipe_fingerprint，用于缓存复用链接），以及可直接用于图表的聚合时间序列，涵盖缓存使用率、队列深度、prefill/decode 吞吐量和 prompt token 来源。metricSources 包含各来源的描述信息；仅当用户在数据点详情界面选择某个来源时，才会加载该来源对应的数组。TokenSpeed 提供设备 KV 使用率以及运行中和排队请求数；未提供的缓存命中率和 token 吞吐量指标保留为空。分离式 TRT-LLM 的聚合 prompt 和缓存命中率序列不计入已识别的 decode 端点；按来源查看时，仍保留各端点自身的测量值。SGLang 单引擎数据点会扣除可核实的预热命中数。计数冲突且无法核对时，缓存命中率为 null。来源端点 URL、来源 ID 和引擎标签按服务器日志的规则脱敏：公网地址显示为 ***REDACTED***，脱敏后重复的 ID 会加上 #2、#3 后缀。',
+     ),
+     audience: 'public',
+     stability: 'beta',
+diff --git a/packages/app/src/lib/api/api-route-catalog.ts b/packages/app/src/lib/api/api-route-catalog.ts
+index b425204cd..6ec90dd43 100644
+--- a/packages/app/src/lib/api/api-route-catalog.ts
++++ b/packages/app/src/lib/api/api-route-catalog.ts
+@@ -2143,11 +2143,8 @@ export const apiContractSourceDigests = [
+   },
+   {
+     source: '../db/src/etl/compute-chart-series.ts',
+-    // Reviewed for version 23: warmup series stay in the chart series, but the prompt-token totals
+-    // behind the stored cache hit rates count only the profiling window. Served source ids,
+-    // endpoint URLs and engine labels stay log-style sanitized (documented on
+-    // /api/v1/trace-server-metrics); the response fields and their semantics are unchanged.
+-    sourceSha256: '6233be5909a4f60b6b0a128b9a392004cff7eadc91bad494892fe198733356e0',
++    // Version 24 reconciles the SGLang warmup boundary for stored point metadata.
++    sourceSha256: 'a88ea6277cb07130a3244995de4484e084f1e2fa88c685f12b4b054cac51d79c',
+     reviewArea: {
+       en: 'Server metric chart version, supported engine metrics, source identity, and missing-data semantics.',
+       zh: '服务器指标图表版本、支持的引擎指标、来源标识以及缺失数据语义。',
+diff --git a/packages/db/migrations/031_trace_cache_metrics.sql b/packages/db/migrations/031_trace_cache_metrics.sql
+new file mode 100644
+index 000000000..ff27a9409
+--- /dev/null
++++ b/packages/db/migrations/031_trace_cache_metrics.sql
+@@ -0,0 +1,2 @@
++-- SQL NULL means no trace decision. A JSON null withdraws a contradicted tier.
++ALTER TABLE benchmark_results ADD COLUMN IF NOT EXISTS trace_cache_metrics jsonb;
+diff --git a/packages/db/src/etl/benchmark-ingest-upsert.test.ts b/packages/db/src/etl/benchmark-ingest-upsert.test.ts
+index c2da75398..e261b1798 100644
+--- a/packages/db/src/etl/benchmark-ingest-upsert.test.ts
++++ b/packages/db/src/etl/benchmark-ingest-upsert.test.ts
+@@ -3,6 +3,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from
+ 
+ import { stubEnv, unstubAllEnvs } from '../lib/test-helpers';
+ import { migratedPglite, pgliteDriverSql, type PgliteSql } from '../lib/test-pglite';
++import { writeCacheHitMetrics } from './trace-replay-ingest';
+ import { getBenchmarkPresence } from '../queries/benchmark-presence';
+ import {
+   bulkIngestBenchmarkRows,
+@@ -124,3 +125,23 @@ describe('insertServerLogFiles sanitization', () => {
+     ]);
+   });
+ });
++
++it('keeps only trace-adjudicated cache tiers across aggregate retries, including unknown', async () => {
++  const save = (gpu: number, other: number) =>
++    bulkIngestBenchmarkRows(
++      sql,
++      [row({ metrics: { server_gpu_cache_hit_rate: gpu, other } })],
++      1,
++      '2026-09-11',
++    );
++  const read = async () => (await sql`select metrics from benchmark_results`)[0]!.metrics;
++  const first = await save(1.0026, 1);
++  expect(await read()).toEqual({ other: 1 });
++  await writeCacheHitMetrics(sql, first.insertedIds, { gpu: 0.95, cpu: null });
++  await save(0.99989, 2);
++  expect(await read()).toEqual({ server_gpu_cache_hit_rate: 0.95, other: 2 });
++  await writeCacheHitMetrics(sql, first.insertedIds, { gpu: null, cpu: null });
++  await save(0.99989, 3);
++  await save(0.99989, 3);
++  expect(await read()).toEqual({ other: 3 });
++});
+diff --git a/packages/db/src/etl/benchmark-ingest.ts b/packages/db/src/etl/benchmark-ingest.ts
+index ed0a26a2e..f881aea49 100644
+--- a/packages/db/src/etl/benchmark-ingest.ts
++++ b/packages/db/src/etl/benchmark-ingest.ts
+@@ -73,7 +73,16 @@ export async function bulkIngestBenchmarkRows(
+   const concs = deduped.map((r) => r.conc);
+   const images = deduped.map((r) => r.image);
+   const recipeFingerprints = deduped.map((r) => r.recipeFingerprint);
+-  const metricsJsons = deduped.map((r) => JSON.stringify(r.metrics));
++  const metricsJsons = deduped.map((row) => {
++    if (row.benchmarkType !== 'agentic_traces') return JSON.stringify(row.metrics);
++    const metrics = { ...row.metrics };
++    for (const key of ['server_gpu_cache_hit_rate', 'server_cpu_cache_hit_rate']) {
++      const value = metrics[key];
++      if (value !== undefined && !(Number.isFinite(value) && value >= 0 && value <= 1))
++        delete metrics[key];
++    }
++    return JSON.stringify(metrics);
++  });
+   const workersJsons = deduped.map((r) =>
+     r.workers === undefined ? null : JSON.stringify(r.workers),
+   );
+@@ -114,7 +123,11 @@ export async function bulkIngestBenchmarkRows(
+       -- kv_cache_pool_tokens: it is derived from the server log at
+       -- insertServerLog time (not present in any artifact JSON), so a later
+       -- upsert from the aggregated results_bmk artifact would silently wipe it.
+-      metrics = excluded.metrics || jsonb_strip_nulls(
++      -- A linked trace has precedence for the specific tiers it adjudicated,
++      -- including a withdrawn tier that must stay absent after an aggregate retry.
++      metrics = (excluded.metrics - array(select jsonb_object_keys(benchmark_results.trace_cache_metrics)))
++        || coalesce(jsonb_strip_nulls(benchmark_results.trace_cache_metrics), '{}'::jsonb)
++        || jsonb_strip_nulls(
+         jsonb_build_object('kv_cache_pool_tokens', benchmark_results.metrics->'kv_cache_pool_tokens')
+       ),
+       image = excluded.image,
+diff --git a/packages/db/src/etl/compute-chart-series.ts b/packages/db/src/etl/compute-chart-series.ts
+index 7ee4d1ff8..fc66215ad 100644
+--- a/packages/db/src/etl/compute-chart-series.ts
++++ b/packages/db/src/etl/compute-chart-series.ts
+@@ -6,7 +6,7 @@ import {
+   type ServerMetricsContext,
+ } from './server-metrics-adapters';
+ 
+-export const CHART_SERIES_VERSION = 23;
++export const CHART_SERIES_VERSION = 24;
+ 
+ export interface TimeSeriesPoint {
+   t: number;
+@@ -66,7 +66,7 @@ type RawSliceField = 'avg' | 'rate' | 'sumRate' | 'total' | 'sum';
+ interface RawSeries {
+   endpoint_url?: string;
+   labels?: Record<string, string>;
+-  stats?: { count?: number };
++  stats?: { count?: number; total?: number };
+   timeslices?: RawSlice[];
+   /** Set on warmup-phase series merged into the chart; kept out of token totals. */
+   warmup?: true;
+@@ -152,6 +152,7 @@ export interface PromptTokenTotals {
+   bySource: Record<string, number>;
+   /** Disaggregated TRT-LLM run whose endpoints carry no role, so the totals count every endpoint. */
+   rolesUnidentified?: true;
++  cacheWindowUnresolved?: true;
+ }
+ 
+ export interface ChartData {
+@@ -188,7 +189,94 @@ export function computeChartDataFromMetricPhases(
+ ): ChartData {
+   // Warmup series stay in the chart but not in the run's token totals, which must
+   // match the profiling window the run reports its rates over.
+-  return buildChartData(mergePhaseMetrics(profiling, warmup), context);
++  const data = buildChartData(mergePhaseMetrics(profiling, warmup), context);
++  if (!context.disagg) reconcileSglangDeviceWindow(data.promptTokenTotals, profiling, warmup);
++  return data;
++}
++
++// Some AIPerf exports replay the entire warmup device counter in a single
++// profiling boundary slice. Reconcile only a single unified device source.
++function reconcileSglangDeviceWindow(
++  totals: PromptTokenTotals,
++  profiling: MetricsMap,
++  warmup: MetricsMap,
++): void {
++  const device = (phase: MetricsMap) => {
++    const series = phase['sglang:cached_tokens']?.series;
++    const s = series?.[0];
++    return series?.length === 1 &&
++      s?.labels?.cache_source === 'device' &&
++      s.labels.engine_type === 'unified'
++      ? s
++      : undefined;
++  };
++  const observed = device(profiling);
++  const prior = device(warmup);
++  if (
++    !observed?.endpoint_url ||
++    observed.endpoint_url !== prior?.endpoint_url ||
++    observed.labels?.model_name !== prior.labels?.model_name
++  )
++    return;
++  const firstHit = observed.timeslices?.find((s) => (s.total ?? 0) > 0);
++  const boundary = prior.timeslices?.at(-1)?.end_ns;
++  if (firstHit?.start_ns === undefined || boundary === undefined || firstHit.start_ns >= boundary)
++    return;
++  const warmHits = prior.stats?.total;
++  // Ordinary adjacent windows can share a partial second. An in-range rate and an
++  // unrelated, small boundary hit do not establish warmup contamination.
++  if (totals.prefixCacheHits <= totals.prompt && firstHit.total !== warmHits) return;
++  const promptSeries = profiling['sglang:prompt_tokens']?.series;
++  const sameMeter =
++    promptSeries?.length &&
++    promptSeries.every(
++      (s) =>
++        s.endpoint_url === observed.endpoint_url &&
++        s.labels?.model_name === observed.labels?.model_name &&
++        s.labels?.engine_type === 'unified',
++    );
++
++  // An overlapping bucket alone does not identify which requests its tokens belong to.
++  // Require the warmup hits and both prefill work counters to close on the prompt total.
++  const prefill = (phase: MetricsMap, mode: string) => {
++    const series = phase['sglang:realtime_tokens']?.series?.filter(
++      (s) =>
++        s.labels?.mode === mode &&
++        s.labels.engine_type === 'unified' &&
++        s.endpoint_url === observed.endpoint_url &&
++        s.labels.model_name === observed.labels?.model_name,
++    );
++    return series?.length === 1 ? series[0]?.stats?.total : undefined;
++  };
++  const hits = totals.bySource['cache hit (HBM)'];
++  const warmMiss = prefill(warmup, 'prefill_compute');
++  const allMiss = prefill(profiling, 'prefill_compute');
++  if (
++    sameMeter &&
++    warmHits !== undefined &&
++    hits !== undefined &&
++    warmMiss !== undefined &&
++    allMiss !== undefined &&
++    [warmHits, hits, warmMiss, allMiss, totals.prompt].every(
++      (n) => Number.isSafeInteger(n) && n >= 0,
++    ) &&
++    (firstHit.end_ns ?? 0) >= boundary &&
++    firstHit.total === warmHits &&
++    warmHits > 0 &&
++    hits === observed.stats?.total &&
++    hits === totals.prefixCacheHits &&
++    hits >= warmHits &&
++    prefill(profiling, 'prefill_cache') === hits &&
++    prefill(warmup, 'prefill_cache') === warmHits &&
++    allMiss >= warmMiss &&
++    allMiss === totals.bySource['compute (miss)'] &&
++    hits - warmHits + (allMiss - warmMiss) === totals.prompt
++  ) {
++    totals.prefixCacheHits = totals.bySource['cache hit (HBM)'] = hits - warmHits;
++    totals.bySource['compute (miss)'] = allMiss - warmMiss;
++  } else {
++    totals.cacheWindowUnresolved = true;
++  }
+ }
+ 
+ const INTRA_ENGINE_SHARD_LABELS = new Set(['tp_rank', 'pp_rank', 'ep_rank', 'moe_ep_rank']);
+diff --git a/packages/db/src/etl/trace-replay-ingest.test.ts b/packages/db/src/etl/trace-replay-ingest.test.ts
+index 1ac8d1d04..80d1db8b7 100644
+--- a/packages/db/src/etl/trace-replay-ingest.test.ts
++++ b/packages/db/src/etl/trace-replay-ingest.test.ts
+@@ -20,7 +20,7 @@ import {
+   requestChartDataFromTimelineGz,
+ } from '../queries/request-chart-data';
+ import { CHART_SERIES_SUMMARY_VERSION } from './chart-series-summary';
+-import { computeChartData } from './compute-chart-series';
++import { computeChartData, computeChartDataFromMetricPhases } from './compute-chart-series';
+ import { encodeRequestChartColumns } from './request-chart-columns';
+ import {
+   REQUEST_TIMELINE_VERSION,
+@@ -155,7 +155,7 @@ describe('cacheHitRatesFromPromptTokenTotals sanity', () => {
+     const result = await rates(prompts, boundaryHits, [slice(2, 3, 30)]);
+     // Totals cover the profiling window only; warmup slices stay in the chart series.
+     expect(result).toEqual({ gpu: 1900 / 2000, cpu: 30 / 2000 });
+-    expect(result!.gpu + result!.cpu!).toBeLessThanOrEqual(1);
++    expect(result!.gpu! + result!.cpu!).toBeLessThanOrEqual(1);
+   });
+ 
+   it('integrates rate-only slices by their duration', async () => {
+@@ -197,13 +197,13 @@ describe('cacheHitRatesFromPromptTokenTotals sanity', () => {
+     const totals = { prompt: 100, prefixCacheHits: 0, bySource: {} };
+     expect(
+       cacheHitRatesFromPromptTokenTotals({ ...totals, bySource: { 'cache hit (HBM)': 101 } }),
+-    ).toBeNull();
++    ).toEqual({ gpu: null, cpu: null });
+     expect(
+       cacheHitRatesFromPromptTokenTotals({
+         ...totals,
+         bySource: { 'cache hit (HBM)': 90, 'cache hit (CPU offload)': 11 },
+       }),
+-    ).toBeNull();
++    ).toEqual({ gpu: null, cpu: null });
+     // Float error from rate x duration must not reject a genuine 100% hit rate.
+     expect(
+       cacheHitRatesFromPromptTokenTotals({
+@@ -212,6 +212,9 @@ describe('cacheHitRatesFromPromptTokenTotals sanity', () => {
+       })?.gpu,
+     ).toBeCloseTo(1, 12);
+     expect(cacheHitRatesFromPromptTokenTotals({ ...totals, prompt: 0 })).toBeNull();
++    expect(
++      cacheHitRatesFromPromptTokenTotals({ ...totals, prompt: 0, prefixCacheHits: 7 }),
++    ).toEqual({ gpu: null, cpu: null });
+     expect(cacheHitRatesFromPromptTokenTotals(null)).toBeNull();
+   });
+ });
+@@ -614,3 +617,58 @@ describe('TRT-LLM prefill cache-hit ingestion', () => {
+     },
+   );
+ });
++
++describe('SGLang device counts spanning warmup', () => {
++  const slice = (start: number, total: number) => ({
++    start_ns: start * 1e9,
++    end_ns: (start + 1) * 1e9,
++    total,
++    rate: total,
++  });
++  const series = (
++    labels: Record<string, string>,
++    total: number,
++    timeslices: ReturnType<typeof slice>[],
++  ) => ({
++    endpoint_url: 'http://engine/metrics',
++    labels: { model_name: 'test', engine_type: 'unified', ...labels },
++    stats: { total },
++    timeslices,
++  });
++  function decide(warmMiss: number, boundaryHits = 30, otherSource = false) {
++    const phases = (warm: boolean) => {
++      const hits = warm ? 30 : 110;
++      const miss = warm ? warmMiss : 30;
++      const windows = warm
++        ? [slice(8, hits)]
++        : [slice(1, 0), slice(8, boundaryHits), slice(10, hits - boundaryHits)];
++      const device = series({ cache_source: 'device' }, hits, windows);
++      return {
++        'sglang:cached_tokens': {
++          series: otherSource
++            ? [device, series({ cache_source: 'host' }, 1, [slice(10, 1)])]
++            : [device],
++        },
++        'sglang:prompt_tokens': {
++          series: [series({}, warm ? 40 : 100, [slice(warm ? 8 : 10, warm ? 40 : 100)])],
++        },
++        'sglang:realtime_tokens': {
++          series: [
++            series({ mode: 'prefill_cache' }, hits, windows),
++            series({ mode: 'prefill_compute' }, miss, [slice(warm ? 8 : 10, miss)]),
++          ],
++        },
++      };
++    };
++    const actual = computeChartDataFromMetricPhases(phases(false), phases(true), {
++      framework: 'sglang',
++    });
++    return cacheHitRatesFromPromptTokenTotals(actual.promptTokenTotals);
++  }
++  it('requires the warmup hit spike and an independent prompt work balance', () => {
++    expect(decide(10)).toEqual({ gpu: 0.8, cpu: null });
++    expect(decide(11)).toEqual({ gpu: null, cpu: null });
++    expect(decide(10, 29)).toEqual({ gpu: null, cpu: null });
++    expect(decide(10, 30, true)).toEqual({ gpu: null, cpu: null });
++  });
++});
+diff --git a/packages/db/src/etl/trace-replay-ingest.ts b/packages/db/src/etl/trace-replay-ingest.ts
+index 1133d8e4e..f48e61f4d 100644
+--- a/packages/db/src/etl/trace-replay-ingest.ts
++++ b/packages/db/src/etl/trace-replay-ingest.ts
+@@ -67,7 +67,7 @@ export interface PreparedTraceReplay {
+   timelineRequests: number;
+   compressionMs: number;
+   computeMs: number;
+-  cacheHitRates: { gpu: number; cpu: number | null } | null;
++  cacheHitRates: { gpu: number | null; cpu: number | null } | null;
+   fullResponseMetrics: Record<string, number>;
+   atomKvCacheBlocks?: number | null;
+   /** Unreadable inputs whose derived payloads were left empty (see TraceDerivedPayloads). */
+@@ -96,7 +96,7 @@ function jsonBuffer(value: unknown | null): Buffer | null {
+ export function cacheHitRatesFromPromptTokenTotals(
+   totals: PromptTokenTotals | null,
+ ): PreparedTraceReplay['cacheHitRates'] {
+-  if (!totals || !(totals.prompt > 0)) return null;
++  if (!totals) return null;
+   // Totals over unidentified disaggregated endpoints count prompts twice; keep the run's own rate.
+   if (totals.rolesUnidentified) return null;
+   const sumPrompts = totals.prompt;
+@@ -104,12 +104,19 @@ export function cacheHitRatesFromPromptTokenTotals(
+   const cpuHits = sumOf('cache hit (CPU offload)') + sumOf('external_kv_transfer');
+   const hbmFromBreakdown = sumOf('cache hit (HBM)') + sumOf('cache hit') + sumOf('local_cache_hit');
+   const gpuHits = hbmFromBreakdown > 0 ? hbmFromBreakdown : totals.prefixCacheHits;
+-  // Counters disagreeing (hits > prompts) leave the run's own reported rate in place.
+-  if (gpuHits + cpuHits > sumPrompts * (1 + 1e-9)) return null;
++  // No evidence leaves the aggregate alone. Contradictory evidence withdraws it.
++  if (
++    totals.cacheWindowUnresolved ||
++    ![gpuHits, cpuHits, sumPrompts].every((n) => Number.isFinite(n) && n >= 0) ||
++    gpuHits + cpuHits > sumPrompts * (1 + 1e-9)
++  ) {
++    return { gpu: null, cpu: null };
++  }
+ 
++  if (sumPrompts === 0) return null;
+   return {
+-    gpu: gpuHits / sumPrompts,
+-    cpu: cpuHits > 0 ? cpuHits / sumPrompts : null,
++    gpu: Math.min(1, gpuHits / sumPrompts),
++    cpu: cpuHits > 0 ? Math.min(1, cpuHits / sumPrompts) : null,
+   };
+ }
+ 
+@@ -235,20 +242,13 @@ export async function writeCacheHitMetrics(
+   benchmarkIds: readonly (number | string)[],
+   rates: NonNullable<PreparedTraceReplay['cacheHitRates']>,
+ ): Promise<void> {
++  const patch: Record<string, number | null> = { server_gpu_cache_hit_rate: rates.gpu };
++  if (rates.cpu !== null || rates.gpu === null) patch.server_cpu_cache_hit_rate = rates.cpu;
++  const decision = sql.json(patch);
+   await sql`
+     update benchmark_results
+-    set metrics = jsonb_set(
+-      case when ${rates.cpu}::numeric is not null
+-        then jsonb_set(
+-          metrics,
+-          '{server_cpu_cache_hit_rate}',
+-          to_jsonb(${rates.cpu}::numeric)
+-        )
+-        else metrics
+-      end,
+-      '{server_gpu_cache_hit_rate}',
+-      to_jsonb(${rates.gpu}::numeric)
+-    )
++    set metrics = (metrics - ${Object.keys(patch)}::text[]) || jsonb_strip_nulls(${decision}::jsonb),
++        trace_cache_metrics = coalesce(trace_cache_metrics, '{}'::jsonb) || ${decision}::jsonb
+     where id = any(${[...benchmarkIds]}::bigint[])
+   `;
+ }
+diff --git a/packages/db/src/lib/backfill-chart-series-row.test.ts b/packages/db/src/lib/backfill-chart-series-row.test.ts
+index f5d6cee2f..731845f73 100644
+--- a/packages/db/src/lib/backfill-chart-series-row.test.ts
++++ b/packages/db/src/lib/backfill-chart-series-row.test.ts
+@@ -28,7 +28,8 @@ beforeAll(async () => {
+     create table benchmark_results (
+       id bigint primary key,
+       trace_replay_id integer,
+-      metrics jsonb not null
++      metrics jsonb not null,
++      trace_cache_metrics jsonb
+     );
+   `);
+ });
+diff --git a/packages/skills/skills/inferencex-api/integrity.json b/packages/skills/skills/inferencex-api/integrity.json
+index 7060cd8be..d082dc80a 100644
+--- a/packages/skills/skills/inferencex-api/integrity.json
++++ b/packages/skills/skills/inferencex-api/integrity.json
+@@ -9,7 +9,7 @@
+     "references/cli-contract.md": "4f070877eeefffad2860c58f79f68432fbe27aa21fc578a1c696f0309a3d7d7b",
+     "references/cli.md": "11e1183f7ed70d669019e8435ac16a6a9f873de027507b8850a9943f6659bfd9",
+     "references/collectivex.md": "0399e680c715ab1b6474a42742a59d7862fe8a82d4beff93b79c3c2a70f685de",
+-    "references/dashboard-views.md": "866737983e91b5981cdcd2f725cb4d5f4dc03e4809b43b368f3fc59f8f3154f2",
++    "references/dashboard-views.md": "51dac3cac08953f4bb938449339068950162ad0360a10c12af7b1e14101f1353",
+     "references/offline-exports.md": "95aa565dcd4c9e592159baa560a9a58217bc61e395de1c6daf0576795c7f4ec9",
+     "references/pareto.md": "8c766d7dff1c82291e1d118135192add7b73114bce623935565d90d6b3c4706c",
+     "references/powerx.md": "a0cd8548cb3695beb0afbe06fb0a7894f832659feaeae32c40032bc8e25bcbb1",
+diff --git a/packages/skills/skills/inferencex-api/references/dashboard-views.md b/packages/skills/skills/inferencex-api/references/dashboard-views.md
+index d8c0fd59b..6659ea1de 100644
+--- a/packages/skills/skills/inferencex-api/references/dashboard-views.md
++++ b/packages/skills/skills/inferencex-api/references/dashboard-views.md
+@@ -1424,3 +1424,5 @@ own measurements. The row's `server_gpu_cache_hit_rate` uses the same prefill to
+ totals as chart derivation. Historical rows require the chart-series backfill before
+ stored row rates reflect this calculation. Missing prefill measurements remain missing
+ when only decode measurements are available.
++
++For single-engine SGLang points, a profiling cache bucket can include the entire warmup balance. Ingest verifies the device and prefill work counters before removing that balance. When the counters conflict and the ratio cannot be recovered, the benchmarks endpoint omits the affected metric and trace-server-metrics returns null in point metadata.

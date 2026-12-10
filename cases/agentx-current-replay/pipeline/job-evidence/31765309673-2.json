@@ -1,0 +1,266 @@
+{
+  "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/runs/31765309673/attempts/2/jobs?per_page=100",
+  "jobs": [
+    {
+      "id": 94694698585,
+      "name": "check-changelog",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94694698585",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-08-14T02:58:13Z",
+      "completed_at": "2026-08-14T02:58:36Z"
+    },
+    {
+      "id": 94694699107,
+      "name": "reuse-sweep-gate",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94694699107",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-08-14T02:58:40Z",
+      "completed_at": "2026-08-14T02:58:49Z"
+    },
+    {
+      "id": 94694699190,
+      "name": "setup",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94694699190",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-08-14T02:58:53Z",
+      "completed_at": "2026-08-14T02:59:36Z"
+    },
+    {
+      "id": 94694700323,
+      "name": "canary-select",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94694700323",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-08-14T02:59:40Z",
+      "completed_at": "2026-08-14T02:59:42Z"
+    },
+    {
+      "id": 94694700621,
+      "name": "canary /",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94694700621",
+      "conclusion": "skipped",
+      "run_attempt": 2,
+      "started_at": "2026-08-14T06:40:08Z",
+      "completed_at": "2026-08-14T06:40:08Z"
+    },
+    {
+      "id": 94694700848,
+      "name": "agentic / (rocm/atom-dev:ubuntu24.04_py3.12_pytorch_release_2.10.0_glm52_agentic_0813, amd/GLM-5.... / p0.000 | glm5.2 fp4 cluster:mi355x-amds atom TP4 mtp dram KV offload lmcache c8",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94694700848",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-08-14T06:40:18Z",
+      "completed_at": "2026-08-14T07:51:57Z"
+    },
+    {
+      "id": 94694701022,
+      "name": "multi-node 8k1k /",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94694701022",
+      "conclusion": "skipped",
+      "run_attempt": 2,
+      "started_at": "2026-08-14T06:40:09Z",
+      "completed_at": "2026-08-14T06:40:08Z"
+    },
+    {
+      "id": 94694701105,
+      "name": "single-node 8k1k /",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94694701105",
+      "conclusion": "skipped",
+      "run_attempt": 2,
+      "started_at": "2026-08-14T06:40:09Z",
+      "completed_at": "2026-08-14T06:40:08Z"
+    },
+    {
+      "id": 94694701145,
+      "name": "multi-node agentic eval /",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94694701145",
+      "conclusion": "skipped",
+      "run_attempt": 2,
+      "started_at": "2026-08-14T06:40:09Z",
+      "completed_at": "2026-08-14T06:40:08Z"
+    },
+    {
+      "id": 94694701266,
+      "name": "multi-node eval /",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94694701266",
+      "conclusion": "skipped",
+      "run_attempt": 2,
+      "started_at": "2026-08-14T06:40:09Z",
+      "completed_at": "2026-08-14T06:40:08Z"
+    },
+    {
+      "id": 94694701384,
+      "name": "multi-node agentic /",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94694701384",
+      "conclusion": "skipped",
+      "run_attempt": 2,
+      "started_at": "2026-08-14T06:40:09Z",
+      "completed_at": "2026-08-14T06:40:08Z"
+    },
+    {
+      "id": 94694701388,
+      "name": "single-node 1k1k /",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94694701388",
+      "conclusion": "skipped",
+      "run_attempt": 2,
+      "started_at": "2026-08-14T06:40:09Z",
+      "completed_at": "2026-08-14T06:40:08Z"
+    },
+    {
+      "id": 94694701402,
+      "name": "multi-node 1k1k /",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94694701402",
+      "conclusion": "skipped",
+      "run_attempt": 2,
+      "started_at": "2026-08-14T06:40:09Z",
+      "completed_at": "2026-08-14T06:40:08Z"
+    },
+    {
+      "id": 94694701476,
+      "name": "eval /",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94694701476",
+      "conclusion": "skipped",
+      "run_attempt": 2,
+      "started_at": "2026-08-14T06:40:09Z",
+      "completed_at": "2026-08-14T06:40:08Z"
+    },
+    {
+      "id": 94694701581,
+      "name": "agentic / (rocm/atom-dev:ubuntu24.04_py3.12_pytorch_release_2.10.0_glm52_agentic_0813, amd/GLM-5.... / p0.000 | glm5.2 fp4 cluster:mi355x-amds atom TP4 mtp dram KV offload lmcache c4",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94694701581",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-08-14T03:41:52Z",
+      "completed_at": "2026-08-14T05:31:36Z"
+    },
+    {
+      "id": 94694701702,
+      "name": "agentic / (rocm/atom-dev:ubuntu24.04_py3.12_pytorch_release_2.10.0_glm52_agentic_0813, amd/GLM-5.... / p0.000 | glm5.2 fp4 cluster:mi355x-amds atom TP8 mtp   c1",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94694701702",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-08-14T05:10:52Z",
+      "completed_at": "2026-08-14T06:19:52Z"
+    },
+    {
+      "id": 94694701706,
+      "name": "agentic / (rocm/atom-dev:ubuntu24.04_py3.12_pytorch_release_2.10.0_glm52_agentic_0813, amd/GLM-5.... / p0.000 | glm5.2 fp4 cluster:mi355x-amds atom TP8 mtp   c2",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94694701706",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-08-14T05:15:43Z",
+      "completed_at": "2026-08-14T06:21:27Z"
+    },
+    {
+      "id": 94694701747,
+      "name": "agentic / (rocm/atom-dev:ubuntu24.04_py3.12_pytorch_release_2.10.0_glm52_agentic_0813, amd/GLM-5.... / p0.000 | glm5.2 fp4 cluster:mi355x-amds atom TP4 mtp dram KV offload lmcache c10",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94694701747",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-08-14T03:52:13Z",
+      "completed_at": "2026-08-14T05:44:48Z"
+    },
+    {
+      "id": 94694701787,
+      "name": "agentic / (rocm/atom-dev:ubuntu24.04_py3.12_pytorch_release_2.10.0_glm52_agentic_0813, amd/GLM-5.... / p0.000 | glm5.2 fp4 cluster:mi355x-amds atom TP8 mtp   c4",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94694701787",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-08-14T05:20:03Z",
+      "completed_at": "2026-08-14T06:29:58Z"
+    },
+    {
+      "id": 94694702045,
+      "name": "agentic / (rocm/atom-dev:ubuntu24.04_py3.12_pytorch_release_2.10.0_glm52_agentic_0813, amd/GLM-5.... / p0.000 | glm5.2 fp4 cluster:mi355x-amds atom TP4 mtp dram KV offload lmcache c2",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94694702045",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-08-14T04:31:03Z",
+      "completed_at": "2026-08-14T06:00:37Z"
+    },
+    {
+      "id": 94694702179,
+      "name": "agentic eval / (rocm/atom-dev:ubuntu24.04_py3.12_pytorch_release_2.10.0_glm52_agentic_0813, amd/G... / p0.000 | glm5.2 fp4 cluster:mi355x-amds atom TP4 mtp dram KV offload lmcache c10 | eval-only",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94694702179",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-08-14T05:19:16Z",
+      "completed_at": "2026-08-14T05:49:56Z"
+    },
+    {
+      "id": 94694703391,
+      "name": "collect-evals / collect-evals",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94694703391",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-08-14T05:50:01Z",
+      "completed_at": "2026-08-14T05:50:25Z"
+    },
+    {
+      "id": 94708345483,
+      "name": "upload-changelog-metadata",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94708345483",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-08-14T07:52:01Z",
+      "completed_at": "2026-08-14T07:52:06Z"
+    },
+    {
+      "id": 94708345722,
+      "name": "collect-results",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94708345722",
+      "conclusion": "skipped",
+      "run_attempt": 2,
+      "started_at": "2026-08-14T07:51:57Z",
+      "completed_at": "2026-08-14T07:51:57Z"
+    },
+    {
+      "id": 94708345975,
+      "name": "calc-success-rate",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94708345975",
+      "conclusion": "skipped",
+      "run_attempt": 2,
+      "started_at": "2026-08-14T07:51:57Z",
+      "completed_at": "2026-08-14T07:51:57Z"
+    },
+    {
+      "id": 94708346214,
+      "name": "compare-results",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94708346214",
+      "conclusion": "skipped",
+      "run_attempt": 2,
+      "started_at": "2026-08-14T07:51:58Z",
+      "completed_at": "2026-08-14T07:51:57Z"
+    },
+    {
+      "id": 94708376494,
+      "name": "comment-unofficial-run-visualizer",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94708376494",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-08-14T07:52:10Z",
+      "completed_at": "2026-08-14T07:52:14Z"
+    },
+    {
+      "id": 94708377315,
+      "name": "trigger-ingest",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94708377315",
+      "conclusion": "skipped",
+      "run_attempt": 2,
+      "started_at": "2026-08-14T07:52:07Z",
+      "completed_at": "2026-08-14T07:52:07Z"
+    },
+    {
+      "id": 94708377523,
+      "name": "trigger-agentic-ingest",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94708377523",
+      "conclusion": "skipped",
+      "run_attempt": 2,
+      "started_at": "2026-08-14T07:52:07Z",
+      "completed_at": "2026-08-14T07:52:07Z"
+    }
+  ]
+}

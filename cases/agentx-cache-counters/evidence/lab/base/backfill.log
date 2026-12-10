@@ -1,0 +1,14 @@
+=== backfill-chart-series ===
+  CHART_SERIES_VERSION = 23
+  force = true
+  limit = none
+  shard = 1/1
+  run_id = 38580932618
+
+  4 candidate row(s).
+  ✓ id=4 (2s, 1/4 done, 2s total)
+  ✓ id=3 (2s, 2/4 done, 4s total)
+  ✓ id=2 (2s, 3/4 done, 6s total)
+  ✓ id=1 (2s, 4/4 done, 7s total)
+
+=== backfill complete: 4 ok, 0 failed in 7s ===

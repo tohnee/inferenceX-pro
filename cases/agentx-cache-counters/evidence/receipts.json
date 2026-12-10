@@ -1,0 +1,369 @@
+{
+  "ingest_log_zip_sha256": {
+    "39651139355": "30b9ebf5f1ca7f0eb368ce4aad86f5f2935375eff69ae363a9918e772ec11677",
+    "39651212140": "583ab553f7193942e40c156e287ace5a9bfdfb3b06248ac9419248df9c30c3b2"
+  },
+  "points": {
+    "445706": {
+      "receipts": {
+        "39651139355": {
+          "member": "0_Ingest benchmark results.txt",
+          "lines": [
+            [
+              1141,
+              "2026-10-21T18:22:40.5991640Z   [14/33] bmk_agentic_qwen3.5_tp8_conc16_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-788d104215cf97c833f0/qwen3.5_tp8_conc16_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-788d104215cf97c833f0.json (6.8 KiB)"
+            ],
+            [
+              1145,
+              "2026-10-21T18:22:40.6589991Z     benchmark rows: +1 new, 0 dup, 1 id(s) (0.1s)"
+            ],
+            [
+              1232,
+              "2026-10-21T18:22:59.4414319Z     trace_replay qwen3.5_tp8_conc16_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-788d104215cf97c833f0: linking trace_replay_id=4308 to 1 benchmark row(s)"
+            ],
+            [
+              1233,
+              "2026-10-21T18:22:59.4984759Z     trace_replay qwen3.5_tp8_conc16_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-788d104215cf97c833f0: linked benchmark rows (0.1s)"
+            ],
+            [
+              1234,
+              "2026-10-21T18:22:59.5557444Z     trace_replay qwen3.5_tp8_conc16_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-788d104215cf97c833f0: updated cache-hit metrics from chart series"
+            ],
+            [
+              3086,
+              "2026-10-21T18:26:31.4299065Z         \"benchmarkResultId\": 445706,"
+            ]
+          ]
+        },
+        "39651212140": {
+          "member": "0_Ingest benchmark results.txt",
+          "lines": [
+            [
+              968,
+              "2026-10-21T18:32:47.3629807Z   [14/33] bmk_agentic_qwen3.5_tp8_conc16_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-788d104215cf97c833f0/qwen3.5_tp8_conc16_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-788d104215cf97c833f0.json (6.8 KiB)"
+            ],
+            [
+              972,
+              "2026-10-21T18:32:47.4237763Z     benchmark rows: +0 new, 1 dup, 1 id(s) (0.1s)"
+            ],
+            [
+              978,
+              "2026-10-21T18:32:49.6916009Z     trace_replay qwen3.5_tp8_conc16_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-788d104215cf97c833f0: found 0 unlinked row(s) (0.1s)"
+            ],
+            [
+              979,
+              "2026-10-21T18:32:49.6916802Z     trace_replay qwen3.5_tp8_conc16_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-788d104215cf97c833f0: skipping blob insert; all benchmark rows already linked"
+            ],
+            [
+              2557,
+              "2026-10-21T18:34:39.2008930Z         \"benchmarkResultId\": 445706,"
+            ]
+          ]
+        }
+      },
+      "postflight": {
+        "run": "46673668773",
+        "member": "agentx-integrity-4/agentx-integrity.json",
+        "member_sha256": "0ed6cb3a8d95eaab39414dc210750e2dd4546a61de1f58bcb3bf7beb1fbeb2d9",
+        "row": {
+          "id": "445706",
+          "trace_id": "4308",
+          "benchmark_hash": "de1500831a3739f4f5d3c94e8c8f564d",
+          "profile_hash": "9b09482cec15c791fb365ee70f3f8b13",
+          "server_hash": "89710842e8a7c6a32d4827775deb76d9",
+          "timeline_format": "gzip",
+          "timeline_hash": "10eef48cdf8ff7dee0b0cda3cf7657fc",
+          "chart_version": 22,
+          "stats_version": 10,
+          "timeline_version": 6,
+          "timeline_requests": 3410,
+          "chart_counts": {
+            "decodeTps": 3707,
+            "prefillTps": 3707,
+            "queueDepth": 3707,
+            "kvCacheUsage": 3709,
+            "prefixCacheHitRate": 1961
+          },
+          "stats_present": {
+            "isl": true,
+            "osl": true,
+            "kvCacheUtil": false,
+            "prefixCacheHitRate": false
+          }
+        }
+      }
+    },
+    "445708": {
+      "receipts": {
+        "39651139355": {
+          "member": "0_Ingest benchmark results.txt",
+          "lines": [
+            [
+              1184,
+              "2026-10-21T18:22:50.0284470Z   [16/33] bmk_agentic_qwen3.5_tp8_conc20_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-fb0cf5a574757cab4cb8/qwen3.5_tp8_conc20_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-fb0cf5a574757cab4cb8.json (6.8 KiB)"
+            ],
+            [
+              1188,
+              "2026-10-21T18:22:50.0911017Z     benchmark rows: +1 new, 0 dup, 1 id(s) (0.1s)"
+            ],
+            [
+              1292,
+              "2026-10-21T18:23:09.8598288Z     trace_replay qwen3.5_tp8_conc20_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-fb0cf5a574757cab4cb8: linking trace_replay_id=4310 to 1 benchmark row(s)"
+            ],
+            [
+              1293,
+              "2026-10-21T18:23:09.9170423Z     trace_replay qwen3.5_tp8_conc20_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-fb0cf5a574757cab4cb8: linked benchmark rows (0.1s)"
+            ],
+            [
+              1294,
+              "2026-10-21T18:23:09.9724958Z     trace_replay qwen3.5_tp8_conc20_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-fb0cf5a574757cab4cb8: updated cache-hit metrics from chart series"
+            ],
+            [
+              3155,
+              "2026-10-21T18:26:31.4306370Z         \"benchmarkResultId\": 445708,"
+            ]
+          ]
+        },
+        "39651212140": {
+          "member": "0_Ingest benchmark results.txt",
+          "lines": [
+            [
+              996,
+              "2026-10-21T18:32:51.5203072Z   [16/33] bmk_agentic_qwen3.5_tp8_conc20_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-fb0cf5a574757cab4cb8/qwen3.5_tp8_conc20_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-fb0cf5a574757cab4cb8.json (6.8 KiB)"
+            ],
+            [
+              1000,
+              "2026-10-21T18:32:51.5794061Z     benchmark rows: +0 new, 1 dup, 1 id(s) (0.1s)"
+            ],
+            [
+              1006,
+              "2026-10-21T18:32:53.7644059Z     trace_replay qwen3.5_tp8_conc20_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-fb0cf5a574757cab4cb8: found 0 unlinked row(s) (0.1s)"
+            ],
+            [
+              1007,
+              "2026-10-21T18:32:53.7644835Z     trace_replay qwen3.5_tp8_conc20_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-fb0cf5a574757cab4cb8: skipping blob insert; all benchmark rows already linked"
+            ],
+            [
+              2626,
+              "2026-10-21T18:34:39.2015301Z         \"benchmarkResultId\": 445708,"
+            ]
+          ]
+        }
+      },
+      "postflight": {
+        "run": "46673668773",
+        "member": "agentx-integrity-6/agentx-integrity.json",
+        "member_sha256": "a87d1ad77a3505096aca6890f70d81874c968586493b43eb1b9ce81d54916bf6",
+        "row": {
+          "id": "445708",
+          "trace_id": "4310",
+          "benchmark_hash": "f758c3bbc00aa8d3c67a15ed5dbc72be",
+          "profile_hash": "c6f58e0cdc5c943d8e2060e9f9128b8d",
+          "server_hash": "12fe3cac445f17ae8f2ae6bb67dc4036",
+          "timeline_format": "gzip",
+          "timeline_hash": "73971b8c578157bae83404d6e6b121ba",
+          "chart_version": 22,
+          "stats_version": 10,
+          "timeline_version": 6,
+          "timeline_requests": 4194,
+          "chart_counts": {
+            "decodeTps": 3723,
+            "prefillTps": 3723,
+            "queueDepth": 3723,
+            "kvCacheUsage": 3725,
+            "prefixCacheHitRate": 2297
+          },
+          "stats_present": {
+            "isl": true,
+            "osl": true,
+            "kvCacheUtil": false,
+            "prefixCacheHitRate": false
+          }
+        }
+      }
+    },
+    "445709": {
+      "receipts": {
+        "39651139355": {
+          "member": "0_Ingest benchmark results.txt",
+          "lines": [
+            [
+              1214,
+              "2026-10-21T18:22:55.1775943Z   [17/33] bmk_agentic_qwen3.5_tp8_conc24_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-4d364b98a2d762439802/qwen3.5_tp8_conc24_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-4d364b98a2d762439802.json (6.8 KiB)"
+            ],
+            [
+              1218,
+              "2026-10-21T18:22:55.2356537Z     benchmark rows: +1 new, 0 dup, 1 id(s) (0.1s)"
+            ],
+            [
+              1322,
+              "2026-10-21T18:23:15.4618885Z     trace_replay qwen3.5_tp8_conc24_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-4d364b98a2d762439802: linking trace_replay_id=4311 to 1 benchmark row(s)"
+            ],
+            [
+              1323,
+              "2026-10-21T18:23:15.5194880Z     trace_replay qwen3.5_tp8_conc24_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-4d364b98a2d762439802: linked benchmark rows (0.1s)"
+            ],
+            [
+              1324,
+              "2026-10-21T18:23:15.5811705Z     trace_replay qwen3.5_tp8_conc24_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-4d364b98a2d762439802: updated cache-hit metrics from chart series"
+            ],
+            [
+              3224,
+              "2026-10-21T18:26:31.4313196Z         \"benchmarkResultId\": 445709,"
+            ]
+          ]
+        },
+        "39651212140": {
+          "member": "0_Ingest benchmark results.txt",
+          "lines": [
+            [
+              1010,
+              "2026-10-21T18:32:53.7647576Z   [17/33] bmk_agentic_qwen3.5_tp8_conc24_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-4d364b98a2d762439802/qwen3.5_tp8_conc24_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-4d364b98a2d762439802.json (6.8 KiB)"
+            ],
+            [
+              1014,
+              "2026-10-21T18:32:53.8233023Z     benchmark rows: +0 new, 1 dup, 1 id(s) (0.1s)"
+            ],
+            [
+              1020,
+              "2026-10-21T18:32:56.0841835Z     trace_replay qwen3.5_tp8_conc24_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-4d364b98a2d762439802: found 0 unlinked row(s) (0.1s)"
+            ],
+            [
+              1021,
+              "2026-10-21T18:32:56.0842648Z     trace_replay qwen3.5_tp8_conc24_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-4d364b98a2d762439802: skipping blob insert; all benchmark rows already linked"
+            ],
+            [
+              2695,
+              "2026-10-21T18:34:39.2021614Z         \"benchmarkResultId\": 445709,"
+            ]
+          ]
+        }
+      },
+      "postflight": {
+        "run": "46673668773",
+        "member": "agentx-integrity-7/agentx-integrity.json",
+        "member_sha256": "c1752690c9c340400f1d7133655ab5624e3afe793faa704e799973b911d4ff8c",
+        "row": {
+          "id": "445709",
+          "trace_id": "4311",
+          "benchmark_hash": "06623712fca7794f87b7641ab528b356",
+          "profile_hash": "12b08a1796f247539c6690c99f4bb1d3",
+          "server_hash": "170385bf7d63ad7fc60f8f21b8e600ee",
+          "timeline_format": "gzip",
+          "timeline_hash": "8854e737aab8a1de2cc6e9b12d544236",
+          "chart_version": 22,
+          "stats_version": 10,
+          "timeline_version": 6,
+          "timeline_requests": 4824,
+          "chart_counts": {
+            "decodeTps": 3737,
+            "prefillTps": 3737,
+            "queueDepth": 3737,
+            "kvCacheUsage": 3738,
+            "prefixCacheHitRate": 2480
+          },
+          "stats_present": {
+            "isl": true,
+            "osl": true,
+            "kvCacheUtil": false,
+            "prefixCacheHitRate": false
+          }
+        }
+      }
+    },
+    "445710": {
+      "receipts": {
+        "39651139355": {
+          "member": "0_Ingest benchmark results.txt",
+          "lines": [
+            [
+              1249,
+              "2026-10-21T18:23:00.5035058Z   [18/33] bmk_agentic_qwen3.5_tp8_conc28_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-0f213ff61cd8dafc85a7/qwen3.5_tp8_conc28_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-0f213ff61cd8dafc85a7.json (6.8 KiB)"
+            ],
+            [
+              1253,
+              "2026-10-21T18:23:00.5655118Z     benchmark rows: +1 new, 0 dup, 1 id(s) (0.1s)"
+            ],
+            [
+              1352,
+              "2026-10-21T18:23:20.5900589Z     trace_replay qwen3.5_tp8_conc28_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-0f213ff61cd8dafc85a7: linking trace_replay_id=4312 to 1 benchmark row(s)"
+            ],
+            [
+              1353,
+              "2026-10-21T18:23:20.6471931Z     trace_replay qwen3.5_tp8_conc28_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-0f213ff61cd8dafc85a7: linked benchmark rows (0.1s)"
+            ],
+            [
+              1354,
+              "2026-10-21T18:23:20.7024753Z     trace_replay qwen3.5_tp8_conc28_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-0f213ff61cd8dafc85a7: updated cache-hit metrics from chart series"
+            ],
+            [
+              3293,
+              "2026-10-21T18:26:31.4319955Z         \"benchmarkResultId\": 445710,"
+            ]
+          ]
+        },
+        "39651212140": {
+          "member": "0_Ingest benchmark results.txt",
+          "lines": [
+            [
+              1024,
+              "2026-10-21T18:32:56.0845782Z   [18/33] bmk_agentic_qwen3.5_tp8_conc28_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-0f213ff61cd8dafc85a7/qwen3.5_tp8_conc28_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-0f213ff61cd8dafc85a7.json (6.8 KiB)"
+            ],
+            [
+              1028,
+              "2026-10-21T18:32:56.1437718Z     benchmark rows: +0 new, 1 dup, 1 id(s) (0.1s)"
+            ],
+            [
+              1034,
+              "2026-10-21T18:32:58.4067614Z     trace_replay qwen3.5_tp8_conc28_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-0f213ff61cd8dafc85a7: found 0 unlinked row(s) (0.1s)"
+            ],
+            [
+              1035,
+              "2026-10-21T18:32:58.4068397Z     trace_replay qwen3.5_tp8_conc28_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-0f213ff61cd8dafc85a7: skipping blob insert; all benchmark rows already linked"
+            ],
+            [
+              2764,
+              "2026-10-21T18:34:39.2027520Z         \"benchmarkResultId\": 445710,"
+            ]
+          ]
+        }
+      },
+      "postflight": {
+        "run": "46673668773",
+        "member": "agentx-integrity-8/agentx-integrity.json",
+        "member_sha256": "476456069e6b83bed01b8a0642710e419796c54e5bc9b74c448ead8fba6ee196",
+        "row": {
+          "id": "445710",
+          "trace_id": "4312",
+          "benchmark_hash": "446b8f93a19aeb253611316d04531f11",
+          "profile_hash": "8d34937f683756f700139ce5d8fdec23",
+          "server_hash": "7469f05b1d83719982a0cb30812e1ff7",
+          "timeline_format": "gzip",
+          "timeline_hash": "d9807e093dbf492716f9a135b987cbba",
+          "chart_version": 22,
+          "stats_version": 10,
+          "timeline_version": 6,
+          "timeline_requests": 5418,
+          "chart_counts": {
+            "decodeTps": 3750,
+            "prefillTps": 3750,
+            "queueDepth": 3750,
+            "kvCacheUsage": 3752,
+            "prefixCacheHitRate": 2604
+          },
+          "stats_present": {
+            "isl": true,
+            "osl": true,
+            "kvCacheUtil": false,
+            "prefixCacheHitRate": false
+          }
+        }
+      }
+    }
+  },
+  "run_urls": {
+    "39651139355": "https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/39651139355",
+    "39651212140": "https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/39651212140",
+    "46673668773": "https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/46673668773"
+  }
+}

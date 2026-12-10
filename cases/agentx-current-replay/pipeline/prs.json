@@ -1,0 +1,1415 @@
+{
+  "2448": {
+    "pr": {
+      "number": 2448,
+      "merged_at": "2026-08-08T01:31:21Z",
+      "merge_commit_sha": "0ae7add57aa4b2cbdad763426a988d6dd4b6af9d",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/pull/2448",
+      "labels": [
+        {
+          "name": "full-sweep-enabled"
+        }
+      ],
+      "head": {
+        "ref": "feat/glm5.2-fp4-b200-sglang-agentic-mtp",
+        "sha": "0e34167bc1eeb6779116f9d1b47eb99ca2f2f7b0"
+      }
+    },
+    "commits": [
+      {
+        "sha": "2efcca544dd38211dccdf4488ff0f29c9d763ab5"
+      },
+      {
+        "sha": "89513e08f6082c3cd6473172294fd7e94370ab18"
+      },
+      {
+        "sha": "03e93e72e6474764e341f38cb9e1245dd5c304c9"
+      },
+      {
+        "sha": "0e34167bc1eeb6779116f9d1b47eb99ca2f2f7b0"
+      }
+    ],
+    "comments": [
+      {
+        "id": 5223837009,
+        "body": "/reuse-sweep-run",
+        "created_at": "2026-08-08T01:29:48Z",
+        "updated_at": "2026-08-08T01:29:48Z",
+        "html_url": "https://github.com/SemiAnalysisAI/InferenceX/pull/2448#issuecomment-5223837009"
+      }
+    ],
+    "branch_runs": [
+      {
+        "id": 31232779939,
+        "created_at": "2026-08-08T01:30:00Z",
+        "updated_at": "2026-08-08T01:30:38Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "0e34167bc1eeb6779116f9d1b47eb99ca2f2f7b0",
+        "head_branch": "feat/glm5.2-fp4-b200-sglang-agentic-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31141585420,
+        "created_at": "2026-08-07T02:33:20Z",
+        "updated_at": "2026-08-07T23:25:45Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "03e93e72e6474764e341f38cb9e1245dd5c304c9",
+        "head_branch": "feat/glm5.2-fp4-b200-sglang-agentic-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 3
+      },
+      {
+        "id": 30780910326,
+        "created_at": "2026-08-03T03:05:54Z",
+        "updated_at": "2026-08-03T05:06:04Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "a33d99a4fc70ed508497712f6f8c6e13bbac21c1",
+        "head_branch": "feat/glm5.2-fp4-b200-sglang-agentic-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 30731377478,
+        "created_at": "2026-08-02T03:52:36Z",
+        "updated_at": "2026-08-02T06:23:41Z",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "177593bc041a5a12534072f7e9618a243d901907",
+        "head_branch": "feat/glm5.2-fp4-b200-sglang-agentic-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 30730876284,
+        "created_at": "2026-08-02T03:35:07Z",
+        "updated_at": "2026-08-02T03:53:53Z",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "head_sha": "b641cd14f24ca148380aa1d1daea1c0491b89e44",
+        "head_branch": "feat/glm5.2-fp4-b200-sglang-agentic-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 30729467646,
+        "created_at": "2026-08-02T02:47:11Z",
+        "updated_at": "2026-08-02T03:36:03Z",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "head_sha": "40b65689b8288db90ebdb2984ec7bb47c071797a",
+        "head_branch": "feat/glm5.2-fp4-b200-sglang-agentic-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 30729465353,
+        "created_at": "2026-08-02T02:47:07Z",
+        "updated_at": "2026-08-02T02:47:13Z",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "head_sha": "bbdf1f70129b847d7a7eebabfc4f10d0e80fe7fc",
+        "head_branch": "feat/glm5.2-fp4-b200-sglang-agentic-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 30729465262,
+        "created_at": "2026-08-02T02:47:06Z",
+        "updated_at": "2026-08-02T02:47:32Z",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "head_sha": "bbdf1f70129b847d7a7eebabfc4f10d0e80fe7fc",
+        "head_branch": "feat/glm5.2-fp4-b200-sglang-agentic-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      }
+    ]
+  },
+  "2528": {
+    "pr": {
+      "number": 2528,
+      "merged_at": "2026-08-08T23:07:25Z",
+      "merge_commit_sha": "8d7c906a5f551b85c203302aa83f3711353f5934",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/pull/2528",
+      "labels": [
+        {
+          "name": "full-sweep-enabled"
+        }
+      ],
+      "head": {
+        "ref": "agent/refresh-glm52-mi325x-sglang-agentic-mtp",
+        "sha": "240e00f6b0dc7a5bb3d66e674c6ecf5b94c13524"
+      }
+    },
+    "commits": [
+      {
+        "sha": "a28c31f1d6913376024cecd6c7abff63d496e71b"
+      },
+      {
+        "sha": "0e53683b68286afacaca4524eae89dffa9f389da"
+      },
+      {
+        "sha": "e52c4a52a4530ebe8a546d5f6df17e0053550c82"
+      },
+      {
+        "sha": "4e500c91db84863a3dcd44a95d4f1e01aa5b64da"
+      },
+      {
+        "sha": "e579b35ac043a37069e1e4838e8ecd34eed84e09"
+      },
+      {
+        "sha": "8c4d33868d6b10291cbc63dc399f4ad228535455"
+      },
+      {
+        "sha": "240e00f6b0dc7a5bb3d66e674c6ecf5b94c13524"
+      }
+    ],
+    "comments": [
+      {
+        "id": 5228623825,
+        "body": "/reuse-sweep-run 31229823255",
+        "created_at": "2026-08-08T23:04:33Z",
+        "updated_at": "2026-08-08T23:04:33Z",
+        "html_url": "https://github.com/SemiAnalysisAI/InferenceX/pull/2528#issuecomment-5228623825"
+      }
+    ],
+    "branch_runs": [
+      {
+        "id": 31283207730,
+        "created_at": "2026-08-08T23:05:58Z",
+        "updated_at": "2026-08-08T23:06:32Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "240e00f6b0dc7a5bb3d66e674c6ecf5b94c13524",
+        "head_branch": "agent/refresh-glm52-mi325x-sglang-agentic-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31229823255,
+        "created_at": "2026-08-08T00:20:36Z",
+        "updated_at": "2026-08-08T03:44:04Z",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "8c4d33868d6b10291cbc63dc399f4ad228535455",
+        "head_branch": "agent/refresh-glm52-mi325x-sglang-agentic-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31225156017,
+        "created_at": "2026-08-07T22:50:00Z",
+        "updated_at": "2026-08-08T00:19:57Z",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "head_sha": "4e500c91db84863a3dcd44a95d4f1e01aa5b64da",
+        "head_branch": "agent/refresh-glm52-mi325x-sglang-agentic-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31223071141,
+        "created_at": "2026-08-07T22:13:57Z",
+        "updated_at": "2026-08-07T22:49:23Z",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "head_sha": "e52c4a52a4530ebe8a546d5f6df17e0053550c82",
+        "head_branch": "agent/refresh-glm52-mi325x-sglang-agentic-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 3
+      },
+      {
+        "id": 31222996242,
+        "created_at": "2026-08-07T22:12:46Z",
+        "updated_at": "2026-08-07T22:13:44Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "e52c4a52a4530ebe8a546d5f6df17e0053550c82",
+        "head_branch": "agent/refresh-glm52-mi325x-sglang-agentic-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31222946539,
+        "created_at": "2026-08-07T22:11:56Z",
+        "updated_at": "2026-08-07T22:12:03Z",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "head_sha": "e52c4a52a4530ebe8a546d5f6df17e0053550c82",
+        "head_branch": "agent/refresh-glm52-mi325x-sglang-agentic-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31222945177,
+        "created_at": "2026-08-07T22:11:55Z",
+        "updated_at": "2026-08-07T22:12:36Z",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "head_sha": "e52c4a52a4530ebe8a546d5f6df17e0053550c82",
+        "head_branch": "agent/refresh-glm52-mi325x-sglang-agentic-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31222125147,
+        "created_at": "2026-08-07T21:58:49Z",
+        "updated_at": "2026-08-07T22:13:16Z",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "head_sha": "e52c4a52a4530ebe8a546d5f6df17e0053550c82",
+        "head_branch": "agent/refresh-glm52-mi325x-sglang-agentic-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 2
+      },
+      {
+        "id": 31219821862,
+        "created_at": "2026-08-07T21:23:07Z",
+        "updated_at": "2026-08-07T21:58:30Z",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "head_sha": "0e53683b68286afacaca4524eae89dffa9f389da",
+        "head_branch": "agent/refresh-glm52-mi325x-sglang-agentic-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31218944462,
+        "created_at": "2026-08-07T21:10:06Z",
+        "updated_at": "2026-08-07T21:10:33Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "0e53683b68286afacaca4524eae89dffa9f389da",
+        "head_branch": "agent/refresh-glm52-mi325x-sglang-agentic-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31216978131,
+        "created_at": "2026-08-07T20:41:57Z",
+        "updated_at": "2026-08-07T20:41:59Z",
+        "status": "completed",
+        "conclusion": "skipped",
+        "head_sha": "0e53683b68286afacaca4524eae89dffa9f389da",
+        "head_branch": "agent/refresh-glm52-mi325x-sglang-agentic-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      }
+    ]
+  },
+  "2487": {
+    "pr": {
+      "number": 2487,
+      "merged_at": "2026-08-12T14:17:30Z",
+      "merge_commit_sha": "73bd8e2004b8174642deac7360ca2c1cfc804b54",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/pull/2487",
+      "labels": [
+        {
+          "name": "AMD"
+        },
+        {
+          "name": "full-sweep-enabled"
+        },
+        {
+          "name": "agentx"
+        }
+      ],
+      "head": {
+        "ref": "amd/agentx-minimax-m3-mtp",
+        "sha": "0b120ce1ba730f0edfee8746549232096f52caa3"
+      }
+    },
+    "commits": [
+      {
+        "sha": "7906bedb1ac62670756bdd8dc75b659a64e6a589"
+      },
+      {
+        "sha": "4edbe0ee0b280aede7150e40e055391d0df0f894"
+      },
+      {
+        "sha": "635a5d69788246ddee31281d8dbf1164ad79eb10"
+      },
+      {
+        "sha": "f2404811b84a97df61f4d8b3b0c32b65e51cc6fc"
+      },
+      {
+        "sha": "cebeb274ea1e4d5e8ff96ca74b5b1f738e1dfab2"
+      },
+      {
+        "sha": "c2eaad70be508704f0a34f66158741f8a4a7d748"
+      },
+      {
+        "sha": "b4d315d8c619e8c523d2409d904431f166a12087"
+      },
+      {
+        "sha": "1b9dc12c17b5f732dfe7a61e0f154e27010da928"
+      },
+      {
+        "sha": "dd2e900f55983a43846e8ebaefd2f99f18844425"
+      },
+      {
+        "sha": "c885ea5f67e0f52ad777fcac7735c8c327d808e6"
+      },
+      {
+        "sha": "623f889ffe497422ace64dcf062358bc815b58da"
+      },
+      {
+        "sha": "8ecef586974ce38d6cd73b862853da822b2f0b41"
+      },
+      {
+        "sha": "0f1ba281ad3f465d5d4a1347629b97798d890d8d"
+      },
+      {
+        "sha": "99037f616f0a8d06edc6d00dc25e82ff05b2bdd0"
+      },
+      {
+        "sha": "d8abe454437394cf6cf11f3c8a56461d6bbce4d6"
+      },
+      {
+        "sha": "4f05e1d1fb2952ae84acade43c6d6d3c6c366d29"
+      },
+      {
+        "sha": "7f79ba2948b1f2d20be2d97bf059c8a10a7b230a"
+      },
+      {
+        "sha": "904af40c77e73c30be33bbd26ef848e7bf3c259f"
+      },
+      {
+        "sha": "a57ffd9c1e0460b7c1a480f3ebb6aa655d6f96f5"
+      },
+      {
+        "sha": "84f86586e16e4bca91059b6c3f42f0fef0582f8b"
+      },
+      {
+        "sha": "750bb0cbb511119864a6058e108e057697f6147d"
+      },
+      {
+        "sha": "e77a53055a28668bcc16548e8d5f28f2d589ed24"
+      },
+      {
+        "sha": "b201828f72a61334e5b3c5ba405a52cbbc6cf453"
+      },
+      {
+        "sha": "991513b2fb5865298f4802e43196b77c969eed92"
+      },
+      {
+        "sha": "059bb1c12713bf1f2abc3d25c95c0b7c9531fc53"
+      },
+      {
+        "sha": "8b28cbbcfe33283e5c5d77f367c4c4773022407a"
+      },
+      {
+        "sha": "053c93af724aea0daa60b0c4d8a630664f283cc0"
+      },
+      {
+        "sha": "a5a6e7d7383071abcc8e1c72df1d2a9334679d3e"
+      },
+      {
+        "sha": "f35ae770e7ef1e3c3e5f0dc51c828e55b3dba358"
+      },
+      {
+        "sha": "0b120ce1ba730f0edfee8746549232096f52caa3"
+      }
+    ],
+    "comments": [
+      {
+        "id": 5267197785,
+        "body": "/reuse-sweep-run 31558297538",
+        "created_at": "2026-08-12T13:05:07Z",
+        "updated_at": "2026-08-12T13:05:07Z",
+        "html_url": "https://github.com/SemiAnalysisAI/InferenceX/pull/2487#issuecomment-5267197785"
+      }
+    ],
+    "branch_runs": [
+      {
+        "id": 31605760072,
+        "created_at": "2026-08-12T14:15:11Z",
+        "updated_at": "2026-08-12T14:16:01Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "0b120ce1ba730f0edfee8746549232096f52caa3",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31604613264,
+        "created_at": "2026-08-12T14:02:30Z",
+        "updated_at": "2026-08-12T14:03:37Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "f35ae770e7ef1e3c3e5f0dc51c828e55b3dba358",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31598703627,
+        "created_at": "2026-08-12T12:54:09Z",
+        "updated_at": "2026-08-12T14:02:59Z",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "head_sha": "a5a6e7d7383071abcc8e1c72df1d2a9334679d3e",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31558297538,
+        "created_at": "2026-08-12T02:53:16Z",
+        "updated_at": "2026-08-12T12:52:14Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "053c93af724aea0daa60b0c4d8a630664f283cc0",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31551359333,
+        "created_at": "2026-08-12T00:46:20Z",
+        "updated_at": "2026-08-12T00:46:48Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "8b28cbbcfe33283e5c5d77f367c4c4773022407a",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31545772533,
+        "created_at": "2026-08-11T23:15:29Z",
+        "updated_at": "2026-08-11T23:16:01Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "b201828f72a61334e5b3c5ba405a52cbbc6cf453",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31543090049,
+        "created_at": "2026-08-11T22:35:41Z",
+        "updated_at": "2026-08-11T22:36:15Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "e77a53055a28668bcc16548e8d5f28f2d589ed24",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31540232197,
+        "created_at": "2026-08-11T21:56:58Z",
+        "updated_at": "2026-08-11T21:57:23Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "e77a53055a28668bcc16548e8d5f28f2d589ed24",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31539767567,
+        "created_at": "2026-08-11T21:50:48Z",
+        "updated_at": "2026-08-11T21:51:19Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "750bb0cbb511119864a6058e108e057697f6147d",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31539163656,
+        "created_at": "2026-08-11T21:42:52Z",
+        "updated_at": "2026-08-11T21:43:23Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "84f86586e16e4bca91059b6c3f42f0fef0582f8b",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31538449569,
+        "created_at": "2026-08-11T21:33:34Z",
+        "updated_at": "2026-08-11T21:34:02Z",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "a57ffd9c1e0460b7c1a480f3ebb6aa655d6f96f5",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31487240179,
+        "created_at": "2026-08-11T11:34:34Z",
+        "updated_at": "2026-08-11T11:35:02Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "7f79ba2948b1f2d20be2d97bf059c8a10a7b230a",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31081873415,
+        "created_at": "2026-08-06T07:41:09Z",
+        "updated_at": "2026-08-06T16:48:02Z",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "4f05e1d1fb2952ae84acade43c6d6d3c6c366d29",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 2
+      },
+      {
+        "id": 31079152471,
+        "created_at": "2026-08-06T06:58:33Z",
+        "updated_at": "2026-08-06T07:10:21Z",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "d8abe454437394cf6cf11f3c8a56461d6bbce4d6",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31078666569,
+        "created_at": "2026-08-06T06:50:30Z",
+        "updated_at": "2026-08-06T06:56:29Z",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "99037f616f0a8d06edc6d00dc25e82ff05b2bdd0",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31078631341,
+        "created_at": "2026-08-06T06:49:55Z",
+        "updated_at": "2026-08-06T06:50:32Z",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "head_sha": "0f1ba281ad3f465d5d4a1347629b97798d890d8d",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31078326932,
+        "created_at": "2026-08-06T06:44:45Z",
+        "updated_at": "2026-08-06T06:51:34Z",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "head_sha": "8ecef586974ce38d6cd73b862853da822b2f0b41",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31078317945,
+        "created_at": "2026-08-06T06:44:36Z",
+        "updated_at": "2026-08-06T06:44:48Z",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "head_sha": "8ecef586974ce38d6cd73b862853da822b2f0b41",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31078025344,
+        "created_at": "2026-08-06T06:39:33Z",
+        "updated_at": "2026-08-06T06:46:16Z",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "head_sha": "8ecef586974ce38d6cd73b862853da822b2f0b41",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31073111784,
+        "created_at": "2026-08-06T05:05:53Z",
+        "updated_at": "2026-08-06T06:37:40Z",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "623f889ffe497422ace64dcf062358bc815b58da",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31071015341,
+        "created_at": "2026-08-06T04:21:18Z",
+        "updated_at": "2026-08-06T04:39:32Z",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "c885ea5f67e0f52ad777fcac7735c8c327d808e6",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31069977402,
+        "created_at": "2026-08-06T03:59:50Z",
+        "updated_at": "2026-08-06T04:23:15Z",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "head_sha": "dd2e900f55983a43846e8ebaefd2f99f18844425",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31069970587,
+        "created_at": "2026-08-06T03:59:41Z",
+        "updated_at": "2026-08-06T03:59:51Z",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "head_sha": "dd2e900f55983a43846e8ebaefd2f99f18844425",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31069950863,
+        "created_at": "2026-08-06T03:59:14Z",
+        "updated_at": "2026-08-06T03:59:16Z",
+        "status": "completed",
+        "conclusion": "skipped",
+        "head_sha": "dd2e900f55983a43846e8ebaefd2f99f18844425",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31069894361,
+        "created_at": "2026-08-06T03:57:57Z",
+        "updated_at": "2026-08-06T04:00:21Z",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "head_sha": "dd2e900f55983a43846e8ebaefd2f99f18844425",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31069803019,
+        "created_at": "2026-08-06T03:55:52Z",
+        "updated_at": "2026-08-06T03:56:28Z",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "1b9dc12c17b5f732dfe7a61e0f154e27010da928",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31069719912,
+        "created_at": "2026-08-06T03:54:06Z",
+        "updated_at": "2026-08-06T03:54:31Z",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "b4d315d8c619e8c523d2409d904431f166a12087",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 30950827366,
+        "created_at": "2026-08-04T21:05:24Z",
+        "updated_at": "2026-08-04T21:09:24Z",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "cebeb274ea1e4d5e8ff96ca74b5b1f738e1dfab2",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 30950678626,
+        "created_at": "2026-08-04T21:03:27Z",
+        "updated_at": "2026-08-04T21:04:02Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "cebeb274ea1e4d5e8ff96ca74b5b1f738e1dfab2",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 30904820862,
+        "created_at": "2026-08-04T11:26:36Z",
+        "updated_at": "2026-08-04T11:27:06Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "5ad34344072834e191e7821324b4e6d2be92bd65",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 30903178832,
+        "created_at": "2026-08-04T11:02:55Z",
+        "updated_at": "2026-08-04T11:02:58Z",
+        "status": "completed",
+        "conclusion": "skipped",
+        "head_sha": "245d2cbd914e1d7425a99e04f96edba4834971c4",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 30903162264,
+        "created_at": "2026-08-04T11:02:41Z",
+        "updated_at": "2026-08-04T11:03:04Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "245d2cbd914e1d7425a99e04f96edba4834971c4",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 30903087061,
+        "created_at": "2026-08-04T11:01:36Z",
+        "updated_at": "2026-08-04T11:02:05Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "029a7b51ee865f533c0710ec9247dd4cadb922d3",
+        "head_branch": "amd/agentx-minimax-m3-mtp",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      }
+    ]
+  },
+  "2576": {
+    "pr": {
+      "number": 2576,
+      "merged_at": "2026-08-19T02:31:15Z",
+      "merge_commit_sha": "1b332e4c32e312d9dd554c99530acff6e9392029",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/pull/2576",
+      "labels": [
+        {
+          "name": "AMD"
+        },
+        {
+          "name": "full-sweep-fail-fast"
+        },
+        {
+          "name": "agentx"
+        }
+      ],
+      "head": {
+        "ref": "amd/agentx_glm5p2_atom",
+        "sha": "e5d3fb90895d8db9b55d774fbf513163059a5aa7"
+      }
+    },
+    "commits": [
+      {
+        "sha": "8d2558ab72403210c8d48a7ed62e1f061c481386"
+      },
+      {
+        "sha": "5e9680e6299e4dbe295aba11569ec7e03b6a8053"
+      },
+      {
+        "sha": "eb2666660717ca7112b4bafc5af6647a359b4697"
+      },
+      {
+        "sha": "7f74f31c82e10ab17ecc9b270045534397a2c80e"
+      },
+      {
+        "sha": "c058035a3181dc7de0c680acf45306e2c64e908a"
+      },
+      {
+        "sha": "96a351ac4bfe711668a3f6d36f894249f06d00b6"
+      },
+      {
+        "sha": "e36460eb7a830d3067d36e533bbe61eb3960851e"
+      },
+      {
+        "sha": "02682537dab0687d1165c9f556aaf3a64eeab69e"
+      },
+      {
+        "sha": "120861f5c9e8a0453176bc422c62b67cb9ad2805"
+      },
+      {
+        "sha": "7903e97c4105e36bb262e44808bd50cf6433d69e"
+      },
+      {
+        "sha": "85d3353cfa2aab6241bff78cf26881f833123d1f"
+      },
+      {
+        "sha": "2b0c28f9781b36742875cf3e99f1d567405dcc5f"
+      },
+      {
+        "sha": "2326f57cfc5337b4ecafa68912f6c2ec37cb89e2"
+      },
+      {
+        "sha": "392b721ecec1f685f07d5dde35cad41a0dc06e7b"
+      },
+      {
+        "sha": "5411064d8986ed1f62388eb48e541c1cf06f0800"
+      },
+      {
+        "sha": "fad74f8672861bc598bd73a6ab505cd005407934"
+      },
+      {
+        "sha": "5b92aa5b055fdb91e2921821edd5d13d3ce6c89b"
+      },
+      {
+        "sha": "1d3f00225de70662cffa7a662e5289491ab5ddd4"
+      },
+      {
+        "sha": "3be6836b1af7669a2211b83cdc5d22b698ca5191"
+      },
+      {
+        "sha": "3a6c04662c8bcc60865a9360cc470cb220b723b1"
+      },
+      {
+        "sha": "f7f249e6742ae82f40b014d89f89cb062112e217"
+      },
+      {
+        "sha": "e5d3fb90895d8db9b55d774fbf513163059a5aa7"
+      }
+    ],
+    "comments": [
+      {
+        "id": 5291025904,
+        "body": "/reuse-sweep-run",
+        "created_at": "2026-08-14T08:06:51Z",
+        "updated_at": "2026-08-14T08:06:51Z",
+        "html_url": "https://github.com/SemiAnalysisAI/InferenceX/pull/2576#issuecomment-5291025904"
+      }
+    ],
+    "branch_runs": [
+      {
+        "id": 32208675420,
+        "created_at": "2026-08-19T02:28:29Z",
+        "updated_at": "2026-08-19T02:29:03Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "e5d3fb90895d8db9b55d774fbf513163059a5aa7",
+        "head_branch": "amd/agentx_glm5p2_atom",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 32207054005,
+        "created_at": "2026-08-19T02:01:40Z",
+        "updated_at": "2026-08-19T02:02:14Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "f7f249e6742ae82f40b014d89f89cb062112e217",
+        "head_branch": "amd/agentx_glm5p2_atom",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31765309673,
+        "created_at": "2026-08-14T02:57:36Z",
+        "updated_at": "2026-08-14T07:52:15Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "3be6836b1af7669a2211b83cdc5d22b698ca5191",
+        "head_branch": "amd/agentx_glm5p2_atom",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 2
+      },
+      {
+        "id": 31765294310,
+        "created_at": "2026-08-14T02:57:18Z",
+        "updated_at": "2026-08-14T02:58:10Z",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "head_sha": "1d3f00225de70662cffa7a662e5289491ab5ddd4",
+        "head_branch": "amd/agentx_glm5p2_atom",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31746030024,
+        "created_at": "2026-08-13T21:31:28Z",
+        "updated_at": "2026-08-13T22:56:49Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "5b92aa5b055fdb91e2921821edd5d13d3ce6c89b",
+        "head_branch": "amd/agentx_glm5p2_atom",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31746010375,
+        "created_at": "2026-08-13T21:31:12Z",
+        "updated_at": "2026-08-13T21:31:58Z",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "head_sha": "fad74f8672861bc598bd73a6ab505cd005407934",
+        "head_branch": "amd/agentx_glm5p2_atom",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31711779471,
+        "created_at": "2026-08-13T14:46:21Z",
+        "updated_at": "2026-08-13T21:20:05Z",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "5411064d8986ed1f62388eb48e541c1cf06f0800",
+        "head_branch": "amd/agentx_glm5p2_atom",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31711506283,
+        "created_at": "2026-08-13T14:43:54Z",
+        "updated_at": "2026-08-13T14:44:23Z",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "392b721ecec1f685f07d5dde35cad41a0dc06e7b",
+        "head_branch": "amd/agentx_glm5p2_atom",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31654311672,
+        "created_at": "2026-08-13T00:24:34Z",
+        "updated_at": "2026-08-13T01:32:52Z",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "85d3353cfa2aab6241bff78cf26881f833123d1f",
+        "head_branch": "amd/agentx_glm5p2_atom",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31654183817,
+        "created_at": "2026-08-13T00:22:16Z",
+        "updated_at": "2026-08-13T00:24:30Z",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "head_sha": "7903e97c4105e36bb262e44808bd50cf6433d69e",
+        "head_branch": "amd/agentx_glm5p2_atom",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31615355795,
+        "created_at": "2026-08-12T16:00:15Z",
+        "updated_at": "2026-08-12T21:33:28Z",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "02682537dab0687d1165c9f556aaf3a64eeab69e",
+        "head_branch": "amd/agentx_glm5p2_atom",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31615284646,
+        "created_at": "2026-08-12T15:59:27Z",
+        "updated_at": "2026-08-12T16:01:10Z",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "head_sha": "e36460eb7a830d3067d36e533bbe61eb3960851e",
+        "head_branch": "amd/agentx_glm5p2_atom",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31615162467,
+        "created_at": "2026-08-12T15:58:07Z",
+        "updated_at": "2026-08-12T15:58:36Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "e36460eb7a830d3067d36e533bbe61eb3960851e",
+        "head_branch": "amd/agentx_glm5p2_atom",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31614701727,
+        "created_at": "2026-08-12T15:52:55Z",
+        "updated_at": "2026-08-12T15:53:21Z",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "96a351ac4bfe711668a3f6d36f894249f06d00b6",
+        "head_branch": "amd/agentx_glm5p2_atom",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31614397998,
+        "created_at": "2026-08-12T15:49:33Z",
+        "updated_at": "2026-08-12T15:50:36Z",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "c058035a3181dc7de0c680acf45306e2c64e908a",
+        "head_branch": "amd/agentx_glm5p2_atom",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 31613244164,
+        "created_at": "2026-08-12T15:36:42Z",
+        "updated_at": "2026-08-12T15:50:10Z",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "head_sha": "c058035a3181dc7de0c680acf45306e2c64e908a",
+        "head_branch": "amd/agentx_glm5p2_atom",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      }
+    ]
+  },
+  "3951": {
+    "pr": {
+      "number": 3951,
+      "merged_at": "2026-10-15T18:45:31Z",
+      "merge_commit_sha": "303e296d973a9e165aa2e084e112667042deb966",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/pull/3951",
+      "labels": [
+        {
+          "name": "AMD"
+        },
+        {
+          "name": "full-sweep-enabled"
+        },
+        {
+          "name": "agentx"
+        }
+      ],
+      "head": {
+        "ref": "amd/kimik3-mi355x-vllm-1012",
+        "sha": "d8329ff619e35773efb4d47b3c760b926ebea57d"
+      }
+    },
+    "commits": [
+      {
+        "sha": "c49f52f8347bf04857dfe1d46045362ebb43c544"
+      },
+      {
+        "sha": "58ac1ff3d287d354371bf1707e99a6ad1ea03ff5"
+      },
+      {
+        "sha": "4823086c39ee346ac4569877ef3ff598429bd1b1"
+      },
+      {
+        "sha": "df96f2a49b67c626338b02c261006bb93a7ee4fa"
+      },
+      {
+        "sha": "49ff08c9cfad0707763c441789669d33d7f9c5bc"
+      },
+      {
+        "sha": "2452d4e94b181df9f20b641ea6daa4029d67c9f2"
+      },
+      {
+        "sha": "ad255daddde3795a979bcc68347eaaa089a95a9b"
+      },
+      {
+        "sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+      },
+      {
+        "sha": "b995683d0fccd2bfe5c3baa06bca56566e78062d"
+      },
+      {
+        "sha": "55e63186574809349b24e6e5d65ff639d4fb0193"
+      },
+      {
+        "sha": "0e53e4e782f8eb21e79767a87fc563e507154a7b"
+      },
+      {
+        "sha": "9b6ef25209c682d57477a57f06ce86aebd09c8dd"
+      },
+      {
+        "sha": "5e1d2bf45a8e6b9827ec0df397ba6bd90bf9f1b4"
+      },
+      {
+        "sha": "28f70883f5248f9e4e7f19eda573b9f9f7e17ca9"
+      },
+      {
+        "sha": "bd09e2da76eaf307102a47ec5fc313536d230f01"
+      },
+      {
+        "sha": "21317e93592ea4899f19694dfce78ede066a70ec"
+      },
+      {
+        "sha": "8f5abb821fe01bbd2ad73b2fc3ec9835cbca202c"
+      },
+      {
+        "sha": "f9d4bc1a68dc4e25b6b4a49d8c2cd061011aae29"
+      },
+      {
+        "sha": "703a5b25898877bd38b8fcefdf9b92cd42aa88aa"
+      },
+      {
+        "sha": "d8329ff619e35773efb4d47b3c760b926ebea57d"
+      }
+    ],
+    "comments": [
+      {
+        "id": 6173469379,
+        "body": "/reuse-sweep-run 38451594384",
+        "created_at": "2026-10-14T16:45:28Z",
+        "updated_at": "2026-10-14T16:45:28Z",
+        "html_url": "https://github.com/SemiAnalysisAI/InferenceX/pull/3951#issuecomment-6173469379"
+      }
+    ],
+    "branch_runs": [
+      {
+        "id": 38788177812,
+        "created_at": "2026-10-15T18:44:52Z",
+        "updated_at": "2026-10-15T18:45:54Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "d8329ff619e35773efb4d47b3c760b926ebea57d",
+        "head_branch": "amd/kimik3-mi355x-vllm-1012",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 38778782051,
+        "created_at": "2026-10-15T17:36:43Z",
+        "updated_at": "2026-10-15T17:37:19Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "703a5b25898877bd38b8fcefdf9b92cd42aa88aa",
+        "head_branch": "amd/kimik3-mi355x-vllm-1012",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 38757803251,
+        "created_at": "2026-10-15T15:09:20Z",
+        "updated_at": "2026-10-15T15:09:53Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "f9d4bc1a68dc4e25b6b4a49d8c2cd061011aae29",
+        "head_branch": "amd/kimik3-mi355x-vllm-1012",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 38684709756,
+        "created_at": "2026-10-15T05:03:17Z",
+        "updated_at": "2026-10-15T05:03:52Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "8f5abb821fe01bbd2ad73b2fc3ec9835cbca202c",
+        "head_branch": "amd/kimik3-mi355x-vllm-1012",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 38682225529,
+        "created_at": "2026-10-15T04:35:03Z",
+        "updated_at": "2026-10-15T04:35:37Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "21317e93592ea4899f19694dfce78ede066a70ec",
+        "head_branch": "amd/kimik3-mi355x-vllm-1012",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 38668265321,
+        "created_at": "2026-10-15T01:55:35Z",
+        "updated_at": "2026-10-15T01:56:12Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "bd09e2da76eaf307102a47ec5fc313536d230f01",
+        "head_branch": "amd/kimik3-mi355x-vllm-1012",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 38659890167,
+        "created_at": "2026-10-15T00:24:57Z",
+        "updated_at": "2026-10-15T00:25:29Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "28f70883f5248f9e4e7f19eda573b9f9f7e17ca9",
+        "head_branch": "amd/kimik3-mi355x-vllm-1012",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 38658737093,
+        "created_at": "2026-10-15T00:12:58Z",
+        "updated_at": "2026-10-15T00:13:33Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "5e1d2bf45a8e6b9827ec0df397ba6bd90bf9f1b4",
+        "head_branch": "amd/kimik3-mi355x-vllm-1012",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 38658093874,
+        "created_at": "2026-10-15T00:06:30Z",
+        "updated_at": "2026-10-15T00:06:51Z",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "9b6ef25209c682d57477a57f06ce86aebd09c8dd",
+        "head_branch": "amd/kimik3-mi355x-vllm-1012",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 38657817480,
+        "created_at": "2026-10-15T00:03:49Z",
+        "updated_at": "2026-10-15T00:04:09Z",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "0e53e4e782f8eb21e79767a87fc563e507154a7b",
+        "head_branch": "amd/kimik3-mi355x-vllm-1012",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 38657787642,
+        "created_at": "2026-10-15T00:03:30Z",
+        "updated_at": "2026-10-15T00:03:50Z",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "55e63186574809349b24e6e5d65ff639d4fb0193",
+        "head_branch": "amd/kimik3-mi355x-vllm-1012",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 38657569435,
+        "created_at": "2026-10-15T00:01:18Z",
+        "updated_at": "2026-10-15T00:01:38Z",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "b995683d0fccd2bfe5c3baa06bca56566e78062d",
+        "head_branch": "amd/kimik3-mi355x-vllm-1012",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 38451594384,
+        "created_at": "2026-10-13T19:02:02Z",
+        "updated_at": "2026-10-14T08:44:21Z",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d",
+        "head_branch": "amd/kimik3-mi355x-vllm-1012",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 3
+      },
+      {
+        "id": 38450726293,
+        "created_at": "2026-10-13T18:55:44Z",
+        "updated_at": "2026-10-13T19:05:37Z",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "head_sha": "ad255daddde3795a979bcc68347eaaa089a95a9b",
+        "head_branch": "amd/kimik3-mi355x-vllm-1012",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 1
+      },
+      {
+        "id": 38344929705,
+        "created_at": "2026-10-13T04:07:24Z",
+        "updated_at": "2026-10-13T16:28:02Z",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "df96f2a49b67c626338b02c261006bb93a7ee4fa",
+        "head_branch": "amd/kimik3-mi355x-vllm-1012",
+        "path": ".github/workflows/run-sweep.yml",
+        "event": "pull_request",
+        "run_attempt": 3
+      }
+    ]
+  }
+}

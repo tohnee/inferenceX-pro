@@ -1,0 +1,106 @@
+{
+  "445706": {
+    "raw": {
+      "run_id": 38580932618,
+      "artifact_id": 11924617298,
+      "artifact_name": "agentic_qwen3.5_tp8_conc16_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-788d104215cf97c833f0",
+      "size": 29353627,
+      "source": "gcs",
+      "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-14/Run_Sweep_-__Klaud_Cold__Update_qwen3_5-fp8-b200-sglang-agentic-mtp_SGLang_image_to_v0_5_21-cu130____38580932618/artifacts/agentic_qwen3.5_tp8_conc16_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-788d104215cf97c833f0_11924617298.zip?generation=1792649893420046",
+      "date": "2026-10-14",
+      "md5Hash": "URMCfCNZXjrtaTBBI8KZJw==",
+      "crc32c": "620KXQ==",
+      "generation": "1792649893420046"
+    },
+    "aggregate": {
+      "run_id": 38580932618,
+      "artifact_id": 11924886804,
+      "artifact_name": "bmk_agentic_qwen3.5_tp8_conc16_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-788d104215cf97c833f0",
+      "size": 2685,
+      "source": "gcs",
+      "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-14/Run_Sweep_-__Klaud_Cold__Update_qwen3_5-fp8-b200-sglang-agentic-mtp_SGLang_image_to_v0_5_21-cu130____38580932618/artifacts/bmk_agentic_qwen3.5_tp8_conc16_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-788d104215cf97c833f0_11924886804.zip?generation=1792649888326965",
+      "date": "2026-10-14",
+      "md5Hash": "h84SqODJQKp5DFl6Ha776A==",
+      "crc32c": "D2/mvA==",
+      "generation": "1792649888326965"
+    }
+  },
+  "445708": {
+    "raw": {
+      "run_id": 38580932618,
+      "artifact_id": 11917426792,
+      "artifact_name": "agentic_qwen3.5_tp8_conc20_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-fb0cf5a574757cab4cb8",
+      "size": 32361080,
+      "source": "gcs",
+      "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-14/Run_Sweep_-__Klaud_Cold__Update_qwen3_5-fp8-b200-sglang-agentic-mtp_SGLang_image_to_v0_5_21-cu130____38580932618/artifacts/agentic_qwen3.5_tp8_conc20_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-fb0cf5a574757cab4cb8_11917426792.zip?generation=1792649922575780",
+      "date": "2026-10-14",
+      "md5Hash": "/FfEjGhyPSuLJrkGDFqlLw==",
+      "crc32c": "FETvDA==",
+      "generation": "1792649922575780"
+    },
+    "aggregate": {
+      "run_id": 38580932618,
+      "artifact_id": 11917262247,
+      "artifact_name": "bmk_agentic_qwen3.5_tp8_conc20_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-fb0cf5a574757cab4cb8",
+      "size": 2681,
+      "source": "gcs",
+      "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-14/Run_Sweep_-__Klaud_Cold__Update_qwen3_5-fp8-b200-sglang-agentic-mtp_SGLang_image_to_v0_5_21-cu130____38580932618/artifacts/bmk_agentic_qwen3.5_tp8_conc20_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-fb0cf5a574757cab4cb8_11917262247.zip?generation=1792649928401998",
+      "date": "2026-10-14",
+      "md5Hash": "y9a1v+lemp6FOsrEenoqkw==",
+      "crc32c": "3jpSKg==",
+      "generation": "1792649928401998"
+    }
+  },
+  "445709": {
+    "raw": {
+      "run_id": 38580932618,
+      "artifact_id": 11913011191,
+      "artifact_name": "agentic_qwen3.5_tp8_conc24_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-4d364b98a2d762439802",
+      "size": 34475059,
+      "source": "gcs",
+      "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-14/Run_Sweep_-__Klaud_Cold__Update_qwen3_5-fp8-b200-sglang-agentic-mtp_SGLang_image_to_v0_5_21-cu130____38580932618/artifacts/agentic_qwen3.5_tp8_conc24_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-4d364b98a2d762439802_11913011191.zip?generation=1792649962667697",
+      "date": "2026-10-14",
+      "md5Hash": "TEVo2mxA/7FkE3z5T5VuBg==",
+      "crc32c": "pKTeig==",
+      "generation": "1792649962667697"
+    },
+    "aggregate": {
+      "run_id": 38580932618,
+      "artifact_id": 11912301288,
+      "artifact_name": "bmk_agentic_qwen3.5_tp8_conc24_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-4d364b98a2d762439802",
+      "size": 2687,
+      "source": "gcs",
+      "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-14/Run_Sweep_-__Klaud_Cold__Update_qwen3_5-fp8-b200-sglang-agentic-mtp_SGLang_image_to_v0_5_21-cu130____38580932618/artifacts/bmk_agentic_qwen3.5_tp8_conc24_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-4d364b98a2d762439802_11912301288.zip?generation=1792649980710857",
+      "date": "2026-10-14",
+      "md5Hash": "XN/Pzp1OBnvQEcvlYWjApg==",
+      "crc32c": "j7yvcg==",
+      "generation": "1792649980710857"
+    }
+  },
+  "445710": {
+    "raw": {
+      "run_id": 38580932618,
+      "artifact_id": 11916073843,
+      "artifact_name": "agentic_qwen3.5_tp8_conc28_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-0f213ff61cd8dafc85a7",
+      "size": 36025769,
+      "source": "gcs",
+      "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-14/Run_Sweep_-__Klaud_Cold__Update_qwen3_5-fp8-b200-sglang-agentic-mtp_SGLang_image_to_v0_5_21-cu130____38580932618/artifacts/agentic_qwen3.5_tp8_conc28_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-0f213ff61cd8dafc85a7_11916073843.zip?generation=1792649954164921",
+      "date": "2026-10-14",
+      "md5Hash": "zcjR/F8ExwwDj7N5fEh1Ug==",
+      "crc32c": "+LlYLQ==",
+      "generation": "1792649954164921"
+    },
+    "aggregate": {
+      "run_id": 38580932618,
+      "artifact_id": 11916728583,
+      "artifact_name": "bmk_agentic_qwen3.5_tp8_conc28_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-0f213ff61cd8dafc85a7",
+      "size": 2689,
+      "source": "gcs",
+      "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-14/Run_Sweep_-__Klaud_Cold__Update_qwen3_5-fp8-b200-sglang-agentic-mtp_SGLang_image_to_v0_5_21-cu130____38580932618/artifacts/bmk_agentic_qwen3.5_tp8_conc28_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-0f213ff61cd8dafc85a7_11916728583.zip?generation=1792649938152539",
+      "date": "2026-10-14",
+      "md5Hash": "KnhCiGmPveP//zTQiBBpyg==",
+      "crc32c": "RBKraA==",
+      "generation": "1792649938152539"
+    }
+  }
+}

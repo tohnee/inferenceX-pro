@@ -1,0 +1,192 @@
+{
+  "445708": {
+    "slurm_job_id": "21064",
+    "slurm_revision": "545233a0d36e7d21cf74bb01a4365475c9214003",
+    "worker": "./logs/im-b200-c011_agg_w0.out",
+    "source_sha256": "62d8d2529a2801e24f30b709999913b15a741b88d49f75646d6a07541e3cf00f",
+    "worker_sha256": "d7922af9f559eac54e9d5acaebd1c1c9860f73af4f8a9e212522ca5c361d5bd3",
+    "ntp": "im-b200-c011.nsc-sa.internal: timedatectl NTPSynchronized=yes",
+    "config_lines": [
+      "tokenizer-worker-num: 6",
+      "enable-metrics: true",
+      "enable-cache-report: true"
+    ],
+    "tally": {
+      "before_warmup": {
+        "batches": 4,
+        "new_tokens": 417,
+        "cached_tokens": 64
+      },
+      "warmup_interior": {
+        "batches": 259,
+        "new_tokens": 4038843,
+        "cached_tokens": 19831744
+      },
+      "profiling_start_second": {
+        "batches": 5,
+        "new_tokens": 42659,
+        "cached_tokens": 231168
+      },
+      "profiling_interior": {
+        "batches": 4163,
+        "new_tokens": 19757542,
+        "cached_tokens": 404856320
+      },
+      "warmup_start_second": {}
+    },
+    "boundary": [
+      {
+        "line": 1906,
+        "text": "[2026-10-14 16:47:30 TP0] Prefill batch, #new-seq: 1, #new-token: 16384, #cached-token: 0"
+      },
+      {
+        "line": 1907,
+        "text": "[2026-10-14 16:47:30 TP0] Prefill batch, #new-seq: 1, #new-token: 16384, #cached-token: 0"
+      },
+      {
+        "line": 1909,
+        "text": "[2026-10-14 16:47:30 TP0] Prefill batch, #new-seq: 2, #new-token: 8757, #cached-token: 231168"
+      },
+      {
+        "line": 1915,
+        "text": "[2026-10-14 16:47:30 TP0] Prefill batch, #new-seq: 1, #new-token: 727, #cached-token: 0"
+      },
+      {
+        "line": 1917,
+        "text": "[2026-10-14 16:47:30 TP0] Prefill batch, #new-seq: 1, #new-token: 407, #cached-token: 0"
+      }
+    ],
+    "lifecycle": [
+      {
+        "line": 1044,
+        "text": "[2026-10-14 16:42:59] INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)"
+      },
+      {
+        "line": 1062,
+        "text": "[2026-10-14 16:43:19] INFO:     Started server process [3735871]"
+      },
+      {
+        "line": 1065,
+        "text": "[2026-10-14 16:43:19] INFO:     Started server process [3735873]"
+      },
+      {
+        "line": 1068,
+        "text": "[2026-10-14 16:43:19] INFO:     Started server process [3735869]"
+      },
+      {
+        "line": 1070,
+        "text": "[2026-10-14 16:43:19] INFO:     Started server process [3735870]"
+      },
+      {
+        "line": 1074,
+        "text": "[2026-10-14 16:43:19] INFO:     Started server process [3735872]"
+      },
+      {
+        "line": 1093,
+        "text": "[2026-10-14 16:43:28] INFO:     Started server process [3736658]"
+      },
+      {
+        "line": 29363,
+        "text": "[2026-10-14 17:49:22] INFO:     Received SIGTERM, exiting."
+      },
+      {
+        "line": 29364,
+        "text": "[2026-10-14 17:49:22] INFO:     Received SIGTERM, exiting."
+      },
+      {
+        "line": 29593,
+        "text": "[2026-10-14 17:49:29] INFO:     Stopping parent process [3723489]"
+      }
+    ],
+    "start_or_stop_events_in_window": []
+  },
+  "445709": {
+    "slurm_job_id": "21026",
+    "slurm_revision": "545233a0d36e7d21cf74bb01a4365475c9214003",
+    "worker": "./logs/im-b200-c001_agg_w0.out",
+    "source_sha256": "0fde4e92ea608386b33a7d181056e9a9c25a27f7b346d315a322b0d111c8b962",
+    "worker_sha256": "8930f05b213c0a4660ce7733789b30896588a3d10c8d2a456913304bf233646f",
+    "ntp": "im-b200-c001.nsc-sa.internal: timedatectl NTPSynchronized=yes",
+    "config_lines": [
+      "tokenizer-worker-num: 6",
+      "enable-metrics: true",
+      "enable-cache-report: true"
+    ],
+    "tally": {
+      "before_warmup": {
+        "batches": 4,
+        "new_tokens": 417,
+        "cached_tokens": 64
+      },
+      "warmup_start_second": {
+        "batches": 2,
+        "new_tokens": 23898,
+        "cached_tokens": 0
+      },
+      "warmup_interior": {
+        "batches": 301,
+        "new_tokens": 4771782,
+        "cached_tokens": 24000064
+      },
+      "profiling_start_second": {
+        "batches": 2,
+        "new_tokens": 3173,
+        "cached_tokens": 248192
+      },
+      "profiling_interior": {
+        "batches": 4709,
+        "new_tokens": 22944524,
+        "cached_tokens": 477813760
+      }
+    },
+    "boundary": [
+      {
+        "line": 2043,
+        "text": "[2026-10-14 15:28:25 TP0] Prefill batch, #new-seq: 1, #new-token: 2035, #cached-token: 248192"
+      },
+      {
+        "line": 2049,
+        "text": "[2026-10-14 15:28:25 TP0] Prefill batch, #new-seq: 2, #new-token: 1138, #cached-token: 0"
+      }
+    ],
+    "lifecycle": [
+      {
+        "line": 1050,
+        "text": "[2026-10-14 15:23:35] INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)"
+      },
+      {
+        "line": 1068,
+        "text": "[2026-10-14 15:23:55] INFO:     Started server process [104412]"
+      },
+      {
+        "line": 1071,
+        "text": "[2026-10-14 15:23:55] INFO:     Started server process [104410]"
+      },
+      {
+        "line": 1074,
+        "text": "[2026-10-14 15:23:55] INFO:     Started server process [104411]"
+      },
+      {
+        "line": 1077,
+        "text": "[2026-10-14 15:23:56] INFO:     Started server process [104414]"
+      },
+      {
+        "line": 1080,
+        "text": "[2026-10-14 15:23:56] INFO:     Started server process [104413]"
+      },
+      {
+        "line": 1099,
+        "text": "[2026-10-14 15:24:04] INFO:     Started server process [105201]"
+      },
+      {
+        "line": 30359,
+        "text": "[2026-10-14 16:30:24] INFO:     Received SIGTERM, exiting."
+      },
+      {
+        "line": 30588,
+        "text": "[2026-10-14 16:30:30] INFO:     Stopping parent process [91603]"
+      }
+    ],
+    "start_or_stop_events_in_window": []
+  }
+}

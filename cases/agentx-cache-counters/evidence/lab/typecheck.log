@@ -1,0 +1,3 @@
+$ bun check && bun check -p packages/app
+✓ No type errors in 2,936 files [1066.39ms]
+✓ No type errors in 2,680 files [807.20ms]

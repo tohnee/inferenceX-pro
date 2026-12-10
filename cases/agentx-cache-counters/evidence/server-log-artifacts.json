@@ -1,0 +1,26 @@
+{
+  "445708": {
+    "run_id": 38580932618,
+    "artifact_id": 11917059236,
+    "artifact_name": "server_logs_qwen3.5_tp8_conc20_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-fb0cf5a574757cab4cb8",
+    "size": 24738120,
+    "source": "gcs",
+    "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-14/Run_Sweep_-__Klaud_Cold__Update_qwen3_5-fp8-b200-sglang-agentic-mtp_SGLang_image_to_v0_5_21-cu130____38580932618/artifacts/server_logs_qwen3.5_tp8_conc20_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-fb0cf5a574757cab4cb8_11917059236.zip?generation=1792649934782525",
+    "date": "2026-10-14",
+    "md5Hash": "SLwA4AG9WFptoPVPLcOxsg==",
+    "crc32c": "TI8diw==",
+    "generation": "1792649934782525"
+  },
+  "445709": {
+    "run_id": 38580932618,
+    "artifact_id": 11912736329,
+    "artifact_name": "server_logs_qwen3.5_tp8_conc24_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-4d364b98a2d762439802",
+    "size": 26881132,
+    "source": "gcs",
+    "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-14/Run_Sweep_-__Klaud_Cold__Update_qwen3_5-fp8-b200-sglang-agentic-mtp_SGLang_image_to_v0_5_21-cu130____38580932618/artifacts/server_logs_qwen3.5_tp8_conc24_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_-4d364b98a2d762439802_11912736329.zip?generation=1792649967518027",
+    "date": "2026-10-14",
+    "md5Hash": "mxAFdDtGm54i192GmspV9A==",
+    "crc32c": "n6STxA==",
+    "generation": "1792649967518027"
+  }
+}

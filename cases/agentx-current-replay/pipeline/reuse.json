@@ -1,0 +1,275 @@
+{
+  "2448": {
+    "source": 31141585420,
+    "merge": 31232842323,
+    "comment": "https://github.com/SemiAnalysisAI/InferenceX/pull/2448#issuecomment-5223837009",
+    "command": "/reuse-sweep-run",
+    "pinned": null,
+    "archive": {
+      "pass_gate": true,
+      "run": 31141585420,
+      "conclusion": "success",
+      "inspected_runs": [
+        "31232779939",
+        "31141585420",
+        "31141585420"
+      ]
+    },
+    "live": {
+      "pass_gate": false,
+      "error": "PR #2448 has /reuse-sweep-run authorization but no successful run-sweep.yml pull_request run was found for any of its 4 commit(s); pin a specific run with `/reuse-sweep-run <run_id>`.",
+      "inspected_runs": [
+        "31232779939",
+        "31141585420"
+      ]
+    },
+    "empty": {
+      "pass_gate": false,
+      "error": "PR #2448 has /reuse-sweep-run authorization but no successful run-sweep.yml pull_request run was found for any of its 4 commit(s); pin a specific run with `/reuse-sweep-run <run_id>`.",
+      "inspected_runs": [
+        "31232779939",
+        "31141585420"
+      ]
+    },
+    "incompatible_label": {
+      "pass_gate": false,
+      "error": "PR #2448 has /reuse-sweep-run authorization but uses reuse-incompatible label(s): agentx-fast.",
+      "inspected_runs": []
+    },
+    "success_only": {
+      "pass_gate": true,
+      "run": 31141585420,
+      "conclusion": "success",
+      "inspected_runs": [
+        "31141585420"
+      ]
+    },
+    "dispatch": {
+      "owner": "SemiAnalysisAI",
+      "repo": "InferenceX-app",
+      "event_type": "ingest-agentic-results",
+      "client_payload": {
+        "source-run-id": "31141585420",
+        "merge-run-id": "31232842323",
+        "database-target": "production"
+      }
+    }
+  },
+  "2528": {
+    "source": 31229823255,
+    "merge": 31283264306,
+    "comment": "https://github.com/SemiAnalysisAI/InferenceX/pull/2528#issuecomment-5228623825",
+    "command": "/reuse-sweep-run 31229823255",
+    "pinned": 31229823255,
+    "archive": {
+      "pass_gate": true,
+      "run": 31229823255,
+      "conclusion": "failure",
+      "inspected_runs": [
+        "31229823255"
+      ]
+    },
+    "live": {
+      "pass_gate": false,
+      "error": "Reusable source run 31229823255 has no benchmark, eval, or agentic result artifact.",
+      "inspected_runs": [
+        "31229823255"
+      ]
+    },
+    "empty": {
+      "pass_gate": false,
+      "error": "Reusable source run 31229823255 has no benchmark, eval, or agentic result artifact.",
+      "inspected_runs": [
+        "31229823255"
+      ]
+    },
+    "incompatible_label": {
+      "pass_gate": false,
+      "error": "PR #2528 has /reuse-sweep-run authorization but uses reuse-incompatible label(s): agentx-fast.",
+      "inspected_runs": []
+    },
+    "success_only": {
+      "pass_gate": false,
+      "error": "Reusable source run 31229823255 has conclusion 'failure'; expected success.",
+      "inspected_runs": []
+    },
+    "dispatch": {
+      "owner": "SemiAnalysisAI",
+      "repo": "InferenceX-app",
+      "event_type": "ingest-agentic-results",
+      "client_payload": {
+        "source-run-id": "31229823255",
+        "merge-run-id": "31283264306",
+        "database-target": "production"
+      }
+    }
+  },
+  "2487": {
+    "source": 31558297538,
+    "merge": 31605973416,
+    "comment": "https://github.com/SemiAnalysisAI/InferenceX/pull/2487#issuecomment-5267197785",
+    "command": "/reuse-sweep-run 31558297538",
+    "pinned": 31558297538,
+    "archive": {
+      "pass_gate": true,
+      "run": 31558297538,
+      "conclusion": "success",
+      "inspected_runs": [
+        "31558297538"
+      ]
+    },
+    "live": {
+      "pass_gate": false,
+      "error": "Reusable source run 31558297538 has no benchmark, eval, or agentic result artifact.",
+      "inspected_runs": [
+        "31558297538"
+      ]
+    },
+    "empty": {
+      "pass_gate": false,
+      "error": "Reusable source run 31558297538 has no benchmark, eval, or agentic result artifact.",
+      "inspected_runs": [
+        "31558297538"
+      ]
+    },
+    "incompatible_label": {
+      "pass_gate": false,
+      "error": "PR #2487 has /reuse-sweep-run authorization but uses reuse-incompatible label(s): agentx-fast.",
+      "inspected_runs": []
+    },
+    "success_only": {
+      "pass_gate": true,
+      "run": 31558297538,
+      "conclusion": "success",
+      "inspected_runs": [
+        "31558297538"
+      ]
+    },
+    "dispatch": {
+      "owner": "SemiAnalysisAI",
+      "repo": "InferenceX-app",
+      "event_type": "ingest-agentic-results",
+      "client_payload": {
+        "source-run-id": "31558297538",
+        "merge-run-id": "31605973416",
+        "database-target": "production"
+      }
+    }
+  },
+  "2576": {
+    "source": 31765309673,
+    "merge": 32208849279,
+    "comment": "https://github.com/SemiAnalysisAI/InferenceX/pull/2576#issuecomment-5291025904",
+    "command": "/reuse-sweep-run",
+    "pinned": null,
+    "archive": {
+      "pass_gate": true,
+      "run": 31765309673,
+      "conclusion": "success",
+      "inspected_runs": [
+        "32208675420",
+        "32207054005",
+        "31765309673",
+        "31765309673"
+      ]
+    },
+    "live": {
+      "pass_gate": false,
+      "error": "PR #2576 has /reuse-sweep-run authorization but no successful run-sweep.yml pull_request run was found for any of its 22 commit(s); pin a specific run with `/reuse-sweep-run <run_id>`.",
+      "inspected_runs": [
+        "32208675420",
+        "32207054005",
+        "31765309673",
+        "31746030024",
+        "31615162467"
+      ]
+    },
+    "empty": {
+      "pass_gate": false,
+      "error": "PR #2576 has /reuse-sweep-run authorization but no successful run-sweep.yml pull_request run was found for any of its 22 commit(s); pin a specific run with `/reuse-sweep-run <run_id>`.",
+      "inspected_runs": [
+        "32208675420",
+        "32207054005",
+        "31765309673",
+        "31746030024",
+        "31615162467"
+      ]
+    },
+    "incompatible_label": {
+      "pass_gate": false,
+      "error": "PR #2576 has /reuse-sweep-run authorization but uses reuse-incompatible label(s): agentx-fast.",
+      "inspected_runs": []
+    },
+    "success_only": {
+      "pass_gate": true,
+      "run": 31765309673,
+      "conclusion": "success",
+      "inspected_runs": [
+        "31765309673"
+      ]
+    },
+    "dispatch": {
+      "owner": "SemiAnalysisAI",
+      "repo": "InferenceX-app",
+      "event_type": "ingest-agentic-results",
+      "client_payload": {
+        "source-run-id": "31765309673",
+        "merge-run-id": "32208849279",
+        "database-target": "production"
+      }
+    }
+  },
+  "3951": {
+    "source": 38451594384,
+    "merge": 38788276037,
+    "comment": "https://github.com/SemiAnalysisAI/InferenceX/pull/3951#issuecomment-6173469379",
+    "command": "/reuse-sweep-run 38451594384",
+    "pinned": 38451594384,
+    "archive": {
+      "pass_gate": true,
+      "run": 38451594384,
+      "conclusion": "success",
+      "inspected_runs": [
+        "38451594384"
+      ]
+    },
+    "live": {
+      "pass_gate": true,
+      "run": 38451594384,
+      "conclusion": "success",
+      "inspected_runs": [
+        "38451594384"
+      ]
+    },
+    "empty": {
+      "pass_gate": false,
+      "error": "Reusable source run 38451594384 has no benchmark, eval, or agentic result artifact.",
+      "inspected_runs": [
+        "38451594384"
+      ]
+    },
+    "incompatible_label": {
+      "pass_gate": false,
+      "error": "PR #3951 has /reuse-sweep-run authorization but uses reuse-incompatible label(s): agentx-fast.",
+      "inspected_runs": []
+    },
+    "success_only": {
+      "pass_gate": true,
+      "run": 38451594384,
+      "conclusion": "success",
+      "inspected_runs": [
+        "38451594384"
+      ]
+    },
+    "dispatch": {
+      "owner": "SemiAnalysisAI",
+      "repo": "InferenceX-app",
+      "event_type": "ingest-agentic-results",
+      "client_payload": {
+        "source-run-id": "38451594384",
+        "merge-run-id": "38788276037",
+        "database-target": "production"
+      }
+    }
+  }
+}

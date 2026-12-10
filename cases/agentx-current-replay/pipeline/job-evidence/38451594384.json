@@ -1,0 +1,44 @@
+[
+  {
+    "archive": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/logs_attempt_1.zip?generation=1792131528816989",
+    "source_md5": "4knByWNzuC92yYAoC9ulWw==",
+    "sha256": "93064ac4823507519e411d3b6d6078f3ac4b373317581d6c3d7aede37a8354c3",
+    "path": "19_agentic _ (vllm_vllm-openai-rocmnightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945, benchm... _ p3.300  kimik3 fp4 clustermi355x-amds vllm TP8_DCP8 mtp dram KV offload vllm-simple c24.txt",
+    "attempt": 1,
+    "lines": [
+      [
+        1498,
+        "2026-10-14T03:39:06.4598967Z Artifact bmk_agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7 successfully finalized. Artifact ID 11868197219"
+      ],
+      [
+        1585,
+        "2026-10-14T03:39:08.0604188Z Artifact agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7 successfully finalized. Artifact ID 11868038479"
+      ],
+      [
+        63,
+        "2026-10-14T02:50:00.1362335Z Complete job name: agentic / (vllm/vllm-openai-rocm:nightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945, benchm... / p3.300 | kimik3 fp4 cluster:mi355x-amds vllm TP8/DCP8 mtp dram KV offload vllm-simple c24"
+      ]
+    ]
+  },
+  {
+    "archive": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/logs_attempt_2.zip?generation=1792131528552676",
+    "source_md5": "IDk21fnQsSE0AnYJEEApHA==",
+    "sha256": "7ed4ca5e6c848b87a8b2c39417a070d2161addee185e0e9013961a2195495711",
+    "path": "8_agentic _ (vllm_vllm-openai-rocmnightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945, benchm... _ p3.300  kimik3 fp4 clustermi355x-amds vllm TP8_DCP8 mtp dram KV offload vllm-simple c24.txt",
+    "attempt": 2,
+    "lines": [
+      [
+        1556,
+        "2026-10-14T06:09:31.3091660Z Artifact bmk_agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31 successfully finalized. Artifact ID 11874035970"
+      ],
+      [
+        1645,
+        "2026-10-14T06:09:34.8767719Z Artifact agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31 successfully finalized. Artifact ID 11874120780"
+      ],
+      [
+        63,
+        "2026-10-14T04:36:08.8916293Z Complete job name: agentic / (vllm/vllm-openai-rocm:nightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945, benchm... / p3.300 | kimik3 fp4 cluster:mi355x-amds vllm TP8/DCP8 mtp dram KV offload vllm-simple c24"
+      ]
+    ]
+  }
+]

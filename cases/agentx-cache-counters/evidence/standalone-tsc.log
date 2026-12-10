@@ -1,0 +1,5 @@
+packages/db/src/etl/telemetry-receipt.ts(429,46): error TS2304: Cannot find name 'HeadersInit'.
+packages/db/src/etl/telemetry-receipt.ts(443,20): error TS2339: Property 'benchmarkResultId' does not exist on type '{}'.
+packages/db/src/etl/telemetry-receipt.ts(443,92): error TS2339: Property 'series' does not exist on type '{}'.
+packages/db/src/etl/telemetry-receipt.ts(445,48): error TS2339: Property 'series' does not exist on type '{}'.
+packages/db/src/etl/telemetry-receipt.ts(448,32): error TS2339: Property 'series' does not exist on type '{}'.

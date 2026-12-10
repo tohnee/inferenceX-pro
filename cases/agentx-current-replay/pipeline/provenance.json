@@ -1,0 +1,1508 @@
+{
+  "439242": {
+    "run": 31141585420,
+    "source_job_aggregate_count": 7,
+    "workflow_run_attempt": 3,
+    "slot": {
+      "infmax_model_prefix": "glm5.2",
+      "model": "/lustre/fsw/gharunners/models/GLM-5.2-NVFP4",
+      "hw": "cluster:b200-dgxc",
+      "precision": "fp4",
+      "framework": "sglang",
+      "tp": 8,
+      "ep": 1,
+      "dp_attention": "false",
+      "pp": 1,
+      "dcp_size": 1,
+      "pcp_size": 1,
+      "disagg": false,
+      "is_multinode": false,
+      "kv_offloading": "dram",
+      "kv_offload_backend": {
+        "name": "hicache"
+      },
+      "spec_decoding": "mtp",
+      "conc": 16,
+      "recipe_fingerprint": null
+    },
+    "order": "ascending aggregate.created_at, then aggregate.id; embedded run_attempt absent",
+    "original_raw_id": 8983565236,
+    "selected_raw_id": 9012457399,
+    "latest_harness_on_original": {
+      "scenario": "inferencex-agentx-mvp",
+      "submission_valid": false,
+      "submission_invalid_reasons": [
+        "insufficient_profile_metric_coverage"
+      ]
+    },
+    "candidates": [
+      {
+        "raw": {
+          "id": 8983565236,
+          "name": "agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_04",
+          "created_at": "2026-08-07T05:48:38Z",
+          "sha256": "b00263c93a1a04e72bdba75ee37e6505f0ef2ccf52d205f20338935252a2cc28",
+          "path": "../agentx-validity-history/publication/439242/8983565236.zip",
+          "member": "aiperf_artifacts/profile_export_aiperf.json",
+          "member_sha256": "e70f28b885276e999e97bafefb02e762118b2f288418993885cccb7badc014fc",
+          "upload": {
+            "attempt": 1,
+            "job_id": 92752700218,
+            "job_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31141585420/job/92752700218",
+            "conclusion": "failure",
+            "job_metadata": "../agentx-validity-history/audit/inputs/gh-69d4ffd0e171147c61.json.gz",
+            "log_archive": "../agentx-validity-history/audit/inputs/31141585420-logs_attempt_1.zip",
+            "log_member": "10_agentic _ (lmsysorg_sglangv0.5.16-cu130, nvidia_GLM-5.2-NVFP4, glm5.2, fp4, sglang, clusterb200... _ p0.000  glm5.2 fp4 clusterb200-dgxc sgl TP8 mtp dram KV offload hicache c16.txt",
+            "line": 3749,
+            "excerpt": "2026-08-07T05:48:38.2475871Z Artifact agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_04 successfully finalized. Artifact ID 8983565236"
+          }
+        },
+        "aggregate": {
+          "id": 8983562945,
+          "name": "bmk_agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_04",
+          "created_at": "2026-08-07T05:48:31Z",
+          "sha256": "30e1ebc0e0988966ecc2855f69293ebd0d1f59569e3de111a1340a8b3e01ee7b",
+          "path": "../agentx-validity-history/matching/siblings/8983562945.zip",
+          "member": "glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_04.json",
+          "member_sha256": "d9fb125d62c5961c29bace766c331e22b50cb30d9d055345bcb17790e5fe2242",
+          "upload": {
+            "attempt": 1,
+            "job_id": 92752700218,
+            "job_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31141585420/job/92752700218",
+            "conclusion": "failure",
+            "job_metadata": "../agentx-validity-history/audit/inputs/gh-69d4ffd0e171147c61.json.gz",
+            "log_archive": "../agentx-validity-history/audit/inputs/31141585420-logs_attempt_1.zip",
+            "log_member": "10_agentic _ (lmsysorg_sglangv0.5.16-cu130, nvidia_GLM-5.2-NVFP4, glm5.2, fp4, sglang, clusterb200... _ p0.000  glm5.2 fp4 clusterb200-dgxc sgl TP8 mtp dram KV offload hicache c16.txt",
+            "line": 3672,
+            "excerpt": "2026-08-07T05:48:31.4818696Z Artifact bmk_agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_04 successfully finalized. Artifact ID 8983562945"
+          }
+        },
+        "can_identify": true,
+        "submission_valid": false,
+        "invalid_reasons": [
+          "insufficient_profile_metric_coverage"
+        ],
+        "producer_attempt": 1,
+        "producer_job": 92752700218,
+        "row_run_attempt": null,
+        "stats": {
+          "median_ttft": 64.2335,
+          "p75_ttft": 86.55361,
+          "p90_ttft": 107.69515,
+          "p95_ttft": 114.52951,
+          "median_e2el": 87.72952,
+          "p75_e2el": 125.6771,
+          "p90_e2el": 167.91417,
+          "p95_e2el": 206.27175,
+          "mean_input_tokens": 120898.29167,
+          "median_input_tokens": 99806.5,
+          "p75_input_tokens": 122755.25,
+          "p90_input_tokens": 166935.5,
+          "p95_input_tokens": 340791.75,
+          "mean_output_tokens_actual": 935.77851,
+          "median_output_tokens_actual": 379,
+          "p75_output_tokens_actual": 789.25,
+          "p90_output_tokens_actual": 1914,
+          "p95_output_tokens_actual": 3643.75
+        },
+        "completed": 456,
+        "tput_per_gpu": 2602.39471
+      },
+      {
+        "raw": {
+          "id": 9007219503,
+          "name": "agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_03",
+          "created_at": "2026-08-07T19:40:32Z",
+          "sha256": "1268d89a8d3ff67a32c49aaac0104b76e635eac20b9a306b978168fab0d7b96b",
+          "path": "pipeline/archives/9007219503.zip",
+          "member": null,
+          "member_sha256": null,
+          "upload": {
+            "attempt": 2,
+            "job_id": 92922768134,
+            "job_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31141585420/job/92922768134",
+            "conclusion": "failure",
+            "job_metadata": "pipeline/job-evidence/31141585420-2.json",
+            "log_archive": "../agentx-validity-history/audit/inputs/31141585420-logs_attempt_2.zip",
+            "log_member": "8_agentic _ (lmsysorg_sglangv0.5.16-cu130, nvidia_GLM-5.2-NVFP4, glm5.2, fp4, sglang, clusterb200... _ p0.000  glm5.2 fp4 clusterb200-dgxc sgl TP8 mtp dram KV offload hicache c16.txt",
+            "line": 2305,
+            "excerpt": "2026-08-07T19:40:32.6136789Z Artifact agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_03 successfully finalized. Artifact ID 9007219503"
+          }
+        },
+        "aggregate": {
+          "id": 9007218124,
+          "name": "bmk_agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_03",
+          "created_at": "2026-08-07T19:40:29Z",
+          "sha256": "f91047ade5b1d1c3a1744111a4bd110b9e65854d26e46d95590cd854b54651c1",
+          "path": "pipeline/archives/9007218124.zip",
+          "member": "glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_03.json",
+          "member_sha256": "562858458cb09b78f511ffe89db876f3939363585f666e616f0a6e2d42984553",
+          "upload": {
+            "attempt": 2,
+            "job_id": 92922768134,
+            "job_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31141585420/job/92922768134",
+            "conclusion": "failure",
+            "job_metadata": "pipeline/job-evidence/31141585420-2.json",
+            "log_archive": "../agentx-validity-history/audit/inputs/31141585420-logs_attempt_2.zip",
+            "log_member": "8_agentic _ (lmsysorg_sglangv0.5.16-cu130, nvidia_GLM-5.2-NVFP4, glm5.2, fp4, sglang, clusterb200... _ p0.000  glm5.2 fp4 clusterb200-dgxc sgl TP8 mtp dram KV offload hicache c16.txt",
+            "line": 2230,
+            "excerpt": "2026-08-07T19:40:29.6117493Z Artifact bmk_agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_03 successfully finalized. Artifact ID 9007218124"
+          }
+        },
+        "can_identify": false,
+        "submission_valid": null,
+        "invalid_reasons": [],
+        "producer_attempt": 2,
+        "producer_job": 92922768134,
+        "row_run_attempt": null,
+        "stats": {},
+        "completed": 0,
+        "tput_per_gpu": null
+      },
+      {
+        "raw": {
+          "id": 9012457399,
+          "name": "agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_05",
+          "created_at": "2026-08-07T23:25:08Z",
+          "sha256": "74bcde94273c11825ce5fe99fb162c99fa9f04852c911a70c212f8cc2412eded",
+          "path": "pipeline/archives/9012457399.zip",
+          "member": "aiperf_artifacts/profile_export_aiperf.json",
+          "member_sha256": "8f60877e7f2980bc0e3a1a7bae31dbeda04f091be14dcc89d657a8c37b5ebdd9",
+          "upload": {
+            "attempt": 3,
+            "job_id": 92978751471,
+            "job_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31141585420/job/92978751471",
+            "conclusion": "success",
+            "job_metadata": "pipeline/job-evidence/31141585420-3.json",
+            "log_archive": "../agentx-validity-history/audit/inputs/31141585420-logs_attempt_3.zip",
+            "log_member": "8_agentic _ (lmsysorg_sglangv0.5.16-cu130, nvidia_GLM-5.2-NVFP4, glm5.2, fp4, sglang, clusterb200... _ p0.000  glm5.2 fp4 clusterb200-dgxc sgl TP8 mtp dram KV offload hicache c16.txt",
+            "line": 3725,
+            "excerpt": "2026-08-07T23:25:08.2039375Z Artifact agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_05 successfully finalized. Artifact ID 9012457399"
+          }
+        },
+        "aggregate": {
+          "id": 9012455535,
+          "name": "bmk_agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_05",
+          "created_at": "2026-08-07T23:25:01Z",
+          "sha256": "17286e3985adf539e9e00fa9b75c5d60dcf791fa877e4989ca5a3f1f03368507",
+          "path": "pipeline/archives/9012455535.zip",
+          "member": "glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_05.json",
+          "member_sha256": "8681de2c056b950f4e1dee60a2949e6ae4d52da4505c09705ea40890e8d1d43e",
+          "upload": {
+            "attempt": 3,
+            "job_id": 92978751471,
+            "job_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31141585420/job/92978751471",
+            "conclusion": "success",
+            "job_metadata": "pipeline/job-evidence/31141585420-3.json",
+            "log_archive": "../agentx-validity-history/audit/inputs/31141585420-logs_attempt_3.zip",
+            "log_member": "8_agentic _ (lmsysorg_sglangv0.5.16-cu130, nvidia_GLM-5.2-NVFP4, glm5.2, fp4, sglang, clusterb200... _ p0.000  glm5.2 fp4 clusterb200-dgxc sgl TP8 mtp dram KV offload hicache c16.txt",
+            "line": 3648,
+            "excerpt": "2026-08-07T23:25:01.8631389Z Artifact bmk_agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_05 successfully finalized. Artifact ID 9012455535"
+          }
+        },
+        "can_identify": true,
+        "submission_valid": true,
+        "invalid_reasons": [],
+        "producer_attempt": 3,
+        "producer_job": 92978751471,
+        "row_run_attempt": null,
+        "stats": {
+          "median_ttft": 44.76543,
+          "p75_ttft": 76.46208,
+          "p90_ttft": 106.06526,
+          "p95_ttft": 113.957,
+          "median_e2el": 65.5186,
+          "p75_e2el": 108.98468,
+          "p90_e2el": 158.92912,
+          "p95_e2el": 234.57701,
+          "mean_input_tokens": 130535.79084,
+          "median_input_tokens": 109249,
+          "p75_input_tokens": 141865,
+          "p90_input_tokens": 176630.6,
+          "p95_input_tokens": 356146.2,
+          "mean_output_tokens_actual": 1058.52214,
+          "median_output_tokens_actual": 387,
+          "p75_output_tokens_actual": 914.5,
+          "p90_output_tokens_actual": 2569.6,
+          "p95_output_tokens_actual": 4668
+        },
+        "completed": 655,
+        "tput_per_gpu": 2977.1751
+      }
+    ],
+    "states": {
+      "database": {
+        "false": {
+          "raw_id": 8983565236,
+          "aggregate_id": 8983562945,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "76226d54ba2bb441ecaef7463676c694c3a345ffb8234da28a5b51375a2c3c3a"
+        },
+        "true": {
+          "raw_id": 8983565236,
+          "aggregate_id": 8983562945,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "76226d54ba2bb441ecaef7463676c694c3a345ffb8234da28a5b51375a2c3c3a"
+        },
+        "missing": {
+          "raw_id": 8983565236,
+          "aggregate_id": 8983562945,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "76226d54ba2bb441ecaef7463676c694c3a345ffb8234da28a5b51375a2c3c3a"
+        }
+      },
+      "regenerated": {
+        "false": {
+          "raw_id": 8983565236,
+          "aggregate_id": 8983562945,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "6d4d69ddb7f0bb0d09ecc7c436948a74c923951c96497a4657a404e1fb5aabe7"
+        },
+        "true": {
+          "raw_id": 8983565236,
+          "aggregate_id": 8983562945,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "6d4d69ddb7f0bb0d09ecc7c436948a74c923951c96497a4657a404e1fb5aabe7"
+        },
+        "missing": {
+          "raw_id": 8983565236,
+          "aggregate_id": 8983562945,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "6d4d69ddb7f0bb0d09ecc7c436948a74c923951c96497a4657a404e1fb5aabe7"
+        }
+      },
+      "selected": {
+        "false": {
+          "raw_id": 9012457399,
+          "aggregate_id": 9012455535,
+          "matched": 18,
+          "original": false,
+          "stored_metric_sha256": "cd0a01a43a034cb1cfbdbab4bd50a9f23f952961f06596d7a16338326d95502d"
+        },
+        "true": {
+          "raw_id": 9012457399,
+          "aggregate_id": 9012455535,
+          "matched": 18,
+          "original": false,
+          "stored_metric_sha256": "cd0a01a43a034cb1cfbdbab4bd50a9f23f952961f06596d7a16338326d95502d"
+        },
+        "missing": {
+          "raw_id": 9012457399,
+          "aggregate_id": 9012455535,
+          "matched": 18,
+          "original": false,
+          "stored_metric_sha256": "cd0a01a43a034cb1cfbdbab4bd50a9f23f952961f06596d7a16338326d95502d"
+        }
+      }
+    }
+  },
+  "439301": {
+    "run": 31229823255,
+    "source_job_aggregate_count": 7,
+    "workflow_run_attempt": 1,
+    "slot": {
+      "infmax_model_prefix": "glm5.2",
+      "model": "zai-org/GLM-5.2-FP8",
+      "hw": "cluster:mi325x-amds",
+      "precision": "fp8",
+      "framework": "sglang",
+      "tp": 8,
+      "ep": 1,
+      "dp_attention": "false",
+      "pp": 1,
+      "dcp_size": 1,
+      "pcp_size": 1,
+      "disagg": false,
+      "is_multinode": false,
+      "kv_offloading": "none",
+      "kv_offload_backend": null,
+      "spec_decoding": "mtp",
+      "conc": 2,
+      "recipe_fingerprint": null
+    },
+    "order": "ascending aggregate.created_at, then aggregate.id; embedded run_attempt absent",
+    "original_raw_id": 9014449911,
+    "selected_raw_id": 9014449911,
+    "latest_harness_on_original": {
+      "scenario": "inferencex-agentx-mvp",
+      "submission_valid": true
+    },
+    "candidates": [
+      {
+        "raw": {
+          "id": 9014449911,
+          "name": "agentic_glm5.2_tp8_conc2_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc2_mi325x-amds_03",
+          "created_at": "2026-08-08T01:35:38Z",
+          "sha256": "5ebb22aedd44711d19fba646ac7c34e63d333c03b392312f6057b75d39382f11",
+          "path": "pipeline/archives/9014449911.zip",
+          "member": "aiperf_artifacts/profile_export_aiperf.json",
+          "member_sha256": "ae67a97c1544b993fe60cc4b49881509128fda6724cf1fef0a0f2415bc6a92cf",
+          "upload": {
+            "attempt": 1,
+            "job_id": 93031505836,
+            "job_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31229823255/job/93031505836",
+            "conclusion": "failure",
+            "job_metadata": "../agentx-validity-history/audit/inputs/gh-00a53a107a6c0cd550.json.gz",
+            "log_archive": "../agentx-validity-history/audit/inputs/31229823255-logs_attempt_1.zip",
+            "log_member": "13_agentic _ (lmsysorg_sglangv0.5.16-rocm720-mi30x, zai-org_GLM-5.2-FP8, glm5.2, fp8, sglang, clust... _ p0.000  glm5.2 fp8 clustermi325x-amds sgl TP8 mtp   c2.txt",
+            "line": 3582,
+            "excerpt": "2026-08-08T01:35:38.6355290Z Artifact agentic_glm5.2_tp8_conc2_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc2_mi325x-amds_03 successfully finalized. Artifact ID 9014449911"
+          }
+        },
+        "aggregate": {
+          "id": 9014448604,
+          "name": "bmk_agentic_glm5.2_tp8_conc2_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc2_mi325x-amds_03",
+          "created_at": "2026-08-08T01:35:33Z",
+          "sha256": "0cd589998dcc30d14d2ca68b99b21066ee60c48484a12d2f9617eff5ed715e5e",
+          "path": "../agentx-validity-history/matching/siblings/9014448604.zip",
+          "member": "glm5.2_tp8_conc2_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc2_mi325x-amds_03.json",
+          "member_sha256": "d7b8086a120152a63908a5ca1b87d19b5c5c8668388eb662679e1cc4134a6266",
+          "upload": {
+            "attempt": 1,
+            "job_id": 93031505836,
+            "job_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31229823255/job/93031505836",
+            "conclusion": "failure",
+            "job_metadata": "../agentx-validity-history/audit/inputs/gh-00a53a107a6c0cd550.json.gz",
+            "log_archive": "../agentx-validity-history/audit/inputs/31229823255-logs_attempt_1.zip",
+            "log_member": "13_agentic _ (lmsysorg_sglangv0.5.16-rocm720-mi30x, zai-org_GLM-5.2-FP8, glm5.2, fp8, sglang, clust... _ p0.000  glm5.2 fp8 clustermi325x-amds sgl TP8 mtp   c2.txt",
+            "line": 3509,
+            "excerpt": "2026-08-08T01:35:33.6432100Z Artifact bmk_agentic_glm5.2_tp8_conc2_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc2_mi325x-amds_03 successfully finalized. Artifact ID 9014448604"
+          }
+        },
+        "can_identify": true,
+        "submission_valid": false,
+        "invalid_reasons": [
+          "insufficient_profile_metric_coverage"
+        ],
+        "producer_attempt": 1,
+        "producer_job": 93031505836,
+        "row_run_attempt": null,
+        "stats": {
+          "median_ttft": 2.64909,
+          "p75_ttft": 6.4945,
+          "p90_ttft": 12.89064,
+          "p95_ttft": 23.71035,
+          "median_e2el": 26.01047,
+          "p75_e2el": 51.43089,
+          "p90_e2el": 123.08957,
+          "p95_e2el": 177.75152,
+          "mean_input_tokens": 174888.31538,
+          "median_input_tokens": 133509,
+          "p75_input_tokens": 335730,
+          "p90_input_tokens": 371884.3,
+          "p95_input_tokens": 380806,
+          "mean_output_tokens_actual": 1172.66923,
+          "median_output_tokens_actual": 534,
+          "p75_output_tokens_actual": 1103.25,
+          "p90_output_tokens_actual": 2928.8,
+          "p95_output_tokens_actual": 4817.15
+        },
+        "completed": 130,
+        "tput_per_gpu": 778.46172
+      }
+    ],
+    "states": {
+      "database": {
+        "false": {
+          "raw_id": 9014449911,
+          "aggregate_id": 9014448604,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "807c5b6170745fda5af0302eb25bcbd7d5cf1c71b150a03cbdec169b667677a2"
+        },
+        "true": {
+          "raw_id": 9014449911,
+          "aggregate_id": 9014448604,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "807c5b6170745fda5af0302eb25bcbd7d5cf1c71b150a03cbdec169b667677a2"
+        },
+        "missing": {
+          "raw_id": 9014449911,
+          "aggregate_id": 9014448604,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "807c5b6170745fda5af0302eb25bcbd7d5cf1c71b150a03cbdec169b667677a2"
+        }
+      },
+      "regenerated": {
+        "false": {
+          "raw_id": 9014449911,
+          "aggregate_id": 9014448604,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "b7e9e7836a45eaea18d88dec096149a6f011fe241425deb58d1f506786021152"
+        },
+        "true": {
+          "raw_id": 9014449911,
+          "aggregate_id": 9014448604,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "b7e9e7836a45eaea18d88dec096149a6f011fe241425deb58d1f506786021152"
+        },
+        "missing": {
+          "raw_id": 9014449911,
+          "aggregate_id": 9014448604,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "b7e9e7836a45eaea18d88dec096149a6f011fe241425deb58d1f506786021152"
+        }
+      },
+      "selected": {
+        "false": {
+          "raw_id": 9014449911,
+          "aggregate_id": 9014448604,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "807c5b6170745fda5af0302eb25bcbd7d5cf1c71b150a03cbdec169b667677a2"
+        },
+        "true": {
+          "raw_id": 9014449911,
+          "aggregate_id": 9014448604,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "807c5b6170745fda5af0302eb25bcbd7d5cf1c71b150a03cbdec169b667677a2"
+        },
+        "missing": {
+          "raw_id": 9014449911,
+          "aggregate_id": 9014448604,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "807c5b6170745fda5af0302eb25bcbd7d5cf1c71b150a03cbdec169b667677a2"
+        }
+      }
+    }
+  },
+  "439555": {
+    "run": 31558297538,
+    "source_job_aggregate_count": 17,
+    "workflow_run_attempt": 1,
+    "slot": {
+      "infmax_model_prefix": "minimaxm3",
+      "model": "amd/MiniMax-M3-MXFP4",
+      "hw": "cluster:mi355x-amds",
+      "precision": "fp4",
+      "framework": "vllm",
+      "tp": 4,
+      "ep": 1,
+      "dp_attention": "false",
+      "pp": 1,
+      "dcp_size": 1,
+      "pcp_size": 1,
+      "disagg": false,
+      "is_multinode": false,
+      "kv_offloading": "none",
+      "kv_offload_backend": null,
+      "spec_decoding": "mtp",
+      "conc": 4,
+      "recipe_fingerprint": null
+    },
+    "order": "ascending aggregate.created_at, then aggregate.id; embedded run_attempt absent",
+    "original_raw_id": 9142069279,
+    "selected_raw_id": 9142069279,
+    "latest_harness_on_original": {
+      "scenario": "inferencex-agentx-mvp",
+      "submission_valid": true
+    },
+    "candidates": [
+      {
+        "raw": {
+          "id": 9142069279,
+          "name": "agentic_minimaxm3_tp4_conc4_kvnone_spec-mtp_fp4_vllm_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc4_mi355x-amds_04",
+          "created_at": "2026-08-12T12:51:55Z",
+          "sha256": "9b0cf1c12dfb5d6b23797ae3b07634dea66ab5b4cd18931ba163d9654a3c889f",
+          "path": "pipeline/archives/9142069279.zip",
+          "member": "aiperf_artifacts/profile_export_aiperf.json",
+          "member_sha256": "c0949195e7220fbd547a5d7909046bd67295dc657c1d51893fe771f74f0c81f4",
+          "upload": {
+            "attempt": 1,
+            "job_id": 93995347716,
+            "job_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31558297538/job/93995347716",
+            "conclusion": "success",
+            "job_metadata": "../agentx-validity-history/audit/inputs/gh-cc2c8bee94c120bd6b.json.gz",
+            "log_archive": "../agentx-validity-history/audit/inputs/31558297538-logs_attempt_1.zip",
+            "log_member": "9_agentic _ (vllm_vllm-openai-rocmv0.27.1, amd_MiniMax-M3-MXFP4, minimaxm3, fp4, vllm, clustermi3... _ p0.000  minimaxm3 fp4 clustermi355x-amds vllm TP4 mtp   c4.txt",
+            "line": 3146,
+            "excerpt": "2026-08-12T12:51:55.0724073Z Artifact agentic_minimaxm3_tp4_conc4_kvnone_spec-mtp_fp4_vllm_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc4_mi355x-amds_04 successfully finalized. Artifact ID 9142069279"
+          }
+        },
+        "aggregate": {
+          "id": 9142068017,
+          "name": "bmk_agentic_minimaxm3_tp4_conc4_kvnone_spec-mtp_fp4_vllm_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc4_mi355x-amds_04",
+          "created_at": "2026-08-12T12:51:52Z",
+          "sha256": "64853c822d6d8ae0293e9563f79077cff9212f04dc5f7240e8c412dea9069daa",
+          "path": "../agentx-validity-history/matching/siblings/9142068017.zip",
+          "member": "minimaxm3_tp4_conc4_kvnone_spec-mtp_fp4_vllm_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc4_mi355x-amds_04.json",
+          "member_sha256": "510b50cd78bca8539c4a10057b2f89db1203a410477933cf983b11632c1386dc",
+          "upload": {
+            "attempt": 1,
+            "job_id": 93995347716,
+            "job_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31558297538/job/93995347716",
+            "conclusion": "success",
+            "job_metadata": "../agentx-validity-history/audit/inputs/gh-cc2c8bee94c120bd6b.json.gz",
+            "log_archive": "../agentx-validity-history/audit/inputs/31558297538-logs_attempt_1.zip",
+            "log_member": "9_agentic _ (vllm_vllm-openai-rocmv0.27.1, amd_MiniMax-M3-MXFP4, minimaxm3, fp4, vllm, clustermi3... _ p0.000  minimaxm3 fp4 clustermi355x-amds vllm TP4 mtp   c4.txt",
+            "line": 3073,
+            "excerpt": "2026-08-12T12:51:52.9223047Z Artifact bmk_agentic_minimaxm3_tp4_conc4_kvnone_spec-mtp_fp4_vllm_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc4_mi355x-amds_04 successfully finalized. Artifact ID 9142068017"
+          }
+        },
+        "can_identify": true,
+        "submission_valid": false,
+        "invalid_reasons": [
+          "insufficient_profile_metric_coverage"
+        ],
+        "producer_attempt": 1,
+        "producer_job": 93995347716,
+        "row_run_attempt": null,
+        "stats": {
+          "median_ttft": 0.42258,
+          "p75_ttft": 0.93552,
+          "p90_ttft": 1.40404,
+          "p95_ttft": 1.53261,
+          "median_e2el": 3.42588,
+          "p75_e2el": 18.94873,
+          "p90_e2el": 76.55873,
+          "p95_e2el": 117.10197,
+          "mean_input_tokens": 142932.12621,
+          "median_input_tokens": 76716,
+          "p75_input_tokens": 162519,
+          "p90_input_tokens": 382522.4,
+          "p95_input_tokens": 491351.2,
+          "mean_output_tokens_actual": 1117.64078,
+          "median_output_tokens_actual": 168,
+          "p75_output_tokens_actual": 837,
+          "p90_output_tokens_actual": 4035.4,
+          "p95_output_tokens_actual": 5437
+        },
+        "completed": 309,
+        "tput_per_gpu": 3170.30237
+      }
+    ],
+    "states": {
+      "database": {
+        "false": {
+          "raw_id": 9142069279,
+          "aggregate_id": 9142068017,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "3d0b11e37660d02982c2505b71a0c7ac409beebfa3c5ccda22ae2dcb2204b9d8"
+        },
+        "true": {
+          "raw_id": 9142069279,
+          "aggregate_id": 9142068017,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "3d0b11e37660d02982c2505b71a0c7ac409beebfa3c5ccda22ae2dcb2204b9d8"
+        },
+        "missing": {
+          "raw_id": 9142069279,
+          "aggregate_id": 9142068017,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "3d0b11e37660d02982c2505b71a0c7ac409beebfa3c5ccda22ae2dcb2204b9d8"
+        }
+      },
+      "regenerated": {
+        "false": {
+          "raw_id": 9142069279,
+          "aggregate_id": 9142068017,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "47801b39254daa5b98a74eccce27e1a3009e17e37bf95f2f6bfdd289efef96db"
+        },
+        "true": {
+          "raw_id": 9142069279,
+          "aggregate_id": 9142068017,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "47801b39254daa5b98a74eccce27e1a3009e17e37bf95f2f6bfdd289efef96db"
+        },
+        "missing": {
+          "raw_id": 9142069279,
+          "aggregate_id": 9142068017,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "47801b39254daa5b98a74eccce27e1a3009e17e37bf95f2f6bfdd289efef96db"
+        }
+      },
+      "selected": {
+        "false": {
+          "raw_id": 9142069279,
+          "aggregate_id": 9142068017,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "3d0b11e37660d02982c2505b71a0c7ac409beebfa3c5ccda22ae2dcb2204b9d8"
+        },
+        "true": {
+          "raw_id": 9142069279,
+          "aggregate_id": 9142068017,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "3d0b11e37660d02982c2505b71a0c7ac409beebfa3c5ccda22ae2dcb2204b9d8"
+        },
+        "missing": {
+          "raw_id": 9142069279,
+          "aggregate_id": 9142068017,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "3d0b11e37660d02982c2505b71a0c7ac409beebfa3c5ccda22ae2dcb2204b9d8"
+        }
+      }
+    }
+  },
+  "439560": {
+    "run": 31558297538,
+    "source_job_aggregate_count": 17,
+    "workflow_run_attempt": 1,
+    "slot": {
+      "infmax_model_prefix": "minimaxm3",
+      "model": "amd/MiniMax-M3-MXFP4",
+      "hw": "cluster:mi355x-amds",
+      "precision": "fp4",
+      "framework": "vllm",
+      "tp": 4,
+      "ep": 1,
+      "dp_attention": "false",
+      "pp": 1,
+      "dcp_size": 1,
+      "pcp_size": 1,
+      "disagg": false,
+      "is_multinode": false,
+      "kv_offloading": "none",
+      "kv_offload_backend": null,
+      "spec_decoding": "mtp",
+      "conc": 1,
+      "recipe_fingerprint": null
+    },
+    "order": "ascending aggregate.created_at, then aggregate.id; embedded run_attempt absent",
+    "original_raw_id": 9139381918,
+    "selected_raw_id": 9139381918,
+    "latest_harness_on_original": {
+      "scenario": "inferencex-agentx-mvp",
+      "submission_valid": true
+    },
+    "candidates": [
+      {
+        "raw": {
+          "id": 9139381918,
+          "name": "agentic_minimaxm3_tp4_conc1_kvnone_spec-mtp_fp4_vllm_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_07",
+          "created_at": "2026-08-12T11:24:50Z",
+          "sha256": "fa4d00b71ede01872f44c3b2da178075c662c27dfc435a0a3fba47fdacfb7699",
+          "path": "pipeline/archives/9139381918.zip",
+          "member": "aiperf_artifacts/profile_export_aiperf.json",
+          "member_sha256": "1e92e54dce8671768cb6630c025dfa002cd6fb8e5e8ec300d3542f354805a15f",
+          "upload": {
+            "attempt": 1,
+            "job_id": 93995347676,
+            "job_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31558297538/job/93995347676",
+            "conclusion": "success",
+            "job_metadata": "../agentx-validity-history/audit/inputs/gh-cc2c8bee94c120bd6b.json.gz",
+            "log_archive": "../agentx-validity-history/audit/inputs/31558297538-logs_attempt_1.zip",
+            "log_member": "10_agentic _ (vllm_vllm-openai-rocmv0.27.1, amd_MiniMax-M3-MXFP4, minimaxm3, fp4, vllm, clustermi3... _ p0.000  minimaxm3 fp4 clustermi355x-amds vllm TP4 mtp   c1.txt",
+            "line": 3021,
+            "excerpt": "2026-08-12T11:24:50.1479414Z Artifact agentic_minimaxm3_tp4_conc1_kvnone_spec-mtp_fp4_vllm_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_07 successfully finalized. Artifact ID 9139381918"
+          }
+        },
+        "aggregate": {
+          "id": 9139381002,
+          "name": "bmk_agentic_minimaxm3_tp4_conc1_kvnone_spec-mtp_fp4_vllm_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_07",
+          "created_at": "2026-08-12T11:24:48Z",
+          "sha256": "595fc6ae4d907bdff3cdf6ea5aac7d869cea0334aad94f122e463692e2c552fb",
+          "path": "../agentx-validity-history/matching/siblings/9139381002.zip",
+          "member": "minimaxm3_tp4_conc1_kvnone_spec-mtp_fp4_vllm_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_07.json",
+          "member_sha256": "0babce55ec23f7148ab10f6b905be18ce934068349e47ba926bdd291fce82481",
+          "upload": {
+            "attempt": 1,
+            "job_id": 93995347676,
+            "job_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31558297538/job/93995347676",
+            "conclusion": "success",
+            "job_metadata": "../agentx-validity-history/audit/inputs/gh-cc2c8bee94c120bd6b.json.gz",
+            "log_archive": "../agentx-validity-history/audit/inputs/31558297538-logs_attempt_1.zip",
+            "log_member": "10_agentic _ (vllm_vllm-openai-rocmv0.27.1, amd_MiniMax-M3-MXFP4, minimaxm3, fp4, vllm, clustermi3... _ p0.000  minimaxm3 fp4 clustermi355x-amds vllm TP4 mtp   c1.txt",
+            "line": 2948,
+            "excerpt": "2026-08-12T11:24:48.1721834Z Artifact bmk_agentic_minimaxm3_tp4_conc1_kvnone_spec-mtp_fp4_vllm_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_07 successfully finalized. Artifact ID 9139381002"
+          }
+        },
+        "can_identify": true,
+        "submission_valid": false,
+        "invalid_reasons": [
+          "insufficient_profile_metric_coverage"
+        ],
+        "producer_attempt": 1,
+        "producer_job": 93995347676,
+        "row_run_attempt": null,
+        "stats": {
+          "median_ttft": 0.77562,
+          "p75_ttft": 1.04542,
+          "p90_ttft": 3.70683,
+          "p95_ttft": 9.92988,
+          "median_e2el": 8.00115,
+          "p75_e2el": 21.31032,
+          "p90_e2el": 50.90306,
+          "p95_e2el": 88.51104,
+          "mean_input_tokens": 176438.31138,
+          "median_input_tokens": 135941,
+          "p75_input_tokens": 290823,
+          "p90_input_tokens": 368455.4,
+          "p95_input_tokens": 381740,
+          "mean_output_tokens_actual": 1333.83234,
+          "median_output_tokens_actual": 553,
+          "p75_output_tokens_actual": 1313.5,
+          "p90_output_tokens_actual": 3495,
+          "p95_output_tokens_actual": 5304.8
+        },
+        "completed": 167,
+        "tput_per_gpu": 2115.26933
+      }
+    ],
+    "states": {
+      "database": {
+        "false": {
+          "raw_id": 9139381918,
+          "aggregate_id": 9139381002,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "7b91fcf0909ac799fb4305d4991d094d1ed852b2a1a4940a9699953938c3c0ca"
+        },
+        "true": {
+          "raw_id": 9139381918,
+          "aggregate_id": 9139381002,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "7b91fcf0909ac799fb4305d4991d094d1ed852b2a1a4940a9699953938c3c0ca"
+        },
+        "missing": {
+          "raw_id": 9139381918,
+          "aggregate_id": 9139381002,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "7b91fcf0909ac799fb4305d4991d094d1ed852b2a1a4940a9699953938c3c0ca"
+        }
+      },
+      "regenerated": {
+        "false": {
+          "raw_id": 9139381918,
+          "aggregate_id": 9139381002,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "b313b9b3875f17bc13c48c30ba7875d2635c70c1c80377c8ff83bcd79506192a"
+        },
+        "true": {
+          "raw_id": 9139381918,
+          "aggregate_id": 9139381002,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "b313b9b3875f17bc13c48c30ba7875d2635c70c1c80377c8ff83bcd79506192a"
+        },
+        "missing": {
+          "raw_id": 9139381918,
+          "aggregate_id": 9139381002,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "b313b9b3875f17bc13c48c30ba7875d2635c70c1c80377c8ff83bcd79506192a"
+        }
+      },
+      "selected": {
+        "false": {
+          "raw_id": 9139381918,
+          "aggregate_id": 9139381002,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "7b91fcf0909ac799fb4305d4991d094d1ed852b2a1a4940a9699953938c3c0ca"
+        },
+        "true": {
+          "raw_id": 9139381918,
+          "aggregate_id": 9139381002,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "7b91fcf0909ac799fb4305d4991d094d1ed852b2a1a4940a9699953938c3c0ca"
+        },
+        "missing": {
+          "raw_id": 9139381918,
+          "aggregate_id": 9139381002,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "7b91fcf0909ac799fb4305d4991d094d1ed852b2a1a4940a9699953938c3c0ca"
+        }
+      }
+    }
+  },
+  "439567": {
+    "run": 31558297538,
+    "source_job_aggregate_count": 17,
+    "workflow_run_attempt": 1,
+    "slot": {
+      "infmax_model_prefix": "minimaxm3",
+      "model": "amd/MiniMax-M3-MXFP4",
+      "hw": "cluster:mi355x-amds",
+      "precision": "fp4",
+      "framework": "vllm",
+      "tp": 2,
+      "ep": 1,
+      "dp_attention": "false",
+      "pp": 1,
+      "dcp_size": 1,
+      "pcp_size": 1,
+      "disagg": false,
+      "is_multinode": false,
+      "kv_offloading": "none",
+      "kv_offload_backend": null,
+      "spec_decoding": "mtp",
+      "conc": 1,
+      "recipe_fingerprint": null
+    },
+    "order": "ascending aggregate.created_at, then aggregate.id; embedded run_attempt absent",
+    "original_raw_id": 9139393996,
+    "selected_raw_id": 9139393996,
+    "latest_harness_on_original": {
+      "scenario": "inferencex-agentx-mvp",
+      "submission_valid": true
+    },
+    "candidates": [
+      {
+        "raw": {
+          "id": 9139393996,
+          "name": "agentic_minimaxm3_tp2_conc1_kvnone_spec-mtp_fp4_vllm_tp2-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_03",
+          "created_at": "2026-08-12T11:25:15Z",
+          "sha256": "5649aeb88b7a328ff86beb59f5320ff568bf48c0cbf2fec1d0c8b78e344dff87",
+          "path": "pipeline/archives/9139393996.zip",
+          "member": "aiperf_artifacts/profile_export_aiperf.json",
+          "member_sha256": "8bebe4f8668e41f531537712d02fdb30b1dd01a76b3f3cc870b13cf3cec232fd",
+          "upload": {
+            "attempt": 1,
+            "job_id": 93995347699,
+            "job_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31558297538/job/93995347699",
+            "conclusion": "success",
+            "job_metadata": "../agentx-validity-history/audit/inputs/gh-cc2c8bee94c120bd6b.json.gz",
+            "log_archive": "../agentx-validity-history/audit/inputs/31558297538-logs_attempt_1.zip",
+            "log_member": "14_agentic _ (vllm_vllm-openai-rocmv0.27.1, amd_MiniMax-M3-MXFP4, minimaxm3, fp4, vllm, clustermi3... _ p0.000  minimaxm3 fp4 clustermi355x-amds vllm TP2 mtp   c1.txt",
+            "line": 2950,
+            "excerpt": "2026-08-12T11:25:15.6615237Z Artifact agentic_minimaxm3_tp2_conc1_kvnone_spec-mtp_fp4_vllm_tp2-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_03 successfully finalized. Artifact ID 9139393996"
+          }
+        },
+        "aggregate": {
+          "id": 9139393084,
+          "name": "bmk_agentic_minimaxm3_tp2_conc1_kvnone_spec-mtp_fp4_vllm_tp2-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_03",
+          "created_at": "2026-08-12T11:25:13Z",
+          "sha256": "8015ee3e989e15814727ce857537c75358f4181a3ddecb5dc3d88e1801001c8f",
+          "path": "../agentx-validity-history/matching/siblings/9139393084.zip",
+          "member": "minimaxm3_tp2_conc1_kvnone_spec-mtp_fp4_vllm_tp2-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_03.json",
+          "member_sha256": "7e6bc42cdf5bf9bd5c431bd40de75b8b08d1f3bc4ea0bc9fc45b20c5b1d69f4f",
+          "upload": {
+            "attempt": 1,
+            "job_id": 93995347699,
+            "job_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31558297538/job/93995347699",
+            "conclusion": "success",
+            "job_metadata": "../agentx-validity-history/audit/inputs/gh-cc2c8bee94c120bd6b.json.gz",
+            "log_archive": "../agentx-validity-history/audit/inputs/31558297538-logs_attempt_1.zip",
+            "log_member": "14_agentic _ (vllm_vllm-openai-rocmv0.27.1, amd_MiniMax-M3-MXFP4, minimaxm3, fp4, vllm, clustermi3... _ p0.000  minimaxm3 fp4 clustermi355x-amds vllm TP2 mtp   c1.txt",
+            "line": 2877,
+            "excerpt": "2026-08-12T11:25:13.7145759Z Artifact bmk_agentic_minimaxm3_tp2_conc1_kvnone_spec-mtp_fp4_vllm_tp2-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_03 successfully finalized. Artifact ID 9139393084"
+          }
+        },
+        "can_identify": true,
+        "submission_valid": false,
+        "invalid_reasons": [
+          "insufficient_profile_metric_coverage"
+        ],
+        "producer_attempt": 1,
+        "producer_job": 93995347699,
+        "row_run_attempt": null,
+        "stats": {
+          "median_ttft": 0.96913,
+          "p75_ttft": 1.45968,
+          "p90_ttft": 5.54205,
+          "p95_ttft": 10.92645,
+          "median_e2el": 7.91702,
+          "p75_e2el": 22.25687,
+          "p90_e2el": 50.80159,
+          "p95_e2el": 89.63761,
+          "mean_input_tokens": 176437.76048,
+          "median_input_tokens": 135940,
+          "p75_input_tokens": 290822,
+          "p90_input_tokens": 368455.4,
+          "p95_input_tokens": 381740,
+          "mean_output_tokens_actual": 1333.83234,
+          "median_output_tokens_actual": 553,
+          "p75_output_tokens_actual": 1313.5,
+          "p90_output_tokens_actual": 3495,
+          "p95_output_tokens_actual": 5304.8
+        },
+        "completed": 167,
+        "tput_per_gpu": 4240.80449
+      }
+    ],
+    "states": {
+      "database": {
+        "false": {
+          "raw_id": 9139393996,
+          "aggregate_id": 9139393084,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "145e3eec7f5a057717f9d5bed87558cb06755cac463b25310d30b428a219eb24"
+        },
+        "true": {
+          "raw_id": 9139393996,
+          "aggregate_id": 9139393084,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "145e3eec7f5a057717f9d5bed87558cb06755cac463b25310d30b428a219eb24"
+        },
+        "missing": {
+          "raw_id": 9139393996,
+          "aggregate_id": 9139393084,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "145e3eec7f5a057717f9d5bed87558cb06755cac463b25310d30b428a219eb24"
+        }
+      },
+      "regenerated": {
+        "false": {
+          "raw_id": 9139393996,
+          "aggregate_id": 9139393084,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "a28f4ed40cfc7092dc6562e13e310e24cff3eccc4f4de397b04a885db5e02de1"
+        },
+        "true": {
+          "raw_id": 9139393996,
+          "aggregate_id": 9139393084,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "a28f4ed40cfc7092dc6562e13e310e24cff3eccc4f4de397b04a885db5e02de1"
+        },
+        "missing": {
+          "raw_id": 9139393996,
+          "aggregate_id": 9139393084,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "a28f4ed40cfc7092dc6562e13e310e24cff3eccc4f4de397b04a885db5e02de1"
+        }
+      },
+      "selected": {
+        "false": {
+          "raw_id": 9139393996,
+          "aggregate_id": 9139393084,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "145e3eec7f5a057717f9d5bed87558cb06755cac463b25310d30b428a219eb24"
+        },
+        "true": {
+          "raw_id": 9139393996,
+          "aggregate_id": 9139393084,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "145e3eec7f5a057717f9d5bed87558cb06755cac463b25310d30b428a219eb24"
+        },
+        "missing": {
+          "raw_id": 9139393996,
+          "aggregate_id": 9139393084,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "145e3eec7f5a057717f9d5bed87558cb06755cac463b25310d30b428a219eb24"
+        }
+      }
+    }
+  },
+  "440062": {
+    "run": 31765309673,
+    "source_job_aggregate_count": 8,
+    "workflow_run_attempt": 2,
+    "slot": {
+      "infmax_model_prefix": "glm5.2",
+      "model": "amd/GLM-5.2-MXFP4",
+      "hw": "cluster:mi355x-amds",
+      "precision": "fp4",
+      "framework": "atom",
+      "tp": 4,
+      "ep": 1,
+      "dp_attention": "false",
+      "pp": 1,
+      "dcp_size": 1,
+      "pcp_size": 1,
+      "disagg": false,
+      "is_multinode": false,
+      "kv_offloading": "dram",
+      "kv_offload_backend": {
+        "name": "lmcache",
+        "version": "0.4.5"
+      },
+      "spec_decoding": "mtp",
+      "conc": 8,
+      "recipe_fingerprint": null
+    },
+    "order": "ascending aggregate.created_at, then aggregate.id; embedded run_attempt absent",
+    "original_raw_id": 9210205845,
+    "selected_raw_id": 9211896755,
+    "latest_harness_on_original": {
+      "scenario": "inferencex-agentx-mvp",
+      "submission_valid": false,
+      "submission_invalid_reasons": [
+        "insufficient_profile_metric_coverage"
+      ]
+    },
+    "candidates": [
+      {
+        "raw": {
+          "id": 9210205845,
+          "name": "agentic_glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_08",
+          "created_at": "2026-08-14T06:37:13Z",
+          "sha256": "026452b6d0cf9e26b8f51868632a41abdbddcf67fa23084b971bb3ae19d4846f",
+          "path": "upstream/archives/9210205845.zip",
+          "member": "aiperf_artifacts/profile_export_aiperf.json",
+          "member_sha256": "01e98ffa783c073a6619e19d731aaaa0314236188081c88c886271454265cb3d",
+          "upload": {
+            "attempt": 1,
+            "job_id": 94660184400,
+            "job_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94660184400",
+            "conclusion": "failure",
+            "job_metadata": "../agentx-validity-history/audit/inputs/gh-2acb10b2a54e9d0254.json.gz",
+            "log_archive": "../agentx-validity-history/audit/inputs/31765309673-logs_attempt_1.zip",
+            "log_member": "9_agentic _ (rocm_atom-devubuntu24.04_py3.12_pytorch_release_2.10.0_glm52_agentic_0813, amd_GLM-5.... _ p0.000  glm5.2 fp4 clustermi355x-amds atom TP4 mtp dram KV offload lmcache c8.txt",
+            "line": 4441,
+            "excerpt": "2026-08-14T06:37:13.7214170Z Artifact agentic_glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_08 successfully finalized. Artifact ID 9210205845"
+          }
+        },
+        "aggregate": {
+          "id": 9210205002,
+          "name": "bmk_agentic_glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_08",
+          "created_at": "2026-08-14T06:37:11Z",
+          "sha256": "29a10c655d2989a2be37f7ef9cfac995f3820c724eb2109cbf8c7de0e5b543bf",
+          "path": "../agentx-validity-history/matching/siblings/9210205002.zip",
+          "member": "glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_08.json",
+          "member_sha256": "46d6386385dfd3738ab207e005eb3fede550c8678e4d922803ebe65c1d90002e",
+          "upload": {
+            "attempt": 1,
+            "job_id": 94660184400,
+            "job_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94660184400",
+            "conclusion": "failure",
+            "job_metadata": "../agentx-validity-history/audit/inputs/gh-2acb10b2a54e9d0254.json.gz",
+            "log_archive": "../agentx-validity-history/audit/inputs/31765309673-logs_attempt_1.zip",
+            "log_member": "9_agentic _ (rocm_atom-devubuntu24.04_py3.12_pytorch_release_2.10.0_glm52_agentic_0813, amd_GLM-5.... _ p0.000  glm5.2 fp4 clustermi355x-amds atom TP4 mtp dram KV offload lmcache c8.txt",
+            "line": 4365,
+            "excerpt": "2026-08-14T06:37:11.5627588Z Artifact bmk_agentic_glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_08 successfully finalized. Artifact ID 9210205002"
+          }
+        },
+        "can_identify": true,
+        "submission_valid": false,
+        "invalid_reasons": [
+          "insufficient_profile_metric_coverage"
+        ],
+        "producer_attempt": 1,
+        "producer_job": 94660184400,
+        "row_run_attempt": null,
+        "stats": {
+          "median_ttft": 0.43812,
+          "p75_ttft": 0.6821,
+          "p90_ttft": 1.35014,
+          "p95_ttft": 1.76162,
+          "median_e2el": 4.07659,
+          "p75_e2el": 8.54633,
+          "p90_e2el": 18.36824,
+          "p95_e2el": 35.41111,
+          "mean_input_tokens": 113388.86461,
+          "median_input_tokens": 94350,
+          "p75_input_tokens": 120021,
+          "p90_input_tokens": 172737.5,
+          "p95_input_tokens": 352132.9,
+          "mean_output_tokens_actual": 863.05226,
+          "median_output_tokens_actual": 347,
+          "p75_output_tokens_actual": 828,
+          "p90_output_tokens_actual": 2075.2,
+          "p95_output_tokens_actual": 3722.25
+        },
+        "completed": 842,
+        "tput_per_gpu": 10015.67539
+      },
+      {
+        "raw": {
+          "id": 9211896755,
+          "name": "agentic_glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_00",
+          "created_at": "2026-08-14T07:51:52Z",
+          "sha256": "408aa5fbdd03c7099d9e8409092bf59e421a0bad7e2c2dd09b65572a212fe550",
+          "path": "pipeline/archives/9211896755.zip",
+          "member": "aiperf_artifacts/profile_export_aiperf.json",
+          "member_sha256": "1816dd1eae1850cc0097c63f8ed866d45a380f49e9969da47d679a4f809ff0b8",
+          "upload": {
+            "attempt": 2,
+            "job_id": 94694700848,
+            "job_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94694700848",
+            "conclusion": "success",
+            "job_metadata": "pipeline/job-evidence/31765309673-2.json",
+            "log_archive": "../agentx-validity-history/audit/inputs/31765309673-logs_attempt_2.zip",
+            "log_member": "10_agentic _ (rocm_atom-devubuntu24.04_py3.12_pytorch_release_2.10.0_glm52_agentic_0813, amd_GLM-5.... _ p0.000  glm5.2 fp4 clustermi355x-amds atom TP4 mtp dram KV offload lmcache c8.txt",
+            "line": 4820,
+            "excerpt": "2026-08-14T07:51:52.9992020Z Artifact agentic_glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_00 successfully finalized. Artifact ID 9211896755"
+          }
+        },
+        "aggregate": {
+          "id": 9211895828,
+          "name": "bmk_agentic_glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_00",
+          "created_at": "2026-08-14T07:51:50Z",
+          "sha256": "9c7a44c9e0401a35169f02e6d391abcc4ccce03d23c0c751b2e560143c3e2dea",
+          "path": "pipeline/archives/9211895828.zip",
+          "member": "glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_00.json",
+          "member_sha256": "897a220006749f4671b164a8566f2d5cff4b014c52633bd95c477ad85239f6be",
+          "upload": {
+            "attempt": 2,
+            "job_id": 94694700848,
+            "job_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94694700848",
+            "conclusion": "success",
+            "job_metadata": "pipeline/job-evidence/31765309673-2.json",
+            "log_archive": "../agentx-validity-history/audit/inputs/31765309673-logs_attempt_2.zip",
+            "log_member": "10_agentic _ (rocm_atom-devubuntu24.04_py3.12_pytorch_release_2.10.0_glm52_agentic_0813, amd_GLM-5.... _ p0.000  glm5.2 fp4 clustermi355x-amds atom TP4 mtp dram KV offload lmcache c8.txt",
+            "line": 4743,
+            "excerpt": "2026-08-14T07:51:50.5668819Z Artifact bmk_agentic_glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_00 successfully finalized. Artifact ID 9211895828"
+          }
+        },
+        "can_identify": true,
+        "submission_valid": true,
+        "invalid_reasons": [],
+        "producer_attempt": 2,
+        "producer_job": 94694700848,
+        "row_run_attempt": null,
+        "stats": {
+          "median_ttft": 0.4788,
+          "p75_ttft": 0.79377,
+          "p90_ttft": 1.49996,
+          "p95_ttft": 1.99187,
+          "median_e2el": 4.70685,
+          "p75_e2el": 10.27782,
+          "p90_e2el": 26.27689,
+          "p95_e2el": 45.18831,
+          "mean_input_tokens": 132087.01147,
+          "median_input_tokens": 104572.5,
+          "p75_input_tokens": 144734.75,
+          "p90_input_tokens": 267714,
+          "p95_input_tokens": 379012.5,
+          "mean_output_tokens_actual": 1080.46845,
+          "median_output_tokens_actual": 397,
+          "p75_output_tokens_actual": 1017,
+          "p90_output_tokens_actual": 2574.5,
+          "p95_output_tokens_actual": 4590
+        },
+        "completed": 1046,
+        "tput_per_gpu": 9651.09687
+      }
+    ],
+    "states": {
+      "database": {
+        "false": {
+          "raw_id": 9210205845,
+          "aggregate_id": 9210205002,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "0660d6b3d60228c1efb4bf1d38bb7f09b863c965583d96efbe1e43d0bb615daf"
+        },
+        "true": {
+          "raw_id": 9210205845,
+          "aggregate_id": 9210205002,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "0660d6b3d60228c1efb4bf1d38bb7f09b863c965583d96efbe1e43d0bb615daf"
+        },
+        "missing": {
+          "raw_id": 9210205845,
+          "aggregate_id": 9210205002,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "0660d6b3d60228c1efb4bf1d38bb7f09b863c965583d96efbe1e43d0bb615daf"
+        }
+      },
+      "regenerated": {
+        "false": {
+          "raw_id": 9210205845,
+          "aggregate_id": 9210205002,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "ae7e57e2e2f2f7218ca860ef22137b08cb57b24afcf97fb6fe37b69404ba0cb3"
+        },
+        "true": {
+          "raw_id": 9210205845,
+          "aggregate_id": 9210205002,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "ae7e57e2e2f2f7218ca860ef22137b08cb57b24afcf97fb6fe37b69404ba0cb3"
+        },
+        "missing": {
+          "raw_id": 9210205845,
+          "aggregate_id": 9210205002,
+          "matched": 18,
+          "original": true,
+          "stored_metric_sha256": "ae7e57e2e2f2f7218ca860ef22137b08cb57b24afcf97fb6fe37b69404ba0cb3"
+        }
+      },
+      "selected": {
+        "false": {
+          "raw_id": 9211896755,
+          "aggregate_id": 9211895828,
+          "matched": 18,
+          "original": false,
+          "stored_metric_sha256": "98cb752a07d5bbe23b56e213f5f3e9ec89a42627e963ad51864633851a5919dd"
+        },
+        "true": {
+          "raw_id": 9211896755,
+          "aggregate_id": 9211895828,
+          "matched": 18,
+          "original": false,
+          "stored_metric_sha256": "98cb752a07d5bbe23b56e213f5f3e9ec89a42627e963ad51864633851a5919dd"
+        },
+        "missing": {
+          "raw_id": 9211896755,
+          "aggregate_id": 9211895828,
+          "matched": 18,
+          "original": false,
+          "stored_metric_sha256": "98cb752a07d5bbe23b56e213f5f3e9ec89a42627e963ad51864633851a5919dd"
+        }
+      }
+    }
+  },
+  "445010": {
+    "run": 38451594384,
+    "source_job_aggregate_count": 10,
+    "workflow_run_attempt": 3,
+    "slot": {
+      "infmax_model_prefix": "kimik3",
+      "model": "moonshotai/Kimi-K3",
+      "hw": "cluster:mi355x-amds",
+      "precision": "fp4",
+      "framework": "vllm",
+      "tp": 8,
+      "ep": 1,
+      "dp_attention": "false",
+      "pp": 1,
+      "dcp_size": 8,
+      "pcp_size": 1,
+      "disagg": false,
+      "is_multinode": false,
+      "kv_offloading": "dram",
+      "kv_offload_backend": {
+        "name": "vllm-simple"
+      },
+      "spec_decoding": "mtp",
+      "conc": 24,
+      "recipe_fingerprint": "44a49a20b029e398ab8b1830347e6cb2fa428b8517abcc6b6de0fa449c9f91f2"
+    },
+    "order": "ascending aggregate.created_at, then aggregate.id; embedded run_attempt absent",
+    "original_raw_id": 11868038479,
+    "selected_raw_id": 11874120780,
+    "latest_harness_on_original": {
+      "scenario": "agentx",
+      "submission_valid": false,
+      "submission_invalid_reasons": [
+        "run_cancelled"
+      ]
+    },
+    "candidates": [
+      {
+        "raw": {
+          "id": 11868038479,
+          "name": "agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7",
+          "created_at": "2026-10-14T03:39:07Z",
+          "sha256": "34f1fb35ff4a7937ceb3fe302c3da81d52e8b3b92ac2bd8b9bb3caa8162cc04a",
+          "path": "retry/archives/11868038479.zip",
+          "member": "aiperf_artifacts/profile_export_aiperf.json",
+          "member_sha256": "6b6c0bbac8cfd2d95076af68f52f2a424ba7be6159ee326963378d501766e23a",
+          "upload": {
+            "attempt": 1,
+            "job_id": 115523679947,
+            "job_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/38451594384/job/115523679947",
+            "conclusion": "failure",
+            "job_metadata": "../agentx-validity-history/publication/445010/jobs.json",
+            "log_archive": "pipeline/job-evidence/38451594384.json",
+            "log_member": "19_agentic _ (vllm_vllm-openai-rocmnightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945, benchm... _ p3.300  kimik3 fp4 clustermi355x-amds vllm TP8_DCP8 mtp dram KV offload vllm-simple c24.txt",
+            "line": 1585,
+            "excerpt": "2026-10-14T03:39:08.0604188Z Artifact agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7 successfully finalized. Artifact ID 11868038479"
+          }
+        },
+        "aggregate": {
+          "id": 11868197219,
+          "name": "bmk_agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7",
+          "created_at": "2026-10-14T03:39:06Z",
+          "sha256": "6fe6b6816f26919248d8fc4ee0ee3db1bf140e4e5f08b9c7ad048751ef37c9b6",
+          "path": "retry/archives/11868197219.zip",
+          "member": "kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7.json",
+          "member_sha256": "784edeadbbccc58ab4cfe300b584c0bc92b67e61bb6832dbb0c2b3ae69945a16",
+          "upload": {
+            "attempt": 1,
+            "job_id": 115523679947,
+            "job_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/38451594384/job/115523679947",
+            "conclusion": "failure",
+            "job_metadata": "../agentx-validity-history/publication/445010/jobs.json",
+            "log_archive": "pipeline/job-evidence/38451594384.json",
+            "log_member": "19_agentic _ (vllm_vllm-openai-rocmnightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945, benchm... _ p3.300  kimik3 fp4 clustermi355x-amds vllm TP8_DCP8 mtp dram KV offload vllm-simple c24.txt",
+            "line": 1498,
+            "excerpt": "2026-10-14T03:39:06.4598967Z Artifact bmk_agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7 successfully finalized. Artifact ID 11868197219"
+          }
+        },
+        "can_identify": true,
+        "submission_valid": false,
+        "invalid_reasons": [
+          "run_cancelled"
+        ],
+        "producer_attempt": 1,
+        "producer_job": 115523679947,
+        "row_run_attempt": null,
+        "stats": {
+          "median_ttft": 0.86684,
+          "p75_ttft": 0.86684,
+          "p90_ttft": 0.86684,
+          "p95_ttft": 0.86684,
+          "median_e2el": 0.86684,
+          "p75_e2el": 0.86684,
+          "p90_e2el": 0.86684,
+          "p95_e2el": 0.86684
+        },
+        "completed": 1,
+        "tput_per_gpu": 0.0
+      },
+      {
+        "raw": {
+          "id": 11874120780,
+          "name": "agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31",
+          "created_at": "2026-10-14T06:09:34Z",
+          "sha256": "8a1cf7cbfaf5acb2f1d8e12db3935d23dc7e224ece57fd9a054648c536a2a6c7",
+          "path": "retry/archives/11874120780.zip",
+          "member": "aiperf_artifacts/profile_export_aiperf.json",
+          "member_sha256": "f94ef22ff4a3bacd145a2b638ad2c38921cb747f9abd21481e341bf55f118bc5",
+          "upload": {
+            "attempt": 2,
+            "job_id": 115682983722,
+            "job_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/38451594384/job/115682983722",
+            "conclusion": "success",
+            "job_metadata": "../agentx-validity-history/publication/445010/jobs.json",
+            "log_archive": "pipeline/job-evidence/38451594384.json",
+            "log_member": "8_agentic _ (vllm_vllm-openai-rocmnightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945, benchm... _ p3.300  kimik3 fp4 clustermi355x-amds vllm TP8_DCP8 mtp dram KV offload vllm-simple c24.txt",
+            "line": 1645,
+            "excerpt": "2026-10-14T06:09:34.8767719Z Artifact agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31 successfully finalized. Artifact ID 11874120780"
+          }
+        },
+        "aggregate": {
+          "id": 11874035970,
+          "name": "bmk_agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31",
+          "created_at": "2026-10-14T06:09:31Z",
+          "sha256": "f335d277bb26b283b96bf1c3988d79a0eb2e66f6707d4be7625640551eee9465",
+          "path": "retry/archives/11874035970.zip",
+          "member": "kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31.json",
+          "member_sha256": "d45872ec3b26dcefebc296d52f9b3b76bbd6de58d3fdb35eafe660729692a9d5",
+          "upload": {
+            "attempt": 2,
+            "job_id": 115682983722,
+            "job_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/38451594384/job/115682983722",
+            "conclusion": "success",
+            "job_metadata": "../agentx-validity-history/publication/445010/jobs.json",
+            "log_archive": "pipeline/job-evidence/38451594384.json",
+            "log_member": "8_agentic _ (vllm_vllm-openai-rocmnightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945, benchm... _ p3.300  kimik3 fp4 clustermi355x-amds vllm TP8_DCP8 mtp dram KV offload vllm-simple c24.txt",
+            "line": 1556,
+            "excerpt": "2026-10-14T06:09:31.3091660Z Artifact bmk_agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31 successfully finalized. Artifact ID 11874035970"
+          }
+        },
+        "can_identify": true,
+        "submission_valid": true,
+        "invalid_reasons": [],
+        "producer_attempt": 2,
+        "producer_job": 115682983722,
+        "row_run_attempt": null,
+        "stats": {
+          "median_ttft": 1.05938,
+          "p75_ttft": 1.67621,
+          "p90_ttft": 2.61531,
+          "p95_ttft": 3.60177,
+          "median_e2el": 4.56505,
+          "p75_e2el": 9.57741,
+          "p90_e2el": 23.16966,
+          "p95_e2el": 43.45158,
+          "mean_input_tokens": 135526.38065,
+          "median_input_tokens": 106314,
+          "p75_input_tokens": 176112,
+          "p90_input_tokens": 255439.4,
+          "p95_input_tokens": 324024.6,
+          "mean_output_tokens_actual": 980.54345,
+          "median_output_tokens_actual": 341,
+          "p75_output_tokens_actual": 948.5,
+          "p90_output_tokens_actual": 2450.2,
+          "p95_output_tokens_actual": 4198.4
+        },
+        "completed": 2543,
+        "tput_per_gpu": 11984.78628
+      }
+    ],
+    "states": {
+      "database": {
+        "false": {
+          "raw_id": 11868038479,
+          "aggregate_id": 11868197219,
+          "matched": 8,
+          "original": true,
+          "stored_metric_sha256": "2cce6d3dcc4cf53eb5d16fc438720fd1f7c2fc88e8fcf09d00521fdd57b53fdd"
+        },
+        "true": {
+          "raw_id": 11868038479,
+          "aggregate_id": 11868197219,
+          "matched": 8,
+          "original": true,
+          "stored_metric_sha256": "2cce6d3dcc4cf53eb5d16fc438720fd1f7c2fc88e8fcf09d00521fdd57b53fdd"
+        },
+        "missing": {
+          "raw_id": 11868038479,
+          "aggregate_id": 11868197219,
+          "matched": 8,
+          "original": true,
+          "stored_metric_sha256": "2cce6d3dcc4cf53eb5d16fc438720fd1f7c2fc88e8fcf09d00521fdd57b53fdd"
+        }
+      },
+      "regenerated": {
+        "false": {
+          "raw_id": 11868038479,
+          "aggregate_id": 11868197219,
+          "matched": 8,
+          "original": true,
+          "stored_metric_sha256": "81cdf223784802ee6fc851455e270823ee9253f2be789143e2b2d66934772d59"
+        },
+        "true": {
+          "raw_id": 11868038479,
+          "aggregate_id": 11868197219,
+          "matched": 8,
+          "original": true,
+          "stored_metric_sha256": "81cdf223784802ee6fc851455e270823ee9253f2be789143e2b2d66934772d59"
+        },
+        "missing": {
+          "raw_id": 11868038479,
+          "aggregate_id": 11868197219,
+          "matched": 8,
+          "original": true,
+          "stored_metric_sha256": "81cdf223784802ee6fc851455e270823ee9253f2be789143e2b2d66934772d59"
+        }
+      },
+      "selected": {
+        "false": {
+          "raw_id": 11874120780,
+          "aggregate_id": 11874035970,
+          "matched": 18,
+          "original": false,
+          "stored_metric_sha256": "a887bc0133e820c8575a13cac862435ae722694ba746d72f074d9d58a51d1ddb"
+        },
+        "true": {
+          "raw_id": 11874120780,
+          "aggregate_id": 11874035970,
+          "matched": 18,
+          "original": false,
+          "stored_metric_sha256": "a887bc0133e820c8575a13cac862435ae722694ba746d72f074d9d58a51d1ddb"
+        },
+        "missing": {
+          "raw_id": 11874120780,
+          "aggregate_id": 11874035970,
+          "matched": 18,
+          "original": false,
+          "stored_metric_sha256": "a887bc0133e820c8575a13cac862435ae722694ba746d72f074d9d58a51d1ddb"
+        }
+      }
+    }
+  }
+}

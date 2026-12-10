@@ -1,0 +1,2728 @@
+{
+  "445706": {
+    "point": 445706,
+    "concurrency": 16,
+    "image": "lmsysorg/sglang:v0.5.21-cu130@sha256:b1259f3ea3275f66237c498ea388919729018bc9f01c3d638391e06e2cf3f469",
+    "recipe": "b5af191dfca32bbad9f0c6b4b5b9e0a156afe592b0baf33264326ef3585527a6",
+    "benchmark_id": "ae8a96120021",
+    "harness": "1.0.7",
+    "endpoint_info": {
+      "http://172.16.1.184:8000/metrics": {
+        "total_fetches": 11122,
+        "first_fetch_ns": 1792004070602892147,
+        "last_fetch_ns": 1792007854832448621,
+        "avg_fetch_latency_ms": 36.43277672981478,
+        "unique_updates": 10630,
+        "first_update_ns": 1792004070602892147,
+        "last_update_ns": 1792007854785337614,
+        "duration_seconds": 3784.182445467,
+        "avg_update_interval_ms": 356.0243151253175,
+        "median_update_interval_ms": 333.309584
+      }
+    },
+    "ranges": {
+      "profiling": {
+        "start_ns": 1792004224729382858,
+        "end_ns": 1792007854731027438
+      },
+      "warmup": {
+        "start_ns": 1792004148740401589,
+        "end_ns": 1792004224705322395
+      }
+    },
+    "requests": {
+      "warmup": {
+        "requests": 176,
+        "prompt": 16878038,
+        "observed_hits": 13651392,
+        "cache_field_absent": 37,
+        "input_sequence_length": 16878038,
+        "completion": 176,
+        "first_request_ns": 1792004148744346266,
+        "last_response_ns": 1792004224592897486,
+        "last_four_completions": [
+          {
+            "request_id": "92e956aa-8dc7-4272-9e15-aae0b074142f",
+            "end_ns": 1792004224592897486,
+            "prompt": 250226,
+            "observed_hit": 248192
+          },
+          {
+            "request_id": "dd88d699-96e5-4cfb-8fa5-9081779e8711",
+            "end_ns": 1792004223922519493,
+            "prompt": 132192,
+            "observed_hit": 129664
+          },
+          {
+            "request_id": "c90fe40b-dbd3-4f35-b998-fbbac8fc4e73",
+            "end_ns": 1792004223829513339,
+            "prompt": 248235,
+            "observed_hit": 243648
+          },
+          {
+            "request_id": "46d44eb6-5160-4f2b-b565-c36abf5389bf",
+            "end_ns": 1792004223507780378,
+            "prompt": 129686,
+            "observed_hit": 127424
+          }
+        ]
+      },
+      "profiling": {
+        "requests": 3234,
+        "prompt": 353059830,
+        "observed_hits": 337889152,
+        "cache_field_absent": 119,
+        "input_sequence_length": 353059830,
+        "completion": 3046849,
+        "first_request_ns": 1792004224733204401,
+        "last_response_ns": 1792007829878746211,
+        "last_four_completions": [
+          {
+            "request_id": "62d6110e-c3c2-44d0-86a8-d309897d2cf5",
+            "end_ns": 1792007829878746211,
+            "prompt": 231483,
+            "observed_hit": 229504
+          },
+          {
+            "request_id": "81a7bb03-99b1-4652-a710-aa3ee7a43ab7",
+            "end_ns": 1792007823479980362,
+            "prompt": 191634,
+            "observed_hit": 190400
+          },
+          {
+            "request_id": "137a20cf-a240-4465-8a19-7ae1bd2295ff",
+            "end_ns": 1792007820737379183,
+            "prompt": 229553,
+            "observed_hit": 228544
+          },
+          {
+            "request_id": "12d98a9f-fe29-487f-bd68-c0a4d9890ea0",
+            "end_ns": 1792007817216918174,
+            "prompt": 228583,
+            "observed_hit": 228288
+          }
+        ]
+      }
+    },
+    "series": [
+      {
+        "phase": "profiling",
+        "metric": "cached_tokens",
+        "endpoint": "http://172.16.1.184:8000/metrics",
+        "labels": {
+          "cache_source": "device",
+          "engine_type": "unified",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 338137344.0,
+        "stats_count": null,
+        "slice_total": 337889152.0,
+        "slice_count": 0,
+        "first_slice_ns": 1792004224662181893,
+        "last_slice_end_ns": 1792007854832448621,
+        "before_profile": 0,
+        "boundary": [
+          {
+            "start_ns": 1792004224662181893,
+            "end_ns": 1792004225662181893,
+            "total": 0.0
+          }
+        ],
+        "first_positive": {
+          "start_ns": 1792004228662181893,
+          "end_ns": 1792004229662181893,
+          "total": 44736.0,
+          "rate": 44736.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "num_requests",
+        "endpoint": "http://172.16.1.184:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "false",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 0.0,
+        "stats_count": null,
+        "slice_total": 0.0,
+        "slice_count": 0,
+        "first_slice_ns": 1792004148798635011,
+        "last_slice_end_ns": 1792007854832448621,
+        "before_profile": 0.0,
+        "boundary": [
+          {
+            "start_ns": 1792004223798635011,
+            "end_ns": 1792004224798635011,
+            "total": 0.0
+          }
+        ],
+        "first_positive": null,
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "num_requests",
+        "endpoint": "http://172.16.1.184:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "true",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 3235.0,
+        "stats_count": null,
+        "slice_total": 3234.0,
+        "slice_count": 0,
+        "first_slice_ns": 1792004224662181893,
+        "last_slice_end_ns": 1792007854832448621,
+        "before_profile": 0,
+        "boundary": [
+          {
+            "start_ns": 1792004224662181893,
+            "end_ns": 1792004225662181893,
+            "total": 0.0
+          }
+        ],
+        "first_positive": {
+          "start_ns": 1792004226662181893,
+          "end_ns": 1792004227662181893,
+          "total": 1.0,
+          "rate": 1.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "prompt_tokens",
+        "endpoint": "http://172.16.1.184:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "false",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 0.0,
+        "stats_count": null,
+        "slice_total": 0.0,
+        "slice_count": 0,
+        "first_slice_ns": 1792004148798635011,
+        "last_slice_end_ns": 1792007854832448621,
+        "before_profile": 0.0,
+        "boundary": [
+          {
+            "start_ns": 1792004223798635011,
+            "end_ns": 1792004224798635011,
+            "total": 0.0
+          }
+        ],
+        "first_positive": null,
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "prompt_tokens",
+        "endpoint": "http://172.16.1.184:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "true",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 353310056.0,
+        "stats_count": null,
+        "slice_total": 353059830.0,
+        "slice_count": 0,
+        "first_slice_ns": 1792004224662181893,
+        "last_slice_end_ns": 1792007854832448621,
+        "before_profile": 0,
+        "boundary": [
+          {
+            "start_ns": 1792004224662181893,
+            "end_ns": 1792004225662181893,
+            "total": 0.0
+          }
+        ],
+        "first_positive": {
+          "start_ns": 1792004226662181893,
+          "end_ns": 1792004227662181893,
+          "total": 44796.0,
+          "rate": 44796.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "prompt_tokens_histogram",
+        "endpoint": "http://172.16.1.184:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 369937868.0,
+        "stats_count": 3410,
+        "slice_total": 369937868.0,
+        "slice_count": 3410,
+        "first_slice_ns": 1792004148798635011,
+        "last_slice_end_ns": 1792007854832448621,
+        "before_profile": 0.0,
+        "boundary": [
+          {
+            "start_ns": 1792004223798635011,
+            "end_ns": 1792004224798635011,
+            "sum": 16878038.0
+          }
+        ],
+        "first_positive": null,
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "realtime_tokens",
+        "endpoint": "http://172.16.1.184:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "mode": "decode",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "moe_ep_rank": "0",
+          "pp_rank": "0",
+          "tp_rank": "0"
+        },
+        "stats_total": 3058594.0,
+        "stats_count": null,
+        "slice_total": 3058594.0,
+        "slice_count": 0,
+        "first_slice_ns": 1792004148798635011,
+        "last_slice_end_ns": 1792007854832448621,
+        "before_profile": 0.0,
+        "boundary": [
+          {
+            "start_ns": 1792004223798635011,
+            "end_ns": 1792004224798635011,
+            "total": 85.0
+          }
+        ],
+        "first_positive": {
+          "start_ns": 1792004223798635011,
+          "end_ns": 1792004224798635011,
+          "total": 85.0,
+          "rate": 85.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "realtime_tokens",
+        "endpoint": "http://172.16.1.184:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "mode": "prefill_cache",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "moe_ep_rank": "0",
+          "pp_rank": "0",
+          "tp_rank": "0"
+        },
+        "stats_total": 338137344.0,
+        "stats_count": null,
+        "slice_total": 337889152.0,
+        "slice_count": 0,
+        "first_slice_ns": 1792004224662181893,
+        "last_slice_end_ns": 1792007854832448621,
+        "before_profile": 0,
+        "boundary": [
+          {
+            "start_ns": 1792004224662181893,
+            "end_ns": 1792004225662181893,
+            "total": 0.0
+          }
+        ],
+        "first_positive": {
+          "start_ns": 1792004228662181893,
+          "end_ns": 1792004229662181893,
+          "total": 44736.0,
+          "rate": 44736.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "realtime_tokens",
+        "endpoint": "http://172.16.1.184:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "mode": "prefill_compute",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "moe_ep_rank": "0",
+          "pp_rank": "0",
+          "tp_rank": "0"
+        },
+        "stats_total": 18397324.0,
+        "stats_count": null,
+        "slice_total": 18397324.0,
+        "slice_count": 0,
+        "first_slice_ns": 1792004148798635011,
+        "last_slice_end_ns": 1792007854832448621,
+        "before_profile": 0.0,
+        "boundary": [
+          {
+            "start_ns": 1792004223798635011,
+            "end_ns": 1792004224798635011,
+            "total": 3226646.0
+          }
+        ],
+        "first_positive": {
+          "start_ns": 1792004223798635011,
+          "end_ns": 1792004224798635011,
+          "total": 3226646.0,
+          "rate": 3226646.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "uncached_prompt_tokens_histogram",
+        "endpoint": "http://172.16.1.184:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 18397324.0,
+        "stats_count": 3410,
+        "slice_total": 18397324.0,
+        "slice_count": 3410,
+        "first_slice_ns": 1792004148798635011,
+        "last_slice_end_ns": 1792007854832448621,
+        "before_profile": 0.0,
+        "boundary": [
+          {
+            "start_ns": 1792004223798635011,
+            "end_ns": 1792004224798635011,
+            "sum": 3226646.0
+          }
+        ],
+        "first_positive": null,
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "cached_tokens",
+        "endpoint": "http://172.16.1.184:8000/metrics",
+        "labels": {
+          "cache_source": "device",
+          "engine_type": "unified",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 13636544.0,
+        "stats_count": null,
+        "slice_total": 13636544.0,
+        "slice_count": 0,
+        "first_slice_ns": 1792004195275661851,
+        "last_slice_end_ns": 1792004224705322395,
+        "before_profile": 13636544.0,
+        "boundary": [],
+        "first_positive": {
+          "start_ns": 1792004196275661851,
+          "end_ns": 1792004197275661851,
+          "total": 55104.0,
+          "rate": 55104.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "num_requests",
+        "endpoint": "http://172.16.1.184:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "false",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 0.0,
+        "stats_count": null,
+        "slice_total": 0.0,
+        "slice_count": 0,
+        "first_slice_ns": 1792004149340432259,
+        "last_slice_end_ns": 1792004224705322395,
+        "before_profile": 0.0,
+        "boundary": [],
+        "first_positive": null,
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "num_requests",
+        "endpoint": "http://172.16.1.184:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "true",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 174.0,
+        "stats_count": null,
+        "slice_total": 174.0,
+        "slice_count": 0,
+        "first_slice_ns": 1792004150341264846,
+        "last_slice_end_ns": 1792004224705322395,
+        "before_profile": 174.0,
+        "boundary": [],
+        "first_positive": {
+          "start_ns": 1792004151341264846,
+          "end_ns": 1792004152341264846,
+          "total": 1.0,
+          "rate": 1.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "prompt_tokens",
+        "endpoint": "http://172.16.1.184:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "false",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 0.0,
+        "stats_count": null,
+        "slice_total": 0.0,
+        "slice_count": 0,
+        "first_slice_ns": 1792004149340432259,
+        "last_slice_end_ns": 1792004224705322395,
+        "before_profile": 0.0,
+        "boundary": [],
+        "first_positive": null,
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "prompt_tokens",
+        "endpoint": "http://172.16.1.184:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "true",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 16821437.0,
+        "stats_count": null,
+        "slice_total": 16821437.0,
+        "slice_count": 0,
+        "first_slice_ns": 1792004150341264846,
+        "last_slice_end_ns": 1792004224705322395,
+        "before_profile": 16821437.0,
+        "boundary": [],
+        "first_positive": {
+          "start_ns": 1792004151341264846,
+          "end_ns": 1792004152341264846,
+          "total": 61283.0,
+          "rate": 61283.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "prompt_tokens_histogram",
+        "endpoint": "http://172.16.1.184:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 16878038.0,
+        "stats_count": 176,
+        "slice_total": 16878038.0,
+        "slice_count": 176,
+        "first_slice_ns": 1792004149340432259,
+        "last_slice_end_ns": 1792004224705322395,
+        "before_profile": 16878038.0,
+        "boundary": [],
+        "first_positive": null,
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "realtime_tokens",
+        "endpoint": "http://172.16.1.184:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "mode": "decode",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "moe_ep_rank": "0",
+          "pp_rank": "0",
+          "tp_rank": "0"
+        },
+        "stats_total": 85.0,
+        "stats_count": null,
+        "slice_total": 85.0,
+        "slice_count": 0,
+        "first_slice_ns": 1792004149340432259,
+        "last_slice_end_ns": 1792004224705322395,
+        "before_profile": 85.0,
+        "boundary": [],
+        "first_positive": {
+          "start_ns": 1792004194340432259,
+          "end_ns": 1792004195340432259,
+          "total": 3.0,
+          "rate": 3.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "realtime_tokens",
+        "endpoint": "http://172.16.1.184:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "mode": "prefill_cache",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "moe_ep_rank": "0",
+          "pp_rank": "0",
+          "tp_rank": "0"
+        },
+        "stats_total": 13636544.0,
+        "stats_count": null,
+        "slice_total": 13636544.0,
+        "slice_count": 0,
+        "first_slice_ns": 1792004182688037271,
+        "last_slice_end_ns": 1792004224705322395,
+        "before_profile": 13636544.0,
+        "boundary": [],
+        "first_positive": {
+          "start_ns": 1792004195688037271,
+          "end_ns": 1792004196688037271,
+          "total": 55104.0,
+          "rate": 55104.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "realtime_tokens",
+        "endpoint": "http://172.16.1.184:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "mode": "prefill_compute",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "moe_ep_rank": "0",
+          "pp_rank": "0",
+          "tp_rank": "0"
+        },
+        "stats_total": 3226646.0,
+        "stats_count": null,
+        "slice_total": 3219132.0,
+        "slice_count": 0,
+        "first_slice_ns": 1792004149340432259,
+        "last_slice_end_ns": 1792004224705322395,
+        "before_profile": 3219132.0,
+        "boundary": [],
+        "first_positive": {
+          "start_ns": 1792004149340432259,
+          "end_ns": 1792004150340432259,
+          "total": 32768.0,
+          "rate": 32768.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "uncached_prompt_tokens_histogram",
+        "endpoint": "http://172.16.1.184:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 3226646.0,
+        "stats_count": 176,
+        "slice_total": 3226646.0,
+        "slice_count": 176,
+        "first_slice_ns": 1792004149340432259,
+        "last_slice_end_ns": 1792004224705322395,
+        "before_profile": 3226646.0,
+        "boundary": [],
+        "first_positive": null,
+        "negative_slices": 0
+      }
+    ],
+    "device_reset_warnings": [],
+    "all_counter_reset_warnings": 0,
+    "csv": {
+      "sglang:prompt_tokens": 353310056,
+      "sglang:cached_tokens": 338137344
+    },
+    "producer_ratio": 0.9570555331150835,
+    "aggregate": 0.95706,
+    "historical": {
+      "grid_origin_ns": 1792004148798635011,
+      "hits": 350904192.0,
+      "hit_ticks": 3659,
+      "prompt": 369250614.0,
+      "prompt_ticks": 3707,
+      "rate": 0.9503144441623055
+    },
+    "current": {
+      "hits": 337889152,
+      "prompt": 353059830,
+      "overflow": -15170678,
+      "rate": 0.9570308579143654
+    },
+    "histograms": {
+      "warmup": {
+        "prompt_tokens_histogram": 16878038,
+        "uncached_prompt_tokens_histogram": 3226646,
+        "observations": 176
+      },
+      "profiling": {
+        "prompt_tokens_histogram": 369937868,
+        "uncached_prompt_tokens_histogram": 18397324,
+        "observations": 3410
+      }
+    },
+    "profiling_misses": 15170678,
+    "recovered": 0.9570308579143654,
+    "device_only": true,
+    "public_gpu_rate": 0.9570308579143654,
+    "usage_summary_pct": 95.70308579143654
+  },
+  "445708": {
+    "point": 445708,
+    "concurrency": 20,
+    "image": "lmsysorg/sglang:v0.5.21-cu130@sha256:b1259f3ea3275f66237c498ea388919729018bc9f01c3d638391e06e2cf3f469",
+    "recipe": "51ae2aeafb929353656ae1ef02013c77906118b13adabc4441715d619788402e",
+    "benchmark_id": "504a3829ff72",
+    "harness": "1.0.7",
+    "endpoint_info": {
+      "http://172.16.3.41:8000/metrics": {
+        "total_fetches": 11171,
+        "first_fetch_ns": 1791996284514540374,
+        "last_fetch_ns": 1792000080911019218,
+        "avg_fetch_latency_ms": 46.13072625503536,
+        "unique_updates": 10723,
+        "first_update_ns": 1791996284514540374,
+        "last_update_ns": 1792000080456111965,
+        "duration_seconds": 3795.941571591,
+        "avg_update_interval_ms": 354.032976272244,
+        "median_update_interval_ms": 333.26654
+      }
+    },
+    "ranges": {
+      "profiling": {
+        "start_ns": 1791996450829513884,
+        "end_ns": 1792000080831235202
+      },
+      "warmup": {
+        "start_ns": 1791996357973969662,
+        "end_ns": 1791996450770672347
+      }
+    },
+    "requests": {
+      "warmup": {
+        "requests": 220,
+        "prompt": 24143280,
+        "observed_hits": 20062912,
+        "cache_field_absent": 42,
+        "input_sequence_length": 24143280,
+        "completion": 220,
+        "first_request_ns": 1791996357978230044,
+        "last_response_ns": 1791996450648861682,
+        "last_four_completions": [
+          {
+            "request_id": "e6eef22d-f041-4587-ab64-41b1ebd5508e",
+            "end_ns": 1791996450648861682,
+            "prompt": 231514,
+            "observed_hit": 231168
+          },
+          {
+            "request_id": "df7fa6f7-9b96-48c1-a19f-55e68d66b6ed",
+            "end_ns": 1791996450647813205,
+            "prompt": 118171,
+            "observed_hit": 11456
+          },
+          {
+            "request_id": "d1434266-91a5-465f-af8d-ee743ef6af2c",
+            "end_ns": 1791996449122604153,
+            "prompt": 250227,
+            "observed_hit": 248192
+          },
+          {
+            "request_id": "addef181-74c9-4d52-93b0-bff22df80dba",
+            "end_ns": 1791996448240108364,
+            "prompt": 208636,
+            "observed_hit": 205824
+          }
+        ]
+      },
+      "profiling": {
+        "requests": 3974,
+        "prompt": 424614996,
+        "observed_hits": 404856320,
+        "cache_field_absent": 192,
+        "input_sequence_length": 424614996,
+        "completion": 3570089,
+        "first_request_ns": 1791996450834858162,
+        "last_response_ns": 1792000051880261262,
+        "last_four_completions": [
+          {
+            "request_id": "99d2c127-c26f-4a37-87d7-a158be1ab8f3",
+            "end_ns": 1792000051880261262,
+            "prompt": 188464,
+            "observed_hit": 183744
+          },
+          {
+            "request_id": "cd66c389-d7c1-44f4-bf4d-c004ea78705b",
+            "end_ns": 1792000049289452287,
+            "prompt": 86268,
+            "observed_hit": 81600
+          },
+          {
+            "request_id": "31becb26-08b9-4bfc-915e-69b4fd9c6221",
+            "end_ns": 1792000046537110769,
+            "prompt": 183783,
+            "observed_hit": 181120
+          },
+          {
+            "request_id": "a921ee9e-0300-44be-a009-fe2b8714c546",
+            "end_ns": 1792000045804197334,
+            "prompt": 81655,
+            "observed_hit": 79680
+          }
+        ]
+      }
+    },
+    "series": [
+      {
+        "phase": "profiling",
+        "metric": "cached_tokens",
+        "endpoint": "http://172.16.3.41:8000/metrics",
+        "labels": {
+          "cache_source": "device",
+          "engine_type": "unified",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 424919232.0,
+        "stats_count": null,
+        "slice_total": 424919232.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996358000098113,
+        "last_slice_end_ns": 1792000080911019218,
+        "before_profile": 0.0,
+        "boundary": [
+          {
+            "start_ns": 1791996450000098113,
+            "end_ns": 1791996451000098113,
+            "total": 20062912.0
+          }
+        ],
+        "first_positive": {
+          "start_ns": 1791996450000098113,
+          "end_ns": 1791996451000098113,
+          "total": 20062912.0,
+          "rate": 20062912.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "num_requests",
+        "endpoint": "http://172.16.3.41:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "false",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 0.0,
+        "stats_count": null,
+        "slice_total": 0.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996358000098113,
+        "last_slice_end_ns": 1792000080911019218,
+        "before_profile": 0.0,
+        "boundary": [
+          {
+            "start_ns": 1791996450000098113,
+            "end_ns": 1791996451000098113,
+            "total": 0.0
+          }
+        ],
+        "first_positive": null,
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "num_requests",
+        "endpoint": "http://172.16.3.41:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "true",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 3976.0,
+        "stats_count": null,
+        "slice_total": 3974.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996450727973805,
+        "last_slice_end_ns": 1792000080911019218,
+        "before_profile": 0,
+        "boundary": [
+          {
+            "start_ns": 1791996450727973805,
+            "end_ns": 1791996451727973805,
+            "total": 2.0
+          }
+        ],
+        "first_positive": {
+          "start_ns": 1791996450727973805,
+          "end_ns": 1791996451727973805,
+          "total": 2.0,
+          "rate": 2.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "prompt_tokens",
+        "endpoint": "http://172.16.3.41:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "false",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 0.0,
+        "stats_count": null,
+        "slice_total": 0.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996358000098113,
+        "last_slice_end_ns": 1792000080911019218,
+        "before_profile": 0.0,
+        "boundary": [
+          {
+            "start_ns": 1791996450000098113,
+            "end_ns": 1791996451000098113,
+            "total": 0.0
+          }
+        ],
+        "first_positive": null,
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "prompt_tokens",
+        "endpoint": "http://172.16.3.41:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "true",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 424964681.0,
+        "stats_count": null,
+        "slice_total": 424614996.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996450727973805,
+        "last_slice_end_ns": 1792000080911019218,
+        "before_profile": 0,
+        "boundary": [
+          {
+            "start_ns": 1791996450727973805,
+            "end_ns": 1791996451727973805,
+            "total": 1134.0
+          }
+        ],
+        "first_positive": {
+          "start_ns": 1791996450727973805,
+          "end_ns": 1791996451727973805,
+          "total": 1134.0,
+          "rate": 1134.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "prompt_tokens_histogram",
+        "endpoint": "http://172.16.3.41:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 448758276.0,
+        "stats_count": 4194,
+        "slice_total": 448758276.0,
+        "slice_count": 4194,
+        "first_slice_ns": 1791996358000098113,
+        "last_slice_end_ns": 1792000080911019218,
+        "before_profile": 0.0,
+        "boundary": [
+          {
+            "start_ns": 1791996450000098113,
+            "end_ns": 1791996451000098113,
+            "sum": 24143280.0
+          }
+        ],
+        "first_positive": null,
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "realtime_tokens",
+        "endpoint": "http://172.16.3.41:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "mode": "decode",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "moe_ep_rank": "0",
+          "pp_rank": "0",
+          "tp_rank": "0"
+        },
+        "stats_total": 3584358.0,
+        "stats_count": null,
+        "slice_total": 3584358.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996358000098113,
+        "last_slice_end_ns": 1792000080911019218,
+        "before_profile": 0.0,
+        "boundary": [
+          {
+            "start_ns": 1791996450000098113,
+            "end_ns": 1791996451000098113,
+            "total": 118.0
+          }
+        ],
+        "first_positive": {
+          "start_ns": 1791996450000098113,
+          "end_ns": 1791996451000098113,
+          "total": 118.0,
+          "rate": 118.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "realtime_tokens",
+        "endpoint": "http://172.16.3.41:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "mode": "prefill_cache",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "moe_ep_rank": "0",
+          "pp_rank": "0",
+          "tp_rank": "0"
+        },
+        "stats_total": 424919232.0,
+        "stats_count": null,
+        "slice_total": 424919232.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996358000098113,
+        "last_slice_end_ns": 1792000080911019218,
+        "before_profile": 0.0,
+        "boundary": [
+          {
+            "start_ns": 1791996450000098113,
+            "end_ns": 1791996451000098113,
+            "total": 20062912.0
+          }
+        ],
+        "first_positive": {
+          "start_ns": 1791996450000098113,
+          "end_ns": 1791996451000098113,
+          "total": 20062912.0,
+          "rate": 20062912.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "realtime_tokens",
+        "endpoint": "http://172.16.3.41:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "mode": "prefill_compute",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "moe_ep_rank": "0",
+          "pp_rank": "0",
+          "tp_rank": "0"
+        },
+        "stats_total": 23839044.0,
+        "stats_count": null,
+        "slice_total": 23839044.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996358000098113,
+        "last_slice_end_ns": 1792000080911019218,
+        "before_profile": 0.0,
+        "boundary": [
+          {
+            "start_ns": 1791996450000098113,
+            "end_ns": 1791996451000098113,
+            "total": 4080368.0
+          }
+        ],
+        "first_positive": {
+          "start_ns": 1791996450000098113,
+          "end_ns": 1791996451000098113,
+          "total": 4080368.0,
+          "rate": 4080368.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "uncached_prompt_tokens_histogram",
+        "endpoint": "http://172.16.3.41:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 23839044.0,
+        "stats_count": 4194,
+        "slice_total": 23839044.0,
+        "slice_count": 4194,
+        "first_slice_ns": 1791996358000098113,
+        "last_slice_end_ns": 1792000080911019218,
+        "before_profile": 0.0,
+        "boundary": [
+          {
+            "start_ns": 1791996450000098113,
+            "end_ns": 1791996451000098113,
+            "sum": 4080368.0
+          }
+        ],
+        "first_positive": null,
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "cached_tokens",
+        "endpoint": "http://172.16.3.41:8000/metrics",
+        "labels": {
+          "cache_source": "device",
+          "engine_type": "unified",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 20062912.0,
+        "stats_count": null,
+        "slice_total": 20062912.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996358559939404,
+        "last_slice_end_ns": 1791996450770672347,
+        "before_profile": 20062912.0,
+        "boundary": [],
+        "first_positive": {
+          "start_ns": 1791996416559939404,
+          "end_ns": 1791996417559939404,
+          "total": 20032.0,
+          "rate": 20032.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "num_requests",
+        "endpoint": "http://172.16.3.41:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "false",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 0.0,
+        "stats_count": null,
+        "slice_total": 0.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996358559939404,
+        "last_slice_end_ns": 1791996450770672347,
+        "before_profile": 0.0,
+        "boundary": [],
+        "first_positive": null,
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "num_requests",
+        "endpoint": "http://172.16.3.41:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "true",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 219.0,
+        "stats_count": null,
+        "slice_total": 219.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996358895169918,
+        "last_slice_end_ns": 1791996450770672347,
+        "before_profile": 219.0,
+        "boundary": [],
+        "first_positive": {
+          "start_ns": 1791996359895169918,
+          "end_ns": 1791996360895169918,
+          "total": 2.0,
+          "rate": 2.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "prompt_tokens",
+        "endpoint": "http://172.16.3.41:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "false",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 0.0,
+        "stats_count": null,
+        "slice_total": 0.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996358559939404,
+        "last_slice_end_ns": 1791996450770672347,
+        "before_profile": 0.0,
+        "boundary": [],
+        "first_positive": null,
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "prompt_tokens",
+        "endpoint": "http://172.16.3.41:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "true",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 24135767.0,
+        "stats_count": null,
+        "slice_total": 24135767.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996358895169918,
+        "last_slice_end_ns": 1791996450770672347,
+        "before_profile": 24135767.0,
+        "boundary": [],
+        "first_positive": {
+          "start_ns": 1791996359895169918,
+          "end_ns": 1791996360895169918,
+          "total": 107443.0,
+          "rate": 107443.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "prompt_tokens_histogram",
+        "endpoint": "http://172.16.3.41:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 24143280.0,
+        "stats_count": 220,
+        "slice_total": 24143280.0,
+        "slice_count": 220,
+        "first_slice_ns": 1791996358559939404,
+        "last_slice_end_ns": 1791996450770672347,
+        "before_profile": 24143280.0,
+        "boundary": [],
+        "first_positive": null,
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "realtime_tokens",
+        "endpoint": "http://172.16.3.41:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "mode": "decode",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "moe_ep_rank": "0",
+          "pp_rank": "0",
+          "tp_rank": "0"
+        },
+        "stats_total": 118.0,
+        "stats_count": null,
+        "slice_total": 118.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996358559939404,
+        "last_slice_end_ns": 1791996450770672347,
+        "before_profile": 118.0,
+        "boundary": [],
+        "first_positive": {
+          "start_ns": 1791996416559939404,
+          "end_ns": 1791996417559939404,
+          "total": 4.0,
+          "rate": 4.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "realtime_tokens",
+        "endpoint": "http://172.16.3.41:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "mode": "prefill_cache",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "moe_ep_rank": "0",
+          "pp_rank": "0",
+          "tp_rank": "0"
+        },
+        "stats_total": 20062912.0,
+        "stats_count": null,
+        "slice_total": 20062912.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996358559939404,
+        "last_slice_end_ns": 1791996450770672347,
+        "before_profile": 20062912.0,
+        "boundary": [],
+        "first_positive": {
+          "start_ns": 1791996404559939404,
+          "end_ns": 1791996405559939404,
+          "total": 20032.0,
+          "rate": 20032.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "realtime_tokens",
+        "endpoint": "http://172.16.3.41:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "mode": "prefill_compute",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "moe_ep_rank": "0",
+          "pp_rank": "0",
+          "tp_rank": "0"
+        },
+        "stats_total": 4080368.0,
+        "stats_count": null,
+        "slice_total": 4072855.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996358559939404,
+        "last_slice_end_ns": 1791996450770672347,
+        "before_profile": 4072855.0,
+        "boundary": [],
+        "first_positive": {
+          "start_ns": 1791996358559939404,
+          "end_ns": 1791996359559939404,
+          "total": 32768.0,
+          "rate": 32768.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "uncached_prompt_tokens_histogram",
+        "endpoint": "http://172.16.3.41:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 4080368.0,
+        "stats_count": 220,
+        "slice_total": 4080368.0,
+        "slice_count": 220,
+        "first_slice_ns": 1791996358559939404,
+        "last_slice_end_ns": 1791996450770672347,
+        "before_profile": 4080368.0,
+        "boundary": [],
+        "first_positive": null,
+        "negative_slices": 0
+      }
+    ],
+    "device_reset_warnings": [
+      "2026-10-14 17:48:10.102 - aiperf.server_metrics.export_stats - WARNING - Detected 12 counter reset(s) in counter metric with labels {'cache_source': 'device', 'engine_type': 'unified', 'model_name': 'Qwen/Qwen3.5-397B-A17B-FP8'}. This typically indicates server restart(s) during profiling. Statistics may be inaccurate. Raw delta: 424919232.00"
+    ],
+    "all_counter_reset_warnings": 85,
+    "csv": {
+      "sglang:prompt_tokens": 424964681,
+      "sglang:cached_tokens": 424919232
+    },
+    "producer_ratio": 0.9998930522887384,
+    "aggregate": 0.99989,
+    "historical": {
+      "grid_origin_ns": 1791996358000098113,
+      "hits": 424919232.0,
+      "hit_ticks": 3723,
+      "prompt": 448800488.6565751,
+      "prompt_ticks": 3723,
+      "rate": 0.9467887017501686
+    },
+    "current": {
+      "hits": 424919232,
+      "prompt": 424614996,
+      "overflow": 304236,
+      "rate": null
+    },
+    "histograms": {
+      "warmup": {
+        "prompt_tokens_histogram": 24143280,
+        "uncached_prompt_tokens_histogram": 4080368,
+        "observations": 220
+      },
+      "profiling": {
+        "prompt_tokens_histogram": 448758276,
+        "uncached_prompt_tokens_histogram": 23839044,
+        "observations": 4194
+      }
+    },
+    "profiling_misses": 19758676,
+    "recovered": 0.9534668436439301,
+    "device_only": true,
+    "public_gpu_rate": 0.99989,
+    "usage_summary_pct": 95.34668436439301
+  },
+  "445709": {
+    "point": 445709,
+    "concurrency": 24,
+    "image": "lmsysorg/sglang:v0.5.21-cu130@sha256:b1259f3ea3275f66237c498ea388919729018bc9f01c3d638391e06e2cf3f469",
+    "recipe": "edd78311f2b94c1aba5eec3ab8f22d5db28fe4f543506a9d10605410d260c044",
+    "benchmark_id": "0c78aff89f9f",
+    "harness": "1.0.7",
+    "endpoint_info": {
+      "http://172.16.3.13:8000/metrics": {
+        "total_fetches": 11212,
+        "first_fetch_ns": 1791991523225074863,
+        "last_fetch_ns": 1791995335924819378,
+        "avg_fetch_latency_ms": 45.15564344282911,
+        "unique_updates": 10937,
+        "first_update_ns": 1791991523225074863,
+        "last_update_ns": 1791995335829663663,
+        "duration_seconds": 3812.6045888,
+        "avg_update_interval_ms": 348.6288029261156,
+        "median_update_interval_ms": 333.239938
+      }
+    },
+    "ranges": {
+      "profiling": {
+        "start_ns": 1791991705810850978,
+        "end_ns": 1791995335813096062
+      },
+      "warmup": {
+        "start_ns": 1791991599180773010,
+        "end_ns": 1791991705746378668
+      }
+    },
+    "requests": {
+      "warmup": {
+        "requests": 264,
+        "prompt": 29045971,
+        "observed_hits": 24248256,
+        "cache_field_absent": 46,
+        "input_sequence_length": 29045971,
+        "completion": 264,
+        "first_request_ns": 1791991599185049745,
+        "last_response_ns": 1791991705650409745,
+        "last_four_completions": [
+          {
+            "request_id": "a603735c-4f3e-4d65-9d21-68a49ede6dd9",
+            "end_ns": 1791991705650409745,
+            "prompt": 250227,
+            "observed_hit": 248192
+          },
+          {
+            "request_id": "39a970fb-9ec2-41d5-b40a-3a8c0ff1bde4",
+            "end_ns": 1791991705542316492,
+            "prompt": 231515,
+            "observed_hit": 231168
+          },
+          {
+            "request_id": "af84e1e1-61f9-4d1a-be03-eed988dc3dbd",
+            "end_ns": 1791991705541332204,
+            "prompt": 62540,
+            "observed_hit": 59904
+          },
+          {
+            "request_id": "3cf4f734-c98c-4f0d-9a99-cf8429b92e29",
+            "end_ns": 1791991704896937746,
+            "prompt": 155635,
+            "observed_hit": 152768
+          }
+        ]
+      },
+      "profiling": {
+        "requests": 4560,
+        "prompt": 500759422,
+        "observed_hits": 477813760,
+        "cache_field_absent": 260,
+        "input_sequence_length": 500759422,
+        "completion": 4195837,
+        "first_request_ns": 1791991705816206589,
+        "last_response_ns": 1791995320182928634,
+        "last_four_completions": [
+          {
+            "request_id": "16ce5294-70ad-4790-8e7a-be9c2f854d53",
+            "end_ns": 1791995320182928634,
+            "prompt": 158611,
+            "observed_hit": 155712
+          },
+          {
+            "request_id": "80612d60-2ee4-40d0-bacb-c2bd7732c669",
+            "end_ns": 1791995308663134921,
+            "prompt": 2970,
+            "observed_hit": 0
+          },
+          {
+            "request_id": "4b19e510-ef36-4b79-af39-0e29deb43a66",
+            "end_ns": 1791995308375200512,
+            "prompt": 36491,
+            "observed_hit": 28160
+          },
+          {
+            "request_id": "a11e5b68-5b46-4835-8a07-5c41df70b894",
+            "end_ns": 1791995308374802535,
+            "prompt": 2972,
+            "observed_hit": 0
+          }
+        ]
+      }
+    },
+    "series": [
+      {
+        "phase": "profiling",
+        "metric": "cached_tokens",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "cache_source": "device",
+          "engine_type": "unified",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 502062016.0,
+        "stats_count": null,
+        "slice_total": 502062016.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791991599206324564,
+        "last_slice_end_ns": 1791995335924819378,
+        "before_profile": 0.0,
+        "boundary": [
+          {
+            "start_ns": 1791991705206324564,
+            "end_ns": 1791991706206324564,
+            "total": 24248256.0
+          }
+        ],
+        "first_positive": {
+          "start_ns": 1791991705206324564,
+          "end_ns": 1791991706206324564,
+          "total": 24248256.0,
+          "rate": 24248256.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "num_requests",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "false",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 0.0,
+        "stats_count": null,
+        "slice_total": 0.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791991599206324564,
+        "last_slice_end_ns": 1791995335924819378,
+        "before_profile": 0.0,
+        "boundary": [
+          {
+            "start_ns": 1791991705206324564,
+            "end_ns": 1791991706206324564,
+            "total": 0.0
+          }
+        ],
+        "first_positive": null,
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "num_requests",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "true",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 4560.0,
+        "stats_count": null,
+        "slice_total": 4560.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791991705790074846,
+        "last_slice_end_ns": 1791995335924819378,
+        "before_profile": 0,
+        "boundary": [
+          {
+            "start_ns": 1791991705790074846,
+            "end_ns": 1791991706790074846,
+            "total": 3.0
+          }
+        ],
+        "first_positive": {
+          "start_ns": 1791991705790074846,
+          "end_ns": 1791991706790074846,
+          "total": 3.0,
+          "rate": 3.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "prompt_tokens",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "false",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 0.0,
+        "stats_count": null,
+        "slice_total": 0.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791991599206324564,
+        "last_slice_end_ns": 1791995335924819378,
+        "before_profile": 0.0,
+        "boundary": [
+          {
+            "start_ns": 1791991705206324564,
+            "end_ns": 1791991706206324564,
+            "total": 0.0
+          }
+        ],
+        "first_positive": null,
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "prompt_tokens",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "true",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 500759422.0,
+        "stats_count": null,
+        "slice_total": 500759422.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791991705790074846,
+        "last_slice_end_ns": 1791995335924819378,
+        "before_profile": 0,
+        "boundary": [
+          {
+            "start_ns": 1791991705790074846,
+            "end_ns": 1791991706790074846,
+            "total": 1806.0
+          }
+        ],
+        "first_positive": {
+          "start_ns": 1791991705790074846,
+          "end_ns": 1791991706790074846,
+          "total": 1806.0,
+          "rate": 1806.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "prompt_tokens_histogram",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 529805393.0,
+        "stats_count": 4824,
+        "slice_total": 529805393.0,
+        "slice_count": 4824,
+        "first_slice_ns": 1791991599206324564,
+        "last_slice_end_ns": 1791995335924819378,
+        "before_profile": 0.0,
+        "boundary": [
+          {
+            "start_ns": 1791991705206324564,
+            "end_ns": 1791991706206324564,
+            "sum": 29047777.0
+          }
+        ],
+        "first_positive": null,
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "realtime_tokens",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "mode": "decode",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "moe_ep_rank": "0",
+          "pp_rank": "0",
+          "tp_rank": "0"
+        },
+        "stats_total": 4212336.0,
+        "stats_count": null,
+        "slice_total": 4212336.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791991599206324564,
+        "last_slice_end_ns": 1791995335924819378,
+        "before_profile": 0.0,
+        "boundary": [
+          {
+            "start_ns": 1791991705206324564,
+            "end_ns": 1791991706206324564,
+            "total": 174.0
+          }
+        ],
+        "first_positive": {
+          "start_ns": 1791991705206324564,
+          "end_ns": 1791991706206324564,
+          "total": 174.0,
+          "rate": 174.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "realtime_tokens",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "mode": "prefill_cache",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "moe_ep_rank": "0",
+          "pp_rank": "0",
+          "tp_rank": "0"
+        },
+        "stats_total": 502062016.0,
+        "stats_count": null,
+        "slice_total": 502062016.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791991599206324564,
+        "last_slice_end_ns": 1791995335924819378,
+        "before_profile": 0.0,
+        "boundary": [
+          {
+            "start_ns": 1791991705206324564,
+            "end_ns": 1791991706206324564,
+            "total": 24248256.0
+          }
+        ],
+        "first_positive": {
+          "start_ns": 1791991705206324564,
+          "end_ns": 1791991706206324564,
+          "total": 24248256.0,
+          "rate": 24248256.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "realtime_tokens",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "mode": "prefill_compute",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "moe_ep_rank": "0",
+          "pp_rank": "0",
+          "tp_rank": "0"
+        },
+        "stats_total": 27743377.0,
+        "stats_count": null,
+        "slice_total": 27743377.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791991599206324564,
+        "last_slice_end_ns": 1791995335924819378,
+        "before_profile": 0.0,
+        "boundary": [
+          {
+            "start_ns": 1791991705206324564,
+            "end_ns": 1791991706206324564,
+            "total": 4799521.0
+          }
+        ],
+        "first_positive": {
+          "start_ns": 1791991705206324564,
+          "end_ns": 1791991706206324564,
+          "total": 4799521.0,
+          "rate": 4799521.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "uncached_prompt_tokens_histogram",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 27743377.0,
+        "stats_count": 4824,
+        "slice_total": 27743377.0,
+        "slice_count": 4824,
+        "first_slice_ns": 1791991599206324564,
+        "last_slice_end_ns": 1791995335924819378,
+        "before_profile": 0.0,
+        "boundary": [
+          {
+            "start_ns": 1791991705206324564,
+            "end_ns": 1791991706206324564,
+            "sum": 4799521.0
+          }
+        ],
+        "first_positive": null,
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "cached_tokens",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "cache_source": "device",
+          "engine_type": "unified",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 24248256.0,
+        "stats_count": null,
+        "slice_total": 24248256.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791991599780578506,
+        "last_slice_end_ns": 1791991705746378668,
+        "before_profile": 24248256.0,
+        "boundary": [],
+        "first_positive": {
+          "start_ns": 1791991663780578506,
+          "end_ns": 1791991664780578506,
+          "total": 14464.0,
+          "rate": 14464.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "num_requests",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "false",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 0.0,
+        "stats_count": null,
+        "slice_total": 0.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791991599780578506,
+        "last_slice_end_ns": 1791991705746378668,
+        "before_profile": 0.0,
+        "boundary": [],
+        "first_positive": null,
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "num_requests",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "true",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 263.0,
+        "stats_count": null,
+        "slice_total": 263.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791991600783522835,
+        "last_slice_end_ns": 1791991705746378668,
+        "before_profile": 263.0,
+        "boundary": [],
+        "first_positive": {
+          "start_ns": 1791991600783522835,
+          "end_ns": 1791991601783522835,
+          "total": 2.0,
+          "rate": 2.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "prompt_tokens",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "false",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 0.0,
+        "stats_count": null,
+        "slice_total": 0.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791991599780578506,
+        "last_slice_end_ns": 1791991705746378668,
+        "before_profile": 0.0,
+        "boundary": [],
+        "first_positive": null,
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "prompt_tokens",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "true",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 29038457.0,
+        "stats_count": null,
+        "slice_total": 29038457.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791991600783522835,
+        "last_slice_end_ns": 1791991705746378668,
+        "before_profile": 29038457.0,
+        "boundary": [],
+        "first_positive": {
+          "start_ns": 1791991600783522835,
+          "end_ns": 1791991601783522835,
+          "total": 107441.0,
+          "rate": 107441.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "prompt_tokens_histogram",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 29045971.0,
+        "stats_count": 264,
+        "slice_total": 29045971.0,
+        "slice_count": 264,
+        "first_slice_ns": 1791991599780578506,
+        "last_slice_end_ns": 1791991705746378668,
+        "before_profile": 29045971.0,
+        "boundary": [],
+        "first_positive": null,
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "realtime_tokens",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "mode": "decode",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "moe_ep_rank": "0",
+          "pp_rank": "0",
+          "tp_rank": "0"
+        },
+        "stats_total": 105.0,
+        "stats_count": null,
+        "slice_total": 105.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791991599780578506,
+        "last_slice_end_ns": 1791991705746378668,
+        "before_profile": 105.0,
+        "boundary": [],
+        "first_positive": {
+          "start_ns": 1791991663780578506,
+          "end_ns": 1791991664780578506,
+          "total": 3.0,
+          "rate": 3.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "realtime_tokens",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "mode": "prefill_cache",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "moe_ep_rank": "0",
+          "pp_rank": "0",
+          "tp_rank": "0"
+        },
+        "stats_total": 24248256.0,
+        "stats_count": null,
+        "slice_total": 24248256.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791991599780578506,
+        "last_slice_end_ns": 1791991705746378668,
+        "before_profile": 24248256.0,
+        "boundary": [],
+        "first_positive": {
+          "start_ns": 1791991651780578506,
+          "end_ns": 1791991652780578506,
+          "total": 14464.0,
+          "rate": 14464.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "realtime_tokens",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "mode": "prefill_compute",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "moe_ep_rank": "0",
+          "pp_rank": "0",
+          "tp_rank": "0"
+        },
+        "stats_total": 4797715.0,
+        "stats_count": null,
+        "slice_total": 4790201.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791991599780578506,
+        "last_slice_end_ns": 1791991705746378668,
+        "before_profile": 4790201.0,
+        "boundary": [],
+        "first_positive": {
+          "start_ns": 1791991599780578506,
+          "end_ns": 1791991600780578506,
+          "total": 16384.0,
+          "rate": 16384.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "uncached_prompt_tokens_histogram",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 4797715.0,
+        "stats_count": 264,
+        "slice_total": 4797715.0,
+        "slice_count": 264,
+        "first_slice_ns": 1791991599780578506,
+        "last_slice_end_ns": 1791991705746378668,
+        "before_profile": 4797715.0,
+        "boundary": [],
+        "first_positive": null,
+        "negative_slices": 0
+      }
+    ],
+    "device_reset_warnings": [],
+    "all_counter_reset_warnings": 0,
+    "csv": {
+      "sglang:prompt_tokens": 500759422,
+      "sglang:cached_tokens": 502062016
+    },
+    "producer_ratio": 1.0026012371265978,
+    "aggregate": 1.0026,
+    "historical": {
+      "grid_origin_ns": 1791991599206324564,
+      "hits": 502062016.0,
+      "hit_ticks": 3737,
+      "prompt": 529829900.17572623,
+      "prompt_ticks": 3737,
+      "rate": 0.947590945383572
+    },
+    "current": {
+      "hits": 502062016,
+      "prompt": 500759422,
+      "overflow": 1302594,
+      "rate": null
+    },
+    "histograms": {
+      "warmup": {
+        "prompt_tokens_histogram": 29045971,
+        "uncached_prompt_tokens_histogram": 4797715,
+        "observations": 264
+      },
+      "profiling": {
+        "prompt_tokens_histogram": 529805393,
+        "uncached_prompt_tokens_histogram": 27743377,
+        "observations": 4824
+      }
+    },
+    "profiling_misses": 22945662,
+    "recovered": 0.9541782720565566,
+    "device_only": true,
+    "public_gpu_rate": 1.0026,
+    "usage_summary_pct": 95.41782720565566
+  },
+  "445710": {
+    "point": 445710,
+    "concurrency": 28,
+    "image": "lmsysorg/sglang:v0.5.21-cu130@sha256:b1259f3ea3275f66237c498ea388919729018bc9f01c3d638391e06e2cf3f469",
+    "recipe": "0659c941a73cb6ff9008394d9bbb4d7b31849f983d4bea9d0aae47983c8a7473",
+    "benchmark_id": "eb72dc1b1364",
+    "harness": "1.0.7",
+    "endpoint_info": {
+      "http://172.16.3.13:8000/metrics": {
+        "total_fetches": 11251,
+        "first_fetch_ns": 1791996032547277195,
+        "last_fetch_ns": 1791999857879016044,
+        "avg_fetch_latency_ms": 42.49879472793529,
+        "unique_updates": 11022,
+        "first_update_ns": 1791996032547277195,
+        "last_update_ns": 1791999857266500243,
+        "duration_seconds": 3824.719223048,
+        "avg_update_interval_ms": 347.0392181333817,
+        "median_update_interval_ms": 333.282141
+      }
+    },
+    "ranges": {
+      "profiling": {
+        "start_ns": 1791996226464274305,
+        "end_ns": 1791999856464453138
+      },
+      "warmup": {
+        "start_ns": 1791996108390772975,
+        "end_ns": 1791996226360129664
+      }
+    },
+    "requests": {
+      "warmup": {
+        "requests": 308,
+        "prompt": 33747584,
+        "observed_hits": 28349440,
+        "cache_field_absent": 56,
+        "input_sequence_length": 33747584,
+        "completion": 308,
+        "first_request_ns": 1791996108395329633,
+        "last_response_ns": 1791996226299569841,
+        "last_four_completions": [
+          {
+            "request_id": "16d05115-f73e-4df2-8b8e-bdb5a0c6aaa2",
+            "end_ns": 1791996226299569841,
+            "prompt": 250227,
+            "observed_hit": 248192
+          },
+          {
+            "request_id": "8d5a0098-71a7-45f5-8f57-57520bda7e80",
+            "end_ns": 1791996226032497326,
+            "prompt": 169949,
+            "observed_hit": 168640
+          },
+          {
+            "request_id": "dbaa9a24-5650-4469-80d2-90f99d708cdc",
+            "end_ns": 1791996225947165357,
+            "prompt": 132190,
+            "observed_hit": 129664
+          },
+          {
+            "request_id": "cc4d3621-a24d-460a-a20a-19fbbe22bd5a",
+            "end_ns": 1791996225946112240,
+            "prompt": 79253,
+            "observed_hit": 75584
+          }
+        ]
+      },
+      "profiling": {
+        "requests": 5110,
+        "prompt": 552542624,
+        "observed_hits": 526650496,
+        "cache_field_absent": 347,
+        "input_sequence_length": 552542624,
+        "completion": 4874208,
+        "first_request_ns": 1791996226470769653,
+        "last_response_ns": 1791999837513225357,
+        "last_four_completions": [
+          {
+            "request_id": "96050915-66ee-4384-9e49-f5ca79d7662c",
+            "end_ns": 1791999837513225357,
+            "prompt": 151874,
+            "observed_hit": 148736
+          },
+          {
+            "request_id": "307b5dfb-179e-4f27-87f6-35e6b912b371",
+            "end_ns": 1791999827359112723,
+            "prompt": 134640,
+            "observed_hit": 131712
+          },
+          {
+            "request_id": "f7b0e7fd-ebae-4ab3-96df-19e907f2d910",
+            "end_ns": 1791999826367023496,
+            "prompt": 213382,
+            "observed_hit": 213056
+          },
+          {
+            "request_id": "b8fcdd14-de54-45e5-a7ff-7013c75966f4",
+            "end_ns": 1791999826037976047,
+            "prompt": 76811,
+            "observed_hit": 75776
+          }
+        ]
+      }
+    },
+    "series": [
+      {
+        "phase": "profiling",
+        "metric": "cached_tokens",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "cache_source": "device",
+          "engine_type": "unified",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 526650496.0,
+        "stats_count": null,
+        "slice_total": 526650496.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996226403130144,
+        "last_slice_end_ns": 1791999857879016044,
+        "before_profile": 0,
+        "boundary": [
+          {
+            "start_ns": 1791996226403130144,
+            "end_ns": 1791996227403130144,
+            "total": 0.0
+          }
+        ],
+        "first_positive": {
+          "start_ns": 1791996234403130144,
+          "end_ns": 1791996235403130144,
+          "total": 20352.0,
+          "rate": 20352.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "num_requests",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "false",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 0.0,
+        "stats_count": null,
+        "slice_total": 0.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996108419591683,
+        "last_slice_end_ns": 1791999857879016044,
+        "before_profile": 0.0,
+        "boundary": [
+          {
+            "start_ns": 1791996226419591683,
+            "end_ns": 1791996227419591683,
+            "total": 0.0
+          }
+        ],
+        "first_positive": null,
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "num_requests",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "true",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 5110.0,
+        "stats_count": null,
+        "slice_total": 5110.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996226403130144,
+        "last_slice_end_ns": 1791999857879016044,
+        "before_profile": 0,
+        "boundary": [
+          {
+            "start_ns": 1791996226403130144,
+            "end_ns": 1791996227403130144,
+            "total": 3.0
+          }
+        ],
+        "first_positive": {
+          "start_ns": 1791996226403130144,
+          "end_ns": 1791996227403130144,
+          "total": 3.0,
+          "rate": 3.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "prompt_tokens",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "false",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 0.0,
+        "stats_count": null,
+        "slice_total": 0.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996108419591683,
+        "last_slice_end_ns": 1791999857879016044,
+        "before_profile": 0.0,
+        "boundary": [
+          {
+            "start_ns": 1791996226419591683,
+            "end_ns": 1791996227419591683,
+            "total": 0.0
+          }
+        ],
+        "first_positive": null,
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "prompt_tokens",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "true",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 552542624.0,
+        "stats_count": null,
+        "slice_total": 552542624.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996226403130144,
+        "last_slice_end_ns": 1791999857879016044,
+        "before_profile": 0,
+        "boundary": [
+          {
+            "start_ns": 1791996226403130144,
+            "end_ns": 1791996227403130144,
+            "total": 1221.0
+          }
+        ],
+        "first_positive": {
+          "start_ns": 1791996226403130144,
+          "end_ns": 1791996227403130144,
+          "total": 1221.0,
+          "rate": 1221.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "prompt_tokens_histogram",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 586290208.0,
+        "stats_count": 5418,
+        "slice_total": 586290208.0,
+        "slice_count": 5418,
+        "first_slice_ns": 1791996108419591683,
+        "last_slice_end_ns": 1791999857879016044,
+        "before_profile": 33747584.0,
+        "boundary": [
+          {
+            "start_ns": 1791996226419591683,
+            "end_ns": 1791996227419591683,
+            "sum": 1221.0
+          }
+        ],
+        "first_positive": null,
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "realtime_tokens",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "mode": "decode",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "moe_ep_rank": "0",
+          "pp_rank": "0",
+          "tp_rank": "0"
+        },
+        "stats_total": 4892442.0,
+        "stats_count": null,
+        "slice_total": 4892442.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996108419591683,
+        "last_slice_end_ns": 1791999857879016044,
+        "before_profile": 76.0,
+        "boundary": [
+          {
+            "start_ns": 1791996226419591683,
+            "end_ns": 1791996227419591683,
+            "total": 74.0
+          }
+        ],
+        "first_positive": {
+          "start_ns": 1791996225419591683,
+          "end_ns": 1791996226419591683,
+          "total": 76.0,
+          "rate": 76.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "realtime_tokens",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "mode": "prefill_cache",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "moe_ep_rank": "0",
+          "pp_rank": "0",
+          "tp_rank": "0"
+        },
+        "stats_total": 526650496.0,
+        "stats_count": null,
+        "slice_total": 526650496.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996226403130144,
+        "last_slice_end_ns": 1791999857879016044,
+        "before_profile": 0,
+        "boundary": [
+          {
+            "start_ns": 1791996226403130144,
+            "end_ns": 1791996227403130144,
+            "total": 0.0
+          }
+        ],
+        "first_positive": {
+          "start_ns": 1791996233403130144,
+          "end_ns": 1791996234403130144,
+          "total": 20352.0,
+          "rate": 20352.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "realtime_tokens",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "mode": "prefill_compute",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "moe_ep_rank": "0",
+          "pp_rank": "0",
+          "tp_rank": "0"
+        },
+        "stats_total": 31290272.0,
+        "stats_count": null,
+        "slice_total": 31290272.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996108419591683,
+        "last_slice_end_ns": 1791999857879016044,
+        "before_profile": 5398144.0,
+        "boundary": [
+          {
+            "start_ns": 1791996226419591683,
+            "end_ns": 1791996227419591683,
+            "total": 1221.0
+          }
+        ],
+        "first_positive": {
+          "start_ns": 1791996225419591683,
+          "end_ns": 1791996226419591683,
+          "total": 5398144.0,
+          "rate": 5398144.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "profiling",
+        "metric": "uncached_prompt_tokens_histogram",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 31290272.0,
+        "stats_count": 5418,
+        "slice_total": 31290272.0,
+        "slice_count": 5418,
+        "first_slice_ns": 1791996108419591683,
+        "last_slice_end_ns": 1791999857879016044,
+        "before_profile": 5398144.0,
+        "boundary": [
+          {
+            "start_ns": 1791996226419591683,
+            "end_ns": 1791996227419591683,
+            "sum": 1221.0
+          }
+        ],
+        "first_positive": null,
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "cached_tokens",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "cache_source": "device",
+          "engine_type": "unified",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 28320960.0,
+        "stats_count": null,
+        "slice_total": 28320960.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996184833090985,
+        "last_slice_end_ns": 1791996226360129664,
+        "before_profile": 28320960.0,
+        "boundary": [],
+        "first_positive": {
+          "start_ns": 1791996185833090985,
+          "end_ns": 1791996186833090985,
+          "total": 484736.0,
+          "rate": 484736.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "num_requests",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "false",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 0.0,
+        "stats_count": null,
+        "slice_total": 0.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996109039068979,
+        "last_slice_end_ns": 1791996226360129664,
+        "before_profile": 0.0,
+        "boundary": [],
+        "first_positive": null,
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "num_requests",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "true",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 307.0,
+        "stats_count": null,
+        "slice_total": 307.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996109039068979,
+        "last_slice_end_ns": 1791996226360129664,
+        "before_profile": 307.0,
+        "boundary": [],
+        "first_positive": {
+          "start_ns": 1791996110039068979,
+          "end_ns": 1791996111039068979,
+          "total": 2.0,
+          "rate": 2.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "prompt_tokens",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "false",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 0.0,
+        "stats_count": null,
+        "slice_total": 0.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996109039068979,
+        "last_slice_end_ns": 1791996226360129664,
+        "before_profile": 0.0,
+        "boundary": [],
+        "first_positive": null,
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "prompt_tokens",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "is_streaming": "true",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 33740070.0,
+        "stats_count": null,
+        "slice_total": 33740070.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996109039068979,
+        "last_slice_end_ns": 1791996226360129664,
+        "before_profile": 33740070.0,
+        "boundary": [],
+        "first_positive": {
+          "start_ns": 1791996110039068979,
+          "end_ns": 1791996111039068979,
+          "total": 94683.0,
+          "rate": 94683.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "prompt_tokens_histogram",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 33747584.0,
+        "stats_count": 308,
+        "slice_total": 33740070.0,
+        "slice_count": 307,
+        "first_slice_ns": 1791996109039068979,
+        "last_slice_end_ns": 1791996226360129664,
+        "before_profile": 33740070.0,
+        "boundary": [],
+        "first_positive": null,
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "realtime_tokens",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "mode": "decode",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "moe_ep_rank": "0",
+          "pp_rank": "0",
+          "tp_rank": "0"
+        },
+        "stats_total": 76.0,
+        "stats_count": null,
+        "slice_total": 76.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996109039068979,
+        "last_slice_end_ns": 1791996226360129664,
+        "before_profile": 76.0,
+        "boundary": [],
+        "first_positive": {
+          "start_ns": 1791996184039068979,
+          "end_ns": 1791996185039068979,
+          "total": 3.0,
+          "rate": 3.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "realtime_tokens",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "mode": "prefill_cache",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "moe_ep_rank": "0",
+          "pp_rank": "0",
+          "tp_rank": "0"
+        },
+        "stats_total": 28320960.0,
+        "stats_count": null,
+        "slice_total": 28320960.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996172690134637,
+        "last_slice_end_ns": 1791996226360129664,
+        "before_profile": 28320960.0,
+        "boundary": [],
+        "first_positive": {
+          "start_ns": 1791996185690134637,
+          "end_ns": 1791996186690134637,
+          "total": 411392.0,
+          "rate": 411392.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "realtime_tokens",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "mode": "prefill_compute",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "moe_ep_rank": "0",
+          "pp_rank": "0",
+          "tp_rank": "0"
+        },
+        "stats_total": 5398144.0,
+        "stats_count": null,
+        "slice_total": 5390630.0,
+        "slice_count": 0,
+        "first_slice_ns": 1791996109039068979,
+        "last_slice_end_ns": 1791996226360129664,
+        "before_profile": 5390630.0,
+        "boundary": [],
+        "first_positive": {
+          "start_ns": 1791996109039068979,
+          "end_ns": 1791996110039068979,
+          "total": 32768.0,
+          "rate": 32768.0
+        },
+        "negative_slices": 0
+      },
+      {
+        "phase": "warmup",
+        "metric": "uncached_prompt_tokens_histogram",
+        "endpoint": "http://172.16.3.13:8000/metrics",
+        "labels": {
+          "engine_type": "unified",
+          "model_name": "Qwen/Qwen3.5-397B-A17B-FP8"
+        },
+        "stats_total": 5398144.0,
+        "stats_count": 308,
+        "slice_total": 5390630.0,
+        "slice_count": 307,
+        "first_slice_ns": 1791996109039068979,
+        "last_slice_end_ns": 1791996226360129664,
+        "before_profile": 5390630.0,
+        "boundary": [],
+        "first_positive": null,
+        "negative_slices": 0
+      }
+    ],
+    "device_reset_warnings": [],
+    "all_counter_reset_warnings": 0,
+    "csv": {
+      "sglang:prompt_tokens": 552542624,
+      "sglang:cached_tokens": 526650496
+    },
+    "producer_ratio": 0.9531400350391792,
+    "aggregate": 0.95314,
+    "historical": {
+      "grid_origin_ns": 1791996108419591683,
+      "hits": 554349376.0,
+      "hit_ticks": 3672,
+      "prompt": 585651075.0,
+      "prompt_ticks": 3750,
+      "rate": 0.9465523067638867
+    },
+    "current": {
+      "hits": 526650496,
+      "prompt": 552542624,
+      "overflow": -25892128,
+      "rate": 0.9531400350391792
+    },
+    "histograms": {
+      "warmup": {
+        "prompt_tokens_histogram": 33747584,
+        "uncached_prompt_tokens_histogram": 5398144,
+        "observations": 308
+      },
+      "profiling": {
+        "prompt_tokens_histogram": 586290208,
+        "uncached_prompt_tokens_histogram": 31290272,
+        "observations": 5418
+      }
+    },
+    "profiling_misses": 25892128,
+    "recovered": 0.9531400350391792,
+    "device_only": true,
+    "public_gpu_rate": 0.9531400350391792,
+    "usage_summary_pct": 95.31400350391792
+  }
+}

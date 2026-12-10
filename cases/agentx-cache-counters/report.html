@@ -1,0 +1,344 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AgentX GPU 缓存计数核查 · #445708 和 #445709</title><style>
+:root{color-scheme:light;--ink:#183239;--accent:#096656;--line:#cddbd8}
+*{box-sizing:border-box}html{background:#f4f7f6}body{margin:0;font:16px/1.76 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif;color:var(--ink)}
+main{max-width:1080px;margin:30px auto;background:#fff;padding:clamp(22px,5vw,65px);border:1px solid var(--line)}
+h1,h2{line-height:1.35;text-wrap:balance}h1{font-size:clamp(29px,4vw,44px);letter-spacing:-.04em;margin:0 0 .55em}
+h1+p{color:#49635d;margin:0 0 2em;font-size:.94rem}h2{font-size:1.4rem;color:#124b42;border-top:1px solid var(--line);padding-top:1.1em;margin-top:1.8em}
+p{margin:.85em 0}a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}code{font-size:.85em;overflow-wrap:anywhere;background:#eef3f2;padding:.12em .28em}
+.scroll{overflow:auto;margin:1.1em 0}table{border-collapse:collapse;width:100%;font-size:.90rem;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid var(--line);padding:.57rem .7rem;vertical-align:top}th{background:#e9f3f0;color:#174e43;text-align:left}tbody tr:nth-child(even){background:#f7faf9}p img{max-width:100%;width:830px;display:block;margin:1.2rem auto}
+@media(max-width:650px){main{margin:0;border:0}table{min-width:600px}h2{font-size:1.26rem}}
+@media print{html{background:#fff}main{margin:0;padding:5mm;border:0;max-width:none}body{font-size:10pt}.scroll{overflow:visible}table{min-width:0}tr{break-inside:avoid}h2{break-after:avoid}a{color:inherit}}
+</style></head><body><main><h1>AgentX 的 GPU 缓存命中率为什么超过 100%</h1>
+<p><strong>案例 #445708、#445709 · 同批对照 #445706、#445710 · 核查于 2026-12-07（上海）</strong></p>
+<h2>1. 核心结论</h2>
+<p>【已证实事实】两个异常点标为正式阶段的设备计数把<strong>预热和正式阶段的命中</strong>都算进了分子。#445708 多计 20,062,912 个预热命中，#445709 多计 24,248,256 个。正式阶段的提示词总量、未缓存量、逐请求报告的命中量，以及 SGLang 工作进程实际输出的预填充日志能够对账。以正式提示词 token 加权，<strong>#445708 可恢复为 95.346684%，#445709 可恢复为 95.417827%</strong>。这里的百分比衡量有多少正式输入 token 命中 GPU 缓存。一个请求可以包含很多这样的 token。<a href="evidence/recomputed.json">独立复算</a> · <a href="evidence/worker.json">工作进程逐秒核对</a></p>
+<p>【已证实事实】#445709 的 <strong>100.260% 在聚合入库时就已经存在</strong>。现行校验发现轨迹中的命中多于提示词，返回空回填候选，调用方随后跳过更新。两条查询继续读取原行。12 月 7 日 22:39:45–22:39:49（上海时间）采集的公开列表和详情都给出 <code>1.0026</code>。在同一份工件上，临时 PostgreSQL 和实际 GET 处理器重现了从聚合写入到 API 返回的全过程。#445708 以 99.989% 留在公开 API，同一个缺陷在该点恰好通过了数值范围检查。<a href="https://inferencex.semianalysis.com/api/v1/benchmarks?model=qwen3.5&amp;runId=38580932618&amp;exactRun=true">公开批次 API</a> · <a href="https://inferencex.semianalysis.com/api/v1/trace-server-metrics?id=445709">#445709 详情</a> · <a href="evidence/lab/points.csv">逐阶段结果</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>点 ID</th>
+<th style="text-align:right">并发</th>
+<th style="text-align:right">工件聚合</th>
+<th style="text-align:right">10 月首次回填口径</th>
+<th>12 月现行回填口径</th>
+<th style="text-align:right">12 月 7 日公开 API</th>
+<th style="text-align:right">正式阶段独立复算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#445706（对照）</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">95.706%</td>
+<td style="text-align:right">95.031444%</td>
+<td>95.703086%</td>
+<td style="text-align:right">95.703086%</td>
+<td style="text-align:right">95.703086%</td>
+</tr>
+<tr>
+<td><strong>#445708</strong></td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">99.989%</td>
+<td style="text-align:right">94.678870%</td>
+<td>100.071650%，跳过</td>
+<td style="text-align:right">99.989%</td>
+<td style="text-align:right"><strong>95.346684%</strong></td>
+</tr>
+<tr>
+<td><strong>#445709</strong></td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">100.260%</td>
+<td style="text-align:right">94.759095%</td>
+<td>100.260124%，跳过</td>
+<td style="text-align:right">100.260%</td>
+<td style="text-align:right"><strong>95.417827%</strong></td>
+</tr>
+<tr>
+<td>#445710（对照）</td>
+<td style="text-align:right">28</td>
+<td style="text-align:right">95.314%</td>
+<td style="text-align:right">94.655231%</td>
+<td>95.314004%</td>
+<td style="text-align:right">95.314004%</td>
+<td style="text-align:right">95.314004%</td>
+</tr>
+</tbody>
+</table></div>
+<p>表中“首次回填”是按当时提交对原工件的复算。生产回执记录了实际写入动作，但没有记录当时写入的数值。其余百分比在表中做了显示舍入，快照及逐字段计算文件保留原精度。<a href="evidence/historical-native.json">历史官方实现的运行结果</a> · <a href="evidence/receipts.json">生产回执原文摘录</a> · <a href="evidence/public-views.json">公开读数</a></p>
+<h2>2. 哪些工件属于这四个点</h2>
+<p>四点来自 2026-10-14 同一次 Qwen3.5-397B-A17B-FP8 扫描。部署为 8 张 B200、TP8、EP1、统一 SGLang 端点、MTP，主机缓存卸载关闭。镜像一致，版本为 <code>lmsysorg/sglang:v0.5.21-cu130</code>，摘要以 <code>b1259f3e</code> 开头。两侧对照分别是相邻的并发 16 和 28。每点的并发和 recipe 指纹均单独核对，点与点之间不能互换附件。<a href="https://github.com/SemiAnalysisAI/InferenceX/actions/runs/38580932618">原始运行</a> · <a href="https://github.com/SemiAnalysisAI/InferenceX/blob/7ee38eaa51fbde61fab6337417d373f82f0e0e67/inferencex-e2e/benchmarks/single_node/srt-slurm-recipes/qwen3.5/sglang/b200-fp8-mtp/agentic.yaml">该次运行的配方</a> · <a href="evidence/artifacts.json">原始归档与固定版本下载地址</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>点 ID</th>
+<th>AIPerf benchmark ID</th>
+<th>recipe SHA-256 前 12 位</th>
+<th style="text-align:right">公开 trace ID</th>
+<th style="text-align:right">预热／正式请求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#445706</td>
+<td>ae8a96120021</td>
+<td>b5af191dfca3</td>
+<td style="text-align:right">4308</td>
+<td style="text-align:right">176／3,234</td>
+</tr>
+<tr>
+<td>#445708</td>
+<td>504a3829ff72</td>
+<td>51ae2aeafb92</td>
+<td style="text-align:right">4310</td>
+<td style="text-align:right">220／3,974</td>
+</tr>
+<tr>
+<td>#445709</td>
+<td>0c78aff89f9f</td>
+<td>edd78311f2b9</td>
+<td style="text-align:right">4311</td>
+<td style="text-align:right">264／4,560</td>
+</tr>
+<tr>
+<td>#445710</td>
+<td>eb72dc1b1364</td>
+<td>0659c941a73c</td>
+<td style="text-align:right">4312</td>
+<td style="text-align:right">308／5,110</td>
+</tr>
+</tbody>
+</table></div>
+<p>逐点检查了聚合和 API 的 recipe、镜像及并发，JSON 与 CSV 的 benchmark ID，以及每条轨迹的请求 ID 唯一性、错误／取消标记和起止时间。四份请求轨迹及四份服务器导出重新按上传器的 Linux gzip 格式编码，<strong>8/8 个压缩内容指纹</strong>与 12 月 1 日生产完整性回执相同。两个异常点另取同次作业的服务器日志包，核对部署配置、节点与时钟同步。临时库保留看板点 ID，附件在本地获得自己的主键，身份比对使用内容指纹。<a href="evidence/hashes.json">成员 SHA-256</a> · <a href="evidence/wire-md5.json">上传内容 MD5</a> · <a href="evidence/server-log-artifacts.json">服务器日志工件</a> · <a href="https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/46673668773">生产完整性作业</a></p>
+<h2>3. 命中被记到了哪一秒</h2>
+<p>下表为 10 月 14 日 UTC。预热和正式请求按轨迹内的阶段标记分组，服务器窗口按导出的纳秒时间戳定位，表中保留到微秒。最后一个预热响应在第一个正式请求之前完成。两个点都把整段预热的设备命中集中写进了跨正式起点的一个采样桶。<a href="evidence/recomputed.json">原始窗口、时间片与请求边界</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>事件（UTC）</th>
+<th>#445708</th>
+<th>#445709</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>预热窗口</td>
+<td>16:45:57.973970–16:47:30.770672</td>
+<td>15:26:39.180773–15:28:25.746379</td>
+</tr>
+<tr>
+<td>正式窗口</td>
+<td>16:47:30.829514–17:48:00.831235</td>
+<td>15:28:25.810851–16:28:55.813096</td>
+</tr>
+<tr>
+<td>最后预热响应／首个正式请求</td>
+<td>16:47:30.648862／16:47:30.834858</td>
+<td>15:28:25.650410／15:28:25.816207</td>
+</tr>
+<tr>
+<td>最后正式响应</td>
+<td>17:47:31.880261</td>
+<td>16:28:40.182929</td>
+</tr>
+<tr>
+<td>标为正式的设备时间片序列起点</td>
+<td>16:45:58.000098，早 92.829 秒</td>
+<td>15:26:39.206325，早 106.605 秒</td>
+</tr>
+<tr>
+<td>首个非零设备桶</td>
+<td>16:47:30.000098–31.000098，20,062,912 命中</td>
+<td>15:28:25.206325–26.206325，24,248,256 命中</td>
+</tr>
+<tr>
+<td>流式提示词首桶</td>
+<td>16:47:30.727974，1,134 token</td>
+<td>15:28:25.790075，1,806 token</td>
+</tr>
+</tbody>
+</table></div>
+<p>两份正式设备序列在该桶以前的完整时间片内均为零。单纯删除“正式开始以前结束”的时间片，会保留全部预热命中。直接删掉整个跨界秒也有损失，因为提示词序列在该秒已经计入了正式请求。两个对照的设备序列则从正式起点约前 0.067／0.061 秒开始，第一个非零设备桶分别晚约 3.93／7.94 秒。它们的设备命中原已等于正式请求的命中；再减预热会制造新的偏差。<a href="evidence/recomputed.json">逐序列时间戳、标签和边界桶</a></p>
+<p><strong>两套后台记录提供了交叉验证。</strong> AIPerf 1.0.7 按记录的阶段筛选采样，会带入前一个参考样本，并按各条序列的可见采样建立窗口。计数统计使用起点参考值及末值，时间片处理负增量，两者因此可能得到不同的窗口净额。SGLang 工作进程的 TP0 预填充日志则按真实执行批次记录 <code>#cached-token</code>。#445708 的预热内部为 19,831,744，边界秒 5 批为 231,168，两者之和正好是 20,062,912。边界秒以后的 4,163 批合计 404,856,320，正好等于正式请求命中。#445709 对应为 24,000,064 加边界秒 2 批的 248,192；其后 4,709 批合计 477,813,760。按秒归属的歧义通过请求时间和全量总账消解，不能靠工作进程的秒级日志为每个 token 确定纳秒时间。<a href="https://github.com/SemiAnalysisAI/agentx-harness/blob/0f885254c30522e58b601848ca70d5bed1662694/src/aiperf/server_metrics/accumulator.py#L377-L402">采样器实现</a> · <a href="https://github.com/SemiAnalysisAI/agentx-harness/blob/0f885254c30522e58b601848ca70d5bed1662694/src/aiperf/server_metrics/export_stats.py#L324-L355">计数与重置检测实现</a> · <a href="evidence/worker.json">工作进程分段与边界原文</a></p>
+<p><strong>计数器重置与进程重启要分别核查。</strong> #445708 的 <code>aiperf.log</code> 第 1482 行记录设备序列 12 次负跳变，第 1553 行记录流式提示词序列 13 次。全文件 85 条重置告警涉及不同指标，不能换算为进程重启次数。#445709 在同样的计数口径下出现超限，全文件却没有重置告警。两个工作节点都报告时钟已同步，所存的工作进程日志在预热至正式结束间均无启动或停止事件。归档缺少逐抓取的原始累计值，无法恢复这 12 次负跳变的时刻和物理原因，亦无法证明某一次阶段通知的到达顺序。能证实的是边界桶包含预热命中，以及它对这两个分子的精确贡献。<a href="evidence/recomputed.json">告警与分阶段统计</a> · <a href="evidence/worker.json">进程生命周期和时钟状态</a></p>
+<h2>4. 三种口径与独立复算</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>计算位置</th>
+<th>分子和分母</th>
+<th style="text-align:right">#445708</th>
+<th style="text-align:right">#445709</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>InferenceX 聚合工件</td>
+<td>服务器 JSON 的设备命中 <code>stats.total</code>／提示词 <code>stats.total</code>；结果按比例值保留五位小数</td>
+<td style="text-align:right">424,919,232／424,964,681</td>
+<td style="text-align:right">502,062,016／500,759,422</td>
+</tr>
+<tr>
+<td>10 月 App 首次回填</td>
+<td>合并预热与正式的速率曲线，将端点数据阶梯保持到一秒网格，分别累加设备命中和提示词速率</td>
+<td style="text-align:right">424,919,232／448,800,488.656575</td>
+<td style="text-align:right">502,062,016／529,829,900.175726</td>
+</tr>
+<tr>
+<td>12 月 App 现行回填</td>
+<td>仅使用标为正式的时间片，将各桶的命中与提示词 <code>total</code> 分别求和</td>
+<td style="text-align:right">424,919,232／424,614,996，多 304,236</td>
+<td style="text-align:right">502,062,016／500,759,422，多 1,302,594</td>
+</tr>
+<tr>
+<td>经轨迹和后台闭合的正式口径</td>
+<td>正式设备命中／正式请求报告的所有提示词</td>
+<td style="text-align:right"><strong>404,856,320／424,614,996</strong></td>
+<td style="text-align:right"><strong>477,813,760／500,759,422</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>聚合器读 JSON，CSV 在本案只用于独立核对。#445708 的聚合分母比正式时间片多 349,685，恰等于最后两个预热请求的 118,171 加 231,514；同一统计的请求数为 3,976，正式桶内是 3,974。这掩盖了分子的溢出，使工件值落回 100% 以内。#445709 的聚合分母与正式请求总数相符，异常直接显示为 100.26%。旧网格的非整数分母来自速率插值后的逐秒累加，不能解释为实际发生的小数 token。独立 Python 算法和 10 月 App 原代码的四点结果逐一一致。<a href="https://github.com/SemiAnalysisAI/InferenceX/blob/7ee38eaa51fbde61fab6337417d373f82f0e0e67/inferencex-e2e/infx/results/agentic/backends/sglang.py#L40-L68">InferenceX 聚合器</a> · <a href="https://github.com/SemiAnalysisAI/InferenceX-app/blob/3ea11c8a407b093a84cd82f403322e7e9cd87812/packages/db/src/etl/trace-replay-ingest.ts#L78-L96">历史 App 回填</a> · <a href="scripts/recompute.py">独立算法</a> · <a href="evidence/historical-native.json">四点历史实现对照</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>独立核对，单位均为 token</th>
+<th style="text-align:right">#445708</th>
+<th style="text-align:right">#445709</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>预热请求的提示词／命中</td>
+<td style="text-align:right">24,143,280／20,062,912</td>
+<td style="text-align:right">29,045,971／24,248,256</td>
+</tr>
+<tr>
+<td>正式请求的提示词／报告命中</td>
+<td style="text-align:right">424,614,996／404,856,320</td>
+<td style="text-align:right">500,759,422／477,813,760</td>
+</tr>
+<tr>
+<td>设备总命中减去预热命中</td>
+<td style="text-align:right">424,919,232 − 20,062,912 = <strong>404,856,320</strong></td>
+<td style="text-align:right">502,062,016 − 24,248,256 = <strong>477,813,760</strong></td>
+</tr>
+<tr>
+<td>提示词直方图累计值减预热</td>
+<td style="text-align:right">448,758,276 − 24,143,280 = <strong>424,614,996</strong></td>
+<td style="text-align:right">529,805,393 − 29,045,971 = <strong>500,759,422</strong></td>
+</tr>
+<tr>
+<td>未缓存提示词直方图累计值减预热</td>
+<td style="text-align:right">23,839,044 − 4,080,368 = <strong>19,758,676</strong></td>
+<td style="text-align:right">27,743,377 − 4,797,715 = <strong>22,945,662</strong></td>
+</tr>
+<tr>
+<td>正式命中与未命中之和</td>
+<td style="text-align:right">404,856,320 + 19,758,676 = <strong>424,614,996</strong></td>
+<td style="text-align:right">477,813,760 + 22,945,662 = <strong>500,759,422</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>#445708 有 192/3,974 条正式请求未返回缓存字段，#445709 有 260/4,560 条；预热分别缺 42/220 和 46/264 条。分母包含这些请求的提示词。逐请求已报告命中构成下界，另外两套完整计数恰好等于这个下界，未返回字段的请求合计没有剩余正命中。直方图的观测数差也分别为 4,194 − 220 = 3,974 和 4,824 − 264 = 4,560。AIPerf 请求摘要中按 token 加权的缓存比例也与该结果吻合。这个闭合关系足以恢复两个点的总比值，不能推广为“缓存字段缺失就填零”。<a href="evidence/recomputed.json">逐请求、直方图及分项账本</a> · <a href="https://github.com/SemiAnalysisAI/agentx-harness/blob/0f885254c30522e58b601848ca70d5bed1662694/src/aiperf/metrics/types/usage_total_metrics.py#L320-L362">请求侧总百分比实现</a> · <a href="scripts/server_log.py">服务器日志复算器</a></p>
+<p><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIKICAiaHR0cDovL3d3dy53My5vcmcvR3JhcGhpY3MvU1ZHLzEuMS9EVEQvc3ZnMTEuZHRkIj4KPHN2ZyB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgd2lkdGg9IjYwNi44NDA3NjJwdCIgaGVpZ2h0PSIzMTcuMDQwNzgxcHQiIHZpZXdCb3g9IjAgMCA2MDYuODQwNzYyIDMxNy4wNDA3ODEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmVyc2lvbj0iMS4xIj4KIDxtZXRhZGF0YT4KICA8cmRmOlJERiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iIHhtbG5zOmNjPSJodHRwOi8vY3JlYXRpdmVjb21tb25zLm9yZy9ucyMiIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgIDxjYzpXb3JrPgogICAgPGRjOnR5cGUgcmRmOnJlc291cmNlPSJodHRwOi8vcHVybC5vcmcvZGMvZGNtaXR5cGUvU3RpbGxJbWFnZSIvPgogICAgPGRjOmZvcm1hdD5pbWFnZS9zdmcreG1sPC9kYzpmb3JtYXQ+CiAgICA8ZGM6Y3JlYXRvcj4KICAgICA8Y2M6QWdlbnQ+CiAgICAgIDxkYzp0aXRsZT5NYXRwbG90bGliIHYzLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvPC9kYzp0aXRsZT4KICAgICA8L2NjOkFnZW50PgogICAgPC9kYzpjcmVhdG9yPgogICA8L2NjOldvcms+CiAgPC9yZGY6UkRGPgogPC9tZXRhZGF0YT4KIDxkZWZzPgogIDxzdHlsZSB0eXBlPSJ0ZXh0L2NzcyI+KntzdHJva2UtbGluZWpvaW46IHJvdW5kOyBzdHJva2UtbGluZWNhcDogYnV0dH08L3N0eWxlPgogPC9kZWZzPgogPGcgaWQ9ImZpZ3VyZV8xIj4KICA8ZyBpZD0icGF0Y2hfMSI+CiAgIDxwYXRoIGQ9Ik0gMCAzMTcuMDQwNzgxIApMIDYwNi44NDA3NjIgMzE3LjA0MDc4MSAKTCA2MDYuODQwNzYyIDAgCkwgMCAwIAp6CiIgc3R5bGU9ImZpbGw6ICNmZmZmZmYiLz4KICA8L2c+CiAgPGcgaWQ9ImF4ZXNfMSI+CiAgIDxnIGlkPSJwYXRjaF8yIj4KICAgIDxwYXRoIGQ9Ik0gMTI4LjUwMTU2MyAxMzcuNjA3NTQ3IApMIDU5OS42NDA3NjMgMTM3LjYwNzU0NyAKTCA1OTkuNjQwNzYzIDUwLjggCkwgMTI4LjUwMTU2MyA1MC44IAp6CiIgc3R5bGU9ImZpbGw6ICNmZmZmZmYiLz4KICAgPC9nPgogICA8ZyBpZD0ibWF0cGxvdGxpYi5heGlzXzEiPgogICAgPGcgaWQ9Inh0aWNrXzEiPgogICAgIDxnIGlkPSJsaW5lMmRfMSI+CiAgICAgIDxwYXRoIGQ9Ik0gMTI4LjUwMTU2MyAxMzcuNjA3NTQ3IApMIDEyOC41MDE1NjMgNTAuOCAKIiBjbGlwLXBhdGg9InVybCgjcDE2YWJmNDkxZDUpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjZTBlN2U4OyBzdHJva2Utd2lkdGg6IDAuNjU7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgICA8L2c+CiAgICAgPGcgaWQ9ImxpbmUyZF8yIi8+CiAgICA8L2c+CiAgICA8ZyBpZD0ieHRpY2tfMiI+CiAgICAgPGcgaWQ9ImxpbmUyZF8zIj4KICAgICAgPHBhdGggZD0iTSAyMDkuMDM4MTc4IDEzNy42MDc1NDcgCkwgMjA5LjAzODE3OCA1MC44IAoiIGNsaXAtcGF0aD0idXJsKCNwMTZhYmY0OTFkNSkiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNlMGU3ZTg7IHN0cm9rZS13aWR0aDogMC42NTsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICAgIDwvZz4KICAgICA8ZyBpZD0ibGluZTJkXzQiLz4KICAgIDwvZz4KICAgIDxnIGlkPSJ4dGlja18zIj4KICAgICA8ZyBpZD0ibGluZTJkXzUiPgogICAgICA8cGF0aCBkPSJNIDI4OS41NzQ3OTMgMTM3LjYwNzU0NyAKTCAyODkuNTc0NzkzIDUwLjggCiIgY2xpcC1wYXRoPSJ1cmwoI3AxNmFiZjQ5MWQ1KSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2UwZTdlODsgc3Ryb2tlLXdpZHRoOiAwLjY1OyBzdHJva2UtbGluZWNhcDogc3F1YXJlIi8+CiAgICAgPC9nPgogICAgIDxnIGlkPSJsaW5lMmRfNiIvPgogICAgPC9nPgogICAgPGcgaWQ9Inh0aWNrXzQiPgogICAgIDxnIGlkPSJsaW5lMmRfNyI+CiAgICAgIDxwYXRoIGQ9Ik0gMzcwLjExMTQwOSAxMzcuNjA3NTQ3IApMIDM3MC4xMTE0MDkgNTAuOCAKIiBjbGlwLXBhdGg9InVybCgjcDE2YWJmNDkxZDUpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjZTBlN2U4OyBzdHJva2Utd2lkdGg6IDAuNjU7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgICA8L2c+CiAgICAgPGcgaWQ9ImxpbmUyZF84Ii8+CiAgICA8L2c+CiAgICA8ZyBpZD0ieHRpY2tfNSI+CiAgICAgPGcgaWQ9ImxpbmUyZF85Ij4KICAgICAgPHBhdGggZD0iTSA0NTAuNjQ4MDI0IDEzNy42MDc1NDcgCkwgNDUwLjY0ODAyNCA1MC44IAoiIGNsaXAtcGF0aD0idXJsKCNwMTZhYmY0OTFkNSkiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNlMGU3ZTg7IHN0cm9rZS13aWR0aDogMC42NTsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICAgIDwvZz4KICAgICA8ZyBpZD0ibGluZTJkXzEwIi8+CiAgICA8L2c+CiAgICA8ZyBpZD0ieHRpY2tfNiI+CiAgICAgPGcgaWQ9ImxpbmUyZF8xMSI+CiAgICAgIDxwYXRoIGQ9Ik0gNTMxLjE4NDYzOSAxMzcuNjA3NTQ3IApMIDUzMS4xODQ2MzkgNTAuOCAKIiBjbGlwLXBhdGg9InVybCgjcDE2YWJmNDkxZDUpIiBzdHlsZT0iZmlsbDogbm9uZTsgc3Ryb2tlOiAjZTBlN2U4OyBzdHJva2Utd2lkdGg6IDAuNjU7IHN0cm9rZS1saW5lY2FwOiBzcXVhcmUiLz4KICAgICA8L2c+CiAgICAgPGcgaWQ9ImxpbmUyZF8xMiIvPgogICAgPC9nPgogICA8L2c+CiAgIDxnIGlkPSJtYXRwbG90bGliLmF4aXNfMiI+CiAgICA8ZyBpZD0ieXRpY2tfMSI+CiAgICAgPGcgaWQ9ImxpbmUyZF8xMyIvPgogICAgIDxnIGlkPSJ0ZXh0XzEiPgogICAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IGVuZCIgeD0iMTIzLjUwMTU2MyIgeT0iNzUuMTU4OTAxIiB0cmFuc2Zvcm09InJvdGF0ZSgtMCAxMjMuNTAxNTYzIDc1LjE1ODkwMSkiPkV4cG9ydGVkIGRldmljZSBoaXRzPC90ZXh0PgogICAgIDwvZz4KICAgIDwvZz4KICAgIDxnIGlkPSJ5dGlja18yIj4KICAgICA8ZyBpZD0ibGluZTJkXzE0Ii8+CiAgICAgPGcgaWQ9InRleHRfMiI+CiAgICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDEwcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogZW5kIiB4PSIxMjMuNTAxNTYzIiB5PSIxMjAuODQ3MDg0IiB0cmFuc2Zvcm09InJvdGF0ZSgtMCAxMjMuNTAxNTYzIDEyMC44NDcwODQpIj5Qcm9maWxpbmcgcHJvbXB0IHRva2VuczwvdGV4dD4KICAgICA8L2c+CiAgICA8L2c+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzMiPgogICAgPHBhdGggZD0iTSAxMjguNTAxNTYzIDgxLjQxMTA4MiAKTCA0NTQuNTU5MTQgODEuNDExMDgyIApMIDQ1NC41NTkxNCA2MS4zMDgyODIgCkwgMTI4LjUwMTU2MyA2MS4zMDgyODIgCnoKIiBjbGlwLXBhdGg9InVybCgjcDE2YWJmNDkxZDUpIiBzdHlsZT0iZmlsbDogIzE3NmI2NSIvPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF80Ij4KICAgIDxwYXRoIGQ9Ik0gMTI4LjUwMTU2MyAxMjcuMDk5MjY1IApMIDQ1NC41NTkxNCAxMjcuMDk5MjY1IApMIDQ1NC41NTkxNCAxMDYuOTk2NDY1IApMIDEyOC41MDE1NjMgMTA2Ljk5NjQ2NSAKegoiIGNsaXAtcGF0aD0idXJsKCNwMTZhYmY0OTFkNSkiIHN0eWxlPSJmaWxsOiAjMTc2YjY1Ii8+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzUiPgogICAgPHBhdGggZD0iTSA0NTQuNTU5MTQgODEuNDExMDgyIApMIDQ3MC43MTcxMyA4MS40MTEwODIgCkwgNDcwLjcxNzEzIDYxLjMwODI4MiAKTCA0NTQuNTU5MTQgNjEuMzA4MjgyIAp6CiIgY2xpcC1wYXRoPSJ1cmwoI3AxNmFiZjQ5MWQ1KSIgc3R5bGU9ImZpbGw6ICNkZDgwMjgiLz4KICAgPC9nPgogICA8ZyBpZD0icGF0Y2hfNiI+CiAgICA8cGF0aCBkPSJNIDQ1NC41NTkxNCAxMjcuMDk5MjY1IApMIDQ3MC40NzIxMDkgMTI3LjA5OTI2NSAKTCA0NzAuNDcyMTA5IDEwNi45OTY0NjUgCkwgNDU0LjU1OTE0IDEwNi45OTY0NjUgCnoKIiBjbGlwLXBhdGg9InVybCgjcDE2YWJmNDkxZDUpIiBzdHlsZT0iZmlsbDogI2I2YzZjYyIvPgogICA8L2c+CiAgIDxnIGlkPSJ0ZXh0XzMiPgogICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTBweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICNmZmZmZmYiIHg9IjI5MS41MzAzNTEiIHk9Ijc0LjQxNDIyIiB0cmFuc2Zvcm09InJvdGF0ZSgtMCAyOTEuNTMwMzUxIDc0LjQxNDIyKSI+NDA0Ljg1NiBNPC90ZXh0PgogICA8L2c+CiAgIDxnIGlkPSJ0ZXh0XzQiPgogICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTBweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICNmZmZmZmYiIHg9IjI5MS41MzAzNTEiIHk9IjEyMC4xMDI0MDMiIHRyYW5zZm9ybT0icm90YXRlKC0wIDI5MS41MzAzNTEgMTIwLjEwMjQwMykiPjQwNC44NTYgTTwvdGV4dD4KICAgPC9nPgogICA8ZyBpZD0idGV4dF81Ij4KICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDlweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBzdGFydDsgZmlsbDogIzkzNDgwYiIgeD0iNDczLjkzODU5NSIgeT0iNzMuNjk3NTczIiB0cmFuc2Zvcm09InJvdGF0ZSgtMCA0NzMuOTM4NTk1IDczLjY5NzU3MykiPisgMjAuMDYzIE08L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9InRleHRfNiI+CiAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiA5cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogc3RhcnQ7IGZpbGw6ICM0NDU2NWIiIHg9IjQ3My42OTM1NzMiIHk9IjExOS4zODU3NTYiIHRyYW5zZm9ybT0icm90YXRlKC0wIDQ3My42OTM1NzMgMTE5LjM4NTc1NikiPisgMTkuNzU5IE08L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9InRleHRfNyI+CiAgICA8dGV4dCBzdHlsZT0iZm9udC13ZWlnaHQ6IDcwMDsgZm9udC1zaXplOiAxMnB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IHN0YXJ0IiB4PSIxMjguNTAxNTYzIiB5PSI0NC44IiB0cmFuc2Zvcm09InJvdGF0ZSgtMCAxMjguNTAxNTYzIDQ0LjgpIj4jNDQ1NzA4PC90ZXh0PgogICA8L2c+CiAgPC9nPgogIDxnIGlkPSJheGVzXzIiPgogICA8ZyBpZD0icGF0Y2hfNyI+CiAgICA8cGF0aCBkPSJNIDEyOC41MDE1NjMgMjgwLjg0IApMIDU5OS42NDA3NjMgMjgwLjg0IApMIDU5OS42NDA3NjMgMTk0LjAzMjQ1MyAKTCAxMjguNTAxNTYzIDE5NC4wMzI0NTMgCnoKIiBzdHlsZT0iZmlsbDogI2ZmZmZmZiIvPgogICA8L2c+CiAgIDxnIGlkPSJtYXRwbG90bGliLmF4aXNfMyI+CiAgICA8ZyBpZD0ieHRpY2tfNyI+CiAgICAgPGcgaWQ9ImxpbmUyZF8xNSI+CiAgICAgIDxwYXRoIGQ9Ik0gMTI4LjUwMTU2MyAyODAuODQgCkwgMTI4LjUwMTU2MyAxOTQuMDMyNDUzIAoiIGNsaXAtcGF0aD0idXJsKCNwNTZiMjFlZmY1YykiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNlMGU3ZTg7IHN0cm9rZS13aWR0aDogMC42NTsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICAgIDwvZz4KICAgICA8ZyBpZD0ibGluZTJkXzE2Ii8+CiAgICAgPGcgaWQ9InRleHRfOCI+CiAgICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDEwcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogbWlkZGxlIiB4PSIxMjguNTAxNTYzIiB5PSIyOTMuNDM3NjU2IiB0cmFuc2Zvcm09InJvdGF0ZSgtMCAxMjguNTAxNTYzIDI5My40Mzc2NTYpIj4wPC90ZXh0PgogICAgIDwvZz4KICAgIDwvZz4KICAgIDxnIGlkPSJ4dGlja184Ij4KICAgICA8ZyBpZD0ibGluZTJkXzE3Ij4KICAgICAgPHBhdGggZD0iTSAyMDkuMDM4MTc4IDI4MC44NCAKTCAyMDkuMDM4MTc4IDE5NC4wMzI0NTMgCiIgY2xpcC1wYXRoPSJ1cmwoI3A1NmIyMWVmZjVjKSIgc3R5bGU9ImZpbGw6IG5vbmU7IHN0cm9rZTogI2UwZTdlODsgc3Ryb2tlLXdpZHRoOiAwLjY1OyBzdHJva2UtbGluZWNhcDogc3F1YXJlIi8+CiAgICAgPC9nPgogICAgIDxnIGlkPSJsaW5lMmRfMTgiLz4KICAgICA8ZyBpZD0idGV4dF85Ij4KICAgICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTBweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBtaWRkbGUiIHg9IjIwOS4wMzgxNzgiIHk9IjI5My40Mzc2NTYiIHRyYW5zZm9ybT0icm90YXRlKC0wIDIwOS4wMzgxNzggMjkzLjQzNzY1NikiPjEwMDwvdGV4dD4KICAgICA8L2c+CiAgICA8L2c+CiAgICA8ZyBpZD0ieHRpY2tfOSI+CiAgICAgPGcgaWQ9ImxpbmUyZF8xOSI+CiAgICAgIDxwYXRoIGQ9Ik0gMjg5LjU3NDc5MyAyODAuODQgCkwgMjg5LjU3NDc5MyAxOTQuMDMyNDUzIAoiIGNsaXAtcGF0aD0idXJsKCNwNTZiMjFlZmY1YykiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNlMGU3ZTg7IHN0cm9rZS13aWR0aDogMC42NTsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICAgIDwvZz4KICAgICA8ZyBpZD0ibGluZTJkXzIwIi8+CiAgICAgPGcgaWQ9InRleHRfMTAiPgogICAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZSIgeD0iMjg5LjU3NDc5MyIgeT0iMjkzLjQzNzY1NiIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMjg5LjU3NDc5MyAyOTMuNDM3NjU2KSI+MjAwPC90ZXh0PgogICAgIDwvZz4KICAgIDwvZz4KICAgIDxnIGlkPSJ4dGlja18xMCI+CiAgICAgPGcgaWQ9ImxpbmUyZF8yMSI+CiAgICAgIDxwYXRoIGQ9Ik0gMzcwLjExMTQwOSAyODAuODQgCkwgMzcwLjExMTQwOSAxOTQuMDMyNDUzIAoiIGNsaXAtcGF0aD0idXJsKCNwNTZiMjFlZmY1YykiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNlMGU3ZTg7IHN0cm9rZS13aWR0aDogMC42NTsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICAgIDwvZz4KICAgICA8ZyBpZD0ibGluZTJkXzIyIi8+CiAgICAgPGcgaWQ9InRleHRfMTEiPgogICAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZSIgeD0iMzcwLjExMTQwOSIgeT0iMjkzLjQzNzY1NiIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMzcwLjExMTQwOSAyOTMuNDM3NjU2KSI+MzAwPC90ZXh0PgogICAgIDwvZz4KICAgIDwvZz4KICAgIDxnIGlkPSJ4dGlja18xMSI+CiAgICAgPGcgaWQ9ImxpbmUyZF8yMyI+CiAgICAgIDxwYXRoIGQ9Ik0gNDUwLjY0ODAyNCAyODAuODQgCkwgNDUwLjY0ODAyNCAxOTQuMDMyNDUzIAoiIGNsaXAtcGF0aD0idXJsKCNwNTZiMjFlZmY1YykiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNlMGU3ZTg7IHN0cm9rZS13aWR0aDogMC42NTsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICAgIDwvZz4KICAgICA8ZyBpZD0ibGluZTJkXzI0Ii8+CiAgICAgPGcgaWQ9InRleHRfMTIiPgogICAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZSIgeD0iNDUwLjY0ODAyNCIgeT0iMjkzLjQzNzY1NiIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgNDUwLjY0ODAyNCAyOTMuNDM3NjU2KSI+NDAwPC90ZXh0PgogICAgIDwvZz4KICAgIDwvZz4KICAgIDxnIGlkPSJ4dGlja18xMiI+CiAgICAgPGcgaWQ9ImxpbmUyZF8yNSI+CiAgICAgIDxwYXRoIGQ9Ik0gNTMxLjE4NDYzOSAyODAuODQgCkwgNTMxLjE4NDYzOSAxOTQuMDMyNDUzIAoiIGNsaXAtcGF0aD0idXJsKCNwNTZiMjFlZmY1YykiIHN0eWxlPSJmaWxsOiBub25lOyBzdHJva2U6ICNlMGU3ZTg7IHN0cm9rZS13aWR0aDogMC42NTsgc3Ryb2tlLWxpbmVjYXA6IHNxdWFyZSIvPgogICAgIDwvZz4KICAgICA8ZyBpZD0ibGluZTJkXzI2Ii8+CiAgICAgPGcgaWQ9InRleHRfMTMiPgogICAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZSIgeD0iNTMxLjE4NDYzOSIgeT0iMjkzLjQzNzY1NiIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgNTMxLjE4NDYzOSAyOTMuNDM3NjU2KSI+NTAwPC90ZXh0PgogICAgIDwvZz4KICAgIDwvZz4KICAgIDxnIGlkPSJ0ZXh0XzE0Ij4KICAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IGVuZCIgeD0iNTk5LjY0MDc2MyIgeT0iMzA3LjQzODQzNyIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgNTk5LjY0MDc2MyAzMDcuNDM4NDM3KSI+TWlsbGlvbiB0b2tlbnM8L3RleHQ+CiAgICA8L2c+CiAgIDwvZz4KICAgPGcgaWQ9Im1hdHBsb3RsaWIuYXhpc180Ij4KICAgIDxnIGlkPSJ5dGlja18zIj4KICAgICA8ZyBpZD0ibGluZTJkXzI3Ii8+CiAgICAgPGcgaWQ9InRleHRfMTUiPgogICAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IGVuZCIgeD0iMTIzLjUwMTU2MyIgeT0iMjE4LjM5MTM1NCIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMTIzLjUwMTU2MyAyMTguMzkxMzU0KSI+RXhwb3J0ZWQgZGV2aWNlIGhpdHM8L3RleHQ+CiAgICAgPC9nPgogICAgPC9nPgogICAgPGcgaWQ9Inl0aWNrXzQiPgogICAgIDxnIGlkPSJsaW5lMmRfMjgiLz4KICAgICA8ZyBpZD0idGV4dF8xNiI+CiAgICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDEwcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogZW5kIiB4PSIxMjMuNTAxNTYzIiB5PSIyNjQuMDc5NTM3IiB0cmFuc2Zvcm09InJvdGF0ZSgtMCAxMjMuNTAxNTYzIDI2NC4wNzk1MzcpIj5Qcm9maWxpbmcgcHJvbXB0IHRva2VuczwvdGV4dD4KICAgICA8L2c+CiAgICA8L2c+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzgiPgogICAgPHBhdGggZD0iTSAxMjguNTAxNTYzIDIyNC42NDM1MzUgCkwgNTEzLjMxNjU5MyAyMjQuNjQzNTM1IApMIDUxMy4zMTY1OTMgMjA0LjU0MDczNSAKTCAxMjguNTAxNTYzIDIwNC41NDA3MzUgCnoKIiBjbGlwLXBhdGg9InVybCgjcDU2YjIxZWZmNWMpIiBzdHlsZT0iZmlsbDogIzE3NmI2NSIvPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF85Ij4KICAgIDxwYXRoIGQ9Ik0gMTI4LjUwMTU2MyAyNzAuMzMxNzE4IApMIDUxMy4zMTY1OTMgMjcwLjMzMTcxOCAKTCA1MTMuMzE2NTkzIDI1MC4yMjg5MTggCkwgMTI4LjUwMTU2MyAyNTAuMjI4OTE4IAp6CiIgY2xpcC1wYXRoPSJ1cmwoI3A1NmIyMWVmZjVjKSIgc3R5bGU9ImZpbGw6ICMxNzZiNjUiLz4KICAgPC9nPgogICA8ZyBpZD0icGF0Y2hfMTAiPgogICAgPHBhdGggZD0iTSA1MTMuMzE2NTkzIDIyNC42NDM1MzUgCkwgNTMyLjg0NTMxNyAyMjQuNjQzNTM1IApMIDUzMi44NDUzMTcgMjA0LjU0MDczNSAKTCA1MTMuMzE2NTkzIDIwNC41NDA3MzUgCnoKIiBjbGlwLXBhdGg9InVybCgjcDU2YjIxZWZmNWMpIiBzdHlsZT0iZmlsbDogI2RkODAyOCIvPgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF8xMSI+CiAgICA8cGF0aCBkPSJNIDUxMy4zMTY1OTMgMjcwLjMzMTcxOCAKTCA1MzEuNzk2MjUyIDI3MC4zMzE3MTggCkwgNTMxLjc5NjI1MiAyNTAuMjI4OTE4IApMIDUxMy4zMTY1OTMgMjUwLjIyODkxOCAKegoiIGNsaXAtcGF0aD0idXJsKCNwNTZiMjFlZmY1YykiIHN0eWxlPSJmaWxsOiAjYjZjNmNjIi8+CiAgIDwvZz4KICAgPGcgaWQ9InRleHRfMTciPgogICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTBweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGZpbGw6ICNmZmZmZmYiIHg9IjMyMC45MDkwNzgiIHk9IjIxNy42NDY2NzMiIHRyYW5zZm9ybT0icm90YXRlKC0wIDMyMC45MDkwNzggMjE3LjY0NjY3MykiPjQ3Ny44MTQgTTwvdGV4dD4KICAgPC9nPgogICA8ZyBpZD0idGV4dF8xOCI+CiAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IG1pZGRsZTsgZmlsbDogI2ZmZmZmZiIgeD0iMzIwLjkwOTA3OCIgeT0iMjYzLjMzNDg1NiIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMzIwLjkwOTA3OCAyNjMuMzM0ODU2KSI+NDc3LjgxNCBNPC90ZXh0PgogICA8L2c+CiAgIDxnIGlkPSJ0ZXh0XzE5Ij4KICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDlweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBzdGFydDsgZmlsbDogIzkzNDgwYiIgeD0iNTM2LjA2Njc4MiIgeT0iMjE2LjkzMDAyNiIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgNTM2LjA2Njc4MiAyMTYuOTMwMDI2KSI+KyAyNC4yNDggTTwvdGV4dD4KICAgPC9nPgogICA8ZyBpZD0idGV4dF8yMCI+CiAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiA5cHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogc3RhcnQ7IGZpbGw6ICM0NDU2NWIiIHg9IjUzNS4wMTc3MTciIHk9IjI2Mi42MTgyMDgiIHRyYW5zZm9ybT0icm90YXRlKC0wIDUzNS4wMTc3MTcgMjYyLjYxODIwOCkiPisgMjIuOTQ2IE08L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9InRleHRfMjEiPgogICAgPHRleHQgc3R5bGU9ImZvbnQtd2VpZ2h0OiA3MDA7IGZvbnQtc2l6ZTogMTJweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBzdGFydCIgeD0iMTI4LjUwMTU2MyIgeT0iMTg4LjAzMjQ1MyIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMTI4LjUwMTU2MyAxODguMDMyNDUzKSI+IzQ0NTcwOTwvdGV4dD4KICAgPC9nPgogIDwvZz4KICA8ZyBpZD0ibGVnZW5kXzEiPgogICA8ZyBpZD0icGF0Y2hfMTIiPgogICAgPHBhdGggZD0iTSAxNDIuNzkzMDQ0IDE4Ljc5ODQzNyAKTCAxNjIuNzkzMDQ0IDE4Ljc5ODQzNyAKTCAxNjIuNzkzMDQ0IDExLjc5ODQzNyAKTCAxNDIuNzkzMDQ0IDExLjc5ODQzNyAKegoiIHN0eWxlPSJmaWxsOiAjMTc2YjY1OyBzdHJva2U6ICMxNzZiNjU7IHN0cm9rZS1saW5lam9pbjogbWl0ZXIiLz4KICAgPC9nPgogICA8ZyBpZD0idGV4dF8yMiI+CiAgICA8dGV4dCBzdHlsZT0iZm9udC1zaXplOiAxMHB4OyBmb250LWZhbWlseTogJ0RlamFWdSBTYW5zJzsgdGV4dC1hbmNob3I6IHN0YXJ0IiB4PSIxNzAuNzkzMDQ0IiB5PSIxOC43OTg0MzciIHRyYW5zZm9ybT0icm90YXRlKC0wIDE3MC43OTMwNDQgMTguNzk4NDM3KSI+UHJvZmlsaW5nIEdQVSBoaXRzPC90ZXh0PgogICA8L2c+CiAgIDxnIGlkPSJwYXRjaF8xMyI+CiAgICA8cGF0aCBkPSJNIDI3Ni44OTYxNjkgMTguNzk4NDM3IApMIDI5Ni44OTYxNjkgMTguNzk4NDM3IApMIDI5Ni44OTYxNjkgMTEuNzk4NDM3IApMIDI3Ni44OTYxNjkgMTEuNzk4NDM3IAp6CiIgc3R5bGU9ImZpbGw6ICNkZDgwMjg7IHN0cm9rZTogI2RkODAyODsgc3Ryb2tlLWxpbmVqb2luOiBtaXRlciIvPgogICA8L2c+CiAgIDxnIGlkPSJ0ZXh0XzIzIj4KICAgIDx0ZXh0IHN0eWxlPSJmb250LXNpemU6IDEwcHg7IGZvbnQtZmFtaWx5OiAnRGVqYVZ1IFNhbnMnOyB0ZXh0LWFuY2hvcjogc3RhcnQiIHg9IjMwNC44OTYxNjkiIHk9IjE4Ljc5ODQzNyIgdHJhbnNmb3JtPSJyb3RhdGUoLTAgMzA0Ljg5NjE2OSAxOC43OTg0MzcpIj5XYXJtdXAgR1BVIGhpdHM8L3RleHQ+CiAgIDwvZz4KICAgPGcgaWQ9InBhdGNoXzE0Ij4KICAgIDxwYXRoIGQ9Ik0gNDEyLjMzMzY2OSAxOC43OTg0MzcgCkwgNDMyLjMzMzY2OSAxOC43OTg0MzcgCkwgNDMyLjMzMzY2OSAxMS43OTg0MzcgCkwgNDEyLjMzMzY2OSAxMS43OTg0MzcgCnoKIiBzdHlsZT0iZmlsbDogI2I2YzZjYzsgc3Ryb2tlOiAjYjZjNmNjOyBzdHJva2UtbGluZWpvaW46IG1pdGVyIi8+CiAgIDwvZz4KICAgPGcgaWQ9InRleHRfMjQiPgogICAgPHRleHQgc3R5bGU9ImZvbnQtc2l6ZTogMTBweDsgZm9udC1mYW1pbHk6ICdEZWphVnUgU2Fucyc7IHRleHQtYW5jaG9yOiBzdGFydCIgeD0iNDQwLjMzMzY2OSIgeT0iMTguNzk4NDM3IiB0cmFuc2Zvcm09InJvdGF0ZSgtMCA0NDAuMzMzNjY5IDE4Ljc5ODQzNykiPlByb2ZpbGluZyBtaXNzZXM8L3RleHQ+CiAgIDwvZz4KICA8L2c+CiA8L2c+CiA8ZGVmcz4KICA8Y2xpcFBhdGggaWQ9InAxNmFiZjQ5MWQ1Ij4KICAgPHJlY3QgeD0iMTI4LjUwMTU2MyIgeT0iNTAuOCIgd2lkdGg9IjQ3MS4xMzkyIiBoZWlnaHQ9Ijg2LjgwNzU0NyIvPgogIDwvY2xpcFBhdGg+CiAgPGNsaXBQYXRoIGlkPSJwNTZiMjFlZmY1YyI+CiAgIDxyZWN0IHg9IjEyOC41MDE1NjMiIHk9IjE5NC4wMzI0NTMiIHdpZHRoPSI0NzEuMTM5MiIgaGVpZ2h0PSI4Ni44MDc1NDciLz4KICA8L2NsaXBQYXRoPgogPC9kZWZzPgo8L3N2Zz4K" alt="两点正式命中、预热命中及正式未命中的 token 总账" /></p>
+<p>图中每点的两条绿色区段均为正式命中。上条增加橙色的预热命中，下条增加灰色的正式未命中；前者大于后者，导出的命中数便超过了正式提示词总数。</p>
+<p>对照 #445706 的正式请求命中为 337,889,152／353,059,830；聚合分子和分母各多 248,192 与 250,226，等于最后一个预热请求报告的命中与提示词。#445710 的设备统计则已与正式请求 526,650,496／552,542,624 一致。两个正常点都通过原有正式时间片求和得到正确值。<a href="evidence/recomputed.json">四点逐序列复算</a></p>
+<h2>5. 从生产回执到公开 API</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>UTC，2026-10-21</th>
+<th>#445708</th>
+<th>#445709</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首次聚合新增</td>
+<td>18:22:50.091，新增 1 行</td>
+<td>18:22:55.236，新增 1 行</td>
+</tr>
+<tr>
+<td>挂载附件并记录更新缓存指标</td>
+<td>18:23:09.860 挂 trace 4310，18:23:09.972 更新</td>
+<td>18:23:15.462 挂 trace 4311，18:23:15.581 更新</td>
+</tr>
+<tr>
+<td>第二批聚合命中已有行</td>
+<td>18:32:51.579，重复 1 行</td>
+<td>18:32:53.823，重复 1 行</td>
+</tr>
+<tr>
+<td>第二批寻找尚未挂载的行</td>
+<td>18:32:53.764，0 行</td>
+<td>18:32:56.084，0 行</td>
+</tr>
+</tbody>
+</table></div>
+<p>这两次生产作业使用同一 App 提交 <code>3ea11c8a</code>。当时的冲突更新会重新写入聚合指标，第二次导入又会跳过已挂的附件，这个顺序能够重现“首次回填值随后被聚合覆盖”。日志给出了顺序及点号／附件号，没有保存每次写入后的行像，也不能凭 12 月快照反推所有中间写入。11 月加入计数一致性检查，12 月 1 日更新了正式窗口求和规则。<a href="https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/39651139355">首次生产入库</a> · <a href="https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/39651212140">第二次生产入库</a> · <a href="evidence/receipts.json">逐点日志行号</a> · <a href="https://github.com/SemiAnalysisAI/InferenceX-app/pull/1689">一致性检查 #1689</a> · <a href="https://github.com/SemiAnalysisAI/InferenceX-app/pull/1915">正式窗口求和 #1915</a></p>
+<p>12 月 7 日默认分支的第一处写入将聚合的 GPU 比例映射到 <code>benchmark_results.metrics.server_gpu_cache_hit_rate</code>，随后写整批 JSON。轨迹阶段发现 <code>gpuHits + cpuHits &gt; prompts × (1 + 10⁻⁹)</code> 后返回 <code>null</code>，写缓存指标的调用方只在有候选时执行。<code>/benchmarks</code> 返回行内指标，<code>/trace-server-metrics</code> 的 <code>meta</code> 也取同行字段。两个接口都能读到原聚合的 <code>1.0026</code>；无需借助过期 HTTP 缓存即可重现。详情时序和定价计算有自己的处理路径。<a href="https://github.com/SemiAnalysisAI/InferenceX-app/blob/8514965d7c1dcac54bc890a73543f50806058f4e/packages/db/src/etl/agentic-v3-flatten.ts#L41">聚合字段映射</a> · <a href="https://github.com/SemiAnalysisAI/InferenceX-app/blob/8514965d7c1dcac54bc890a73543f50806058f4e/packages/db/src/etl/benchmark-ingest.ts#L111-L119">整行冲突更新</a> · <a href="https://github.com/SemiAnalysisAI/InferenceX-app/blob/8514965d7c1dcac54bc890a73543f50806058f4e/packages/db/src/etl/trace-replay-ingest.ts#L96-L115">轨迹校验</a> · <a href="https://github.com/SemiAnalysisAI/InferenceX-app/blob/8514965d7c1dcac54bc890a73543f50806058f4e/packages/db/src/queries/trace-server-metrics.ts#L228">详情查询</a></p>
+<h2>6. 本地补丁和验证</h2>
+<p>补丁只改 InferenceX-app。聚合入口移除非有限或超出 [0,1] 的 GPU／CPU 比例，仍接收测点。挂载轨迹时，仅对统一的单一 SGLang 设备源做预热扣除，要求同端点、同模型、跨界的首个非零桶等于预热总命中、重复的预填充计数相符，并满足“正式命中 + 正式未命中 = 正式提示词”的整数等式。可疑且缺少佐证时，撤下缓存指标。没有轨迹判定的历史工件仍可保留范围内的聚合数，因此只到聚合阶段的 #445708 仍暂报 99.989%。<a href="patches/InferenceX-app.patch">完整补丁与回归用例</a></p>
+<p>迁移 <code>031</code> 给测点增加可空的 <code>trace_cache_metrics</code>。SQL NULL 表示尚无轨迹判定，JSON 中的数值保存已核定值，JSON null 保存已撤下的字段。更新指标和记录判定使用同一 SQL；重复上传整批聚合时，已判定的字段以轨迹结果为准。图表派生版本由 23 升至 24，使现有的过期数据回填命令能够找到历史行。此补丁修正运行级比例，归档和原始计数时间片仍可用于取证。<a href="patches/InferenceX-app.patch">迁移、SQL 与版本变更</a> · <a href="evidence/lab/upgrade/transactions.json">非空库升级回执</a></p>
+<p>本地 PostgreSQL 保留该运行其余 29 个公开同群测点，四点使用原工件与真实发布点 ID。分别执行原代码、修复代码，以及故意移除两个异常点的一项预热未命中旁证的对照。每个分支都先写聚合，再挂附件，随后连续重复入库两次，并运行强制回填。独立进程用只读账户调用实际两个点级 GET 处理器及图表 API。共断言 60 个逐点阶段记录，八组图表输出；基线八组与 12 月 7 日的公开坐标及前沿标记完全相符。<a href="evidence/lab/points.csv">逐点 CSV</a> · <a href="evidence/lab/frontiers.csv">图表 CSV</a> · <a href="scripts/replay.sh">本地实验入口</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>情形</th>
+<th>首次聚合时 #445708／#445709</th>
+<th>挂轨迹后 #445708／#445709</th>
+<th>第二、第三次导入及回填</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>默认分支</td>
+<td>99.989%／100.260%</td>
+<td>99.989%／100.260%</td>
+<td>两点保留聚合值</td>
+</tr>
+<tr>
+<td>修复，原件完整</td>
+<td>99.989%／未知</td>
+<td>95.346684%／95.417827%</td>
+<td>两个 API、整行指标与八组图表一致</td>
+</tr>
+<tr>
+<td>修复，仅删除指定旁证</td>
+<td>99.989%／未知</td>
+<td>未知／未知</td>
+<td>两点在列表省略该指标，详情返回 null，三次结果一致</td>
+</tr>
+</tbody>
+</table></div>
+<p>另用版本 23 的非空临时库演练升级。常规过期回填第一次选中 4 个附件并全部成功，第二次选中 0 个，再次批量导入同四份原件未改指标。四个点 ID、已挂附件 ID、压缩内容指纹及 29 个同群点均保持一致，升级后的两个 API 和所有图表等于新库结果。<a href="evidence/lab/upgrade/stale-first.log">首次回填</a> · <a href="evidence/lab/upgrade/stale-second.log">第二次回填</a> · <a href="evidence/lab/upgrade/transactions.json">升级前后账本</a></p>
+<p><strong>前沿的变化取决于纵轴。</strong> 同批 33 点限定为 Qwen3.5、B200、FP8、AgentX、横轴为交互速度。默认归一化计价按每百万输入／缓存输入／输出 token 分别为 $1／$0.10／$1。两点的吞吐保持 14,863.22155 和 17,463.47624 token/s/GPU。计价函数把可用比例限制在 [0,1] 内，因此原收入图按 100% 为 #445709 计价，点详情却能显示 100.26%。缓存率修正使较多输入按未缓存单价计费，改变的是按基准价折算的每 GPU 小时收入。<a href="evidence/public-views.json">公开读数及完整图表参数</a> · <a href="evidence/lab/frontiers.csv">前沿明细</a> · <a href="https://github.com/SemiAnalysisAI/InferenceX-app/blob/8514965d7c1dcac54bc890a73543f50806058f4e/packages/app/src/components/inference/token-revenue.ts#L63-L96">收入计算代码</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>图表</th>
+<th>修复前 → 修复后</th>
+<th>#445708</th>
+<th>#445709</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>吞吐前沿，P75／P90</td>
+<td>16 → 16／14 → 14</td>
+<td>两图都在前沿</td>
+<td>两图都在前沿下方</td>
+</tr>
+<tr>
+<td>归一化收入前沿，P75／P90</td>
+<td><strong>15 → 16／13 → 14</strong></td>
+<td><strong>$5.7575 → $7.9745，两图均进前沿</strong></td>
+<td>$6.7570 → $9.3281，两图仍在前沿下方</td>
+</tr>
+</tbody>
+</table></div>
+<p>缺失旁证的对照揭示了另一个读图边界。当命中率为未知，当前 B200 定价组件把输入全部按未缓存价计费，两点分别显示 $53.5076／$62.8685 每 GPU 小时，P75／P90 收入前沿变成 8／7 个点，吞吐前沿仍为 16／14 个。这是刻意移除证据后触发的价格假设；分析这两份真实完整原件应使用上一表的结果。<a href="evidence/lab/unknown/first.json">未知情形的真实 API 输出</a> · <a href="https://github.com/SemiAnalysisAI/InferenceX-app/blob/8514965d7c1dcac54bc890a73543f50806058f4e/packages/app/src/lib/calculator/cache-pricing.ts">定价回退逻辑</a></p>
+<h2>7. 证据边界与复现</h2>
+<p>结论限于此次运行的两个异常点和两个相邻正常对照。对于多端点、身份不明、实际发生重启或缺失预热账本的历史工件，不能套用本例的扣减量。对这些情况，已有冲突而不能闭合时应报告未知；只有范围内的旧聚合、完全没有进一步证据时，读数仍有未经轨迹验证的局限。当前补丁仅在本地临时数据库执行，公开 API 值属于查询当时的快照。<a href="patches/InferenceX-app.patch">补丁</a> · <a href="evidence/public-views.json">公开 HTTP 时间戳与摘要</a></p>
+<p>可先离线复核原件与三种口径，再在一次性数据库执行重放。优先查看 <code>points.csv</code> 中 <code>aggregate → first → second → third → backfill</code> 五阶段及 <code>frontiers.csv</code> 的两个纵轴；若结论用于跨批次比较，需先为新工件重新取得端点、阶段和总量闭合证据。<a href="README.md">复现步骤与版本</a> · <a href="scripts/verify.sh">离线核验入口</a> · <a href="scripts/replay.sh">临时库重放</a></p>
+</main></body></html>

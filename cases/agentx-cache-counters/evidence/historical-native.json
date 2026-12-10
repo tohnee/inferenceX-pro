@@ -1,0 +1,34 @@
+{
+  "445706": {
+    "mapped": 0.95706,
+    "firstTrace": {
+      "gpu": 0.9503144441623055,
+      "cpu": null
+    },
+    "requests": 3410
+  },
+  "445708": {
+    "mapped": 0.99989,
+    "firstTrace": {
+      "gpu": 0.9467887017501686,
+      "cpu": null
+    },
+    "requests": 4194
+  },
+  "445709": {
+    "mapped": 1.0026,
+    "firstTrace": {
+      "gpu": 0.947590945383572,
+      "cpu": null
+    },
+    "requests": 4824
+  },
+  "445710": {
+    "mapped": 0.95314,
+    "firstTrace": {
+      "gpu": 0.9465523067638867,
+      "cpu": null
+    },
+    "requests": 5418
+  }
+}

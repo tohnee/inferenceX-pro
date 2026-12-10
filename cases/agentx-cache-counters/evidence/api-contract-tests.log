@@ -1,0 +1,33 @@
+bun test v1.4.4 (38afee6c8)
+
+src/lib/api/api-route-catalog.test.ts:
+(pass) GLM-5.3-Flash API registration > exposes a separate model enum in OpenAPI without replacing historical GLM identities [0.98ms]
+(pass) API route catalog > has exact source, OpenAPI path, and HTTP method parity with route handlers [148.26ms]
+(pass) API route catalog > forces API documentation review after every route or shared contract source edit [9.01ms]
+(pass) API route catalog > classifies every route and gives every unpublished handler a bilingual reason [0.25ms]
+(pass) API route catalog > maps published reads one-to-one to unique documented operations [0.32ms]
+(pass) API route catalog > keeps stable public parameters, statuses, errors, auth, cache policy, and schemas explicit [0.15ms]
+(pass) published API documentation invariants > keeps all documentation copy complete in both locales [1.08ms]
+(pass) published API documentation invariants > documents optional submission topology and CollectiveX KV fields [0.10ms]
+(pass) published API documentation invariants > documents safe positive integer bounds for get-benchmark-siblings [0.03ms]
+(pass) published API documentation invariants > documents safe positive integer bounds for get-request-timeline
+(pass) published API documentation invariants > documents safe positive integer bounds for get-server-log-files
+(pass) published API documentation invariants > documents safe positive integer bounds for get-trace-server-metrics
+(pass) published API documentation invariants > uses canonical shared-route error examples [0.11ms]
+(pass) published API documentation invariants > documents every path parameter and at least one successful response [0.31ms]
+(pass) published API documentation invariants > keeps the OpenAPI paths and operations in exact parity with apiOperations [0.64ms]
+
+src/app/api/v1/agentic-cache-keys.test.ts:
+(pass) agentic blob-cache keys are version-derived > agentic-aggregates key embeds STATS_VERSION [0.02ms]
+(pass) agentic blob-cache keys are version-derived > request-timeline key embeds REQUEST_TIMELINE_VERSION
+(pass) agentic blob-cache keys are version-derived > request-chart-data key embeds REQUEST_CHART_DATA_VERSION [0.01ms]
+(pass) agentic blob-cache keys are version-derived > trace-server-metrics key embeds its composite response version
+(pass) agentic blob-cache keys are version-derived > trace-server-metric-source key embeds CHART_SERIES_VERSION
+(pass) agentic blob-cache keys are version-derived > trace-histograms key embeds REQUEST_TIMELINE_VERSION (its payload is read from request_timeline)
+(pass) agentic blob-cache keys are version-derived > resident-sequence-lengths key embeds STATS_VERSION
+(pass) agentic blob-cache keys are version-derived > every key actually contains a version segment (no unversioned literals) [0.07ms]
+
+ 23 pass
+ 0 fail
+ 4736 expect() calls
+Ran 23 tests across 2 files. [551.00ms]

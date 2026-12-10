@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Read-only transport for the official preparer. No fallback to installed gh.
+set -eu
+[ "$1" = api ] || exit 20
+x="${2#https://api.github.com/}"
+if [[ "$x" =~ ^repos/SemiAnalysisAI/InferenceX/actions/artifacts/([0-9]+)/zip$ ]];then
+  cat "$FIXTURE/${BASH_REMATCH[1]}.zip"
+elif [[ "$x" =~ ^repos/SemiAnalysisAI/InferenceX/actions/runs/([0-9]+)/artifacts ]];then
+  cat "$FIXTURE/${BASH_REMATCH[1]}.list"
+elif [[ "$x" =~ ^repos/SemiAnalysisAI/InferenceX/actions/runs/([0-9]+)$ ]];then
+  cat "$FIXTURE/${BASH_REMATCH[1]}.json"
+else echo "Unexpected local gh request" >&2;exit 21;fi
