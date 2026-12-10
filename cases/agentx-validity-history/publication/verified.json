@@ -1,0 +1,32 @@
+[
+  {
+    "point": 439242,
+    "member_sha256": "e70f28b885276e999e97bafefb02e762118b2f288418993885cccb7badc014fc",
+    "valid": false,
+    "reasons": [
+      "insufficient_profile_metric_coverage"
+    ],
+    "start": "2026-08-07T04:45:25.334035",
+    "end": "2026-08-07T05:46:05.335530",
+    "n": 456,
+    "median_ttft": 64.2335,
+    "tput_per_gpu": 2602.39471,
+    "raw_job": 92752700218,
+    "app_run": 31232878647
+  },
+  {
+    "point": 445010,
+    "member_sha256": "6b6c0bbac8cfd2d95076af68f52f2a424ba7be6159ee326963378d501766e23a",
+    "valid": false,
+    "reasons": [
+      "run_cancelled"
+    ],
+    "start": "2026-10-14T03:38:17.211044",
+    "end": "2026-10-14T03:38:35.447288",
+    "n": 1,
+    "median_ttft": 0.86684,
+    "tput_per_gpu": 0,
+    "raw_job": 115523679947,
+    "app_run": 38788334369
+  }
+]

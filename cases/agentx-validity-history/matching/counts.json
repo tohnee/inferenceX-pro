@@ -1,0 +1,131 @@
+{
+  "total": 6448,
+  "categories": {
+    "true": 6157,
+    "false": 7,
+    "field_missing": 0,
+    "artifact_unavailable": 284
+  },
+  "by_month": {
+    "2026-07": {
+      "true": 6
+    },
+    "2026-08": {
+      "true": 1081,
+      "false": 6,
+      "artifact_unavailable": 13
+    },
+    "2026-09": {
+      "true": 1426,
+      "artifact_unavailable": 12
+    },
+    "2026-10": {
+      "true": 1978,
+      "artifact_unavailable": 92,
+      "false": 1
+    },
+    "2026-11": {
+      "true": 1491,
+      "artifact_unavailable": 145
+    },
+    "2026-12": {
+      "true": 175,
+      "artifact_unavailable": 22
+    }
+  },
+  "by_model": {
+    "kimik3": {
+      "true": 402,
+      "artifact_unavailable": 28,
+      "false": 1
+    },
+    "qwen3.5": {
+      "true": 953,
+      "artifact_unavailable": 16
+    },
+    "minimaxm3": {
+      "true": 536,
+      "false": 3,
+      "artifact_unavailable": 16
+    },
+    "glm5.2": {
+      "true": 464,
+      "false": 3,
+      "artifact_unavailable": 7
+    },
+    "dsv4": {
+      "true": 773,
+      "artifact_unavailable": 19
+    },
+    "glm5.1": {
+      "true": 2
+    },
+    "qwen3.8next": {
+      "true": 183,
+      "artifact_unavailable": 96
+    },
+    "dsv41flash": {
+      "true": 1435,
+      "artifact_unavailable": 7
+    },
+    "glm5.3": {
+      "true": 43,
+      "artifact_unavailable": 32
+    },
+    "musespark": {
+      "true": 366,
+      "artifact_unavailable": 26
+    },
+    "minimaxm31flash": {
+      "true": 507,
+      "artifact_unavailable": 15
+    },
+    "kimik3.1": {
+      "true": 345,
+      "artifact_unavailable": 17
+    },
+    "glm5.3flash": {
+      "true": 148,
+      "artifact_unavailable": 5
+    }
+  },
+  "by_source_repo": {
+    "SemiAnalysisAI/InferenceX": {
+      "true": 6157,
+      "false": 7,
+      "artifact_unavailable": 13
+    },
+    "unknown": {
+      "artifact_unavailable": 221
+    },
+    "NVIDIA/nv-perf-sa-review": {
+      "artifact_unavailable": 39
+    },
+    "SemiAnalysisAI/InferenceX-Private-TPU": {
+      "artifact_unavailable": 11
+    }
+  },
+  "false_reasons": {
+    "insufficient_profile_metric_coverage": 6,
+    "run_cancelled": 1
+  },
+  "runs_per_category": {
+    "true": 612,
+    "false": 5,
+    "artifact_unavailable": 36
+  },
+  "unavailable_reasons": {
+    "raw_inventory_empty": 13,
+    "source_repository_unknown": 213,
+    "no_positive_source_run": 8,
+    "source_outside_public_inferencex": 50
+  },
+  "methods": {
+    "run_18_metrics": 6163,
+    "run_8_latency_metrics_and_sibling": 1
+  },
+  "point_sha_duplicates": [],
+  "unique_summary_sha": 6164,
+  "count_disagreement": [],
+  "conc_disagreement": []
+}

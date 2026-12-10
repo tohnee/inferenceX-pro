@@ -1,0 +1,24 @@
+{
+  "total_unique_readable_raw_members": 6483,
+  "total_member_locations": 6488,
+  "member_flags": {
+    "true": 6457,
+    "false": 26
+  },
+  "false_member_disposition": {
+    "matched_sibling_and_measurements": 7,
+    "no_matching_measurement_in_population": 15,
+    "no_points_from_run_in_population": 4
+  },
+  "read_outcomes_by_artifact": {
+    "ok": 6483,
+    "member_missing": 707
+  },
+  "matched_points_by_source": {
+    "gcs": 5389,
+    "github": 775
+  },
+  "unique_fingerprints_used": 6164,
+  "counts_checked": 6164,
+  "conc_checked": 6164
+}

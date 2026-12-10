@@ -1,0 +1,138 @@
+{
+  "pr": {
+    "number": 3951,
+    "html_url": "https://github.com/SemiAnalysisAI/InferenceX/pull/3951",
+    "state": "closed",
+    "merged": true,
+    "merged_at": "2026-10-15T18:45:31Z",
+    "merge_commit_sha": "303e296d973a9e165aa2e084e112667042deb966",
+    "title": "[AMD][MI355X] Kimi-K3 vLLM AgentX nightly fe4df3df with dcp8 c2-c48 sweep / [AMD][MI355X] Kimi-K3 vLLM AgentX 更新镜像至 nightly fe4df3df 并扫描 dcp8 c2-c48"
+  },
+  "reuse_comments": [
+    {
+      "id": 6173469379,
+      "body": "/reuse-sweep-run 38451594384",
+      "created_at": "2026-10-14T16:45:28Z",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/pull/3951#issuecomment-6173469379"
+    }
+  ],
+  "source": {
+    "id": 38451594384,
+    "path": ".github/workflows/run-sweep.yml",
+    "event": "pull_request",
+    "run_attempt": 3,
+    "conclusion": "success",
+    "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d",
+    "created_at": "2026-10-13T19:02:02Z",
+    "updated_at": "2026-10-14T08:44:21Z",
+    "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/38451594384",
+    "display_title": "Run Sweep - [AMD][MI355X] Kimi-K3 vLLM AgentX nightly fe4df3df with dcp8 c2-c48 sweep / [AMD][MI355X] Kimi-K3 vLLM AgentX 更新镜像至 nightly fe4df3df 并扫描 dcp8 c2-c48"
+  },
+  "merge": {
+    "id": 38788276037,
+    "path": ".github/workflows/merge-ingest.yml",
+    "event": "push",
+    "run_attempt": 1,
+    "conclusion": "success",
+    "head_sha": "303e296d973a9e165aa2e084e112667042deb966",
+    "created_at": "2026-10-15T18:45:34Z",
+    "updated_at": "2026-10-15T18:45:59Z",
+    "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/38788276037",
+    "display_title": "Merge Ingest - [AMD][MI355X] Kimi-K3 vLLM AgentX nightly fe4df3df with dcp8 c2-c48 sweep / [AMD][MI355X] Kimi-K3 vLLM AgentX 更新镜像至 nightly fe4df3df 并扫描 dcp8 c2-c48 (#3951)\n\n* perf(amd): Kimi-K3 MI355X vLLM AgentX c1 dcp1 with max-num-seqs 1\n\nRun only the dcp1 c1 arm and drop its max-num-seqs from 2 to 1.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* perf(amd): Kimi-K3 MI355X vLLM AgentX nightly fe4df3df with no-draft c92/c96\n\n- Update the image from nightly-rocm100-81198e97 ..."
+  },
+  "app": {
+    "id": 38788334369,
+    "path": ".github/workflows/ingest-results.yml",
+    "event": "repository_dispatch",
+    "run_attempt": 1,
+    "conclusion": "success",
+    "head_sha": "b13806f86e03eeb7d5aa436463505c1b60e14c83",
+    "created_at": "2026-10-15T18:45:59Z",
+    "updated_at": "2026-10-15T18:48:58Z",
+    "html_url": "https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/38788334369",
+    "display_title": "ingest-agentic-results"
+  },
+  "app_job": {
+    "id": 116606047684,
+    "run_id": 38788334369,
+    "html_url": "https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/38788334369/job/116606047684",
+    "name": "Ingest benchmark results",
+    "conclusion": "success"
+  },
+  "power": {
+    "id": 11999465519,
+    "node_id": "MDg6QXJ0aWZhY3QxMTk5OTQ2NTUxOQ==",
+    "name": "power-publication-38451594384",
+    "size_in_bytes": 4541,
+    "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX-app/actions/artifacts/11999465519",
+    "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX-app/actions/artifacts/11999465519/zip",
+    "expired": false,
+    "digest": "sha256:173e5574ff8ad1ea5cb91b2c6dfa28bf89580b43f6894379891f9cfed3b83776",
+    "created_at": "2026-10-15T18:48:53Z",
+    "updated_at": "2026-10-15T18:48:53Z",
+    "expires_at": "2027-01-13T18:45:59Z",
+    "workflow_run": {
+      "id": 38788334369,
+      "repository_id": 1178363326,
+      "head_repository_id": 1178363326,
+      "head_branch": "master",
+      "head_sha": "b13806f86e03eeb7d5aa436463505c1b60e14c83"
+    }
+  },
+  "raw": {
+    "run_id": 38451594384,
+    "artifact_id": 11868038479,
+    "artifact_name": "agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7",
+    "size": 1803979,
+    "source": "gcs",
+    "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7_11868038479.zip?generation=1792131491623847",
+    "date": "2026-10-13",
+    "md5Hash": "1rXJ6iG7+rmqzCxppmxD8g==",
+    "crc32c": "aUA2ZQ==",
+    "generation": "1792131491623847",
+    "github": {
+      "id": 11868038479,
+      "name": "agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7",
+      "size_in_bytes": 1803979,
+      "created_at": "2026-10-14T03:39:07Z",
+      "expires_at": "2027-01-11T19:02:03Z",
+      "digest": "sha256:34f1fb35ff4a7937ceb3fe302c3da81d52e8b3b92ac2bd8b9bb3caa8162cc04a",
+      "workflow_run": {
+        "id": 38451594384,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "amd/kimik3-mi355x-vllm-1012",
+        "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+      }
+    },
+    "sha256": "34f1fb35ff4a7937ceb3fe302c3da81d52e8b3b92ac2bd8b9bb3caa8162cc04a"
+  },
+  "bmk": {
+    "run_id": 38451594384,
+    "artifact_id": 11868197219,
+    "artifact_name": "bmk_agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7",
+    "size": 1721,
+    "source": "gcs",
+    "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/bmk_agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7_11868197219.zip?generation=1792131487678714",
+    "date": "2026-10-13",
+    "md5Hash": "d6g/vfbdvrYVrtv7duTowg==",
+    "crc32c": "y/AZ0g==",
+    "generation": "1792131487678714",
+    "github": {
+      "id": 11868197219,
+      "name": "bmk_agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7",
+      "size_in_bytes": 1721,
+      "created_at": "2026-10-14T03:39:06Z",
+      "expires_at": "2027-01-11T19:02:03Z",
+      "digest": "sha256:6fe6b6816f26919248d8fc4ee0ee3db1bf140e4e5f08b9c7ad048751ef37c9b6",
+      "workflow_run": {
+        "id": 38451594384,
+        "repository_id": 1018687398,
+        "head_repository_id": 1018687398,
+        "head_branch": "amd/kimik3-mi355x-vllm-1012",
+        "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+      }
+    },
+    "sha256": "6fe6b6816f26919248d8fc4ee0ee3db1bf140e4e5f08b9c7ad048751ef37c9b6"
+  }
+}

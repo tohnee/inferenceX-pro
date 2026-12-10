@@ -1,0 +1,884 @@
+[
+  {
+    "source": {
+      "id": 31141585420,
+      "path": ".github/workflows/run-sweep.yml",
+      "run_attempt": 3,
+      "conclusion": "success",
+      "status": "completed",
+      "event": "pull_request",
+      "head_sha": "03e93e72e6474764e341f38cb9e1245dd5c304c9",
+      "created_at": "2026-08-07T02:33:20Z",
+      "updated_at": "2026-08-07T23:25:45Z",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31141585420"
+    },
+    "points": {
+      "439242": {
+        "attempt": 1,
+        "archive": "31141585420-logs_attempt_1.zip",
+        "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-08-07/Run_Sweep_-__Klaud_Cold__glm5_2-fp4-b200-sglang-agentic-mtp__GLM-5_2_NVFP4_B200_AgentX_with_EAGLE_MT_31141585420/logs_attempt_1.zip?generation=1791591771654697",
+        "member": "10_agentic _ (lmsysorg_sglangv0.5.16-cu130, nvidia_GLM-5.2-NVFP4, glm5.2, fp4, sglang, clusterb200... _ p0.000  glm5.2 fp4 clusterb200-dgxc sgl TP8 mtp dram KV offload hicache c16.txt",
+        "job": {
+          "name": "agentic / (lmsysorg/sglang:v0.5.16-cu130, nvidia/GLM-5.2-NVFP4, glm5.2, fp4, sglang, cluster:b200... / p0.000 | glm5.2 fp4 cluster:b200-dgxc sgl TP8 mtp dram KV offload hicache c16",
+          "id": 92752700218,
+          "conclusion": "failure",
+          "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31141585420/job/92752700218"
+        },
+        "harness": "b7b16cf851885567988a643282266bce74e34437",
+        "head": "03e93e72e6474764e341f38cb9e1245dd5c304c9",
+        "base": "7667f21ba20b0b6ea0fa1cf8d950540d68f023d8",
+        "artifact_id": 8983565236,
+        "tested_sha": "eceb9d7de3d8bb8a438b823617378e5573b725ba",
+        "lines": [
+          {
+            "n": 15,
+            "text": "2026-08-07T03:19:02.5525021Z Uses: SemiAnalysisAI/InferenceX/.github/workflows/benchmark-tmpl.yml@refs/pull/2448/merge (eceb9d7de3d8bb8a438b823617378e5573b725ba)"
+          },
+          {
+            "n": 223,
+            "text": "2026-08-07T03:19:03.3726026Z HEAD is now at 0bc999b96 Merge e8c76da36ba1bd42b54224db6ef3d33bf1205372 into d4363bd7fd5bda1391d2d0a46d834cecc363c0d6"
+          },
+          {
+            "n": 277,
+            "text": "2026-08-07T03:19:09.0515098Z HEAD is now at eceb9d7de Merge 03e93e72e6474764e341f38cb9e1245dd5c304c9 into 7667f21ba20b0b6ea0fa1cf8d950540d68f023d8"
+          },
+          {
+            "n": 290,
+            "text": "2026-08-07T03:19:09.4722095Z Submodule path 'utils/aiperf': checked out 'b7b16cf851885567988a643282266bce74e34437'"
+          },
+          {
+            "n": 683,
+            "text": "2026-08-07T03:19:34.3240733Z  + aiperf==0.12.0 (from file:///workspace/utils/aiperf)"
+          },
+          {
+            "n": 3415,
+            "text": "2026-08-07T05:46:08.7893137Z 05:46:08.788 ERROR    Profiling metric coverage below the required 98.0% for phase 'profiling': TTFT=73.8%, inter-token latency=74.1% over the configured 3600.0s duration. At least one required metric stopped more than 72.0s before the nominal profiling end; check inference server logs for a stalled or unavailable server. (records_manager.py:1834)"
+          },
+          {
+            "n": 3416,
+            "text": "2026-08-07T05:46:09.1145411Z 05:46:09.113 ERROR    Received fatal profile-results validation error: Profiling metric coverage below the required 98.0% for phase 'profiling': TTFT=73.8%, inter-token latency=74.1% over the configured 3600.0s duration. At least one required metric stopped more than 72.0s before the nominal profiling end; check inference server logs for a stalled or unavailable server. (system_controller.py:681)"
+          },
+          {
+            "n": 3558,
+            "text": "2026-08-07T05:47:19.3391552Z │    Error: ProfileMetricCoverageError                                         │"
+          },
+          {
+            "n": 3559,
+            "text": "2026-08-07T05:47:19.3392504Z │    Reason: Profiling metric coverage below the required 98.0% for phase      │"
+          },
+          {
+            "n": 3598,
+            "text": "2026-08-07T05:48:09.8232910Z Validated aiperf request error rate: 0/456 = 0.000% <= 10.000%"
+          },
+          {
+            "n": 3599,
+            "text": "2026-08-07T05:48:09.8293984Z ERROR: agentic trace replay exited with code 1 after writing available results"
+          },
+          {
+            "n": 3600,
+            "text": "2026-08-07T05:48:28.1280831Z srun: error: gpu-2-5: task 0: Exited with exit code 1"
+          },
+          {
+            "n": 3602,
+            "text": "2026-08-07T05:48:28.1694268Z ##[error]Process completed with exit code 1."
+          },
+          {
+            "n": 3672,
+            "text": "2026-08-07T05:48:31.4818696Z Artifact bmk_agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_04 successfully finalized. Artifact ID 8983562945"
+          },
+          {
+            "n": 3673,
+            "text": "2026-08-07T05:48:31.4820391Z Artifact bmk_agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_04 has been successfully uploaded! Final size is 1853 bytes. Artifact ID is 8983562945"
+          },
+          {
+            "n": 3749,
+            "text": "2026-08-07T05:48:38.2475871Z Artifact agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_04 successfully finalized. Artifact ID 8983565236"
+          },
+          {
+            "n": 3750,
+            "text": "2026-08-07T05:48:38.2477592Z Artifact agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_04 has been successfully uploaded! Final size is 17585543 bytes. Artifact ID is 8983565236"
+          }
+        ]
+      }
+    },
+    "production_dispatches": [
+      {
+        "attempt": 1,
+        "archive": "31232842323-logs_attempt_1.zip",
+        "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-08-08/Run_Sweep_-__Klaud_Cold__glm5_2-fp4-b200-sglang-agentic-mtp__GLM-5_2_NVFP4_B200_AgentX_with_EAGLE_MT_31232842323/logs_attempt_1.zip?generation=1786169685975667",
+        "member": "0_trigger-agentic-ingest.txt",
+        "merge": {
+          "id": 31232842323,
+          "path": ".github/workflows/run-sweep.yml",
+          "run_attempt": 1,
+          "conclusion": "success",
+          "status": "completed",
+          "event": "push",
+          "head_sha": "0ae7add57aa4b2cbdad763426a988d6dd4b6af9d",
+          "created_at": "2026-08-08T01:31:24Z",
+          "updated_at": "2026-08-08T01:32:17Z",
+          "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31232842323"
+        },
+        "lines": [
+          {
+            "n": 38,
+            "text": "2026-08-08T01:32:14.1148104Z       \"source-run-id\": \"31141585420\","
+          },
+          {
+            "n": 39,
+            "text": "2026-08-08T01:32:14.1148666Z       \"merge-run-id\": \"31232842323\","
+          },
+          {
+            "n": 40,
+            "text": "2026-08-08T01:32:14.1149225Z       \"database-target\": \"production\""
+          }
+        ],
+        "app_candidates": [
+          {
+            "id": 31232878647,
+            "path": ".github/workflows/ingest-agentic-results.yml",
+            "run_attempt": 1,
+            "conclusion": "success",
+            "status": "completed",
+            "event": "repository_dispatch",
+            "head_sha": "4097c8c8cc39eee541da2aaeed59434d9638f05a",
+            "created_at": "2026-08-08T01:32:17Z",
+            "updated_at": "2026-08-08T01:34:00Z",
+            "html_url": "https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/31232878647",
+            "gcs_job_logs": 0,
+            "jobs": [
+              {
+                "id": 93040000897,
+                "name": "Ingest agentic benchmark results",
+                "conclusion": "success",
+                "html_url": "https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/31232878647/job/93040000897",
+                "log": {
+                  "http": 410
+                }
+              }
+            ],
+            "artifact_count": 0
+          }
+        ]
+      }
+    ],
+    "pr": {
+      "number": 2448,
+      "merged_at": "2026-08-08T01:31:21Z",
+      "merge_commit_sha": "0ae7add57aa4b2cbdad763426a988d6dd4b6af9d",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/pull/2448"
+    }
+  },
+  {
+    "source": {
+      "id": 31229823255,
+      "path": ".github/workflows/run-sweep.yml",
+      "run_attempt": 1,
+      "conclusion": "failure",
+      "status": "completed",
+      "event": "pull_request",
+      "head_sha": "8c4d33868d6b10291cbc63dc399f4ad228535455",
+      "created_at": "2026-08-08T00:20:36Z",
+      "updated_at": "2026-08-08T03:44:04Z",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31229823255"
+    },
+    "points": {
+      "439301": {
+        "attempt": 1,
+        "archive": "31229823255-logs_attempt_1.zip",
+        "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-08-08/Run_Sweep_-_Refresh_GLM-5_2_FP8_MI325X_AgentX_with_MTP_31229823255/logs_attempt_1.zip?generation=1791591821167098",
+        "member": "13_agentic _ (lmsysorg_sglangv0.5.16-rocm720-mi30x, zai-org_GLM-5.2-FP8, glm5.2, fp8, sglang, clust... _ p0.000  glm5.2 fp8 clustermi325x-amds sgl TP8 mtp   c2.txt",
+        "job": {
+          "name": "agentic / (lmsysorg/sglang:v0.5.16-rocm720-mi30x, zai-org/GLM-5.2-FP8, glm5.2, fp8, sglang, clust... / p0.000 | glm5.2 fp8 cluster:mi325x-amds sgl TP8 mtp   c2",
+          "id": 93031505836,
+          "conclusion": "failure",
+          "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31229823255/job/93031505836"
+        },
+        "harness": "bcfc235c552a17de6d1a7a5d2345cf012401588d",
+        "head": "8c4d33868d6b10291cbc63dc399f4ad228535455",
+        "base": "64b3ca76f8065119e27dbbaac2e9bfa6946c879c",
+        "artifact_id": 9014449911,
+        "tested_sha": "676e1b90f443602683f917603659af571a62a9e9",
+        "lines": [
+          {
+            "n": 15,
+            "text": "2026-08-08T00:22:24.7574862Z Uses: SemiAnalysisAI/InferenceX/.github/workflows/benchmark-tmpl.yml@refs/pull/2528/merge (676e1b90f443602683f917603659af571a62a9e9)"
+          },
+          {
+            "n": 213,
+            "text": "2026-08-08T00:22:29.9348508Z HEAD is now at 89e45a876 Merge 4e500c91db84863a3dcd44a95d4f1e01aa5b64da into de493d8597035e6692833de6189b567887968460"
+          },
+          {
+            "n": 268,
+            "text": "2026-08-08T00:22:52.3309699Z HEAD is now at 676e1b90f Merge 8c4d33868d6b10291cbc63dc399f4ad228535455 into 64b3ca76f8065119e27dbbaac2e9bfa6946c879c"
+          },
+          {
+            "n": 281,
+            "text": "2026-08-08T00:22:55.2836281Z Submodule path 'utils/aiperf': checked out 'bcfc235c552a17de6d1a7a5d2345cf012401588d'"
+          },
+          {
+            "n": 660,
+            "text": "2026-08-08T00:23:28.2511106Z  + aiperf==0.12.0 (from file:///workspace/utils/aiperf)"
+          },
+          {
+            "n": 3271,
+            "text": "2026-08-08T01:34:29.9129557Z 01:34:29.904 ERROR    Profiling metric coverage below the required 98.0% for phase 'profiling': TTFT=93.0%, inter-token latency=100.0% over the configured 3600.0s duration. At least one required metric stopped more than 72.0s before the nominal profiling end; check inference server logs for a stalled or unavailable server. (records_manager.py:1834)"
+          },
+          {
+            "n": 3272,
+            "text": "2026-08-08T01:34:30.0492320Z 01:34:30.040 ERROR    Received fatal profile-results validation error: Profiling metric coverage below the required 98.0% for phase 'profiling': TTFT=93.0%, inter-token latency=100.0% over the configured 3600.0s duration. At least one required metric stopped more than 72.0s before the nominal profiling end; check inference server logs for a stalled or unavailable server. (system_controller.py:681)"
+          },
+          {
+            "n": 3398,
+            "text": "2026-08-08T01:34:52.8733169Z │    Error: ProfileMetricCoverageError                                         │"
+          },
+          {
+            "n": 3399,
+            "text": "2026-08-08T01:34:52.8733687Z │    Reason: Profiling metric coverage below the required 98.0% for phase      │"
+          },
+          {
+            "n": 3435,
+            "text": "2026-08-08T01:35:16.4061292Z Validated aiperf request error rate: 0/130 = 0.000% <= 10.000%"
+          },
+          {
+            "n": 3436,
+            "text": "2026-08-08T01:35:16.4095209Z ERROR: agentic trace replay exited with code 1 after writing available results"
+          },
+          {
+            "n": 3437,
+            "text": "2026-08-08T01:35:32.6528902Z srun: error: chi-mi325x-pod1-125.ord.vultr.cpe.ice.amd.com: task 0: Exited with exit code 1"
+          },
+          {
+            "n": 3439,
+            "text": "2026-08-08T01:35:32.6548163Z + scancel 8498"
+          },
+          {
+            "n": 3441,
+            "text": "2026-08-08T01:35:32.6758968Z ##[error]Process completed with exit code 1."
+          },
+          {
+            "n": 3509,
+            "text": "2026-08-08T01:35:33.6432100Z Artifact bmk_agentic_glm5.2_tp8_conc2_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc2_mi325x-amds_03 successfully finalized. Artifact ID 9014448604"
+          },
+          {
+            "n": 3510,
+            "text": "2026-08-08T01:35:33.6433302Z Artifact bmk_agentic_glm5.2_tp8_conc2_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc2_mi325x-amds_03 has been successfully uploaded! Final size is 1822 bytes. Artifact ID is 9014448604"
+          },
+          {
+            "n": 3582,
+            "text": "2026-08-08T01:35:38.6355290Z Artifact agentic_glm5.2_tp8_conc2_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc2_mi325x-amds_03 successfully finalized. Artifact ID 9014449911"
+          },
+          {
+            "n": 3583,
+            "text": "2026-08-08T01:35:38.6356865Z Artifact agentic_glm5.2_tp8_conc2_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc2_mi325x-amds_03 has been successfully uploaded! Final size is 7684347 bytes. Artifact ID is 9014449911"
+          }
+        ]
+      }
+    },
+    "production_dispatches": [
+      {
+        "attempt": 1,
+        "archive": "31283264306-logs_attempt_1.zip",
+        "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-08-08/Run_Sweep_-_Refresh_GLM-5_2_FP8_MI325X_AgentX_with_MTP___2528_____feat__refresh_GLM-5_2_MI325X_Agent_31283264306/logs_attempt_1.zip?generation=1786256127259899",
+        "member": "0_trigger-agentic-ingest.txt",
+        "merge": {
+          "id": 31283264306,
+          "path": ".github/workflows/run-sweep.yml",
+          "run_attempt": 1,
+          "conclusion": "success",
+          "status": "completed",
+          "event": "push",
+          "head_sha": "8d7c906a5f551b85c203302aa83f3711353f5934",
+          "created_at": "2026-08-08T23:07:28Z",
+          "updated_at": "2026-08-08T23:08:12Z",
+          "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31283264306"
+        },
+        "lines": [
+          {
+            "n": 38,
+            "text": "2026-08-08T23:08:10.5961576Z       \"source-run-id\": \"31229823255\","
+          },
+          {
+            "n": 39,
+            "text": "2026-08-08T23:08:10.5962354Z       \"merge-run-id\": \"31283264306\","
+          },
+          {
+            "n": 40,
+            "text": "2026-08-08T23:08:10.5963037Z       \"database-target\": \"production\""
+          }
+        ],
+        "app_candidates": [
+          {
+            "id": 31283288612,
+            "path": ".github/workflows/ingest-agentic-results.yml",
+            "run_attempt": 1,
+            "conclusion": "success",
+            "status": "completed",
+            "event": "repository_dispatch",
+            "head_sha": "25e1464c64b223222d52f26c8ea1cc447e62d801",
+            "created_at": "2026-08-08T23:08:12Z",
+            "updated_at": "2026-08-08T23:09:55Z",
+            "html_url": "https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/31283288612",
+            "gcs_job_logs": 0,
+            "jobs": [
+              {
+                "id": 93167921531,
+                "name": "Ingest agentic benchmark results",
+                "conclusion": "success",
+                "html_url": "https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/31283288612/job/93167921531",
+                "log": {
+                  "http": 410
+                }
+              }
+            ],
+            "artifact_count": 0
+          }
+        ]
+      }
+    ],
+    "pr": {
+      "number": 2528,
+      "merged_at": "2026-08-08T23:07:25Z",
+      "merge_commit_sha": "8d7c906a5f551b85c203302aa83f3711353f5934",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/pull/2528"
+    }
+  },
+  {
+    "source": {
+      "id": 31558297538,
+      "path": ".github/workflows/run-sweep.yml",
+      "run_attempt": 1,
+      "conclusion": "success",
+      "status": "completed",
+      "event": "pull_request",
+      "head_sha": "053c93af724aea0daa60b0c4d8a630664f283cc0",
+      "created_at": "2026-08-12T02:53:16Z",
+      "updated_at": "2026-08-12T12:52:14Z",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31558297538"
+    },
+    "points": {
+      "439555": {
+        "attempt": 1,
+        "archive": "31558297538-logs_attempt_1.zip",
+        "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-08-12/Run_Sweep_-__AMD___AGENTX__MiniMax-M3_FP4_MTP_on_MI355X_31558297538/logs_attempt_1.zip?generation=1791592970210402",
+        "member": "9_agentic _ (vllm_vllm-openai-rocmv0.27.1, amd_MiniMax-M3-MXFP4, minimaxm3, fp4, vllm, clustermi3... _ p0.000  minimaxm3 fp4 clustermi355x-amds vllm TP4 mtp   c4.txt",
+        "job": {
+          "name": "agentic / (vllm/vllm-openai-rocm:v0.27.1, amd/MiniMax-M3-MXFP4, minimaxm3, fp4, vllm, cluster:mi3... / p0.000 | minimaxm3 fp4 cluster:mi355x-amds vllm TP4 mtp   c4",
+          "id": 93995347716,
+          "conclusion": "success",
+          "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31558297538/job/93995347716"
+        },
+        "harness": "49634d1c6c2e6dcc18979d704a65e7c7064efc49",
+        "head": "053c93af724aea0daa60b0c4d8a630664f283cc0",
+        "base": "691b8f79c5c0dfd840f4fbf766354668b8aa85fe",
+        "artifact_id": 9142069279,
+        "tested_sha": "c424c0af838d7ab643062713f228192cf9b6ded7",
+        "lines": [
+          {
+            "n": 15,
+            "text": "2026-08-12T10:24:14.5050634Z Uses: SemiAnalysisAI/InferenceX/.github/workflows/benchmark-tmpl.yml@refs/pull/2487/merge (c424c0af838d7ab643062713f228192cf9b6ded7)"
+          },
+          {
+            "n": 214,
+            "text": "2026-08-12T10:24:16.2385883Z HEAD is now at c424c0af8 Merge 053c93af724aea0daa60b0c4d8a630664f283cc0 into 691b8f79c5c0dfd840f4fbf766354668b8aa85fe"
+          },
+          {
+            "n": 259,
+            "text": "2026-08-12T10:24:23.3212851Z HEAD is now at c424c0af8 Merge 053c93af724aea0daa60b0c4d8a630664f283cc0 into 691b8f79c5c0dfd840f4fbf766354668b8aa85fe"
+          },
+          {
+            "n": 272,
+            "text": "2026-08-12T10:24:24.1564640Z Submodule path 'utils/aiperf': checked out '49634d1c6c2e6dcc18979d704a65e7c7064efc49'"
+          },
+          {
+            "n": 399,
+            "text": "2026-08-12T10:41:14.4483980Z srun: error: mia1-p01-g17: task 0: Exited with exit code 1"
+          },
+          {
+            "n": 684,
+            "text": "2026-08-12T10:42:36.4473590Z  + aiperf==0.12.0 (from file:///workspace/utils/aiperf)"
+          },
+          {
+            "n": 2845,
+            "text": "2026-08-12T12:51:29.3272819Z 12:51:29.326 ERROR    Profiling metric coverage below the required 98.0% for phase 'profiling': TTFT=96.9%, inter-token latency=97.5% over the configured 3600.0s duration. Neither latency signal extended into the final 72.0s before the nominal profiling end; check inference server logs for a stalled or unavailable server. (records_manager.py:1834)"
+          },
+          {
+            "n": 2846,
+            "text": "2026-08-12T12:51:29.5430850Z 12:51:29.542 ERROR    Received fatal profile-results validation error: Profiling metric coverage below the required 98.0% for phase 'profiling': TTFT=96.9%, inter-token latency=97.5% over the configured 3600.0s duration. Neither latency signal extended into the final 72.0s before the nominal profiling end; check inference server logs for a stalled or unavailable server. (system_controller.py:681)"
+          },
+          {
+            "n": 2958,
+            "text": "2026-08-12T12:51:38.8924347Z │    Error: ProfileMetricCoverageError                                         │"
+          },
+          {
+            "n": 2959,
+            "text": "2026-08-12T12:51:38.8924792Z │    Reason: Profiling metric coverage below the required 98.0% for phase      │"
+          },
+          {
+            "n": 2998,
+            "text": "2026-08-12T12:51:47.6781710Z Validated aiperf request error rate: 0/309 = 0.000% <= 10.000%"
+          },
+          {
+            "n": 2999,
+            "text": "2026-08-12T12:51:47.6816093Z ERROR: agentic trace replay exited with code 1 after writing available results"
+          },
+          {
+            "n": 3002,
+            "text": "2026-08-12T12:51:51.6566350Z srun: error: mia1-p01-g17: task 0: Exited with exit code 1"
+          },
+          {
+            "n": 3003,
+            "text": "2026-08-12T12:51:51.6585490Z + scancel 38686"
+          },
+          {
+            "n": 3005,
+            "text": "2026-08-12T12:51:51.8619380Z Validated aiperf request error rate: 0/309 = 0.000% <= 10.000%"
+          },
+          {
+            "n": 3073,
+            "text": "2026-08-12T12:51:52.9223047Z Artifact bmk_agentic_minimaxm3_tp4_conc4_kvnone_spec-mtp_fp4_vllm_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc4_mi355x-amds_04 successfully finalized. Artifact ID 9142068017"
+          },
+          {
+            "n": 3074,
+            "text": "2026-08-12T12:51:52.9224589Z Artifact bmk_agentic_minimaxm3_tp4_conc4_kvnone_spec-mtp_fp4_vllm_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc4_mi355x-amds_04 has been successfully uploaded! Final size is 1923 bytes. Artifact ID is 9142068017"
+          },
+          {
+            "n": 3146,
+            "text": "2026-08-12T12:51:55.0724073Z Artifact agentic_minimaxm3_tp4_conc4_kvnone_spec-mtp_fp4_vllm_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc4_mi355x-amds_04 successfully finalized. Artifact ID 9142069279"
+          },
+          {
+            "n": 3147,
+            "text": "2026-08-12T12:51:55.0725858Z Artifact agentic_minimaxm3_tp4_conc4_kvnone_spec-mtp_fp4_vllm_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc4_mi355x-amds_04 has been successfully uploaded! Final size is 4901747 bytes. Artifact ID is 9142069279"
+          }
+        ]
+      },
+      "439560": {
+        "attempt": 1,
+        "archive": "31558297538-logs_attempt_1.zip",
+        "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-08-12/Run_Sweep_-__AMD___AGENTX__MiniMax-M3_FP4_MTP_on_MI355X_31558297538/logs_attempt_1.zip?generation=1791592970210402",
+        "member": "10_agentic _ (vllm_vllm-openai-rocmv0.27.1, amd_MiniMax-M3-MXFP4, minimaxm3, fp4, vllm, clustermi3... _ p0.000  minimaxm3 fp4 clustermi355x-amds vllm TP4 mtp   c1.txt",
+        "job": {
+          "name": "agentic / (vllm/vllm-openai-rocm:v0.27.1, amd/MiniMax-M3-MXFP4, minimaxm3, fp4, vllm, cluster:mi3... / p0.000 | minimaxm3 fp4 cluster:mi355x-amds vllm TP4 mtp   c1",
+          "id": 93995347676,
+          "conclusion": "success",
+          "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31558297538/job/93995347676"
+        },
+        "harness": "49634d1c6c2e6dcc18979d704a65e7c7064efc49",
+        "head": "053c93af724aea0daa60b0c4d8a630664f283cc0",
+        "base": "691b8f79c5c0dfd840f4fbf766354668b8aa85fe",
+        "artifact_id": 9139381918,
+        "tested_sha": "c424c0af838d7ab643062713f228192cf9b6ded7",
+        "lines": [
+          {
+            "n": 15,
+            "text": "2026-08-12T10:17:25.4550909Z Uses: SemiAnalysisAI/InferenceX/.github/workflows/benchmark-tmpl.yml@refs/pull/2487/merge (c424c0af838d7ab643062713f228192cf9b6ded7)"
+          },
+          {
+            "n": 261,
+            "text": "2026-08-12T10:17:34.6497984Z HEAD is now at c424c0af8 Merge 053c93af724aea0daa60b0c4d8a630664f283cc0 into 691b8f79c5c0dfd840f4fbf766354668b8aa85fe"
+          },
+          {
+            "n": 274,
+            "text": "2026-08-12T10:17:35.6117197Z Submodule path 'utils/aiperf': checked out '49634d1c6c2e6dcc18979d704a65e7c7064efc49'"
+          },
+          {
+            "n": 401,
+            "text": "2026-08-12T10:17:40.3724195Z srun: error: mia1-p01-g09: task 0: Exited with exit code 1"
+          },
+          {
+            "n": 649,
+            "text": "2026-08-12T10:17:53.6901268Z  + aiperf==0.12.0 (from file:///workspace/utils/aiperf)"
+          },
+          {
+            "n": 2731,
+            "text": "2026-08-12T11:24:24.1688822Z 11:24:24.168 ERROR    Profiling metric coverage below the required 98.0% for phase 'profiling': TTFT=97.4%, inter-token latency=97.5% over the configured 3600.0s duration. Neither latency signal extended into the final 72.0s before the nominal profiling end; check inference server logs for a stalled or unavailable server. (records_manager.py:1834)"
+          },
+          {
+            "n": 2732,
+            "text": "2026-08-12T11:24:24.3243757Z 11:24:24.324 ERROR    Received fatal profile-results validation error: Profiling metric coverage below the required 98.0% for phase 'profiling': TTFT=97.4%, inter-token latency=97.5% over the configured 3600.0s duration. Neither latency signal extended into the final 72.0s before the nominal profiling end; check inference server logs for a stalled or unavailable server. (system_controller.py:681)"
+          },
+          {
+            "n": 2833,
+            "text": "2026-08-12T11:24:33.2903471Z │    Error: ProfileMetricCoverageError                                         │"
+          },
+          {
+            "n": 2834,
+            "text": "2026-08-12T11:24:33.2903918Z │    Reason: Profiling metric coverage below the required 98.0% for phase      │"
+          },
+          {
+            "n": 2873,
+            "text": "2026-08-12T11:24:42.4256625Z Validated aiperf request error rate: 0/167 = 0.000% <= 10.000%"
+          },
+          {
+            "n": 2874,
+            "text": "2026-08-12T11:24:42.4290374Z ERROR: agentic trace replay exited with code 1 after writing available results"
+          },
+          {
+            "n": 2877,
+            "text": "2026-08-12T11:24:46.8184165Z srun: error: mia1-p01-g09: task 0: Exited with exit code 1"
+          },
+          {
+            "n": 2878,
+            "text": "2026-08-12T11:24:46.8202577Z + scancel 38683"
+          },
+          {
+            "n": 2880,
+            "text": "2026-08-12T11:24:47.0296720Z Validated aiperf request error rate: 0/167 = 0.000% <= 10.000%"
+          },
+          {
+            "n": 2948,
+            "text": "2026-08-12T11:24:48.1721834Z Artifact bmk_agentic_minimaxm3_tp4_conc1_kvnone_spec-mtp_fp4_vllm_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_07 successfully finalized. Artifact ID 9139381002"
+          },
+          {
+            "n": 2949,
+            "text": "2026-08-12T11:24:48.1723057Z Artifact bmk_agentic_minimaxm3_tp4_conc1_kvnone_spec-mtp_fp4_vllm_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_07 has been successfully uploaded! Final size is 1929 bytes. Artifact ID is 9139381002"
+          },
+          {
+            "n": 3021,
+            "text": "2026-08-12T11:24:50.1479414Z Artifact agentic_minimaxm3_tp4_conc1_kvnone_spec-mtp_fp4_vllm_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_07 successfully finalized. Artifact ID 9139381918"
+          },
+          {
+            "n": 3022,
+            "text": "2026-08-12T11:24:50.1480574Z Artifact agentic_minimaxm3_tp4_conc1_kvnone_spec-mtp_fp4_vllm_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_07 has been successfully uploaded! Final size is 3932295 bytes. Artifact ID is 9139381918"
+          }
+        ]
+      },
+      "439567": {
+        "attempt": 1,
+        "archive": "31558297538-logs_attempt_1.zip",
+        "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-08-12/Run_Sweep_-__AMD___AGENTX__MiniMax-M3_FP4_MTP_on_MI355X_31558297538/logs_attempt_1.zip?generation=1791592970210402",
+        "member": "14_agentic _ (vllm_vllm-openai-rocmv0.27.1, amd_MiniMax-M3-MXFP4, minimaxm3, fp4, vllm, clustermi3... _ p0.000  minimaxm3 fp4 clustermi355x-amds vllm TP2 mtp   c1.txt",
+        "job": {
+          "name": "agentic / (vllm/vllm-openai-rocm:v0.27.1, amd/MiniMax-M3-MXFP4, minimaxm3, fp4, vllm, cluster:mi3... / p0.000 | minimaxm3 fp4 cluster:mi355x-amds vllm TP2 mtp   c1",
+          "id": 93995347699,
+          "conclusion": "success",
+          "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31558297538/job/93995347699"
+        },
+        "harness": "49634d1c6c2e6dcc18979d704a65e7c7064efc49",
+        "head": "053c93af724aea0daa60b0c4d8a630664f283cc0",
+        "base": "691b8f79c5c0dfd840f4fbf766354668b8aa85fe",
+        "artifact_id": 9139393996,
+        "tested_sha": "c424c0af838d7ab643062713f228192cf9b6ded7",
+        "lines": [
+          {
+            "n": 15,
+            "text": "2026-08-12T10:17:44.1139704Z Uses: SemiAnalysisAI/InferenceX/.github/workflows/benchmark-tmpl.yml@refs/pull/2487/merge (c424c0af838d7ab643062713f228192cf9b6ded7)"
+          },
+          {
+            "n": 214,
+            "text": "2026-08-12T10:17:45.8981473Z HEAD is now at c424c0af8 Merge 053c93af724aea0daa60b0c4d8a630664f283cc0 into 691b8f79c5c0dfd840f4fbf766354668b8aa85fe"
+          },
+          {
+            "n": 260,
+            "text": "2026-08-12T10:17:53.1889641Z HEAD is now at c424c0af8 Merge 053c93af724aea0daa60b0c4d8a630664f283cc0 into 691b8f79c5c0dfd840f4fbf766354668b8aa85fe"
+          },
+          {
+            "n": 273,
+            "text": "2026-08-12T10:17:54.0320424Z Submodule path 'utils/aiperf': checked out '49634d1c6c2e6dcc18979d704a65e7c7064efc49'"
+          },
+          {
+            "n": 400,
+            "text": "2026-08-12T10:18:10.4108077Z srun: error: mia1-p01-g11: task 0: Exited with exit code 1"
+          },
+          {
+            "n": 638,
+            "text": "2026-08-12T10:18:22.9930665Z  + aiperf==0.12.0 (from file:///workspace/utils/aiperf)"
+          },
+          {
+            "n": 2660,
+            "text": "2026-08-12T11:24:50.1063323Z 11:24:50.103 ERROR    Profiling metric coverage below the required 98.0% for phase 'profiling': TTFT=97.2%, inter-token latency=97.2% over the configured 3600.0s duration. Neither latency signal extended into the final 72.0s before the nominal profiling end; check inference server logs for a stalled or unavailable server. (records_manager.py:1834)"
+          },
+          {
+            "n": 2661,
+            "text": "2026-08-12T11:24:50.2767685Z 11:24:50.274 ERROR    Received fatal profile-results validation error: Profiling metric coverage below the required 98.0% for phase 'profiling': TTFT=97.2%, inter-token latency=97.2% over the configured 3600.0s duration. Neither latency signal extended into the final 72.0s before the nominal profiling end; check inference server logs for a stalled or unavailable server. (system_controller.py:681)"
+          },
+          {
+            "n": 2762,
+            "text": "2026-08-12T11:24:59.0142221Z │    Error: ProfileMetricCoverageError                                         │"
+          },
+          {
+            "n": 2763,
+            "text": "2026-08-12T11:24:59.0142674Z │    Reason: Profiling metric coverage below the required 98.0% for phase      │"
+          },
+          {
+            "n": 2802,
+            "text": "2026-08-12T11:25:08.3099136Z Validated aiperf request error rate: 0/167 = 0.000% <= 10.000%"
+          },
+          {
+            "n": 2803,
+            "text": "2026-08-12T11:25:08.3143946Z ERROR: agentic trace replay exited with code 1 after writing available results"
+          },
+          {
+            "n": 2806,
+            "text": "2026-08-12T11:25:12.4460414Z srun: error: mia1-p01-g11: task 0: Exited with exit code 1"
+          },
+          {
+            "n": 2807,
+            "text": "2026-08-12T11:25:12.4479415Z + scancel 38684"
+          },
+          {
+            "n": 2809,
+            "text": "2026-08-12T11:25:12.6604515Z Validated aiperf request error rate: 0/167 = 0.000% <= 10.000%"
+          },
+          {
+            "n": 2877,
+            "text": "2026-08-12T11:25:13.7145759Z Artifact bmk_agentic_minimaxm3_tp2_conc1_kvnone_spec-mtp_fp4_vllm_tp2-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_03 successfully finalized. Artifact ID 9139393084"
+          },
+          {
+            "n": 2878,
+            "text": "2026-08-12T11:25:13.7146948Z Artifact bmk_agentic_minimaxm3_tp2_conc1_kvnone_spec-mtp_fp4_vllm_tp2-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_03 has been successfully uploaded! Final size is 1924 bytes. Artifact ID is 9139393084"
+          },
+          {
+            "n": 2950,
+            "text": "2026-08-12T11:25:15.6615237Z Artifact agentic_minimaxm3_tp2_conc1_kvnone_spec-mtp_fp4_vllm_tp2-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_03 successfully finalized. Artifact ID 9139393996"
+          },
+          {
+            "n": 2951,
+            "text": "2026-08-12T11:25:15.6616576Z Artifact agentic_minimaxm3_tp2_conc1_kvnone_spec-mtp_fp4_vllm_tp2-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_03 has been successfully uploaded! Final size is 3998094 bytes. Artifact ID is 9139393996"
+          }
+        ]
+      }
+    },
+    "production_dispatches": [
+      {
+        "attempt": 1,
+        "archive": "31605973416-logs_attempt_1.zip",
+        "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-08-12/Run_Sweep_-__AMD___AGENTX__MiniMax-M3_FP4_MTP_on_MI355X___2487______AMD___WIP___AGENTX__MiniMax-M3_S_31605973416/logs_attempt_1.zip?generation=1786602561489207",
+        "member": "0_trigger-agentic-ingest.txt",
+        "merge": {
+          "id": 31605973416,
+          "path": ".github/workflows/run-sweep.yml",
+          "run_attempt": 1,
+          "conclusion": "success",
+          "status": "completed",
+          "event": "push",
+          "head_sha": "73bd8e2004b8174642deac7360ca2c1cfc804b54",
+          "created_at": "2026-08-12T14:17:33Z",
+          "updated_at": "2026-08-12T14:18:30Z",
+          "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31605973416"
+        },
+        "lines": [
+          {
+            "n": 38,
+            "text": "2026-08-12T14:18:27.3289391Z       \"source-run-id\": \"31558297538\","
+          },
+          {
+            "n": 39,
+            "text": "2026-08-12T14:18:27.3290221Z       \"merge-run-id\": \"31605973416\","
+          },
+          {
+            "n": 40,
+            "text": "2026-08-12T14:18:27.3290954Z       \"database-target\": \"production\""
+          }
+        ],
+        "app_candidates": [
+          {
+            "id": 31606058849,
+            "path": ".github/workflows/ingest-agentic-results.yml",
+            "run_attempt": 1,
+            "conclusion": "success",
+            "status": "completed",
+            "event": "repository_dispatch",
+            "head_sha": "f3c582d3e70d1a6514a6720cf82abf19603ac6da",
+            "created_at": "2026-08-12T14:18:30Z",
+            "updated_at": "2026-08-12T14:20:49Z",
+            "html_url": "https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/31606058849",
+            "gcs_job_logs": 0,
+            "jobs": [
+              {
+                "id": 94145172819,
+                "name": "Ingest agentic benchmark results",
+                "conclusion": "success",
+                "html_url": "https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/31606058849/job/94145172819",
+                "log": {
+                  "http": 410
+                }
+              }
+            ],
+            "artifact_count": 0
+          }
+        ]
+      }
+    ],
+    "pr": {
+      "number": 2487,
+      "merged_at": "2026-08-12T14:17:30Z",
+      "merge_commit_sha": "73bd8e2004b8174642deac7360ca2c1cfc804b54",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/pull/2487"
+    }
+  },
+  {
+    "source": {
+      "id": 31765309673,
+      "path": ".github/workflows/run-sweep.yml",
+      "run_attempt": 2,
+      "conclusion": "success",
+      "status": "completed",
+      "event": "pull_request",
+      "head_sha": "3be6836b1af7669a2211b83cdc5d22b698ca5191",
+      "created_at": "2026-08-14T02:57:36Z",
+      "updated_at": "2026-08-14T07:52:15Z",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673"
+    },
+    "points": {
+      "440062": {
+        "attempt": 1,
+        "archive": "31765309673-logs_attempt_1.zip",
+        "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-08-14/Run_Sweep_-__AMD___AGENTX__GLM-5_2_FP4_MI355X_ATOM_Agentic_MTP_31765309673/logs_attempt_1.zip?generation=1791593920710760",
+        "member": "9_agentic _ (rocm_atom-devubuntu24.04_py3.12_pytorch_release_2.10.0_glm52_agentic_0813, amd_GLM-5.... _ p0.000  glm5.2 fp4 clustermi355x-amds atom TP4 mtp dram KV offload lmcache c8.txt",
+        "job": {
+          "name": "agentic / (rocm/atom-dev:ubuntu24.04_py3.12_pytorch_release_2.10.0_glm52_agentic_0813, amd/GLM-5.... / p0.000 | glm5.2 fp4 cluster:mi355x-amds atom TP4 mtp dram KV offload lmcache c8",
+          "id": 94660184400,
+          "conclusion": "failure",
+          "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31765309673/job/94660184400"
+        },
+        "harness": "754356e9a39acc6cc6afb242d123bb57c3fb6f75",
+        "head": "3be6836b1af7669a2211b83cdc5d22b698ca5191",
+        "base": "d4f825b1101604b5126b18b3ff024207b27c803e",
+        "artifact_id": 9210205845,
+        "tested_sha": "bba7ae6444b169a21bb14e9d486fe0f824488392",
+        "lines": [
+          {
+            "n": 15,
+            "text": "2026-08-14T05:16:32.0203691Z Uses: SemiAnalysisAI/InferenceX/.github/workflows/benchmark-tmpl.yml@refs/pull/2576/merge (bba7ae6444b169a21bb14e9d486fe0f824488392)"
+          },
+          {
+            "n": 268,
+            "text": "2026-08-14T05:16:40.5988618Z HEAD is now at bba7ae644 Merge 3be6836b1af7669a2211b83cdc5d22b698ca5191 into d4f825b1101604b5126b18b3ff024207b27c803e"
+          },
+          {
+            "n": 281,
+            "text": "2026-08-14T05:16:41.3591025Z Submodule path 'utils/aiperf': checked out '754356e9a39acc6cc6afb242d123bb57c3fb6f75'"
+          },
+          {
+            "n": 412,
+            "text": "2026-08-14T05:19:07.8828953Z srun: error: mia1-p01-g14: task 0: Exited with exit code 1"
+          },
+          {
+            "n": 667,
+            "text": "2026-08-14T05:19:27.3103830Z  + aiperf==0.12.0 (from file:///workspace/utils/aiperf)"
+          },
+          {
+            "n": 4119,
+            "text": "2026-08-14T06:36:31.3949030Z 06:36:31.393 ERROR    Profiling metric coverage below the required 95.0% for phase 'profiling': TTFT=65.5%, inter-token latency=66.7% over the configured 3600.0s duration. Neither latency signal extended into the final 180.0s before the nominal profiling end; check inference server logs for a stalled or unavailable server. (records_manager.py:1834)"
+          },
+          {
+            "n": 4120,
+            "text": "2026-08-14T06:36:31.9795786Z 06:36:31.978 ERROR    Received fatal profile-results validation error: Profiling metric coverage below the required 95.0% for phase 'profiling': TTFT=65.5%, inter-token latency=66.7% over the configured 3600.0s duration. Neither latency signal extended into the final 180.0s before the nominal profiling end; check inference server logs for a stalled or unavailable server. (system_controller.py:681)"
+          },
+          {
+            "n": 4240,
+            "text": "2026-08-14T06:36:37.4058061Z │    Error: ProfileMetricCoverageError                                         │"
+          },
+          {
+            "n": 4241,
+            "text": "2026-08-14T06:36:37.4058556Z │    Reason: Profiling metric coverage below the required 95.0% for phase      │"
+          },
+          {
+            "n": 4279,
+            "text": "2026-08-14T06:36:59.0810390Z Validated aiperf request error rate: 0/842 = 0.000% <= 10.000%"
+          },
+          {
+            "n": 4280,
+            "text": "2026-08-14T06:36:59.0841422Z ERROR: agentic trace replay exited with code 1 after writing available results"
+          },
+          {
+            "n": 4289,
+            "text": "2026-08-14T06:37:10.3956366Z srun: error: mia1-p01-g14: task 0: Exited with exit code 1"
+          },
+          {
+            "n": 4291,
+            "text": "2026-08-14T06:37:10.3980299Z + scancel 38963"
+          },
+          {
+            "n": 4294,
+            "text": "2026-08-14T06:37:10.4191484Z ##[error]Process completed with exit code 1."
+          },
+          {
+            "n": 4365,
+            "text": "2026-08-14T06:37:11.5627588Z Artifact bmk_agentic_glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_08 successfully finalized. Artifact ID 9210205002"
+          },
+          {
+            "n": 4366,
+            "text": "2026-08-14T06:37:11.5628901Z Artifact bmk_agentic_glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_08 has been successfully uploaded! Final size is 1900 bytes. Artifact ID is 9210205002"
+          },
+          {
+            "n": 4441,
+            "text": "2026-08-14T06:37:13.7214170Z Artifact agentic_glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_08 successfully finalized. Artifact ID 9210205845"
+          },
+          {
+            "n": 4442,
+            "text": "2026-08-14T06:37:13.7215425Z Artifact agentic_glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_08 has been successfully uploaded! Final size is 7071023 bytes. Artifact ID is 9210205845"
+          }
+        ]
+      }
+    },
+    "production_dispatches": [
+      {
+        "attempt": 1,
+        "archive": "32208849279-logs_attempt_1.zip",
+        "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-08-19/Run_Sweep_-__AMD___AGENTX__GLM-5_2_FP4_MI355X_ATOM_Agentic_MTP___2576______AMD___AGENTX__GLM-5_2_FP4_32208849279/logs_attempt_1.zip?generation=1787119713090925",
+        "member": "0_trigger-agentic-ingest.txt",
+        "merge": {
+          "id": 32208849279,
+          "path": ".github/workflows/run-sweep.yml",
+          "run_attempt": 1,
+          "conclusion": "success",
+          "status": "completed",
+          "event": "push",
+          "head_sha": "1b332e4c32e312d9dd554c99530acff6e9392029",
+          "created_at": "2026-08-19T02:31:18Z",
+          "updated_at": "2026-08-19T02:32:09Z",
+          "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/32208849279"
+        },
+        "lines": [
+          {
+            "n": 38,
+            "text": "2026-08-19T02:32:07.2231459Z       \"source-run-id\": \"31765309673\","
+          },
+          {
+            "n": 39,
+            "text": "2026-08-19T02:32:07.2232290Z       \"merge-run-id\": \"32208849279\","
+          },
+          {
+            "n": 40,
+            "text": "2026-08-19T02:32:07.2233084Z       \"database-target\": \"production\""
+          }
+        ],
+        "app_candidates": [
+          {
+            "id": 32208902847,
+            "path": ".github/workflows/ingest-agentic-results.yml",
+            "run_attempt": 1,
+            "conclusion": "success",
+            "status": "completed",
+            "event": "repository_dispatch",
+            "head_sha": "28e8173332944b4b77869390ee883c4764eb6bf8",
+            "created_at": "2026-08-19T02:32:09Z",
+            "updated_at": "2026-08-19T02:33:46Z",
+            "html_url": "https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/32208902847",
+            "gcs_job_logs": 0,
+            "jobs": [
+              {
+                "id": 95937462264,
+                "name": "Ingest agentic benchmark results",
+                "conclusion": "success",
+                "html_url": "https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/32208902847/job/95937462264",
+                "log": {
+                  "http": 410
+                }
+              }
+            ],
+            "artifact_count": 0
+          }
+        ]
+      }
+    ],
+    "pr": {
+      "number": 2576,
+      "merged_at": "2026-08-19T02:31:15Z",
+      "merge_commit_sha": "1b332e4c32e312d9dd554c99530acff6e9392029",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/pull/2576"
+    }
+  }
+]

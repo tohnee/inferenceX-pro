@@ -1,0 +1,52 @@
+[
+  {
+    "step": "per-job-failed",
+    "input": [
+      1
+    ],
+    "newCount": 1,
+    "dupCount": 0,
+    "median_ttft": 0.86684,
+    "median_e2el": 0.86684,
+    "tput_per_gpu": 0,
+    "output_tput_per_gpu": 0
+  },
+  {
+    "step": "per-job-successful-retry",
+    "input": [
+      2543
+    ],
+    "newCount": 0,
+    "dupCount": 1,
+    "median_ttft": 1.05938,
+    "median_e2el": 4.56505,
+    "tput_per_gpu": 11984.78628,
+    "output_tput_per_gpu": 86.08797
+  },
+  {
+    "step": "results_bmk-as-archived",
+    "input": [
+      2543,
+      1
+    ],
+    "newCount": 0,
+    "dupCount": 1,
+    "median_ttft": 0.86684,
+    "median_e2el": 0.86684,
+    "tput_per_gpu": 0,
+    "output_tput_per_gpu": 0
+  },
+  {
+    "step": "counterfactual-reverse",
+    "input": [
+      1,
+      2543
+    ],
+    "newCount": 0,
+    "dupCount": 1,
+    "median_ttft": 1.05938,
+    "median_e2el": 4.56505,
+    "tput_per_gpu": 11984.78628,
+    "output_tput_per_gpu": 86.08797
+  }
+]

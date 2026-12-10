@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "name": "2026-08-07/Run_Sweep_-__Klaud_Cold__glm5_2-fp4-b200-sglang-agentic-mtp__GLM-5_2_NVFP4_B200_AgentX_with_EAGLE_MT_31141585420/logs_attempt_1.zip",
+      "generation": "1791591771654697",
+      "size": "553923",
+      "md5Hash": "Np1hYuEGHXNVNkSu1eWiQQ=="
+    },
+    {
+      "name": "2026-08-07/Run_Sweep_-__Klaud_Cold__glm5_2-fp4-b200-sglang-agentic-mtp__GLM-5_2_NVFP4_B200_AgentX_with_EAGLE_MT_31141585420/logs_attempt_2.zip",
+      "generation": "1791591771483543",
+      "size": "57988",
+      "md5Hash": "hp1k53mljPwZRktfG519gg=="
+    },
+    {
+      "name": "2026-08-07/Run_Sweep_-__Klaud_Cold__glm5_2-fp4-b200-sglang-agentic-mtp__GLM-5_2_NVFP4_B200_AgentX_with_EAGLE_MT_31141585420/logs_attempt_3.zip",
+      "generation": "1791591771814758",
+      "size": "91601",
+      "md5Hash": "MB13ECH8CQYk2f7gt/rCJw=="
+    }
+  ]
+}

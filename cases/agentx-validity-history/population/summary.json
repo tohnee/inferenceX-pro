@@ -1,0 +1,184 @@
+{
+  "registry_commit": "3aa13aded9b8636c8c1ef3594f8a75303415ee7f",
+  "query_keys": [
+    "dsr1",
+    "dsv4",
+    "dsv41flash",
+    "glm5",
+    "glm5.1",
+    "glm5.2",
+    "glm5.3",
+    "glm5.3flash",
+    "gptoss120b",
+    "kimik2.5",
+    "kimik2.6",
+    "kimik2.7-code",
+    "kimik3",
+    "kimik3.1",
+    "llama70b",
+    "minimaxm2.5",
+    "minimaxm2.7",
+    "minimaxm3",
+    "minimaxm31flash",
+    "musespark",
+    "qwen3.5",
+    "qwen3.827b",
+    "qwen3.827beager",
+    "qwen3.8next"
+  ],
+  "models": {
+    "dsv4": 792,
+    "dsv41flash": 1442,
+    "glm5.1": 2,
+    "glm5.2": 474,
+    "glm5.3": 75,
+    "glm5.3flash": 153,
+    "kimik3": 431,
+    "kimik3.1": 362,
+    "minimaxm3": 555,
+    "minimaxm31flash": 522,
+    "musespark": 392,
+    "qwen3.5": 969,
+    "qwen3.8next": 279
+  },
+  "model_dates": {
+    "2026-07": 6,
+    "2026-08": 1100,
+    "2026-09": 1438,
+    "2026-10": 2071,
+    "2026-11": 1636,
+    "2026-12": 197
+  },
+  "first_date": "2026-07-29",
+  "last_date": "2026-12-05",
+  "history_response_rows": 7291,
+  "alias_repeats": 551,
+  "unique_memberships": 6740,
+  "extra_snapshot_memberships": 292,
+  "point_count": 6448,
+  "has_own_snapshot": 6448,
+  "latest_count": 1880,
+  "history_only": 4568,
+  "latest_not_in_history": 0,
+  "availability_rows": 767,
+  "availability_tuples": 637,
+  "seen_tuples": 638,
+  "availability_only_tuples": [],
+  "history_only_tuples": [
+    [
+      "kimik3",
+      "2026-08-18",
+      "gb200",
+      "dynamo-vllm",
+      "fp4"
+    ]
+  ],
+  "internal_runs": 648,
+  "source_run_numbers": 648,
+  "by_source": {
+    "NVIDIA/nv-perf-sa-review": 39,
+    "SemiAnalysisAI/InferenceX": 6177,
+    "SemiAnalysisAI/InferenceX-Private-TPU": 11,
+    "missing_url": 213,
+    "negative_number": 8
+  },
+  "point_submission_valid_present": 0,
+  "by_query": {
+    "dsr1": {
+      "history": 0,
+      "latest": 0
+    },
+    "dsv4": {
+      "history": 819,
+      "latest": 169
+    },
+    "dsv41flash": {
+      "history": 1481,
+      "latest": 255
+    },
+    "glm5": {
+      "history": 2,
+      "latest": 1
+    },
+    "glm5.1": {
+      "history": 2,
+      "latest": 1
+    },
+    "glm5.2": {
+      "history": 549,
+      "latest": 171
+    },
+    "glm5.3": {
+      "history": 549,
+      "latest": 171
+    },
+    "glm5.3flash": {
+      "history": 153,
+      "latest": 127
+    },
+    "gptoss120b": {
+      "history": 0,
+      "latest": 0
+    },
+    "kimik2.5": {
+      "history": 0,
+      "latest": 0
+    },
+    "kimik2.6": {
+      "history": 0,
+      "latest": 0
+    },
+    "kimik2.7-code": {
+      "history": 0,
+      "latest": 0
+    },
+    "kimik3": {
+      "history": 465,
+      "latest": 114
+    },
+    "kimik3.1": {
+      "history": 378,
+      "latest": 158
+    },
+    "llama70b": {
+      "history": 0,
+      "latest": 0
+    },
+    "minimaxm2.5": {
+      "history": 0,
+      "latest": 0
+    },
+    "minimaxm2.7": {
+      "history": 0,
+      "latest": 0
+    },
+    "minimaxm3": {
+      "history": 555,
+      "latest": 123
+    },
+    "minimaxm31flash": {
+      "history": 692,
+      "latest": 233
+    },
+    "musespark": {
+      "history": 398,
+      "latest": 93
+    },
+    "qwen3.5": {
+      "history": 969,
+      "latest": 318
+    },
+    "qwen3.827b": {
+      "history": 0,
+      "latest": 0
+    },
+    "qwen3.827beager": {
+      "history": 0,
+      "latest": 0
+    },
+    "qwen3.8next": {
+      "history": 279,
+      "latest": 118
+    }
+  }
+}

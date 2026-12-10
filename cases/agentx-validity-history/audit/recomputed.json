@@ -1,0 +1,146 @@
+[
+  {
+    "id": "439242",
+    "artifact_id": 8983565236,
+    "member": "aiperf_artifacts/profile_export.jsonl",
+    "sha256": "12c25f7d894f0e28d2cfc516e283e97eb2f6301c989a4cd50d0b5dee731b731a",
+    "profiling_requests": 456,
+    "phase_start_ns_from_microseconds": 1786077925334035000,
+    "ttft_ratio": {
+      "count": 456,
+      "last_ns": 1786080581176870701,
+      "computed": 0.7377341210280556,
+      "recorded": 0.7377341208888889,
+      "absolute_diff": 1.391666781813683e-10,
+      "pass_threshold": false
+    },
+    "inter_token_latency_ratio": {
+      "count": 455,
+      "last_ns": 1786080593864732255,
+      "computed": 0.7412585270152777,
+      "recorded": 0.7412585268622223,
+      "absolute_diff": 1.5305545719712654e-10,
+      "pass_threshold": false
+    }
+  },
+  {
+    "id": "439301",
+    "artifact_id": 9014449911,
+    "member": "aiperf_artifacts/profile_export.jsonl",
+    "sha256": "0f2af72459f5a7162e16d7a72362d8ba1febd199fbe83ad44fd6ae8b9dd8f455",
+    "profiling_requests": 130,
+    "phase_start_ns_from_microseconds": 1786149192382898000,
+    "ttft_ratio": {
+      "count": 130,
+      "last_ns": 1786152541531142478,
+      "computed": 0.9303189567994444,
+      "recorded": 0.9303189567288889,
+      "absolute_diff": 7.05555613933484e-11,
+      "pass_threshold": false
+    },
+    "inter_token_latency_ratio": {
+      "count": 129,
+      "last_ns": 1786152867572615501,
+      "computed": 1,
+      "recorded": 1.0,
+      "absolute_diff": 0.0,
+      "pass_threshold": true
+    }
+  },
+  {
+    "id": "439555",
+    "artifact_id": 9142069279,
+    "member": "aiperf_artifacts/profile_export.jsonl",
+    "sha256": "44c3903c94bbca706e96c5cdc955a82e5c7d433c64de026dc817b06b86153e3f",
+    "profiling_requests": 309,
+    "phase_start_ns_from_microseconds": 1786535446747591000,
+    "ttft_ratio": {
+      "count": 309,
+      "last_ns": 1786538933523860168,
+      "computed": 0.9685489636577778,
+      "recorded": 0.9685489637688889,
+      "absolute_diff": 1.1111112030448567e-10,
+      "pass_threshold": false
+    },
+    "inter_token_latency_ratio": {
+      "count": 308,
+      "last_ns": 1786538956778097462,
+      "computed": 0.9750084740172222,
+      "recorded": 0.9750084740977778,
+      "absolute_diff": 8.055556222075211e-11,
+      "pass_threshold": false
+    }
+  },
+  {
+    "id": "439560",
+    "artifact_id": 9139381918,
+    "member": "aiperf_artifacts/profile_export.jsonl",
+    "sha256": "bc4d645cc20398978e4558136189e6a80249e2e9676818cade18f09bbc29ab13",
+    "profiling_requests": 167,
+    "phase_start_ns_from_microseconds": 1786530231825495000,
+    "ttft_ratio": {
+      "count": 167,
+      "last_ns": 1786533739016372524,
+      "computed": 0.9742196882011112,
+      "recorded": 0.9742196881777778,
+      "absolute_diff": 2.333333526394199e-11,
+      "pass_threshold": false
+    },
+    "inter_token_latency_ratio": {
+      "count": 166,
+      "last_ns": 1786533740597943296,
+      "computed": 0.9746590134155556,
+      "recorded": 0.9746590134044445,
+      "absolute_diff": 1.1111112030448567e-11,
+      "pass_threshold": false
+    }
+  },
+  {
+    "id": "439567",
+    "artifact_id": 9139393996,
+    "member": "aiperf_artifacts/profile_export.jsonl",
+    "sha256": "e701315ac372b64c0f9892b23e10d3a13fefd866308467f0281f08cfb1a8e61e",
+    "profiling_requests": 167,
+    "phase_start_ns_from_microseconds": 1786530257742479000,
+    "ttft_ratio": {
+      "count": 167,
+      "last_ns": 1786533756435919082,
+      "computed": 0.9718592889116666,
+      "recorded": 0.9718592888177778,
+      "absolute_diff": 9.388878563498793e-11,
+      "pass_threshold": false
+    },
+    "inter_token_latency_ratio": {
+      "count": 166,
+      "last_ns": 1786533758010806632,
+      "computed": 0.9722967576755556,
+      "recorded": 0.9722967575466667,
+      "absolute_diff": 1.2888889955320337e-10,
+      "pass_threshold": false
+    }
+  },
+  {
+    "id": "440062",
+    "artifact_id": 9210205845,
+    "member": "aiperf_artifacts/profile_export.jsonl",
+    "sha256": "55b7255d8fa2ac0c93a45924225815ec51725541dacf812ee163a37113345e67",
+    "profiling_requests": 842,
+    "phase_start_ns_from_microseconds": 1786685748061399000,
+    "ttft_ratio": {
+      "count": 842,
+      "last_ns": 1786688105610949896,
+      "computed": 0.6548748752488889,
+      "recorded": 0.6548748753066667,
+      "absolute_diff": 5.7777782558332547e-11,
+      "pass_threshold": false
+    },
+    "inter_token_latency_ratio": {
+      "count": 842,
+      "last_ns": 1786688149306681521,
+      "computed": 0.6670125784780555,
+      "recorded": 0.66701257856,
+      "absolute_diff": 8.194445122455818e-11,
+      "pass_threshold": false
+    }
+  }
+]

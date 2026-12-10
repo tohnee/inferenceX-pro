@@ -1,0 +1,506 @@
+{
+  "https://inferencex.semianalysis.com/api/v1/availability": {
+    "utc": "2026-12-05T13:37:25.727521+00:00",
+    "decoded_http_sha256": "1b3b9242d0599eba43ed86742620d644c7b2fa986a3731a2680f28689d4a78b6",
+    "decoded_bytes": 1364844,
+    "stored_sha256": "1b3b9242d0599eba43ed86742620d644c7b2fa986a3731a2680f28689d4a78b6"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=dsr1&benchmarkType=agentic_traces": {
+    "utc": "2026-12-05T13:37:26.854098+00:00",
+    "decoded_http_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decoded_bytes": 2,
+    "stored_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=dsv4&benchmarkType=agentic_traces": {
+    "utc": "2026-12-05T13:37:26.947532+00:00",
+    "decoded_http_sha256": "bd923bae57b79fdf777a705c9e307c95fb45a78dec850f6b00fa1e6bf09ccab5",
+    "decoded_bytes": 2821449,
+    "stored_sha256": "bd923bae57b79fdf777a705c9e307c95fb45a78dec850f6b00fa1e6bf09ccab5"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=dsv41flash&benchmarkType=agentic_traces": {
+    "utc": "2026-12-05T13:37:27.315015+00:00",
+    "decoded_http_sha256": "e753f273b259d72ed1f0712611fdbcb2715e8d71aa29762123bfa47f9c51888b",
+    "decoded_bytes": 5989077,
+    "stored_sha256": "e753f273b259d72ed1f0712611fdbcb2715e8d71aa29762123bfa47f9c51888b"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=glm5&benchmarkType=agentic_traces": {
+    "utc": "2026-12-05T13:37:27.156495+00:00",
+    "decoded_http_sha256": "fe154e3e3099948b38b75b926f987c45a7a6f4321ddcf39423ad985acd04358a",
+    "decoded_bytes": 6481,
+    "stored_sha256": "fe154e3e3099948b38b75b926f987c45a7a6f4321ddcf39423ad985acd04358a"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=glm5.1&benchmarkType=agentic_traces": {
+    "utc": "2026-12-05T13:37:27.566158+00:00",
+    "decoded_http_sha256": "fe154e3e3099948b38b75b926f987c45a7a6f4321ddcf39423ad985acd04358a",
+    "decoded_bytes": 6481,
+    "stored_sha256": "fe154e3e3099948b38b75b926f987c45a7a6f4321ddcf39423ad985acd04358a"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=glm5.2&benchmarkType=agentic_traces": {
+    "utc": "2026-12-05T13:37:28.198110+00:00",
+    "decoded_http_sha256": "713e2b0431ffe75a6838cdeb31fa9b9984e15cee109905a08084578154902323",
+    "decoded_bytes": 2101203,
+    "stored_sha256": "713e2b0431ffe75a6838cdeb31fa9b9984e15cee109905a08084578154902323"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=glm5.3&benchmarkType=agentic_traces": {
+    "utc": "2026-12-05T13:37:28.546990+00:00",
+    "decoded_http_sha256": "713e2b0431ffe75a6838cdeb31fa9b9984e15cee109905a08084578154902323",
+    "decoded_bytes": 2101203,
+    "stored_sha256": "713e2b0431ffe75a6838cdeb31fa9b9984e15cee109905a08084578154902323"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=glm5.3flash&benchmarkType=agentic_traces": {
+    "utc": "2026-12-05T13:37:27.958594+00:00",
+    "decoded_http_sha256": "527f5b2f734647dccb3a80a29b6aa8cd70eb84ef00c42bf20a692e6e9f42349b",
+    "decoded_bytes": 751374,
+    "stored_sha256": "527f5b2f734647dccb3a80a29b6aa8cd70eb84ef00c42bf20a692e6e9f42349b"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=gptoss120b&benchmarkType=agentic_traces": {
+    "utc": "2026-12-05T13:37:28.415726+00:00",
+    "decoded_http_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decoded_bytes": 2,
+    "stored_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=kimik2.5&benchmarkType=agentic_traces": {
+    "utc": "2026-12-05T13:37:28.529434+00:00",
+    "decoded_http_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decoded_bytes": 2,
+    "stored_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=kimik2.6&benchmarkType=agentic_traces": {
+    "utc": "2026-12-05T13:37:28.914226+00:00",
+    "decoded_http_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decoded_bytes": 2,
+    "stored_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=kimik2.7-code&benchmarkType=agentic_traces": {
+    "utc": "2026-12-05T13:37:29.871362+00:00",
+    "decoded_http_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decoded_bytes": 2,
+    "stored_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=kimik3&benchmarkType=agentic_traces": {
+    "utc": "2026-12-05T13:37:29.723068+00:00",
+    "decoded_http_sha256": "e1c43084e2f3a8dcf8bb5b2cdf25ea025e9522e8bd4f9565a03a7120feffca7a",
+    "decoded_bytes": 1706961,
+    "stored_sha256": "e1c43084e2f3a8dcf8bb5b2cdf25ea025e9522e8bd4f9565a03a7120feffca7a"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=kimik3.1&benchmarkType=agentic_traces": {
+    "utc": "2026-12-05T13:37:29.639721+00:00",
+    "decoded_http_sha256": "5566151e8468914b026a4fa3d9c349491365d5dce39d19ec759bbb9e2823f1a2",
+    "decoded_bytes": 2325471,
+    "stored_sha256": "5566151e8468914b026a4fa3d9c349491365d5dce39d19ec759bbb9e2823f1a2"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=llama70b&benchmarkType=agentic_traces": {
+    "utc": "2026-12-05T13:37:29.370952+00:00",
+    "decoded_http_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decoded_bytes": 2,
+    "stored_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=minimaxm2.5&benchmarkType=agentic_traces": {
+    "utc": "2026-12-05T13:37:29.940092+00:00",
+    "decoded_http_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decoded_bytes": 2,
+    "stored_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=minimaxm2.7&benchmarkType=agentic_traces": {
+    "utc": "2026-12-05T13:37:30.328461+00:00",
+    "decoded_http_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decoded_bytes": 2,
+    "stored_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=minimaxm3&benchmarkType=agentic_traces": {
+    "utc": "2026-12-05T13:37:30.921209+00:00",
+    "decoded_http_sha256": "74de50b8750c268ee257ec34ea6803970bd8dc4ef9927b74624a790aa5f3e744",
+    "decoded_bytes": 1949853,
+    "stored_sha256": "74de50b8750c268ee257ec34ea6803970bd8dc4ef9927b74624a790aa5f3e744"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=minimaxm31flash&benchmarkType=agentic_traces": {
+    "utc": "2026-12-05T13:37:30.971360+00:00",
+    "decoded_http_sha256": "b99d95317a989081bb4e726ae23863439ccd6867420d3f0d7858f778e701a172",
+    "decoded_bytes": 3162874,
+    "stored_sha256": "b99d95317a989081bb4e726ae23863439ccd6867420d3f0d7858f778e701a172"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=musespark&benchmarkType=agentic_traces": {
+    "utc": "2026-12-05T13:37:31.307850+00:00",
+    "decoded_http_sha256": "22872f5586d9161499c41aa5974ea3361ca0d809f2f5d6e2e8895d317c3583b0",
+    "decoded_bytes": 1819682,
+    "stored_sha256": "22872f5586d9161499c41aa5974ea3361ca0d809f2f5d6e2e8895d317c3583b0"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=qwen3.5&benchmarkType=agentic_traces": {
+    "utc": "2026-12-05T13:37:31.378396+00:00",
+    "decoded_http_sha256": "cf58d893dd0af1cc3999decbfea8b855b603ee3a61235d62cef8b35d77ff38b8",
+    "decoded_bytes": 3716864,
+    "stored_sha256": "cf58d893dd0af1cc3999decbfea8b855b603ee3a61235d62cef8b35d77ff38b8"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=qwen3.827b&benchmarkType=agentic_traces": {
+    "utc": "2026-12-05T13:37:32.243733+00:00",
+    "decoded_http_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decoded_bytes": 2,
+    "stored_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=qwen3.827beager&benchmarkType=agentic_traces": {
+    "utc": "2026-12-05T13:37:31.425698+00:00",
+    "decoded_http_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decoded_bytes": 2,
+    "stored_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks/history?model=qwen3.8next&benchmarkType=agentic_traces": {
+    "utc": "2026-12-05T13:37:32.173675+00:00",
+    "decoded_http_sha256": "43037faab4de065ded33e5c72732b71a2d6eaacf53f55c70ea787a70a86614da",
+    "decoded_bytes": 1175677,
+    "stored_sha256": "43037faab4de065ded33e5c72732b71a2d6eaacf53f55c70ea787a70a86614da"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks?model=dsr1": {
+    "utc": "2026-12-05T13:37:33.662520+00:00",
+    "decoded_http_sha256": "00aa63c54f0dcb71d8b3427891c74f669c800e73671f9639374f91f2127e655f",
+    "decoded_bytes": 2337544,
+    "stored_sha256": "00aa63c54f0dcb71d8b3427891c74f669c800e73671f9639374f91f2127e655f"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks?model=dsv4": {
+    "utc": "2026-12-05T13:37:34.358137+00:00",
+    "decoded_http_sha256": "c50d3ace9e5999053f2a25c906916cf28891dd65b8916f1d7f24e371a6c85bad",
+    "decoded_bytes": 2154569,
+    "stored_sha256": "c50d3ace9e5999053f2a25c906916cf28891dd65b8916f1d7f24e371a6c85bad"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks?model=dsv41flash": {
+    "utc": "2026-12-05T13:37:33.425480+00:00",
+    "decoded_http_sha256": "770dbe313e9a66a6c78225eb63c5b9ac1d3aeea4290e7508eaef3a347fda606c",
+    "decoded_bytes": 1331424,
+    "stored_sha256": "770dbe313e9a66a6c78225eb63c5b9ac1d3aeea4290e7508eaef3a347fda606c"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks?model=glm5": {
+    "utc": "2026-12-05T13:37:33.397158+00:00",
+    "decoded_http_sha256": "b19824dbb7a0fa07b731a99adf8e11638c2cc578bf76ee0bcbb8f23cecbfa4c3",
+    "decoded_bytes": 898991,
+    "stored_sha256": "b19824dbb7a0fa07b731a99adf8e11638c2cc578bf76ee0bcbb8f23cecbfa4c3"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks?model=glm5.1": {
+    "utc": "2026-12-05T13:37:34.698077+00:00",
+    "decoded_http_sha256": "b19824dbb7a0fa07b731a99adf8e11638c2cc578bf76ee0bcbb8f23cecbfa4c3",
+    "decoded_bytes": 898991,
+    "stored_sha256": "b19824dbb7a0fa07b731a99adf8e11638c2cc578bf76ee0bcbb8f23cecbfa4c3"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks?model=glm5.2": {
+    "utc": "2026-12-05T13:37:34.229868+00:00",
+    "decoded_http_sha256": "df1a8df72099f9b7ff8f84d16e06f5e52f0017e70435c446bc8370335e4b7777",
+    "decoded_bytes": 791712,
+    "stored_sha256": "df1a8df72099f9b7ff8f84d16e06f5e52f0017e70435c446bc8370335e4b7777"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks?model=glm5.3": {
+    "utc": "2026-12-05T13:37:34.372232+00:00",
+    "decoded_http_sha256": "df1a8df72099f9b7ff8f84d16e06f5e52f0017e70435c446bc8370335e4b7777",
+    "decoded_bytes": 791712,
+    "stored_sha256": "df1a8df72099f9b7ff8f84d16e06f5e52f0017e70435c446bc8370335e4b7777"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks?model=glm5.3flash": {
+    "utc": "2026-12-05T13:37:34.893652+00:00",
+    "decoded_http_sha256": "016a5e647ab249f1b19eed7cfdd5143d6b218bddb31e184666b66314e03957a4",
+    "decoded_bytes": 653916,
+    "stored_sha256": "016a5e647ab249f1b19eed7cfdd5143d6b218bddb31e184666b66314e03957a4"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks?model=gptoss120b": {
+    "utc": "2026-12-05T13:37:35.411722+00:00",
+    "decoded_http_sha256": "52f3415e51a8be80ebf8e93673a444d967f1382090e41849fcb92ea26bcb7d95",
+    "decoded_bytes": 786920,
+    "stored_sha256": "52f3415e51a8be80ebf8e93673a444d967f1382090e41849fcb92ea26bcb7d95"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks?model=kimik2.5": {
+    "utc": "2026-12-05T13:37:35.281479+00:00",
+    "decoded_http_sha256": "f39d8be9d7c7ce81eb4ad04ec513b9a23cb995ac17735394a0bcf32d9775d6a4",
+    "decoded_bytes": 718606,
+    "stored_sha256": "f39d8be9d7c7ce81eb4ad04ec513b9a23cb995ac17735394a0bcf32d9775d6a4"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks?model=kimik2.6": {
+    "utc": "2026-12-05T13:37:35.796918+00:00",
+    "decoded_http_sha256": "f39d8be9d7c7ce81eb4ad04ec513b9a23cb995ac17735394a0bcf32d9775d6a4",
+    "decoded_bytes": 718606,
+    "stored_sha256": "f39d8be9d7c7ce81eb4ad04ec513b9a23cb995ac17735394a0bcf32d9775d6a4"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks?model=kimik2.7-code": {
+    "utc": "2026-12-05T13:37:35.575864+00:00",
+    "decoded_http_sha256": "f39d8be9d7c7ce81eb4ad04ec513b9a23cb995ac17735394a0bcf32d9775d6a4",
+    "decoded_bytes": 718606,
+    "stored_sha256": "f39d8be9d7c7ce81eb4ad04ec513b9a23cb995ac17735394a0bcf32d9775d6a4"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks?model=kimik3": {
+    "utc": "2026-12-05T13:37:36.086059+00:00",
+    "decoded_http_sha256": "637477b510b5ea16a92aad941902ad71683b4581a544139f4d487dc48a5a3fe5",
+    "decoded_bytes": 459341,
+    "stored_sha256": "637477b510b5ea16a92aad941902ad71683b4581a544139f4d487dc48a5a3fe5"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks?model=kimik3.1": {
+    "utc": "2026-12-05T13:37:36.800035+00:00",
+    "decoded_http_sha256": "d46cd36e1f663478a6e86b5d101bf206434622fd485a81495982c1355236d59b",
+    "decoded_bytes": 1032951,
+    "stored_sha256": "d46cd36e1f663478a6e86b5d101bf206434622fd485a81495982c1355236d59b"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks?model=llama70b": {
+    "utc": "2026-12-05T13:37:38.666975+00:00",
+    "decoded_http_sha256": "d2ce48fdbd84936994d68bb28413f0e842da3b01a2c7a0958e4041699dc19792",
+    "decoded_bytes": 1026817,
+    "stored_sha256": "d2ce48fdbd84936994d68bb28413f0e842da3b01a2c7a0958e4041699dc19792"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks?model=minimaxm2.5": {
+    "utc": "2026-12-05T13:37:36.944879+00:00",
+    "decoded_http_sha256": "2d24657c2e27b03bf1d80c6ce8d4ea32296f7510e3b17f7ebbb576e3b509d85c",
+    "decoded_bytes": 1252704,
+    "stored_sha256": "2d24657c2e27b03bf1d80c6ce8d4ea32296f7510e3b17f7ebbb576e3b509d85c"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks?model=minimaxm2.7": {
+    "utc": "2026-12-05T13:37:38.131903+00:00",
+    "decoded_http_sha256": "2d24657c2e27b03bf1d80c6ce8d4ea32296f7510e3b17f7ebbb576e3b509d85c",
+    "decoded_bytes": 1252704,
+    "stored_sha256": "2d24657c2e27b03bf1d80c6ce8d4ea32296f7510e3b17f7ebbb576e3b509d85c"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks?model=minimaxm3": {
+    "utc": "2026-12-05T13:37:38.005606+00:00",
+    "decoded_http_sha256": "604f33f4dc82a52f4051cc9f59310808e35dceeea9c974219ffe2119381f0b08",
+    "decoded_bytes": 2682739,
+    "stored_sha256": "604f33f4dc82a52f4051cc9f59310808e35dceeea9c974219ffe2119381f0b08"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks?model=minimaxm31flash": {
+    "utc": "2026-12-05T13:37:37.831321+00:00",
+    "decoded_http_sha256": "d0b11aa1598ca44d77fb097050bca2d300db2b45ccd1befa469a959f7026ae4c",
+    "decoded_bytes": 1155868,
+    "stored_sha256": "d0b11aa1598ca44d77fb097050bca2d300db2b45ccd1befa469a959f7026ae4c"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks?model=musespark": {
+    "utc": "2026-12-05T13:37:38.507383+00:00",
+    "decoded_http_sha256": "24cd81c655d4970f816724ef0267005f3ce5fe66100ac48a417f353f40f9d7ed",
+    "decoded_bytes": 478773,
+    "stored_sha256": "24cd81c655d4970f816724ef0267005f3ce5fe66100ac48a417f353f40f9d7ed"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks?model=qwen3.5": {
+    "utc": "2026-12-05T13:37:39.242776+00:00",
+    "decoded_http_sha256": "a262e87dcc0e683a6c666c37a1fb78dd6490961e0d4ef9b907c627e0419d9f5a",
+    "decoded_bytes": 3080488,
+    "stored_sha256": "a262e87dcc0e683a6c666c37a1fb78dd6490961e0d4ef9b907c627e0419d9f5a"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks?model=qwen3.827b": {
+    "utc": "2026-12-05T13:37:40.572014+00:00",
+    "decoded_http_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decoded_bytes": 2,
+    "stored_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks?model=qwen3.827beager": {
+    "utc": "2026-12-05T13:37:39.254525+00:00",
+    "decoded_http_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decoded_bytes": 2,
+    "stored_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "https://inferencex.semianalysis.com/api/v1/benchmarks?model=qwen3.8next": {
+    "utc": "2026-12-05T13:37:39.504455+00:00",
+    "decoded_http_sha256": "ee1c9c808c8be80130eb28d136309e9a14d6f06ad290a1b340996b92c52284fd",
+    "decoded_bytes": 551013,
+    "stored_sha256": "ee1c9c808c8be80130eb28d136309e9a14d6f06ad290a1b340996b92c52284fd"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=442048": {
+    "utc": "2026-12-05T13:37:41.445143+00:00",
+    "decoded_http_sha256": "797bf88771bb23dba7262341d1efd5e5622a0999519021776b90e123eb3d48ec",
+    "decoded_bytes": 870,
+    "kept": "id and run only",
+    "stored_sha256": "756811c9888b2ba5a3838de3ba714506ef7b23c3f7718553819fe9cfb2b8c10a"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=442054": {
+    "utc": "2026-12-05T13:37:42.205966+00:00",
+    "decoded_http_sha256": "755a581639512a923c03f0bba8daa80d6412bf0cd0bfc3ddc7bc3955586ba64f",
+    "decoded_bytes": 870,
+    "kept": "id and run only",
+    "stored_sha256": "5fcd96ba61eb9b6d3f9643b1d172b2950f04e3f86c32a552a21e9b0d8990ff87"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=444392": {
+    "utc": "2026-12-05T13:37:41.682256+00:00",
+    "decoded_http_sha256": "bea2b09a1dea610c070eae895398808178e2c9b8a691ccd1fe638d14bcf0e42a",
+    "decoded_bytes": 5575,
+    "kept": "id and run only",
+    "stored_sha256": "9ff3928e5c5b49562c2644229109ad872598baa35d940c390fd50f63990b6084"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=444397": {
+    "utc": "2026-12-05T13:37:41.596779+00:00",
+    "decoded_http_sha256": "e0f215c736e4cc30f7f24523dcd9256e574828afefa66764fe80d0520d140b20",
+    "decoded_bytes": 12485,
+    "kept": "id and run only",
+    "stored_sha256": "4ecd8754d2c7fa41cd183c1dbd35e000455e8d47cc0a6462501938a1161c4763"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=444698": {
+    "utc": "2026-12-05T13:37:41.852139+00:00",
+    "decoded_http_sha256": "1a1a0d0b2ec8b05dd6af9a85e9b5ea1f0ef8d7900194ceca13a4c5afe699ede1",
+    "decoded_bytes": 25146,
+    "kept": "id and run only",
+    "stored_sha256": "e1fd921f110a74814d94f5d33d304808ae365c8b15a2cb532f1920dadd6eea80"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=444945": {
+    "utc": "2026-12-05T13:37:42.348481+00:00",
+    "decoded_http_sha256": "c594e2e4a4262382087ac88757d9945ac9864a19a79b7052da4c3db4a3d0725a",
+    "decoded_bytes": 2390,
+    "kept": "id and run only",
+    "stored_sha256": "087f38ea65ac8a2bcba946c49fa7459470bd5babaf1db7bfba4325762bcc1b37"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=445233": {
+    "utc": "2026-12-05T13:37:43.933107+00:00",
+    "decoded_http_sha256": "ebfdf5fe50241987a28304ccdb2addff1dd64c90ec4deaa95c7746043b56f086",
+    "decoded_bytes": 1052,
+    "kept": "id and run only",
+    "stored_sha256": "d101c6bd41ee4c3b20f87b1959e250e5100d99eb0664c7afdfd6e8a2e118602c"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=445361": {
+    "utc": "2026-12-05T13:37:42.647456+00:00",
+    "decoded_http_sha256": "96196b77840901cda2e4c6b2cf8e8215d798a8f6e592aadfc523cd9019270d44",
+    "decoded_bytes": 6336,
+    "kept": "id and run only",
+    "stored_sha256": "f073ed2ba252519e1133072c20369ceebf36b7f0f2ffd813603708f26a245765"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=445658": {
+    "utc": "2026-12-05T13:37:43.314602+00:00",
+    "decoded_http_sha256": "34555ab079a0d3d5e7170eab91acbd82af1948816cd1aed8d97fda5a452bd86f",
+    "decoded_bytes": 5556,
+    "kept": "id and run only",
+    "stored_sha256": "1b405f19f95cf72d423d58bdda1378b61fd980db6e2c6a3b4ab827dfd45671cd"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=446078": {
+    "utc": "2026-12-05T13:37:43.177075+00:00",
+    "decoded_http_sha256": "46fafbf55936c8ccd500c8cd4d207e070888ff6904b779c1e7091959f9241e2c",
+    "decoded_bytes": 7853,
+    "kept": "id and run only",
+    "stored_sha256": "64aa400807820126ffa0ce3fd962ebd05f569071818c367ffffcd7cedb4bc05e"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=446340": {
+    "utc": "2026-12-05T13:37:43.095768+00:00",
+    "decoded_http_sha256": "7e696f3faebf234043b4d92c89bf375fe3ba7ab0f728f8d977853b3495e57df5",
+    "decoded_bytes": 865,
+    "kept": "id and run only",
+    "stored_sha256": "6cf78434c60a93cbe0d417af9a39e193fa53197ce50fbe03dcb25bb3aca68ef0"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=446538": {
+    "utc": "2026-12-05T13:37:43.900769+00:00",
+    "decoded_http_sha256": "8f0f9c9ab28c88f61a906adb67bdc6337dde384270858efa0f1c6ae3115b90de",
+    "decoded_bytes": 911,
+    "kept": "id and run only",
+    "stored_sha256": "0bb9a8b6c4b7f1d856d45b3f1c30fa7267d4cd56a85c059b27f0922561abf8ad"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=446764": {
+    "utc": "2026-12-05T13:37:44.657203+00:00",
+    "decoded_http_sha256": "b59e343bb5d77761ac08fc1ce1a80750c4aaecc0b6f25d9dcce36ab6b0e1eafc",
+    "decoded_bytes": 21785,
+    "kept": "id and run only",
+    "stored_sha256": "106fa7fa4ae7f76720c275c1e9f24e250684c594f4c6817e757893a29dfa630c"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=446955": {
+    "utc": "2026-12-05T13:37:43.992552+00:00",
+    "decoded_http_sha256": "6fc1921c65bc80964edc7cb3381b91bc7f8f84426166019b82f1681ac2c9b286",
+    "decoded_bytes": 25726,
+    "kept": "id and run only",
+    "stored_sha256": "2e7a5a6a1346fa09f148908ce97bb027fb15ac4f47c2fd6e58ddfb0ef9db194b"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=446970": {
+    "utc": "2026-12-05T13:37:44.471044+00:00",
+    "decoded_http_sha256": "4742f1bb409665842c433ffbcb02ea734dbd8c26c429059638117f8148d5956a",
+    "decoded_bytes": 8082,
+    "kept": "id and run only",
+    "stored_sha256": "615c499ce4682c44003cbf236b97bd9e884ffdbfb46862955aa7277076da391c"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=447191": {
+    "utc": "2026-12-05T13:37:45.017694+00:00",
+    "decoded_http_sha256": "cbccdb6ab9bc2bc595b62ffa0debbc08c3c3b6b26f252f487c3c326f3113aafc",
+    "decoded_bytes": 5269,
+    "kept": "id and run only",
+    "stored_sha256": "f2720531d709906ba23eda0faa03655676b14e175cb61594a73899de28eef4f6"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=447305": {
+    "utc": "2026-12-05T13:37:45.331967+00:00",
+    "decoded_http_sha256": "28e22045bd03e7a7629895ca4cdb90e49a30cb0eea1d4aadd83baf8572b3e0ef",
+    "decoded_bytes": 598,
+    "kept": "id and run only",
+    "stored_sha256": "6441aa1f65ccf313f77e90ce1706c17393b4d43075b8a57e5032e82112b895ac"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=447311": {
+    "utc": "2026-12-05T13:37:45.083021+00:00",
+    "decoded_http_sha256": "35b22208a8dd861a5d5810aebfd879b0d7f770a770b19ec8bc30f73932eaa097",
+    "decoded_bytes": 551,
+    "kept": "id and run only",
+    "stored_sha256": "aae298dd12114e779da43389cd2bf7d3e87ec80784247081705a5544cd4b2892"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=447345": {
+    "utc": "2026-12-05T13:37:45.040074+00:00",
+    "decoded_http_sha256": "9279439e9b1cb3d9ebe4956f2315bfc388711d49c79cea6d7f5624aee2e70c54",
+    "decoded_bytes": 963,
+    "kept": "id and run only",
+    "stored_sha256": "3ecd53fc350a24f982566335b63ba6fcbc4eb9631bb95819a2c8008db27499a3"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=447441": {
+    "utc": "2026-12-05T13:37:45.785702+00:00",
+    "decoded_http_sha256": "c533e4dc4e3682d8b68480dd0fa563fb339d027692b7058dbf74c6414fc3b279",
+    "decoded_bytes": 25327,
+    "kept": "id and run only",
+    "stored_sha256": "3ac72d0860a39b48c2ff06d44ec450a530864bd61cbd4942a3fb2ce379b1b750"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=447920": {
+    "utc": "2026-12-05T13:37:45.492826+00:00",
+    "decoded_http_sha256": "31f3489972ecec8d849d9f65f0be726349ba2c03dc83b1616b9010da11007828",
+    "decoded_bytes": 934,
+    "kept": "id and run only",
+    "stored_sha256": "6656f088156ccf4a754b71235b23b11c905ecfa8cd89b59c58bb48eb49a17b37"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=447999": {
+    "utc": "2026-12-05T13:37:45.890454+00:00",
+    "decoded_http_sha256": "a0f9b6b7beb52bdd0e6b767dde1da124a6dc6c8e4da84db128ea7dbd0618b1da",
+    "decoded_bytes": 5417,
+    "kept": "id and run only",
+    "stored_sha256": "7fdb105403d0ebd4d964d42f39207f890f5e2ced371f58af66a294db2549e43f"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=448117": {
+    "utc": "2026-12-05T13:37:46.037649+00:00",
+    "decoded_http_sha256": "19d0e00e4aa51b788823c71263239b9120e506057f792d07da56f55b855ab5bc",
+    "decoded_bytes": 829,
+    "kept": "id and run only",
+    "stored_sha256": "6ae723730080b4944a94f3db5f464178813fad938fd9ad67f8e7cafd037aa0bf"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=448135": {
+    "utc": "2026-12-05T13:37:46.258664+00:00",
+    "decoded_http_sha256": "e7f710cf3a42bd12593ee3ae3d95e150faf680a08df7d618b08a8d9761cd2e19",
+    "decoded_bytes": 41609,
+    "kept": "id and run only",
+    "stored_sha256": "4c78a9cf64eec5080f87e641892c94048bb687a9f27d2a989edc51106c10fff5"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=448144": {
+    "utc": "2026-12-05T13:37:47.163551+00:00",
+    "decoded_http_sha256": "942ea03abdabf36a4ecf3a1e4781bf412d67bdee00cb20ec27300c9896b9a267",
+    "decoded_bytes": 22330,
+    "kept": "id and run only",
+    "stored_sha256": "9012e950a12b67f88ba848c5b87e59238206b4eb8cf4dee2d1f3df8480dc763c"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=448347": {
+    "utc": "2026-12-05T13:37:48.211253+00:00",
+    "decoded_http_sha256": "5637f09e240fbbb716d0b96557006d3263142b24a188b3144d3f1f6591538f76",
+    "decoded_bytes": 1126,
+    "kept": "id and run only",
+    "stored_sha256": "2521dd2427c3362495d133c285f8b51a7d612f7eb5f86a32ff79d42a389c709e"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=448429": {
+    "utc": "2026-12-05T13:37:46.988204+00:00",
+    "decoded_http_sha256": "09fc10aa5e20ddcf350ca907b1ca24a19b7b10f9c8acf1342c1cdfe32a24683d",
+    "decoded_bytes": 836,
+    "kept": "id and run only",
+    "stored_sha256": "1d81608270001e982f760735ed3cc57968514d86641534b3657305e44d6811ed"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=448546": {
+    "utc": "2026-12-05T13:37:47.573131+00:00",
+    "decoded_http_sha256": "1b49179f5e597943d0b743f12ba1041cf1a87d7a7551b60d860cb42d290ead22",
+    "decoded_bytes": 721,
+    "kept": "id and run only",
+    "stored_sha256": "48da7145d6d2a5af32014604b4e390e9af22940a50adce37c84271d1894f07a4"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=448652": {
+    "utc": "2026-12-05T13:37:47.411054+00:00",
+    "decoded_http_sha256": "f75e778ae626b4616b2f42c89866b7443b9452b40592c87ae0fd016a5291ca8e",
+    "decoded_bytes": 10355,
+    "kept": "id and run only",
+    "stored_sha256": "0c36f9e4acb5673092ff53c41234ae4ade09e9b1fabe67f1e6bf947f09715edd"
+  },
+  "https://inferencex.semianalysis.com/api/v1/reproduce?id=448840": {
+    "utc": "2026-12-05T13:37:47.498791+00:00",
+    "decoded_http_sha256": "243a44a16aff77491897c832bd9b4651acfe28237f5367c485239107dc129117",
+    "decoded_bytes": 844,
+    "kept": "id and run only",
+    "stored_sha256": "573bd00bc9e20651a1f2529ce9c85f542ca109d03969ed06eb8e82bde4e59e79"
+  }
+}

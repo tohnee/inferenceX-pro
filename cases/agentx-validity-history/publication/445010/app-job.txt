@@ -1,0 +1,7 @@
+2026-10-15T18:46:27.8284344Z Selected ingest target: production
+2026-10-15T18:46:29.6423117Z Source run: 38451594384 (attempt 3)
+2026-10-15T18:46:29.6423725Z Merge run:  38788276037 (attempt 1)
+2026-10-15T18:48:29.8694828Z   Benchmark results: 9 new, 10 duplicate (ON CONFLICT updates)
+2026-10-15T18:48:48.2497777Z   [445010] 2026-10-15 mi355x vllm kimik3 isl=null osl=null conc=24 tput=0
+2026-10-15T18:48:52.3803721Z         "benchmarkResultId": 445010,
+2026-10-15T18:48:52.3805190Z           "url": "https://inferencex.semianalysis.com/api/v1/gpu-metrics-point?id=445010",

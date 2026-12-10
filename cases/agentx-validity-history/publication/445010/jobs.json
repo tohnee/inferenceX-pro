@@ -1,0 +1,37 @@
+[
+  {
+    "id": 115523679947,
+    "run_id": 38451594384,
+    "run_attempt": 1,
+    "name": "agentic / (vllm/vllm-openai-rocm:nightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945, benchm... / p3.300 | kimik3 fp4 cluster:mi355x-amds vllm TP8/DCP8 mtp dram KV offload vllm-simple c24",
+    "conclusion": "failure",
+    "started_at": "2026-10-14T02:49:53Z",
+    "completed_at": "2026-10-14T03:39:45Z",
+    "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/38451594384/job/115523679947",
+    "failed_steps": [
+      "Launch job script"
+    ]
+  },
+  {
+    "id": 115682983722,
+    "run_id": 38451594384,
+    "run_attempt": 2,
+    "name": "agentic / (vllm/vllm-openai-rocm:nightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945, benchm... / p3.300 | kimik3 fp4 cluster:mi355x-amds vllm TP8/DCP8 mtp dram KV offload vllm-simple c24",
+    "conclusion": "success",
+    "started_at": "2026-10-14T04:36:00Z",
+    "completed_at": "2026-10-14T06:09:58Z",
+    "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/38451594384/job/115682983722",
+    "failed_steps": []
+  },
+  {
+    "id": 115724926329,
+    "run_id": 38451594384,
+    "run_attempt": 3,
+    "name": "agentic / (vllm/vllm-openai-rocm:nightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945, benchm... / p3.300 | kimik3 fp4 cluster:mi355x-amds vllm TP8/DCP8 mtp dram KV offload vllm-simple c24",
+    "conclusion": "success",
+    "started_at": "2026-10-14T04:36:00Z",
+    "completed_at": "2026-10-14T06:09:58Z",
+    "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/38451594384/job/115724926329",
+    "failed_steps": []
+  }
+]

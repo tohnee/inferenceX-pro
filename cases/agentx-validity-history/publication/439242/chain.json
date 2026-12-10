@@ -1,0 +1,97 @@
+{
+  "pr": {
+    "number": 2448,
+    "html_url": "https://github.com/SemiAnalysisAI/InferenceX/pull/2448",
+    "state": "closed",
+    "merged": true,
+    "merged_at": "2026-08-08T01:31:21Z",
+    "merge_commit_sha": "0ae7add57aa4b2cbdad763426a988d6dd4b6af9d",
+    "title": "[Klaud Cold] glm5.2-fp4-b200-sglang-agentic-mtp: GLM-5.2 NVFP4 B200 AgentX with EAGLE MTP and golden-AL synthetic acceptance / 新增 GLM-5.2 NVFP4 B200 SGLang EAGLE MTP AgentX 配置（黄金 AL 合成接受率）"
+  },
+  "reuse_comments": [
+    {
+      "id": 5223776047,
+      "body": "/stage-results 31141585420",
+      "created_at": "2026-08-08T01:13:09Z",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/pull/2448#issuecomment-5223776047"
+    },
+    {
+      "id": 5223837009,
+      "body": "/reuse-sweep-run",
+      "created_at": "2026-08-08T01:29:48Z",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/pull/2448#issuecomment-5223837009"
+    }
+  ],
+  "source": {
+    "id": 31141585420,
+    "path": ".github/workflows/run-sweep.yml",
+    "event": "pull_request",
+    "run_attempt": 3,
+    "conclusion": "success",
+    "head_sha": "03e93e72e6474764e341f38cb9e1245dd5c304c9",
+    "created_at": "2026-08-07T02:33:20Z",
+    "updated_at": "2026-08-07T23:25:45Z",
+    "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31141585420",
+    "display_title": "Run Sweep - [Klaud Cold] glm5.2-fp4-b200-sglang-agentic-mtp: GLM-5.2 NVFP4 B200 AgentX with EAGLE MTP and golden-AL synthetic acceptance / 新增 GLM-5.2 NVFP4 B200 SGLang EAGLE MTP AgentX 配置（黄金 AL 合成接受率）"
+  },
+  "merge": {
+    "id": 31232842323,
+    "path": ".github/workflows/run-sweep.yml",
+    "event": "push",
+    "run_attempt": 1,
+    "conclusion": "success",
+    "head_sha": "0ae7add57aa4b2cbdad763426a988d6dd4b6af9d",
+    "created_at": "2026-08-08T01:31:24Z",
+    "updated_at": "2026-08-08T01:32:17Z",
+    "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31232842323",
+    "display_title": "Run Sweep - [Klaud Cold] glm5.2-fp4-b200-sglang-agentic-mtp: GLM-5.2 NVFP4 B200 AgentX with EAGLE MTP and golden-AL synthetic acceptance / 新增 GLM-5.2 NVFP4 B200 SGLang EAGLE MTP AgentX 配置（黄金 AL 合成接受率） (#2448)\n\n* glm5.2-fp4-b200-sglang-agentic-mtp: first GLM-5.2 B200 AgentX recipe, EAGLE MTP with golden-AL synthetic acceptance\n\nB200 port of glm5.2-fp4-b300-sglang-agentic-mtp, spec-decode only per the\nAgentX policy in MODELS.md. Same TP8 + HiCache arm on the same concurrency\ngrid ..."
+  },
+  "app": {
+    "id": 31232878647,
+    "path": ".github/workflows/ingest-agentic-results.yml",
+    "event": "repository_dispatch",
+    "run_attempt": 1,
+    "conclusion": "success",
+    "head_sha": "4097c8c8cc39eee541da2aaeed59434d9638f05a",
+    "created_at": "2026-08-08T01:32:17Z",
+    "updated_at": "2026-08-08T01:34:00Z",
+    "html_url": "https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/31232878647",
+    "display_title": "ingest-agentic-results"
+  },
+  "app_job": {
+    "id": 93040000897,
+    "run_id": 31232878647,
+    "html_url": "https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/31232878647/job/93040000897",
+    "name": "Ingest agentic benchmark results",
+    "conclusion": "success",
+    "log_error": "gh: Server Error (HTTP 410)"
+  },
+  "raw": {
+    "run_id": 31141585420,
+    "artifact_id": 8983565236,
+    "artifact_name": "agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_04",
+    "size": 17585543,
+    "source": "gcs",
+    "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-08-07/Run_Sweep_-__Klaud_Cold__glm5_2-fp4-b200-sglang-agentic-mtp__GLM-5_2_NVFP4_B200_AgentX_with_EAGLE_MT_31141585420/artifacts/agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_04_8983565236.zip?generation=1791591751690401",
+    "date": "2026-08-07",
+    "md5Hash": "FLTRTjbMLNXXiJZvVW7MOQ==",
+    "crc32c": "EET8AQ==",
+    "generation": "1791591751690401",
+    "github_error": "gh: Not Found (HTTP 404)",
+    "sha256": "b00263c93a1a04e72bdba75ee37e6505f0ef2ccf52d205f20338935252a2cc28"
+  },
+  "bmk": {
+    "run_id": 31141585420,
+    "artifact_id": 8983562945,
+    "artifact_name": "bmk_agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_04",
+    "size": 1853,
+    "source": "gcs",
+    "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-08-07/Run_Sweep_-__Klaud_Cold__glm5_2-fp4-b200-sglang-agentic-mtp__GLM-5_2_NVFP4_B200_AgentX_with_EAGLE_MT_31141585420/artifacts/bmk_agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_04_8983562945.zip?generation=1791591752514940",
+    "date": "2026-08-07",
+    "md5Hash": "rKi8psiadtzR8jNgLzWHDg==",
+    "crc32c": "tuY6mg==",
+    "generation": "1791591752514940",
+    "github_error": "gh: Not Found (HTTP 404)",
+    "sha256": "30e1ebc0e0988966ecc2855f69293ebd0d1f59569e3de111a1340a8b3e01ee7b"
+  }
+}

@@ -1,0 +1,20 @@
+2026-10-15T18:46:29.6427654Z   2026-10-14T03:39:07Z  11868038479  agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7
+2026-10-15T18:46:29.6428236Z   2026-10-14T06:09:34Z  11874120780  agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31
+2026-10-15T18:46:29.6436747Z   2026-10-14T03:39:06Z  11868197219  bmk_agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7
+2026-10-15T18:46:29.6437688Z   2026-10-14T06:09:31Z  11874035970  bmk_agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31
+2026-10-15T18:46:29.6454736Z   2026-10-14T08:43:39Z  11881350124  results_bmk
+2026-10-15T18:47:48.2963423Z   [5/11] bmk_agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7/kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7.json (4.2 KiB)
+2026-10-15T18:47:48.2964351Z     raw rows: 1
+2026-10-15T18:47:48.2964562Z     mapped rows: 1
+2026-10-15T18:47:48.2964818Z     rows with resolved configs: 1
+2026-10-15T18:47:48.4640405Z     benchmark rows: +1 new, 0 dup, 1 id(s) (0.2s)
+2026-10-15T18:47:49.8000061Z   [6/11] bmk_agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31/kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31.json (5.7 KiB)
+2026-10-15T18:47:49.8000922Z     raw rows: 1
+2026-10-15T18:47:49.8001140Z     mapped rows: 1
+2026-10-15T18:47:49.8001332Z     rows with resolved configs: 1
+2026-10-15T18:47:49.8739163Z     benchmark rows: +0 new, 1 dup, 1 id(s) (0.1s)
+2026-10-15T18:48:04.9145416Z   [11/11] results_bmk/agg_bmk.json (59.1 KiB)
+2026-10-15T18:48:04.9145744Z     raw rows: 10
+2026-10-15T18:48:04.9145971Z     mapped rows: 10
+2026-10-15T18:48:04.9149594Z     rows with resolved configs: 10
+2026-10-15T18:48:04.9850429Z     benchmark rows: +0 new, 9 dup, 9 id(s) (0.1s)
