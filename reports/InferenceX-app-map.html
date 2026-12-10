@@ -1,0 +1,1993 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>InferenceX-app 模块、路由与迁移地图</title><style>*{box-sizing:border-box}body{margin:0;background:#f8f7f2;color:#1b3137;font:16px/1.85 system-ui,sans-serif}header{background:#153c3c;color:white}header div{max-width:1300px;margin:auto;padding:16px 26px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}header a{color:#dcf3ea;font-size:14px}header b{margin-right:auto}main{max-width:1300px;margin:auto;padding:28px;display:grid;grid-template-columns:215px minmax(0,1fr);gap:35px}aside{position:sticky;top:20px;align-self:start;font-size:13px;line-height:1.55;max-height:90vh;overflow:auto}aside a{display:block;margin:10px 0}article{min-width:0;overflow-wrap:anywhere}a{color:#126859;text-underline-offset:3px}h1{font-size:clamp(28px,3vw,42px);letter-spacing:-.02em;margin:0 0 20px;line-height:1.25}h2{margin:40px 0 12px;padding-top:18px;border-top:2px solid #317366;font-size:24px}h3{margin:25px 0 6px}li{margin:.4em 0}code{font-size:.86em;background:#e9ede9;padding:.1em .22em}pre{background:#e9ede9;overflow:auto;padding:14px;line-height:1.6}.scroll{overflow:auto;margin:18px 0}table{width:100%;border-collapse:collapse;background:white;font-size:14px;line-height:1.65}td,th{text-align:left;border:1px solid #ccd8d3;padding:8px 12px;min-width:70px}th{background:#e1ede7}figure{margin:18px 0;background:white;padding:14px;text-align:center}figure svg{width:100%;height:auto;max-height:680px}dialog{border:0;border-radius:10px;padding:18px;max-width:94vw;width:900px;background:#fafaf5}dialog::backdrop{background:#0c2523bb}dialog pre{max-height:57vh;font-size:13px;tab-size:4}dialog strong{display:block;overflow-wrap:anywhere}button{cursor:pointer;float:right}footer{padding:30px;text-align:center;color:#517066}@media(max-width:800px){main{display:block;padding:18px}aside{display:none}}@media print{header,aside{display:none}main{display:block}body{background:white;font-size:11px}}</style><header><div><b>InferenceX　/　源码研究</b><a href="../README.html">研究导读</a><a href="../reports/index/index.html">全量索引</a><a href="InferenceX-app-map.md">Markdown</a></div></header><main><aside><b>本页目录</b><a href="#sec0">1. 引用最多的共享文件</a><a href="#sec1">2. 全部模块与主要依赖</a><a href="#sec2">3. 全部路由处理文件</a><a href="#sec3">4. 各数据库迁移与工作流</a></aside><article><h1>InferenceX-app 模块、路由与迁移地图</h1>
+<p><a href="InferenceX-app.html">返回主报告</a> · <a href="index/index.html">逐文件检索</a></p>
+<p>以本地 Git HEAD 3aa13aded9b8636c8c1ef3594f8a75303415ee7f 为范围。统计 4143 个跟踪文件，使用 TypeScript 6.0.3 解析 3023 个 JS/TS 系列文件，出现语法诊断的文件 0 个。从非测试文件识别到 8981 个可解析的仓内直接引用文件对。共 121 个 App Router 路由处理文件、40 个数据库迁移、22 个 CI 工作流。</p>
+<p>目录分组按特性拆分。跟踪总数含素材和配置，JS/TS 列含类型声明、脚本及生成代码，测试分类按文件名和 test/cypress 目录推断。统计静态 import、export from、字面量动态 import 和 require，含类型引用，仅解析相对路径、应用别名与本地 DB/常量包。每对来源与目标文件计一次，排除测试来源统计依赖。依赖数反映变更可能影响的直接调用方数量，条件加载、隐式路由、传递依赖和动态字符串无法据此还原。复算可用 <code>node reports/tools/app_modules.cjs InferenceX-app /path/to/dependency-workspace</code>，第三个参数为已安装锁定 TypeScript 的目录。</p>
+<h2 id="sec0">1. 引用最多的共享文件</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>目标</th>
+<th style="text-align:right">直接引用文件数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../InferenceX-app/packages/constants/src/index.ts">packages/constants/src/index.ts</a></td>
+<td style="text-align:right">265</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/i18n/use-locale.ts">packages/app/src/lib/i18n/use-locale.ts</a></td>
+<td style="text-align:right">248</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/analytics/analytics.ts">packages/app/src/lib/analytics/analytics.ts</a></td>
+<td style="text-align:right">245</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/i18n/i18n.ts">packages/app/src/lib/i18n/i18n.ts</a></td>
+<td style="text-align:right">237</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/shared/utils.ts">packages/app/src/lib/shared/utils.ts</a></td>
+<td style="text-align:right">197</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/catalog/data-mappings.ts">packages/app/src/lib/catalog/data-mappings.ts</a></td>
+<td style="text-align:right">130</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/inference/types.ts">packages/app/src/components/inference/types.ts</a></td>
+<td style="text-align:right">109</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/ui/card.tsx">packages/app/src/components/ui/card.tsx</a></td>
+<td style="text-align:right">101</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/ui/button.tsx">packages/app/src/components/ui/button.tsx</a></td>
+<td style="text-align:right">100</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/routing/dashboard-routes.ts">packages/app/src/lib/routing/dashboard-routes.ts</a></td>
+<td style="text-align:right">98</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">packages/app/src/lib/cache/api-cache.ts</a></td>
+<td style="text-align:right">76</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/db/src/connection.ts">packages/db/src/connection.ts</a></td>
+<td style="text-align:right">75</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/api/api.ts">packages/app/src/lib/api/api.ts</a></td>
+<td style="text-align:right">73</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/catalog/constants.ts">packages/app/src/lib/catalog/constants.ts</a></td>
+<td style="text-align:right">71</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/ui/heading.tsx">packages/app/src/components/ui/heading.tsx</a></td>
+<td style="text-align:right">70</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/seo/social-metadata.ts">packages/app/src/lib/seo/social-metadata.ts</a></td>
+<td style="text-align:right">70</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/db/src/etl/db-utils.ts">packages/db/src/etl/db-utils.ts</a></td>
+<td style="text-align:right">63</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/seo/json-ld.tsx">packages/app/src/components/seo/json-ld.tsx</a></td>
+<td style="text-align:right">61</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/ui/empty-state.tsx">packages/app/src/components/ui/empty-state.tsx</a></td>
+<td style="text-align:right">61</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/ui/intent-prefetch-link.tsx">packages/app/src/components/ui/intent-prefetch-link.tsx</a></td>
+<td style="text-align:right">59</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sec1">2. 全部模块与主要依赖</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th style="text-align:right">跟踪</th>
+<th style="text-align:right">其他 JS/TS</th>
+<th style="text-align:right">测试 JS/TS</th>
+<th>引用最多的三个外部模块与文件对数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../InferenceX-app/.">.</a></td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/.claude">.claude</a></td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/.github">.github</a></td>
+<td style="text-align:right">27</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/.vscode">.vscode</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/docs">docs</a></td>
+<td style="text-align:right">46</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app">packages/app</a></td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0</td>
+<td>app/lib/routing (3)、app/cypress (1)、app/lib/runtime (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/content">packages/app/content</a></td>
+<td style="text-align:right">106</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/cypress">packages/app/cypress</a></td>
+<td style="text-align:right">165</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">140</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/public">packages/app/public</a></td>
+<td style="text-align:right">696</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/scripts">packages/app/scripts</a></td>
+<td style="text-align:right">26</td>
+<td style="text-align:right">19</td>
+<td style="text-align:right">0</td>
+<td>app/lib/testing (7)、app/components/video-benchmark (5)、app/lib/video (4)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src">packages/app/src</a></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td>app/lib/routing (5)、app/lib/analytics (1)、app/lib/catalog (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app">packages/app/src/app</a></td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">5</td>
+<td>app/lib/routing (5)、app/lib/compare (4)、constants/src (4)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/%28dashboard%29">packages/app/src/app/(dashboard)</a></td>
+<td style="text-align:right">61</td>
+<td style="text-align:right">61</td>
+<td style="text-align:right">0</td>
+<td>app/lib/routing (36)、app/components/agentic-workload-explorer (30)、app/lib/agentic-workload-explorer (29)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/%28landing%29">packages/app/src/app/(landing)</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td>app/components/landing (1)、app/lib/i18n (1)、app/lib/routing (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/about">packages/app/src/app/about</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td>app/components/ui (5)、app/components/about (4)、app/components/seo (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api">packages/app/src/app/api</a></td>
+<td style="text-align:right">179</td>
+<td style="text-align:right">115</td>
+<td style="text-align:right">64</td>
+<td>app/lib/views-api (99)、app/lib/cache (62)、db/proxytrace (60)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/blog">packages/app/src/app/blog</a></td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">0</td>
+<td>app/lib/blog (4)、app/components/blog (3)、app/components/seo (2)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/chips">packages/app/src/app/chips</a></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td>app/lib/seo (3)、app/components/chips (2)、app/lib/i18n (2)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/compare">packages/app/src/app/compare</a></td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">0</td>
+<td>app/lib/compare (20)、app/components/compare (6)、app/components/ui (5)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/compare-per-dollar">packages/app/src/app/compare-per-dollar</a></td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">0</td>
+<td>app/lib/compare (24)、app/components/compare (5)、app/components/ui (5)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/compare-precision">packages/app/src/app/compare-precision</a></td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">0</td>
+<td>app/lib/compare (16)、app/components/compare (5)、app/components/ui (5)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/compare-spec-decode">packages/app/src/app/compare-spec-decode</a></td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">0</td>
+<td>app/lib/compare (17)、app/components/compare (5)、app/components/ui (5)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/embed">packages/app/src/app/embed</a></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td>app/components/embed (3)、app/lib/compare (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/feed.xml">packages/app/src/app/feed.xml</a></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td>app/lib/blog (1)、constants/src (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/fonts">packages/app/src/app/fonts</a></td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/glossary">packages/app/src/app/glossary</a></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td>app/components/ui (9)、app/lib/content (3)、app/lib/seo (3)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/hardware">packages/app/src/app/hardware</a></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0</td>
+<td>app/lib/hardware (4)、app/lib/blog (3)、app/components/hardware (2)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/infx">packages/app/src/app/infx</a></td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">0</td>
+<td>app/components/datasets (9)、app/lib/i18n (8)、app/lib/routing (8)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/land-acknowledgement">packages/app/src/app/land-acknowledgement</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td>app/components/ui (2)、app/lib/i18n (1)、app/lib/seo (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/llms-full.txt">packages/app/src/app/llms-full.txt</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td>app/lib/blog (1)、app/lib/hardware (1)、constants/src (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/llms.txt">packages/app/src/app/llms.txt</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td>app/lib/routing (3)、app/lib/blog (1)、app/lib/catalog (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/model">packages/app/src/app/model</a></td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">0</td>
+<td>app/lib/catalog (6)、app/components/model (3)、app/app/blog (2)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/overview">packages/app/src/app/overview</a></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td>app/components/nudges (1)、app/lib/overview (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/pwx">packages/app/src/app/pwx</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td>app/components/powerx (2)、app/components/tutorial (2)、app/components/seo (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/quotes">packages/app/src/app/quotes</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td>app/components/quotes (1)、app/lib/i18n (1)、app/lib/seo (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/rankings">packages/app/src/app/rankings</a></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td>app/lib/live-seo (4)、app/components/ui (3)、app/lib/seo (3)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/run">packages/app/src/app/run</a></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td>app/lib/live-seo (5)、app/components/ui (3)、app/lib/seo (3)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/ubx">packages/app/src/app/ubx</a></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">0</td>
+<td>app/components/ubenchx (3)、app/lib/i18n (3)、constants/src (3)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/vgx">packages/app/src/app/vgx</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td>app/components/tutorial (2)、app/lib/video (2)、app/components/seo (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/whitepaper">packages/app/src/app/whitepaper</a></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td>app/components/whitepaper (2)、app/lib/content (2)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/zh">packages/app/src/app/zh</a></td>
+<td style="text-align:right">131</td>
+<td style="text-align:right">131</td>
+<td style="text-align:right">0</td>
+<td>app/lib/compare (72)、app/lib/routing (55)、app/lib/i18n (40)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components">packages/app/src/components</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td>app/lib/routing (2)、app/lib/runtime (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/about">packages/app/src/components/about</a></td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">3</td>
+<td>app/components/ui (4)、constants/src (3)、app/lib/analytics (2)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/agentic-workload-explorer">packages/app/src/components/agentic-workload-explorer</a></td>
+<td style="text-align:right">106</td>
+<td style="text-align:right">59</td>
+<td style="text-align:right">47</td>
+<td>app/components/ui (167)、app/lib/agentic-workload-explorer (95)、app/hooks (67)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/ai-chart">packages/app/src/components/ai-chart</a></td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">2</td>
+<td>app/components/ui (12)、app/lib/d3-chart (5)、app/lib/i18n (4)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/analytics">packages/app/src/components/analytics</a></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+<td>app/lib/analytics (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/api-documentation">packages/app/src/components/api-documentation</a></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td>app/components/ui (4)、app/lib/api (3)、app/components/seo (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/blog">packages/app/src/components/blog</a></td>
+<td style="text-align:right">31</td>
+<td style="text-align:right">25</td>
+<td style="text-align:right">6</td>
+<td>app/components/ui (29)、app/lib/blog (14)、app/lib/analytics (11)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/calculator">packages/app/src/components/calculator</a></td>
+<td style="text-align:right">52</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">20</td>
+<td>app/components/ui (142)、app/lib/catalog (39)、app/hooks (27)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/catalog">packages/app/src/components/catalog</a></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td>app/components/ui (1)、app/lib/analytics (1)、app/lib/i18n (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/chips">packages/app/src/components/chips</a></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td>app/components/ui (5)、app/lib/catalog (3)、app/lib/content (2)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/collectivex">packages/app/src/components/collectivex</a></td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">5</td>
+<td>app/components/ui (20)、app/lib/i18n (7)、app/lib/d3-chart (5)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/compare">packages/app/src/components/compare</a></td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">4</td>
+<td>app/components/ui (9)、app/lib/analytics (5)、app/lib/compare (3)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/csgo">packages/app/src/components/csgo</a></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/dashboard">packages/app/src/components/dashboard</a></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td>app/lib/routing (8)、app/components/ui (3)、app/providers (2)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/datasets">packages/app/src/components/datasets</a></td>
+<td style="text-align:right">29</td>
+<td style="text-align:right">21</td>
+<td style="text-align:right">8</td>
+<td>app/components/ui (41)、app/lib/i18n (12)、app/lib/routing (10)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/doom">packages/app/src/components/doom</a></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/effects">packages/app/src/components/effects</a></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1</td>
+<td>app/components/csgo (1)、app/components/doom (1)、app/components/excalidraw (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/embed">packages/app/src/components/embed</a></td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">1</td>
+<td>app/lib/embed (3)、app/lib/compare (2)、app/components/model (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/errors">packages/app/src/components/errors</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td>app/components/ui (3)、app/lib/analytics (1)、app/lib/i18n (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/evaluation">packages/app/src/components/evaluation</a></td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">6</td>
+<td>app/components/ui (29)、app/lib/d3-chart (10)、app/hooks (9)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/excalidraw">packages/app/src/components/excalidraw</a></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0</td>
+<td>app/lib/i18n (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/favorites">packages/app/src/components/favorites</a></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td>app/lib/api (1)、app/lib/catalog (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/feedback-viewer">packages/app/src/components/feedback-viewer</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td>app/components/ui (5)、app/hooks (1)、app/lib/analytics (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/footer">packages/app/src/components/footer</a></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td>app/lib/analytics (4)、app/components/ui (3)、app/lib/github (2)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/glossary">packages/app/src/components/glossary</a></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td>app/components/ui (4)、app/components/blog (2)、app/lib/analytics (2)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/gpu-power">packages/app/src/components/gpu-power</a></td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">7</td>
+<td>app/components/ui (4)、app/lib/d3-chart (4)、app/lib/i18n (3)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/gpu-specs">packages/app/src/components/gpu-specs</a></td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">2</td>
+<td>app/components/ui (14)、app/lib/d3-chart (9)、app/lib/analytics (7)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/gta">packages/app/src/components/gta</a></td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">0</td>
+<td>app/lib/i18n (2)、app/components/ui (1)、app/lib/analytics (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/halo">packages/app/src/components/halo</a></td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">0</td>
+<td>app/lib/i18n (2)、app/components/effects (1)、app/lib/analytics (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/hardware">packages/app/src/components/hardware</a></td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">1</td>
+<td>app/components/ui (7)、app/lib/hardware (7)、app/components/blog (6)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/header">packages/app/src/components/header</a></td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">2</td>
+<td>app/lib/analytics (7)、app/components/ui (5)、app/lib/routing (4)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/inference">packages/app/src/components/inference</a></td>
+<td style="text-align:right">315</td>
+<td style="text-align:right">182</td>
+<td style="text-align:right">132</td>
+<td>app/components/ui (178)、app/lib/i18n (98)、app/hooks (84)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/landing">packages/app/src/components/landing</a></td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">0</td>
+<td>app/lib/analytics (8)、app/components/ui (6)、app/lib/i18n (3)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/latest-image">packages/app/src/components/latest-image</a></td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">2</td>
+<td>app/components/ui (15)、app/hooks (4)、app/lib/api (3)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/live-seo">packages/app/src/components/live-seo</a></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0</td>
+<td>app/components/ui (5)、app/lib/live-seo (5)、app/lib/catalog (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/minecraft">packages/app/src/components/minecraft</a></td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">28</td>
+<td style="text-align:right">0</td>
+<td>app/components/effects (2)、app/lib/analytics (2)、app/lib/i18n (2)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/model">packages/app/src/components/model</a></td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">1</td>
+<td>app/components/ui (8)、app/lib/routing (6)、app/lib/catalog (5)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/motion">packages/app/src/components/motion</a></td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td>app/components/ui (2)、app/lib/shared (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/nudges">packages/app/src/components/nudges</a></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td>app/lib/nudges (7)、app/components/ui (5)、app/lib/i18n (3)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/operatorx">packages/app/src/components/operatorx</a></td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">26</td>
+<td style="text-align:right">4</td>
+<td>app/components/ui (38)、db/operatorx (19)、app/lib/i18n (16)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/orange-chicken">packages/app/src/components/orange-chicken</a></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td>app/lib/d3-chart (2)、app/lib/embed (1)、app/lib/i18n (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/overview">packages/app/src/components/overview</a></td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">5</td>
+<td>app/components/ui (18)、app/lib/overview (17)、app/lib/analytics (9)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/powerx">packages/app/src/components/powerx</a></td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">5</td>
+<td>app/lib/powerx (16)、app/components/tutorial (10)、app/lib/analytics (8)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/quotes">packages/app/src/components/quotes</a></td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">3</td>
+<td>app/components/ui (3)、app/lib/i18n (3)、app/lib/analytics (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/reliability">packages/app/src/components/reliability</a></td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td>app/lib/api (2)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/seo">packages/app/src/components/seo</a></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/submissions">packages/app/src/components/submissions</a></td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">3</td>
+<td>app/components/ui (20)、app/lib/i18n (5)、app/lib/analytics (3)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/trends">packages/app/src/components/trends</a></td>
+<td style="text-align:right">19</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">3</td>
+<td>app/components/ui (27)、app/components/inference (18)、app/lib/d3-chart (11)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/tutorial">packages/app/src/components/tutorial</a></td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">0</td>
+<td>app/lib/i18n (4)、app/components/blog (3)、app/lib/shared (3)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/ubenchx">packages/app/src/components/ubenchx</a></td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">3</td>
+<td>app/components/ui (34)、app/lib/i18n (8)、app/lib/analytics (6)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/ui">packages/app/src/components/ui</a></td>
+<td style="text-align:right">116</td>
+<td style="text-align:right">83</td>
+<td style="text-align:right">32</td>
+<td>app/lib/shared (64)、app/lib/i18n (38)、app/lib/analytics (29)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/video-benchmark">packages/app/src/components/video-benchmark</a></td>
+<td style="text-align:right">118</td>
+<td style="text-align:right">59</td>
+<td style="text-align:right">33</td>
+<td>app/components/ui (51)、app/lib/i18n (11)、app/lib/analytics (10)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/whitepaper">packages/app/src/components/whitepaper</a></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1</td>
+<td>app/components/ui (14)、app/lib/shared (3)、app/components/seo (2)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/components/zh">packages/app/src/components/zh</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/hooks">packages/app/src/hooks</a></td>
+<td style="text-align:right">86</td>
+<td style="text-align:right">60</td>
+<td style="text-align:right">26</td>
+<td>app/lib/api (26)、app/lib/d3-chart (10)、app/lib/charts (6)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib">packages/app/src/lib</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/agentic-workload-explorer">packages/app/src/lib/agentic-workload-explorer</a></td>
+<td style="text-align:right">23</td>
+<td style="text-align:right">21</td>
+<td style="text-align:right">2</td>
+<td>db/proxytrace (7)、app/lib/i18n (5)、app/lib/routing (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/agentx">packages/app/src/lib/agentx</a></td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">6</td>
+<td>app/lib/i18n (3)、db/queries (3)、app/lib/cache (2)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/ai-chart">packages/app/src/lib/ai-chart</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td>app/components/ai-chart (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/analytics">packages/app/src/lib/analytics</a></td>
+<td style="text-align:right">27</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">13</td>
+<td>app/lib/api (2)、app/lib/i18n (1)、app/lib/routing (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/api">packages/app/src/lib/api</a></td>
+<td style="text-align:right">23</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">9</td>
+<td>app/lib/views-api (15)、constants/src (3)、db/queries (3)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/benchmarks">packages/app/src/lib/benchmarks</a></td>
+<td style="text-align:right">51</td>
+<td style="text-align:right">27</td>
+<td style="text-align:right">24</td>
+<td>constants/src (13)、app/lib/api (8)、app/lib/catalog (8)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/blog">packages/app/src/lib/blog</a></td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">7</td>
+<td>app/lib/i18n (2)、app/components/blog (1)、constants/src (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/cache">packages/app/src/lib/cache</a></td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">4</td>
+<td>app/lib/api (1)、db/src (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/calculator">packages/app/src/lib/calculator</a></td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">5</td>
+<td>app/components/inference (3)、app/components/calculator (2)、app/lib/catalog (2)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/catalog">packages/app/src/lib/catalog</a></td>
+<td style="text-align:right">27</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">12</td>
+<td>constants/src (7)、app/lib/compare (4)、app/lib/i18n (2)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/charts">packages/app/src/lib/charts</a></td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">5</td>
+<td>constants/src (4)、app/components/inference (3)、app/lib/catalog (2)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/compare">packages/app/src/lib/compare</a></td>
+<td style="text-align:right">40</td>
+<td style="text-align:right">23</td>
+<td style="text-align:right">17</td>
+<td>app/lib/seo (14)、constants/src (14)、app/lib/catalog (7)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/compare-og-fonts">packages/app/src/lib/compare-og-fonts</a></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/content">packages/app/src/lib/content</a></td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">3</td>
+<td>app/lib/calculator (1)、app/lib/i18n (1)、app/lib/seo (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/d3-chart">packages/app/src/lib/d3-chart</a></td>
+<td style="text-align:right">85</td>
+<td style="text-align:right">50</td>
+<td style="text-align:right">35</td>
+<td>app/hooks (5)、app/lib/charts (4)、app/lib/runtime (2)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/embed">packages/app/src/lib/embed</a></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+<td>app/lib/catalog (2)、app/lib/compare (2)、app/components/inference (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/evaluation">packages/app/src/lib/evaluation</a></td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td>db/etl (2)、app/lib/github (1)、constants/src (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/export">packages/app/src/lib/export</a></td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">4</td>
+<td>app/components/inference (6)、app/lib/d3-chart (3)、app/lib/submissions (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/fixtures">packages/app/src/lib/fixtures</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/github">packages/app/src/lib/github</a></td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">3</td>
+<td>constants/src (2)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/hardware">packages/app/src/lib/hardware</a></td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td>app/lib/i18n (2)、constants/src (2)、app/lib/blog (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/i18n">packages/app/src/lib/i18n</a></td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td>app/lib/routing (1)、constants/src (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/live-seo">packages/app/src/lib/live-seo</a></td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">4</td>
+<td>app/lib/catalog (5)、app/lib/seo (4)、app/lib/compare (3)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/nudges">packages/app/src/lib/nudges</a></td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">5</td>
+<td>app/components/ui (3)、app/lib/routing (2)、app/hooks (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/operatorx">packages/app/src/lib/operatorx</a></td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">6</td>
+<td>db/operatorx (14)、app/components/operatorx (3)、db/queries (2)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/overview">packages/app/src/lib/overview</a></td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">8</td>
+<td>app/lib/catalog (6)、app/lib/benchmarks (5)、constants/src (3)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/power">packages/app/src/lib/power</a></td>
+<td style="text-align:right">91</td>
+<td style="text-align:right">74</td>
+<td style="text-align:right">15</td>
+<td>app/components/inference (7)、app/lib/benchmarks (3)、app/lib/catalog (3)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/powerx">packages/app/src/lib/powerx</a></td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">3</td>
+<td>app/lib/power (3)、app/lib/i18n (2)、app/lib/routing (2)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/prefetch">packages/app/src/lib/prefetch</a></td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">3</td>
+<td>app/lib/routing (13)、app/hooks (9)、app/components/calculator (4)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/reproduce">packages/app/src/lib/reproduce</a></td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">2</td>
+<td>app/components/inference (2)、db/queries (2)、app/components/latest-image (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/routing">packages/app/src/lib/routing</a></td>
+<td style="text-align:right">42</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">20</td>
+<td>app/lib/catalog (5)、app/lib/compare (4)、app/lib/i18n (3)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/runtime">packages/app/src/lib/runtime</a></td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">7</td>
+<td>app/lib/analytics (1)、constants/src (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/seo">packages/app/src/lib/seo</a></td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6</td>
+<td>constants/src (2)、app/lib/catalog (1)、app/lib/compare (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/shared">packages/app/src/lib/shared</a></td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">1</td>
+<td>app/components/inference (1)、app/lib/catalog (1)、app/lib/i18n (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/site-search">packages/app/src/lib/site-search</a></td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">3</td>
+<td>app/lib/routing (2)、app/lib/i18n (1)、constants/src (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/submissions">packages/app/src/lib/submissions</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td>db/queries (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/testing">packages/app/src/lib/testing</a></td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">7</td>
+<td>constants/src (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/themes">packages/app/src/lib/themes</a></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td>app/lib/embed (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/tutorial">packages/app/src/lib/tutorial</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td>app/lib/i18n (1)、app/lib/routing (1)、constants/src (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/ui">packages/app/src/lib/ui</a></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/video">packages/app/src/lib/video</a></td>
+<td style="text-align:right">27</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">11</td>
+<td>app/components/video-benchmark (44)、constants/src (3)、app/app/api (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/lib/views-api">packages/app/src/lib/views-api</a></td>
+<td style="text-align:right">37</td>
+<td style="text-align:right">29</td>
+<td style="text-align:right">8</td>
+<td>app/lib/api (51)、app/components/inference (23)、app/lib/catalog (11)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/providers">packages/app/src/providers</a></td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">8</td>
+<td>app/lib/benchmarks (10)、app/lib/routing (9)、app/lib/analytics (8)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/test">packages/app/src/test</a></td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">10</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/types">packages/app/src/types</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/constants">packages/constants</a></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/constants/src">packages/constants/src</a></td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">7</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/db">packages/db</a></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/db/migrations">packages/db/migrations</a></td>
+<td style="text-align:right">29</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/db/migrations-collectivex">packages/db/migrations-collectivex</a></td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/db/migrations-operatorx">packages/db/migrations-operatorx</a></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/db/scripts">packages/db/scripts</a></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td>db/src (1)、db/etl (1)、db/lib (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/db/src">packages/db/src</a></td>
+<td style="text-align:right">51</td>
+<td style="text-align:right">42</td>
+<td style="text-align:right">9</td>
+<td>db/etl (119)、db/lib (73)、db/queries (13)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/db/src/collectivex">packages/db/src/collectivex</a></td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">4</td>
+<td>db/queries (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/db/src/etl">packages/db/src/etl</a></td>
+<td style="text-align:right">142</td>
+<td style="text-align:right">69</td>
+<td style="text-align:right">61</td>
+<td>db/lib (10)、constants/src (9)、db/queries (6)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/db/src/lib">packages/db/src/lib</a></td>
+<td style="text-align:right">71</td>
+<td style="text-align:right">40</td>
+<td style="text-align:right">31</td>
+<td>db/etl (47)、db/src (6)、db/queries (4)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/db/src/operatorx">packages/db/src/operatorx</a></td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">3</td>
+<td>constants/src (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/db/src/power-series">packages/db/src/power-series</a></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1</td>
+<td>db/queries (3)、db/lib (2)、db/etl (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/db/src/proxytrace">packages/db/src/proxytrace</a></td>
+<td style="text-align:right">23</td>
+<td style="text-align:right">23</td>
+<td style="text-align:right">0</td>
+<td>db/src (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/db/src/queries">packages/db/src/queries</a></td>
+<td style="text-align:right">63</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">31</td>
+<td>db/src (32)、db/etl (28)、db/lib (15)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/mcp">packages/mcp</a></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/mcp/src">packages/mcp/src</a></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1</td>
+<td>constants/src (1)、db/src (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/skills">packages/skills</a></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/skills/bin">packages/skills/bin</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td>skills/skills/inferencex-api (4)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/skills/maintainer">packages/skills/maintainer</a></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/skills/scripts">packages/skills/scripts</a></td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">0</td>
+<td>skills/skills/inferencex-api (2)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/skills/skills/inferencex">packages/skills/skills/inferencex</a></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/skills/skills/inferencex-api">packages/skills/skills/inferencex-api</a></td>
+<td style="text-align:right">43</td>
+<td style="text-align:right">26</td>
+<td style="text-align:right">0</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/skills/skills/inferencex-pr-improvements">packages/skills/skills/inferencex-pr-improvements</a></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td>skills/skills/inferencex-api (1)</td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/skills/skills/inferencex-to-chart">packages/skills/skills/inferencex-to-chart</a></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/skills/skills/inferencex-to-table">packages/skills/skills/inferencex-to-table</a></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/skills/test">packages/skills/test</a></td>
+<td style="text-align:right">53</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">48</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/patches">patches</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/scripts">scripts</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sec2">3. 全部路由处理文件</h2>
+<p>保留动态路径段，路径由目录推导，未展开重写规则、重定向和可用方法。末列按源码首次引用顺序展示最多三个仓内依赖，完整依赖需打开入口。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>路径与实现</th>
+<th style="text-align:right">直接仓内依赖数</th>
+<th>首批依赖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/gpu-metrics/route.ts">/api/gpu-metrics</a></td>
+<td style="text-align:right">8</td>
+<td><a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/gpu-metrics.ts">gpu-metrics.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/gpu-power-series.ts">gpu-power-series.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/openapi.json/route.ts">/api/openapi.json</a></td>
+<td style="text-align:right">1</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/api/api-documentation.ts">api-documentation.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/unofficial-run/route.ts">/api/unofficial-run</a></td>
+<td style="text-align:right">12</td>
+<td><a href="../InferenceX-app/packages/db/src/etl/tpu-normalization.ts">tpu-normalization.ts</a>、<a href="../InferenceX-app/packages/db/src/etl/benchmark-mapper.ts">benchmark-mapper.ts</a>、<a href="../InferenceX-app/packages/db/src/etl/eval-mapper.ts">eval-mapper.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/agentic-aggregates/route.ts">/api/v1/agentic-aggregates</a></td>
+<td style="text-align:right">4</td>
+<td><a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/agentic-aggregates.ts">agentic-aggregates.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/agentic-workload-explorer/cache/heatmap/route.ts">/api/v1/agentic-workload-explorer/cache/heatmap</a></td>
+<td style="text-align:right">3</td>
+<td><a href="../InferenceX-app/packages/db/src/proxytrace/operations.ts">operations.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/agentic-workload-explorer/api.ts">api.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/agentic-workload-explorer/request.ts">request.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/agentic-workload-explorer/cache/route.ts">/api/v1/agentic-workload-explorer/cache</a></td>
+<td style="text-align:right">4</td>
+<td><a href="../InferenceX-app/packages/db/src/proxytrace/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/db/src/proxytrace/stats.ts">stats.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/agentic-workload-explorer/api.ts">api.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/agentic-workload-explorer/costs/route.ts">/api/v1/agentic-workload-explorer/costs</a></td>
+<td style="text-align:right">4</td>
+<td><a href="../InferenceX-app/packages/db/src/proxytrace/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/db/src/proxytrace/stats.ts">stats.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/agentic-workload-explorer/api.ts">api.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/agentic-workload-explorer/errors/route.ts">/api/v1/agentic-workload-explorer/errors</a></td>
+<td style="text-align:right">4</td>
+<td><a href="../InferenceX-app/packages/db/src/proxytrace/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/db/src/proxytrace/stats.ts">stats.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/agentic-workload-explorer/api.ts">api.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/agentic-workload-explorer/fast-mode/route.ts">/api/v1/agentic-workload-explorer/fast-mode</a></td>
+<td style="text-align:right">5</td>
+<td><a href="../InferenceX-app/packages/db/src/proxytrace/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/db/src/proxytrace/stats.ts">stats.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/agentic-workload-explorer/api.ts">api.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/agentic-workload-explorer/graphs/route.ts">/api/v1/agentic-workload-explorer/graphs</a></td>
+<td style="text-align:right">6</td>
+<td><a href="../InferenceX-app/packages/db/src/proxytrace/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/db/src/proxytrace/stats.ts">stats.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/agentic-workload-explorer/api.ts">api.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/agentic-workload-explorer/harnesses/route.ts">/api/v1/agentic-workload-explorer/harnesses</a></td>
+<td style="text-align:right">4</td>
+<td><a href="../InferenceX-app/packages/db/src/proxytrace/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/db/src/proxytrace/harnesses.ts">harnesses.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/agentic-workload-explorer/api.ts">api.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/agentic-workload-explorer/latency/route.ts">/api/v1/agentic-workload-explorer/latency</a></td>
+<td style="text-align:right">5</td>
+<td><a href="../InferenceX-app/packages/db/src/proxytrace/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/db/src/proxytrace/stats.ts">stats.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/agentic-workload-explorer/api.ts">api.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/agentic-workload-explorer/models/route.ts">/api/v1/agentic-workload-explorer/models</a></td>
+<td style="text-align:right">6</td>
+<td><a href="../InferenceX-app/packages/db/src/proxytrace/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/db/src/proxytrace/operations.ts">operations.ts</a>、<a href="../InferenceX-app/packages/db/src/proxytrace/stats.ts">stats.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/agentic-workload-explorer/overview/route.ts">/api/v1/agentic-workload-explorer/overview</a></td>
+<td style="text-align:right">6</td>
+<td><a href="../InferenceX-app/packages/db/src/proxytrace/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/db/src/proxytrace/stats.ts">stats.ts</a>、<a href="../InferenceX-app/packages/db/src/proxytrace/operations.ts">operations.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/agentic-workload-explorer/platform/route.ts">/api/v1/agentic-workload-explorer/platform</a></td>
+<td style="text-align:right">4</td>
+<td><a href="../InferenceX-app/packages/db/src/proxytrace/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/db/src/proxytrace/stats.ts">stats.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/agentic-workload-explorer/api.ts">api.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/agentic-workload-explorer/proxy-health/route.ts">/api/v1/agentic-workload-explorer/proxy-health</a></td>
+<td style="text-align:right">6</td>
+<td><a href="../InferenceX-app/packages/db/src/proxytrace/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/db/src/proxytrace/operations.ts">operations.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/agentic-workload-explorer/api.ts">api.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/agentic-workload-explorer/requests/%5Bid%5D/hash-ids/route.ts">/api/v1/agentic-workload-explorer/requests/[id]/hash-ids</a></td>
+<td style="text-align:right">2</td>
+<td><a href="../InferenceX-app/packages/db/src/proxytrace/operations.ts">operations.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/agentic-workload-explorer/api.ts">api.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/agentic-workload-explorer/rps/route.ts">/api/v1/agentic-workload-explorer/rps</a></td>
+<td style="text-align:right">3</td>
+<td><a href="../InferenceX-app/packages/db/src/proxytrace/operations.ts">operations.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/agentic-workload-explorer/api.ts">api.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/agentic-workload-explorer/request.ts">request.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/agentic-workload-explorer/session-insights/route.ts">/api/v1/agentic-workload-explorer/session-insights</a></td>
+<td style="text-align:right">4</td>
+<td><a href="../InferenceX-app/packages/db/src/proxytrace/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/db/src/proxytrace/stats.ts">stats.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/agentic-workload-explorer/api.ts">api.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/agentic-workload-explorer/session-reuse/route.ts">/api/v1/agentic-workload-explorer/session-reuse</a></td>
+<td style="text-align:right">4</td>
+<td><a href="../InferenceX-app/packages/db/src/proxytrace/stats.ts">stats.ts</a>、<a href="../InferenceX-app/packages/db/src/proxytrace/shared/session-reuse.ts">session-reuse.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/agentic-workload-explorer/api.ts">api.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/agentic-workload-explorer/sessions/%5Bid%5D/hash-stats/route.ts">/api/v1/agentic-workload-explorer/sessions/[id]/hash-stats</a></td>
+<td style="text-align:right">3</td>
+<td><a href="../InferenceX-app/packages/db/src/proxytrace/operations.ts">operations.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/agentic-workload-explorer/api.ts">api.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/agentic-workload-explorer/hash-metrics.ts">hash-metrics.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/agentic-workload-explorer/sessions/%5Bid%5D/route.ts">/api/v1/agentic-workload-explorer/sessions/[id]</a></td>
+<td style="text-align:right">4</td>
+<td><a href="../InferenceX-app/packages/db/src/proxytrace/operations.ts">operations.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/agentic-workload-explorer/api.ts">api.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/agentic-workload-explorer/request.ts">request.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/agentic-workload-explorer/sessions/%5Bid%5D/stats/route.ts">/api/v1/agentic-workload-explorer/sessions/[id]/stats</a></td>
+<td style="text-align:right">2</td>
+<td><a href="../InferenceX-app/packages/db/src/proxytrace/operations.ts">operations.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/agentic-workload-explorer/api.ts">api.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/agentic-workload-explorer/sessions/route.ts">/api/v1/agentic-workload-explorer/sessions</a></td>
+<td style="text-align:right">4</td>
+<td><a href="../InferenceX-app/packages/db/src/proxytrace/shared/harness.ts">harness.ts</a>、<a href="../InferenceX-app/packages/db/src/proxytrace/operations.ts">operations.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/agentic-workload-explorer/api.ts">api.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/agentic-workload-explorer/streaming/route.ts">/api/v1/agentic-workload-explorer/streaming</a></td>
+<td style="text-align:right">5</td>
+<td><a href="../InferenceX-app/packages/db/src/proxytrace/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/db/src/proxytrace/stats.ts">stats.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/agentic-workload-explorer/api.ts">api.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/agentic-workload-explorer/tool-analytics/route.ts">/api/v1/agentic-workload-explorer/tool-analytics</a></td>
+<td style="text-align:right">4</td>
+<td><a href="../InferenceX-app/packages/db/src/proxytrace/shared/harness.ts">harness.ts</a>、<a href="../InferenceX-app/packages/db/src/proxytrace/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/db/src/proxytrace/operations.ts">operations.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/agentic-workload-explorer/tool-analytics/sequences/route.ts">/api/v1/agentic-workload-explorer/tool-analytics/sequences</a></td>
+<td style="text-align:right">5</td>
+<td><a href="../InferenceX-app/packages/db/src/proxytrace/shared/harness.ts">harness.ts</a>、<a href="../InferenceX-app/packages/db/src/proxytrace/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/db/src/proxytrace/operations.ts">operations.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/agentic-workload-explorer/traffic/route.ts">/api/v1/agentic-workload-explorer/traffic</a></td>
+<td style="text-align:right">4</td>
+<td><a href="../InferenceX-app/packages/db/src/proxytrace/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/db/src/proxytrace/stats.ts">stats.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/agentic-workload-explorer/api.ts">api.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/agentic-workload-explorer/trends/harness-versions/route.ts">/api/v1/agentic-workload-explorer/trends/harness-versions</a></td>
+<td style="text-align:right">4</td>
+<td><a href="../InferenceX-app/packages/db/src/proxytrace/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/db/src/proxytrace/trends.ts">trends.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/agentic-workload-explorer/api.ts">api.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/agentic-workload-explorer/trends/route.ts">/api/v1/agentic-workload-explorer/trends</a></td>
+<td style="text-align:right">6</td>
+<td><a href="../InferenceX-app/packages/db/src/proxytrace/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/db/src/proxytrace/stats.ts">stats.ts</a>、<a href="../InferenceX-app/packages/db/src/proxytrace/trends.ts">trends.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/agentic-workload-explorer/web-search/route.ts">/api/v1/agentic-workload-explorer/web-search</a></td>
+<td style="text-align:right">4</td>
+<td><a href="../InferenceX-app/packages/db/src/proxytrace/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/db/src/proxytrace/stats.ts">stats.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/agentic-workload-explorer/api.ts">api.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/availability/compact/route.ts">/api/v1/availability/compact</a></td>
+<td style="text-align:right">5</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/api/api.ts">api.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/api/cached-read-route.ts">cached-read-route.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/benchmarks/compact-availability.ts">compact-availability.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/availability/route.ts">/api/v1/availability</a></td>
+<td style="text-align:right">5</td>
+<td><a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/across-dbs.ts">across-dbs.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/workflow-info.ts">workflow-info.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/benchmark-presence/route.ts">/api/v1/benchmark-presence</a></td>
+<td style="text-align:right">3</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/benchmarks/benchmark-presence.server.ts">benchmark-presence.server.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/api/public-api-errors.ts">public-api-errors.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/benchmark-siblings/route.ts">/api/v1/benchmark-siblings</a></td>
+<td style="text-align:right">4</td>
+<td><a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/benchmark-siblings.ts">benchmark-siblings.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/benchmarks/history/route.ts">/api/v1/benchmarks/history</a></td>
+<td style="text-align:right">10</td>
+<td><a href="../InferenceX-app/packages/constants/src/index.ts">index.ts</a>、<a href="../InferenceX-app/packages/db/src/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/benchmarks/history/trends/route.ts">/api/v1/benchmarks/history/trends</a></td>
+<td style="text-align:right">10</td>
+<td><a href="../InferenceX-app/packages/db/src/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/api/api.ts">api.ts</a>、<a href="../InferenceX-app/packages/app/src/components/inference/hooks/trend-history-rows.ts">trend-history-rows.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/benchmarks/route.ts">/api/v1/benchmarks</a></td>
+<td style="text-align:right">3</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/benchmarks/benchmarks-endpoint.server.ts">benchmarks-endpoint.server.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/api/public-api-errors.ts">public-api-errors.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/collectivex/changelog/route.ts">/api/v1/collectivex/changelog</a></td>
+<td style="text-align:right">4</td>
+<td><a href="../InferenceX-app/packages/db/src/collectivex/types.ts">types.ts</a>、<a href="../InferenceX-app/packages/db/src/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/collectivex.ts">collectivex.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/collectivex/latest/route.ts">/api/v1/collectivex/latest</a></td>
+<td style="text-align:right">5</td>
+<td><a href="../InferenceX-app/packages/db/src/collectivex/types.ts">types.ts</a>、<a href="../InferenceX-app/packages/db/src/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/collectivex.ts">collectivex.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/collectivex/runs/%5BrunId%5D/route.ts">/api/v1/collectivex/runs/[runId]</a></td>
+<td style="text-align:right">5</td>
+<td><a href="../InferenceX-app/packages/db/src/collectivex/types.ts">types.ts</a>、<a href="../InferenceX-app/packages/db/src/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/collectivex.ts">collectivex.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/collectivex/runs/route.ts">/api/v1/collectivex/runs</a></td>
+<td style="text-align:right">5</td>
+<td><a href="../InferenceX-app/packages/db/src/collectivex/types.ts">types.ts</a>、<a href="../InferenceX-app/packages/db/src/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/collectivex.ts">collectivex.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/datasets/%5Bslug%5D/conversations/%5BconvId%5D/route.ts">/api/v1/datasets/[slug]/conversations/[convId]</a></td>
+<td style="text-align:right">3</td>
+<td><a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/datasets.ts">datasets.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/datasets/%5Bslug%5D/conversations/route.ts">/api/v1/datasets/[slug]/conversations</a></td>
+<td style="text-align:right">3</td>
+<td><a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/datasets.ts">datasets.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/datasets/%5Bslug%5D/route.ts">/api/v1/datasets/[slug]</a></td>
+<td style="text-align:right">2</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/agentx/dataset-detail.server.ts">dataset-detail.server.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/datasets/route.ts">/api/v1/datasets</a></td>
+<td style="text-align:right">4</td>
+<td><a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/across-dbs.ts">across-dbs.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/datasets.ts">datasets.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/derived-agentic-metrics/route.ts">/api/v1/derived-agentic-metrics</a></td>
+<td style="text-align:right">5</td>
+<td><a href="../InferenceX-app/packages/db/src/queries/agentic-aggregates.ts">agentic-aggregates.ts</a>、<a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/derived-agentic-metrics.ts">derived-agentic-metrics.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/eval-samples-live/route.ts">/api/v1/eval-samples-live</a></td>
+<td style="text-align:right">4</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/evaluation/eval-sample-utils.ts">eval-sample-utils.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/evaluation/eval-sample-params.ts">eval-sample-params.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/evaluation/eval-samples-live.ts">eval-samples-live.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/eval-samples/route.ts">/api/v1/eval-samples</a></td>
+<td style="text-align:right">5</td>
+<td><a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/eval-samples.ts">eval-samples.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/evaluations/compact/route.ts">/api/v1/evaluations/compact</a></td>
+<td style="text-align:right">6</td>
+<td><a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/across-dbs.ts">across-dbs.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/evaluations.ts">evaluations.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/evaluations/route.ts">/api/v1/evaluations</a></td>
+<td style="text-align:right">5</td>
+<td><a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/across-dbs.ts">across-dbs.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/evaluations.ts">evaluations.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/feedback/list/route.ts">/api/v1/feedback/list</a></td>
+<td style="text-align:right">1</td>
+<td><a href="../InferenceX-app/packages/db/src/connection.ts">connection.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/feedback/route.ts">/api/v1/feedback</a></td>
+<td style="text-align:right">4</td>
+<td><a href="../InferenceX-app/packages/db/src/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/db/src/lib/encryption.ts">encryption.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/analytics/analytics-server.ts">analytics-server.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/framework-releases/route.ts">/api/v1/framework-releases</a></td>
+<td style="text-align:right">4</td>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/latest-images/route.ts">route.ts</a>、<a href="../InferenceX-app/packages/app/src/components/latest-image/latest-image-utils.ts">latest-image-utils.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/api/api.ts">api.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/github-stars/route.ts">/api/v1/github-stars</a></td>
+<td style="text-align:right">2</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/github/github-star-count.server.ts">github-star-count.server.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/gpu-metrics-point/route.ts">/api/v1/gpu-metrics-point</a></td>
+<td style="text-align:right">5</td>
+<td><a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/gpu-metrics-revision.ts">gpu-metrics-revision.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/gpu-metrics.ts">gpu-metrics.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/gpu-metrics-point/stats/route.ts">/api/v1/gpu-metrics-point/stats</a></td>
+<td style="text-align:right">12</td>
+<td><a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/gpu-metrics-revision.ts">gpu-metrics-revision.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/gpu-metrics.ts">gpu-metrics.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/invalidate/route.ts">/api/v1/invalidate</a></td>
+<td style="text-align:right">2</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/api/bearer-auth.ts">bearer-auth.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/latest-images/route.ts">/api/v1/latest-images</a></td>
+<td style="text-align:right">4</td>
+<td><a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/across-dbs.ts">across-dbs.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/latest-images.ts">latest-images.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/log-availability/route.ts">/api/v1/log-availability</a></td>
+<td style="text-align:right">3</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/benchmarks/benchmark-presence.server.ts">benchmark-presence.server.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/benchmarks/benchmark-presence.ts">benchmark-presence.ts</a>、<a href="../InferenceX-app/packages/app/src/app/api/v1/id-routes.ts">id-routes.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/openrouter-pricing/route.ts">/api/v1/openrouter-pricing</a></td>
+<td style="text-align:right">2</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/calculator/openrouter-pricing.server.ts">openrouter-pricing.server.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/operatorx/compare/route.ts">/api/v1/operatorx/compare</a></td>
+<td style="text-align:right">6</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a>、<a href="../InferenceX-app/packages/app/src/components/operatorx/compare/metrics.ts">metrics.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/operatorx/distribution-view.ts">distribution-view.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/operatorx/runs/%5BrunId%5D/results/%5Bindex%5D/route.ts">/api/v1/operatorx/runs/[runId]/results/[index]</a></td>
+<td style="text-align:right">2</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/operatorx/service.ts">service.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/operatorx/runs/%5BrunId%5D/route.ts">/api/v1/operatorx/runs/[runId]</a></td>
+<td style="text-align:right">2</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/operatorx/service.ts">service.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/operatorx/runs/route.ts">/api/v1/operatorx/runs</a></td>
+<td style="text-align:right">2</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/operatorx/service.ts">service.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/operatorx/timelines/route.ts">/api/v1/operatorx/timelines</a></td>
+<td style="text-align:right">3</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/operatorx/service.ts">service.ts</a>、<a href="../InferenceX-app/packages/db/src/operatorx/compare.ts">compare.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/overview/route.ts">/api/v1/overview</a></td>
+<td style="text-align:right">3</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/overview/overview-data.ts">overview-data.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/overview/overview-data.server.ts">overview-data.server.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/pareto/route.ts">/api/v1/pareto</a></td>
+<td style="text-align:right">4</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/api/pareto-api.ts">pareto-api.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/api/public-api-errors.ts">public-api-errors.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/reliability/daily/route.ts">/api/v1/reliability/daily</a></td>
+<td style="text-align:right">6</td>
+<td><a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/across-dbs.ts">across-dbs.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/reliability.ts">reliability.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/reliability/route.ts">/api/v1/reliability</a></td>
+<td style="text-align:right">5</td>
+<td><a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/across-dbs.ts">across-dbs.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/reliability.ts">reliability.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/reproduce/route.ts">/api/v1/reproduce</a></td>
+<td style="text-align:right">5</td>
+<td><a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/reproduce.ts">reproduce.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/request-chart-data/route.ts">/api/v1/request-chart-data</a></td>
+<td style="text-align:right">5</td>
+<td><a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/request-chart-data.ts">request-chart-data.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/request-timeline.ts">request-timeline.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/request-timeline/route.ts">/api/v1/request-timeline</a></td>
+<td style="text-align:right">7</td>
+<td><a href="../InferenceX-app/packages/db/src/etl/compute-request-timeline.ts">compute-request-timeline.ts</a>、<a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/request-timeline.ts">request-timeline.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/resident-sequence-lengths/route.ts">/api/v1/resident-sequence-lengths</a></td>
+<td style="text-align:right">5</td>
+<td><a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/agentic-shared.ts">agentic-shared.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/resident-sequence-lengths.ts">resident-sequence-lengths.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/server-log-files/route.ts">/api/v1/server-log-files</a></td>
+<td style="text-align:right">4</td>
+<td><a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/server-logs.ts">server-logs.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/server-log-search/route.ts">/api/v1/server-log-search</a></td>
+<td style="text-align:right">3</td>
+<td><a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/server-logs.ts">server-logs.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/server-log/route.ts">/api/v1/server-log</a></td>
+<td style="text-align:right">4</td>
+<td><a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/server-logs.ts">server-logs.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/submissions/route.ts">/api/v1/submissions</a></td>
+<td style="text-align:right">6</td>
+<td><a href="../InferenceX-app/packages/db/src/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/across-dbs.ts">across-dbs.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/tco-feed/route.ts">/api/v1/tco-feed</a></td>
+<td style="text-align:right">7</td>
+<td><a href="../InferenceX-app/packages/constants/src/index.ts">index.ts</a>、<a href="../InferenceX-app/packages/db/src/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/trace-availability/route.ts">/api/v1/trace-availability</a></td>
+<td style="text-align:right">3</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/benchmarks/benchmark-presence.server.ts">benchmark-presence.server.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/benchmarks/benchmark-presence.ts">benchmark-presence.ts</a>、<a href="../InferenceX-app/packages/app/src/app/api/v1/id-routes.ts">id-routes.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/trace-histograms/route.ts">/api/v1/trace-histograms</a></td>
+<td style="text-align:right">7</td>
+<td><a href="../InferenceX-app/packages/db/src/etl/compute-request-timeline.ts">compute-request-timeline.ts</a>、<a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/request-timeline.ts">request-timeline.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/trace-server-metric-source/route.ts">/api/v1/trace-server-metric-source</a></td>
+<td style="text-align:right">4</td>
+<td><a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a>、<a href="../InferenceX-app/packages/db/src/etl/compute-chart-series.ts">compute-chart-series.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/trace-server-metrics.ts">trace-server-metrics.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/trace-server-metrics/route.ts">/api/v1/trace-server-metrics</a></td>
+<td style="text-align:right">4</td>
+<td><a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/trace-server-metrics.ts">trace-server-metrics.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/views/cache-reuse/route.ts">/api/v1/views/cache-reuse</a></td>
+<td style="text-align:right">1</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/views-api/calculator-extensions.ts">calculator-extensions.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/views/calculator/route.ts">/api/v1/views/calculator</a></td>
+<td style="text-align:right">20</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/views-api/params.ts">params.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/views-api/registry.ts">registry.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/views-api/source.ts">source.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/views/collectivex/route.ts">/api/v1/views/collectivex</a></td>
+<td style="text-align:right">11</td>
+<td><a href="../InferenceX-app/packages/app/src/components/collectivex/known-support.ts">known-support.ts</a>、<a href="../InferenceX-app/packages/app/src/app/api/v1/collectivex/runs/%5BrunId%5D/route.ts">route.ts</a>、<a href="../InferenceX-app/packages/app/src/app/api/v1/collectivex/runs/route.ts">route.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/views/compare/route.ts">/api/v1/views/compare</a></td>
+<td style="text-align:right">12</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/views-api/params.ts">params.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/views-api/registry.ts">registry.ts</a>、<a href="../InferenceX-app/packages/constants/src/index.ts">index.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/views/current-inferencex-image/route.ts">/api/v1/views/current-inferencex-image</a></td>
+<td style="text-align:right">13</td>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/framework-releases/route.ts">route.ts</a>、<a href="../InferenceX-app/packages/app/src/app/api/v1/latest-images/route.ts">route.ts</a>、<a href="../InferenceX-app/packages/db/src/lib/distinct-by.ts">distinct-by.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/views/evaluation/route.ts">/api/v1/views/evaluation</a></td>
+<td style="text-align:right">14</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/views-api/params.ts">params.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/views-api/registry.ts">registry.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/views-api/source.ts">source.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/views/first-token/route.ts">/api/v1/views/first-token</a></td>
+<td style="text-align:right">1</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/views-api/calculator-extensions.ts">calculator-extensions.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/views/fleet/route.ts">/api/v1/views/fleet</a></td>
+<td style="text-align:right">21</td>
+<td><a href="../InferenceX-app/packages/app/src/components/calculator/power-ranking.ts">power-ranking.ts</a>、<a href="../InferenceX-app/packages/app/src/components/calculator/throughput-data.ts">throughput-data.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/views-api/params.ts">params.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/views/gpu-metrics/route.ts">/api/v1/views/gpu-metrics</a></td>
+<td style="text-align:right">9</td>
+<td><a href="../InferenceX-app/packages/app/src/app/api/gpu-metrics/route.ts">route.ts</a>、<a href="../InferenceX-app/packages/app/src/app/api/gpu-metrics/github-telemetry.ts">github-telemetry.ts</a>、<a href="../InferenceX-app/packages/app/src/components/gpu-power/chart-data.ts">chart-data.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/views/gpu-specs/route.ts">/api/v1/views/gpu-specs</a></td>
+<td style="text-align:right">6</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/views-api/params.ts">params.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/views-api/registry.ts">registry.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/views/historical/route.ts">/api/v1/views/historical</a></td>
+<td style="text-align:right">29</td>
+<td><a href="../InferenceX-app/packages/app/src/components/inference/token-revenue.ts">token-revenue.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/calculator/openrouter-pricing.server.ts">openrouter-pricing.server.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/catalog/data-mappings.ts">data-mappings.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/views/inference/route.ts">/api/v1/views/inference</a></td>
+<td style="text-align:right">35</td>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/derived-agentic-metrics/route.ts">route.ts</a>、<a href="../InferenceX-app/packages/app/src/components/inference/utils/model-defaults.ts">model-defaults.ts</a>、<a href="../InferenceX-app/packages/app/src/components/inference/default-run-preference.ts">default-run-preference.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/views/model-architectures/route.ts">/api/v1/views/model-architectures</a></td>
+<td style="text-align:right">6</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/catalog/data-mappings.ts">data-mappings.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/catalog/model-architectures.ts">model-architectures.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/compare/compare-slug.ts">compare-slug.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/views/operatorx/route.ts">/api/v1/views/operatorx</a></td>
+<td style="text-align:right">10</td>
+<td><a href="../InferenceX-app/packages/app/src/components/operatorx/compare/roofline-bound.ts">roofline-bound.ts</a>、<a href="../InferenceX-app/packages/app/src/components/operatorx/model-view/OpBars.tsx">OpBars.tsx</a>、<a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/views/options/route.ts">/api/v1/views/options</a></td>
+<td style="text-align:right">5</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/views-api/errors.ts">errors.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/views-api/options-view.ts">options-view.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/views/overview/route.ts">/api/v1/views/overview</a></td>
+<td style="text-align:right">8</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/views-api/params.ts">params.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/views-api/registry.ts">registry.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/views/powerx-rating/route.ts">/api/v1/views/powerx-rating</a></td>
+<td style="text-align:right">15</td>
+<td><a href="../InferenceX-app/packages/app/src/components/inference/types.ts">types.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/benchmarks/benchmark-query-cache.server.ts">benchmark-query-cache.server.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/views/profit-estimator-per-gigawatt/route.ts">/api/v1/views/profit-estimator-per-gigawatt</a></td>
+<td style="text-align:right">1</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/views-api/calculator-extensions.ts">calculator-extensions.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/views/profit-estimator/route.ts">/api/v1/views/profit-estimator</a></td>
+<td style="text-align:right">1</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/views-api/calculator-extensions.ts">calculator-extensions.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/views/rankings/route.ts">/api/v1/views/rankings</a></td>
+<td style="text-align:right">9</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/views-api/params.ts">params.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/views-api/registry.ts">registry.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/views/reliability/route.ts">/api/v1/views/reliability</a></td>
+<td style="text-align:right">13</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/views-api/params.ts">params.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/views-api/registry.ts">registry.ts</a>、<a href="../InferenceX-app/packages/db/src/connection.ts">connection.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/views/submissions/route.ts">/api/v1/views/submissions</a></td>
+<td style="text-align:right">10</td>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/submissions/route.ts">route.ts</a>、<a href="../InferenceX-app/packages/app/src/components/submissions/submissions-utils.ts">submissions-utils.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/cache/api-cache.ts">api-cache.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/views/ubenchx/route.ts">/api/v1/views/ubenchx</a></td>
+<td style="text-align:right">12</td>
+<td><a href="../InferenceX-app/packages/app/src/components/ubenchx/huawei-sku-configurations.ts">huawei-sku-configurations.ts</a>、<a href="../InferenceX-app/packages/app/src/components/ubenchx/core-memory-profiles.ts">core-memory-profiles.ts</a>、<a href="../InferenceX-app/packages/app/src/components/ubenchx/sm-l2-data.ts">sm-l2-data.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/views/video/route.ts">/api/v1/views/video</a></td>
+<td style="text-align:right">15</td>
+<td><a href="../InferenceX-app/packages/app/src/app/api/video-runs/route.ts">route.ts</a>、<a href="../InferenceX-app/packages/app/src/components/video-benchmark/results-clips.ts">results-clips.ts</a>、<a href="../InferenceX-app/packages/app/src/components/video-benchmark/history.ts">history.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/workflow-changelogs/route.ts">/api/v1/workflow-changelogs</a></td>
+<td style="text-align:right">7</td>
+<td><a href="../InferenceX-app/packages/db/src/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a>、<a href="../InferenceX-app/packages/db/src/queries/workflow-info.ts">workflow-info.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/v1/workflow-info/route.ts">/api/v1/workflow-info</a></td>
+<td style="text-align:right">8</td>
+<td><a href="../InferenceX-app/packages/db/src/connection.ts">connection.ts</a>、<a href="../InferenceX-app/packages/db/src/lib/distinct-by.ts">distinct-by.ts</a>、<a href="../InferenceX-app/packages/db/src/lib/payload-db.ts">payload-db.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/api/video-runs/route.ts">/api/video-runs</a></td>
+<td style="text-align:right">16</td>
+<td><a href="../InferenceX-app/packages/app/src/components/video-benchmark/artifact-identity.ts">artifact-identity.ts</a>、<a href="../InferenceX-app/packages/app/src/components/video-benchmark/archive.ts">archive.ts</a>、<a href="../InferenceX-app/packages/constants/src/index.ts">index.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/compare-per-dollar/%5Bslug%5D/performance-per-dollar.png/route.tsx">/compare-per-dollar/[slug]/performance-per-dollar.png</a></td>
+<td style="text-align:right">1</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/compare/per-dollar-png.ts">per-dollar-png.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/compare-per-dollar/%5Bslug%5D/performance-per-dollar/%5Bfile%5D/route.tsx">/compare-per-dollar/[slug]/performance-per-dollar/[file]</a></td>
+<td style="text-align:right">1</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/compare/per-dollar-png.ts">per-dollar-png.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/compare-precision/%5Bslug%5D/precision-comparison.png/route.tsx">/compare-precision/[slug]/precision-comparison.png</a></td>
+<td style="text-align:right">1</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/compare/variant-png.ts">variant-png.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/compare-spec-decode/%5Bslug%5D/spec-decode-comparison.png/route.tsx">/compare-spec-decode/[slug]/spec-decode-comparison.png</a></td>
+<td style="text-align:right">1</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/compare/variant-png.ts">variant-png.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/feed.xml/route.ts">/feed.xml</a></td>
+<td style="text-align:right">2</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/blog/blog.ts">blog.ts</a>、<a href="../InferenceX-app/packages/constants/src/index.ts">index.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/llms-full.txt/route.ts">/llms-full.txt</a></td>
+<td style="text-align:right">3</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/blog/blog.ts">blog.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/hardware/hardware.ts">hardware.ts</a>、<a href="../InferenceX-app/packages/constants/src/index.ts">index.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/llms.txt/route.ts">/llms.txt</a></td>
+<td style="text-align:right">9</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/blog/blog.ts">blog.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/hardware/hardware.ts">hardware.ts</a>、<a href="../InferenceX-app/packages/app/src/lib/catalog/chip-pages.ts">chip-pages.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/zh/compare-per-dollar/%5Bslug%5D/performance-per-dollar.png/route.tsx">/zh/compare-per-dollar/[slug]/performance-per-dollar.png</a></td>
+<td style="text-align:right">1</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/compare/per-dollar-png.ts">per-dollar-png.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/zh/compare-per-dollar/%5Bslug%5D/performance-per-dollar/%5Bfile%5D/route.tsx">/zh/compare-per-dollar/[slug]/performance-per-dollar/[file]</a></td>
+<td style="text-align:right">1</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/compare/per-dollar-png.ts">per-dollar-png.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/zh/compare-precision/%5Bslug%5D/precision-comparison.png/route.tsx">/zh/compare-precision/[slug]/precision-comparison.png</a></td>
+<td style="text-align:right">1</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/compare/variant-png.ts">variant-png.ts</a></td>
+</tr>
+<tr>
+<td><a href="../InferenceX-app/packages/app/src/app/zh/compare-spec-decode/%5Bslug%5D/spec-decode-comparison.png/route.tsx">/zh/compare-spec-decode/[slug]/spec-decode-comparison.png</a></td>
+<td style="text-align:right">1</td>
+<td><a href="../InferenceX-app/packages/app/src/lib/compare/variant-png.ts">variant-png.ts</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sec3">4. 各数据库迁移与工作流</h2>
+<ul>
+<li><a href="../InferenceX-app/packages/db/migrations-collectivex/001_initial_schema.sql">packages/db/migrations-collectivex/001_initial_schema.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations-collectivex/002_docs_attempt.sql">packages/db/migrations-collectivex/002_docs_attempt.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations-collectivex/003_docs_attempt_index.sql">packages/db/migrations-collectivex/003_docs_attempt_index.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations-collectivex/004_committed_results.sql">packages/db/migrations-collectivex/004_committed_results.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations-collectivex/005_remove_lazy_ingest_runs.sql">packages/db/migrations-collectivex/005_remove_lazy_ingest_runs.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations-collectivex/006_uploaded_results.sql">packages/db/migrations-collectivex/006_uploaded_results.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations-collectivex/007_changelog_entries.sql">packages/db/migrations-collectivex/007_changelog_entries.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations-operatorx/001_initial_schema.sql">packages/db/migrations-operatorx/001_initial_schema.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations-operatorx/002_comparison_cache.sql">packages/db/migrations-operatorx/002_comparison_cache.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations-operatorx/003_comparison_attention.sql">packages/db/migrations-operatorx/003_comparison_attention.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations-operatorx/004_timeline_cache.sql">packages/db/migrations-operatorx/004_timeline_cache.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations/001_initial_schema.sql">packages/db/migrations/001_initial_schema.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations/002_eval_samples.sql">packages/db/migrations/002_eval_samples.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations/003_latest_benchmarks_run_started_tiebreaker.sql">packages/db/migrations/003_latest_benchmarks_run_started_tiebreaker.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations/004_relax_decode_zero_constraints.sql">packages/db/migrations/004_relax_decode_zero_constraints.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations/005_user_feedback.sql">packages/db/migrations/005_user_feedback.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations/006_benchmark_results_workers.sql">packages/db/migrations/006_benchmark_results_workers.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations/007_latest_benchmarks_single_run_per_line.sql">packages/db/migrations/007_latest_benchmarks_single_run_per_line.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations/008_agentic.sql">packages/db/migrations/008_agentic.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations/009_latest_benchmarks_single_run_per_line.sql">packages/db/migrations/009_latest_benchmarks_single_run_per_line.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations/010_dataset_request_stats.sql">packages/db/migrations/010_dataset_request_stats.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations/011_append_only_curves.sql">packages/db/migrations/011_append_only_curves.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations/012_benchmark_recipe_fingerprint.sql">packages/db/migrations/012_benchmark_recipe_fingerprint.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations/013_server_log_files.sql">packages/db/migrations/013_server_log_files.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations/014_agentic_curve_snapshots.sql">packages/db/migrations/014_agentic_curve_snapshots.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations/015_power_provenance.sql">packages/db/migrations/015_power_provenance.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations/016_gpu_metrics.sql">packages/db/migrations/016_gpu_metrics.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations/017_request_timeline_gz.sql">packages/db/migrations/017_request_timeline_gz.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations/018_trace_profile_chunks.sql">packages/db/migrations/018_trace_profile_chunks.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations/019_gpu_power_series.sql">packages/db/migrations/019_gpu_power_series.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations/020_append_only_line_images.sql">packages/db/migrations/020_append_only_line_images.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations/021_server_log_blocks.sql">packages/db/migrations/021_server_log_blocks.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations/022_gpu_metric_sample_blobs.sql">packages/db/migrations/022_gpu_metric_sample_blobs.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations/023_benchmark_curve_run_lines.sql">packages/db/migrations/023_benchmark_curve_run_lines.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations/024_request_chart_data_gz.sql">packages/db/migrations/024_request_chart_data_gz.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations/025_chart_series_summary_gz.sql">packages/db/migrations/025_chart_series_summary_gz.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations/026_sequence_length_sketches.sql">packages/db/migrations/026_sequence_length_sketches.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations/027_request_timeline_sha256.sql">packages/db/migrations/027_request_timeline_sha256.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations/028_published_benchmark_state.sql">packages/db/migrations/028_published_benchmark_state.sql</a></li>
+<li><a href="../InferenceX-app/packages/db/migrations/029_benchmark_presence_runs.sql">packages/db/migrations/029_benchmark_presence_runs.sql</a></li>
+</ul>
+<h3>CI 与调度</h3>
+<ul>
+<li><a href="../InferenceX-app/.github/workflows/apply-run-overrides.yml">.github/workflows/apply-run-overrides.yml</a></li>
+<li><a href="../InferenceX-app/.github/workflows/backfill-server-log-files.yml">.github/workflows/backfill-server-log-files.yml</a></li>
+<li><a href="../InferenceX-app/.github/workflows/cache-refresh.yml">.github/workflows/cache-refresh.yml</a></li>
+<li><a href="../InferenceX-app/.github/workflows/check-skills-api.yml">.github/workflows/check-skills-api.yml</a></li>
+<li><a href="../InferenceX-app/.github/workflows/h3-media.yml">.github/workflows/h3-media.yml</a></li>
+<li><a href="../InferenceX-app/.github/workflows/ingest-collectivex.yml">.github/workflows/ingest-collectivex.yml</a></li>
+<li><a href="../InferenceX-app/.github/workflows/ingest-operatorx.yml">.github/workflows/ingest-operatorx.yml</a></li>
+<li><a href="../InferenceX-app/.github/workflows/ingest-results.yml">.github/workflows/ingest-results.yml</a></li>
+<li><a href="../InferenceX-app/.github/workflows/lint.yml">.github/workflows/lint.yml</a></li>
+<li><a href="../InferenceX-app/.github/workflows/promote-to-public.yml">.github/workflows/promote-to-public.yml</a></li>
+<li><a href="../InferenceX-app/.github/workflows/publish-skills.yml">.github/workflows/publish-skills.yml</a></li>
+<li><a href="../InferenceX-app/.github/workflows/recompute-agentic-metrics.yml">.github/workflows/recompute-agentic-metrics.yml</a></li>
+<li><a href="../InferenceX-app/.github/workflows/stage-results.yml">.github/workflows/stage-results.yml</a></li>
+<li><a href="../InferenceX-app/.github/workflows/sync-run-from-public-db.yml">.github/workflows/sync-run-from-public-db.yml</a></li>
+<li><a href="../InferenceX-app/.github/workflows/sync-staging-database.yml">.github/workflows/sync-staging-database.yml</a></li>
+<li><a href="../InferenceX-app/.github/workflows/tests-e2e.yml">.github/workflows/tests-e2e.yml</a></li>
+<li><a href="../InferenceX-app/.github/workflows/tests-skills.yml">.github/workflows/tests-skills.yml</a></li>
+<li><a href="../InferenceX-app/.github/workflows/tests-unit.yml">.github/workflows/tests-unit.yml</a></li>
+<li><a href="../InferenceX-app/.github/workflows/warm-after-deploy.yml">.github/workflows/warm-after-deploy.yml</a></li>
+<li><a href="../InferenceX-app/.github/workflows/warm-ci-caches.yml">.github/workflows/warm-ci-caches.yml</a></li>
+<li><a href="../InferenceX-app/.github/workflows/zh-copy-guard.yml">.github/workflows/zh-copy-guard.yml</a></li>
+<li><a href="../InferenceX-app/.github/workflows/zizmor.yml">.github/workflows/zizmor.yml</a></li>
+</ul>
+</article></main><footer>研究快照　·　2026.12.05</footer><dialog><button>关闭</button><strong></strong><pre></pre><a class="local">本地文件</a>　<a class="up">GitHub 固定行号</a></dialog><script>const excerpts=[];const d=document.querySelector('dialog');document.addEventListener('click',e=>{const a=e.target.closest('a[data-id]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();const [title,txt,url]=excerpts[a.dataset.id];d.querySelector('strong').textContent=title;d.querySelector('pre').textContent=txt;d.querySelector('.local').href=a.href;d.querySelector('.up').href=url;d.showModal();d.querySelector('pre').scrollTop=0;});d.querySelector('button').onclick=()=>d.close();</script></html>

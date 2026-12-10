@@ -1,0 +1,1 @@
+{"dependencies": {"@neondatabase/serverless": "1.2.1", "@noble/ciphers": "2.4.0", "kysely": "0.29.9", "kysely-neon": "3.0.0", "pg": "8.23.1", "postgres": "4.1.1", "stream-chain": "4.4.2", "stream-json": "3.9.0"}}

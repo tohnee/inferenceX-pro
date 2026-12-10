@@ -1,0 +1,230 @@
+{
+  "synthetic": true,
+  "pool": {
+    "input_tput_per_gpu": 800,
+    "output_tput_per_gpu": 100,
+    "input_tput_per_total_gpu": 200,
+    "output_tput_per_total_gpu": 75
+  },
+  "intvty": {
+    "mean_full_response_itl": 0.02,
+    "mean_full_response_intvty": 50,
+    "median_full_response_itl": 0.019999999999999997,
+    "median_full_response_intvty": 50.00000000000001,
+    "p75_full_response_itl": 0.024999999999999998,
+    "p75_full_response_intvty": 40,
+    "p90_full_response_itl": 0.027999999999999997,
+    "p90_full_response_intvty": 35.714285714285715,
+    "p95_full_response_itl": 0.028999999999999998,
+    "p95_full_response_intvty": 34.48275862068966,
+    "p99_full_response_itl": 0.0298,
+    "p99_full_response_intvty": 33.557046979865774,
+    "p99.9_full_response_itl": 0.02998,
+    "p99.9_full_response_intvty": 33.3555703802535,
+    "std_full_response_itl": 0.01,
+    "std_full_response_intvty": 33.333333333333336,
+    "mean_itl": 0.02,
+    "mean_intvty": 50,
+    "median_itl": 0.019999999999999997,
+    "median_intvty": 50.00000000000001,
+    "p75_itl": 0.024999999999999998,
+    "p75_intvty": 40,
+    "p90_itl": 0.027999999999999997,
+    "p90_intvty": 35.714285714285715,
+    "p95_itl": 0.028999999999999998,
+    "p95_intvty": 34.48275862068966,
+    "p99_itl": 0.0298,
+    "p99_intvty": 33.557046979865774,
+    "p99.9_itl": 0.02998,
+    "p99.9_intvty": 33.3555703802535,
+    "std_itl": 0.01,
+    "std_intvty": 33.333333333333336
+  },
+  "reads": [
+    {
+      "tier": 30,
+      "throughput_per_gpu": 200,
+      "boundary": "clamped_low",
+      "is_interpolated": false,
+      "frontier_points": 2,
+      "frontier_min_interactivity": 40,
+      "frontier_max_interactivity": 60,
+      "latest_date": "2026-01-02",
+      "oldest_frontier_date": "2026-01-01",
+      "evidence_date": {
+        "from": "2026-01-01",
+        "to": "2026-01-01"
+      }
+    },
+    {
+      "tier": 40,
+      "throughput_per_gpu": 200,
+      "boundary": "interpolated",
+      "is_interpolated": false,
+      "frontier_points": 2,
+      "frontier_min_interactivity": 40,
+      "frontier_max_interactivity": 60,
+      "latest_date": "2026-01-02",
+      "oldest_frontier_date": "2026-01-01",
+      "evidence_date": {
+        "from": "2026-01-01",
+        "to": "2026-01-01"
+      }
+    },
+    {
+      "tier": 50,
+      "throughput_per_gpu": 140.625,
+      "boundary": "interpolated",
+      "is_interpolated": true,
+      "frontier_points": 2,
+      "frontier_min_interactivity": 40,
+      "frontier_max_interactivity": 60,
+      "latest_date": "2026-01-02",
+      "oldest_frontier_date": "2026-01-01",
+      "evidence_date": {
+        "from": "2026-01-01",
+        "to": "2026-01-02"
+      }
+    },
+    {
+      "tier": 70,
+      "throughput_per_gpu": 0,
+      "boundary": "unreachable",
+      "is_interpolated": false,
+      "frontier_points": 2,
+      "frontier_min_interactivity": 40,
+      "frontier_max_interactivity": 60,
+      "latest_date": "2026-01-02",
+      "oldest_frontier_date": "2026-01-01",
+      "evidence_date": null
+    }
+  ],
+  "workloads": [
+    {
+      "isl": 1024,
+      "osl": 1024
+    },
+    {
+      "isl": 8192,
+      "osl": 1024
+    }
+  ],
+  "sparse": [
+    {
+      "hardware": "A",
+      "isl": 8192,
+      "osl": 1024,
+      "metrics": {
+        "median_intvty": 50,
+        "output_tput_per_gpu": 100
+      },
+      "date": "2026-01-01"
+    },
+    {
+      "hardware": "B",
+      "isl": 8192,
+      "osl": 1024,
+      "metrics": {
+        "median_intvty": 50,
+        "output_tput_per_gpu": 110
+      },
+      "date": "2026-01-01"
+    },
+    {
+      "hardware": "B",
+      "isl": 1024,
+      "osl": 1024,
+      "metrics": {
+        "median_intvty": 50,
+        "output_tput_per_gpu": 110
+      },
+      "date": "2026-01-01"
+    }
+  ],
+  "full": [
+    {
+      "hardware": "A",
+      "score": 300,
+      "workload_scores": {
+        "1024x1024": null,
+        "8192x1024": 100
+      },
+      "workloads_covered": 1,
+      "unreachable_tiers": 0,
+      "clamped_tiers": 0,
+      "latest_date": "2026-01-01",
+      "oldest_frontier_date": "2026-01-01"
+    },
+    {
+      "hardware": "B",
+      "score": 233.75,
+      "workload_scores": {
+        "1024x1024": 110,
+        "8192x1024": 110
+      },
+      "workloads_covered": 2,
+      "unreachable_tiers": 0,
+      "clamped_tiers": 0,
+      "latest_date": "2026-01-01",
+      "oldest_frontier_date": "2026-01-01"
+    }
+  ],
+  "shared": [
+    {
+      "hardware": "A",
+      "score": 300,
+      "workload_scores": {
+        "8192x1024": 100
+      },
+      "workloads_covered": 1,
+      "unreachable_tiers": 0,
+      "clamped_tiers": 0,
+      "latest_date": "2026-01-01",
+      "oldest_frontier_date": "2026-01-01"
+    },
+    {
+      "hardware": "B",
+      "score": 330,
+      "workload_scores": {
+        "8192x1024": 110
+      },
+      "workloads_covered": 1,
+      "unreachable_tiers": 0,
+      "clamped_tiers": 0,
+      "latest_date": "2026-01-01",
+      "oldest_frontier_date": "2026-01-01"
+    }
+  ],
+  "zeroAlpha": [
+    {
+      "hardware": "A",
+      "score": 100,
+      "workload_scores": {
+        "1024x1024": null,
+        "8192x1024": 100
+      },
+      "workloads_covered": 1,
+      "unreachable_tiers": 0,
+      "clamped_tiers": 0,
+      "latest_date": "2026-01-01",
+      "oldest_frontier_date": "2026-01-01"
+    },
+    {
+      "hardware": "B",
+      "score": 110,
+      "workload_scores": {
+        "1024x1024": 110,
+        "8192x1024": 110
+      },
+      "workloads_covered": 2,
+      "unreachable_tiers": 0,
+      "clamped_tiers": 0,
+      "latest_date": "2026-01-01",
+      "oldest_frontier_date": "2026-01-01"
+    }
+  ],
+  "scopeFolded": {
+    "agentic": true,
+    "fixed": false
+  }
+}

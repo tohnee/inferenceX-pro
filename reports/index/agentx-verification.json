@@ -1,0 +1,59 @@
+{
+  "commit": "18015a2d77a6077bee9750c6929a889d52c7df54",
+  "tag": "agentx-v1.0.14",
+  "date": "2026-12-05",
+  "platform": "macOS arm64, CPython 3.11.15",
+  "logs": {
+    "result": "1 failed, 1086 passed, 7 skipped, 1 xfailed, 3 warnings in 182.63s (0:03:02)",
+    "one": "1 passed, 2 warnings in 0.84s",
+    "extra": "113 passed, 2 warnings in 11.18s",
+    "skips": "4 passed, 7 skipped, 2 warnings in 2.05s"
+  },
+  "skip_reasons": [
+    "SKIPPED [1] tests/unit/dataset/loader/test_weka_trace_block_size.py:190: WekaTrace.block_size is schema-required; fallback is dead code in practice",
+    "SKIPPED [3] tests/unit/dataset/loader/test_weka_trace_byte_exact_corpus.py:79: Corpus not present at artifacts/kv-cache-tester/traces; submodule not initialized",
+    "SKIPPED [1] tests/unit/dataset/loader/test_weka_trace_corpus.py:23: corpus missing at artifacts/kv-cache-tester/traces",
+    "SKIPPED [1] tests/unit/dataset/loader/test_weka_trace_corpus.py:36: corpus missing at artifacts/kv-cache-tester/traces",
+    "SKIPPED [1] tests/unit/dataset/loader/test_weka_trace_hash_coherence.py:67: Corpus not present at artifacts/kv-cache-tester/traces; submodule not initialized"
+  ],
+  "first_failure": "________ test_global_idle_watchdog_bounds_persistent_control_plane_work ________\ntests/unit/timing/strategies/test_agentic_replay.py:2680: in test_global_idle_watchdog_bounds_persistent_control_plane_work\n    assert time.monotonic() - started_at == pytest.approx(0.05, abs=0.03)\nE   assert 0.11647270806133747 == 0.05 \u00b1 0.03\nE     \nE     comparison failed\nE     Obtained: 0.11647270806133747\nE     Expected: 0.05 \u00b1 0.03",
+  "smoke": {
+    "first": "failed to register services within timeout (30s)",
+    "retry": "compiled bytecode and increased registration timeout to 120s",
+    "result": "PASS: installed agentx defaulted to scenario agentx; 3 profiling requests, 4 HTTP requests, zero errors",
+    "wheel_sha256": "43707f5377ef8095d9afec60aab1ecc8782aa878d022e528332a0b793d56ceaf",
+    "metadata": {
+      "scenario": "agentx",
+      "submission_valid": false,
+      "submission_invalid_reasons": [
+        "unsafe_override"
+      ]
+    },
+    "requests": [
+      {
+        "source_trace_id": "package-smoke",
+        "benchmark_phase": "warmup",
+        "turn_index": 0,
+        "agent_depth": 0
+      },
+      {
+        "source_trace_id": "package-smoke",
+        "benchmark_phase": "profiling",
+        "turn_index": 1,
+        "agent_depth": 0
+      },
+      {
+        "source_trace_id": "package-smoke",
+        "benchmark_phase": "profiling",
+        "turn_index": 2,
+        "agent_depth": 0
+      },
+      {
+        "source_trace_id": "package-smoke",
+        "benchmark_phase": "profiling",
+        "turn_index": 3,
+        "agent_depth": 0
+      }
+    ]
+  }
+}

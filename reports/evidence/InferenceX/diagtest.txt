@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.1, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private<临时目录>/InferenceX/inferencex-e2e/infx/tests
+configfile: pytest.ini
+plugins: xdist-3.8.0, typeguard-4.6.0, anyio-4.16.0
+collected 37 items / 33 deselected / 4 selected
+
+infx/tests/matrix/test_revision.py ...                                   [ 75%]
+infx/tests/matrix/test_changed.py .                                      [100%]
+
+====================== 4 passed, 33 deselected in 12.09s =======================

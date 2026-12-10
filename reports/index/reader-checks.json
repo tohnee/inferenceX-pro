@@ -1,0 +1,44 @@
+{
+  "README.html": {
+    "excerpts": 0,
+    "figures": 0,
+    "tables": 4,
+    "links": 40
+  },
+  "InferenceX-app-map.html": {
+    "excerpts": 0,
+    "figures": 0,
+    "tables": 3,
+    "links": 701
+  },
+  "InferenceX-app.html": {
+    "excerpts": 99,
+    "figures": 1,
+    "tables": 7,
+    "links": 121
+  },
+  "InferenceX.html": {
+    "excerpts": 59,
+    "figures": 1,
+    "tables": 8,
+    "links": 161
+  },
+  "agentx-harness.html": {
+    "excerpts": 135,
+    "figures": 1,
+    "tables": 7,
+    "links": 144
+  },
+  "跨仓验证.html": {
+    "excerpts": 21,
+    "figures": 0,
+    "tables": 3,
+    "links": 31
+  },
+  "index": {
+    "entries": 10096,
+    "filters": "passed",
+    "pagination": "passed",
+    "line_link": "passed"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "metadata": {
+    "submission_valid": false,
+    "submission_invalid_reasons": [
+      "unsafe_override"
+    ]
+  },
+  "request_count": {
+    "unit": "requests",
+    "avg": 3.0
+  }
+}

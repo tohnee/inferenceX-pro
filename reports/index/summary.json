@@ -1,0 +1,178 @@
+{
+  "InferenceX": {
+    ".": {
+      "origin": "https://github.com/SemiAnalysisAI/InferenceX",
+      "revision": "86b4838bee9107d22b839914aee3bf01a3b823d7",
+      "entries": 1617,
+      "bytes": 64889712,
+      "source_files": 736,
+      "source_lines": 169555,
+      "symbols": 7884,
+      "status": {
+        "text": 214,
+        "structured": 592,
+        "parsed": 727,
+        "symlink": 3,
+        "recovered": 9,
+        "gitlink": 2,
+        "binary": 70
+      },
+      "role": {
+        "文档": 88,
+        "配置与构建": 359,
+        "实现": 575,
+        "资源及其他": 72,
+        "自动化": 45,
+        "数据或配置": 308,
+        "测试": 163,
+        "子模块": 2,
+        "依赖锁": 2,
+        "测试样本": 3
+      },
+      "language": {
+        "python": 624,
+        "bash": 107,
+        "cpp": 3,
+        "c": 2
+      }
+    },
+    "inferencex-e2e/utils/srt-slurm": {
+      "origin": "https://github.com/NVIDIA/srt-slurm",
+      "revision": "26d75be98faec44ada73833ea96d5c49e67996b9",
+      "entries": 761,
+      "bytes": 10127181,
+      "source_files": 459,
+      "source_lines": 162767,
+      "symbols": 8416,
+      "status": {
+        "text": 184,
+        "parsed": 458,
+        "structured": 112,
+        "binary": 6,
+        "recovered": 1
+      },
+      "role": {
+        "文档": 82,
+        "配置与构建": 97,
+        "自动化": 11,
+        "依赖锁": 1,
+        "实现": 264,
+        "数据或配置": 6,
+        "资源及其他": 13,
+        "测试": 269,
+        "测试样本": 18
+      },
+      "language": {
+        "bash": 44,
+        "python": 389,
+        "rust": 18,
+        "c": 1,
+        "javascript": 5,
+        "css": 2
+      }
+    },
+    "pretraining/torchtitan": {
+      "origin": "https://github.com/pytorch/torchtitan",
+      "revision": "847fabbca08925078720beeafc174d2b1f8cbb66",
+      "entries": 1167,
+      "bytes": 21191377,
+      "source_files": 928,
+      "source_lines": 278565,
+      "symbols": 12493,
+      "status": {
+        "text": 167,
+        "parsed": 928,
+        "structured": 44,
+        "symlink": 8,
+        "binary": 20
+      },
+      "role": {
+        "文档": 113,
+        "实现": 528,
+        "数据或配置": 20,
+        "配置与构建": 5,
+        "测试": 442,
+        "自动化": 41,
+        "资源及其他": 18
+      },
+      "language": {
+        "bash": 20,
+        "python": 908
+      }
+    }
+  },
+  "agentx-harness": {
+    ".": {
+      "origin": "https://github.com/SemiAnalysisAI/agentx-harness",
+      "revision": "18015a2d77a6077bee9750c6929a889d52c7df54",
+      "entries": 2408,
+      "bytes": 42455444,
+      "source_files": 2080,
+      "source_lines": 621345,
+      "symbols": 32333,
+      "status": {
+        "text": 183,
+        "structured": 104,
+        "symlink": 1,
+        "parsed": 2080,
+        "binary": 40
+      },
+      "role": {
+        "文档": 157,
+        "配置与构建": 44,
+        "资源及其他": 45,
+        "数据或配置": 14,
+        "实现": 832,
+        "自动化": 17,
+        "测试": 1257,
+        "第三方": 3,
+        "测试样本": 39
+      },
+      "language": {
+        "bash": 3,
+        "python": 2074,
+        "tsx": 1,
+        "css": 1,
+        "javascript": 1
+      }
+    }
+  },
+  "InferenceX-app": {
+    ".": {
+      "origin": "https://github.com/SemiAnalysisAI/InferenceX-app",
+      "revision": "3aa13aded9b8636c8c1ef3594f8a75303415ee7f",
+      "entries": 4143,
+      "bytes": 204075025,
+      "source_files": 3089,
+      "source_lines": 621828,
+      "symbols": 39956,
+      "status": {
+        "text": 260,
+        "structured": 132,
+        "parsed": 3016,
+        "binary": 662,
+        "recovered": 73
+      },
+      "role": {
+        "文档": 191,
+        "数据或配置": 50,
+        "实现": 2009,
+        "资源及其他": 708,
+        "配置与构建": 10,
+        "自动化": 27,
+        "依赖锁": 1,
+        "测试": 1080,
+        "测试样本": 67
+      },
+      "language": {
+        "javascript": 83,
+        "python": 11,
+        "bash": 1,
+        "typescript": 1985,
+        "tsx": 955,
+        "css": 14,
+        "sql": 40
+      }
+    }
+  }
+}

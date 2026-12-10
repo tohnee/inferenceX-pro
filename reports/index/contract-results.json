@@ -1,0 +1,74 @@
+[
+  {
+    "sample": "qwen_concurrency1/profile_export.jsonl",
+    "input_rows": 10,
+    "summary_request_count": 64.0,
+    "independent": {
+      "median_ttft": 0.031426161499999994,
+      "p95_ttft": 0.03276965335,
+      "mean_itl": 0.018082249396984926,
+      "duration_seconds": 39.38752891,
+      "output_tput_tps": 50.777493672425464,
+      "output_tput_per_gpu": 25.388746836212732
+    },
+    "db_params": {
+      "median_ttft": 0.03143,
+      "p95_ttft": 0.03277,
+      "mean_itl": 0.01808,
+      "duration_seconds": 39.38753,
+      "output_tput_tps": 50.77749,
+      "output_tput_per_gpu": 25.38875
+    },
+    "producer_intvty": 55.30285,
+    "mapped_intvty": 55.30973451327434,
+    "reconstructed_intvty": 55.30231087064071
+  },
+  {
+    "sample": "qwen_concurrency2/profile_export.jsonl",
+    "input_rows": 10,
+    "summary_request_count": 64.0,
+    "independent": {
+      "median_ttft": 0.0367244665,
+      "p95_ttft": 0.05050675535,
+      "mean_itl": 0.018637758647236182,
+      "duration_seconds": 18.760202758,
+      "output_tput_tps": 106.60865587644733,
+      "output_tput_per_gpu": 53.304327938223665
+    },
+    "db_params": {
+      "median_ttft": 0.03672,
+      "p95_ttft": 0.05051,
+      "mean_itl": 0.01864,
+      "duration_seconds": 18.7602,
+      "output_tput_tps": 106.60866,
+      "output_tput_per_gpu": 53.30433
+    },
+    "producer_intvty": 53.65452,
+    "mapped_intvty": 53.648068669527895,
+    "reconstructed_intvty": 53.6536245482309
+  },
+  {
+    "sample": "qwen_concurrency2/qwen_concurrency4/profile_export.jsonl",
+    "input_rows": 10,
+    "summary_request_count": 64.0,
+    "independent": {
+      "median_ttft": 0.053509670999999995,
+      "p95_ttft": 0.07073507814999999,
+      "mean_itl": 0.01861925113366834,
+      "duration_seconds": 11.272076517,
+      "output_tput_tps": 177.42959755318347,
+      "output_tput_per_gpu": 88.71479877659173
+    },
+    "db_params": {
+      "median_ttft": 0.05351,
+      "p95_ttft": 0.07074,
+      "mean_itl": 0.01862,
+      "duration_seconds": 11.27208,
+      "output_tput_tps": 177.4296,
+      "output_tput_per_gpu": 88.7148
+    },
+    "producer_intvty": 53.70785,
+    "mapped_intvty": 53.70569280343716,
+    "reconstructed_intvty": 53.70731330940777
+  }
+]

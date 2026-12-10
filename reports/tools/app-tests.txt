@@ -1,0 +1,58 @@
+InferenceX-app · 3aa13aded9b8636c8c1ef3594f8a75303415ee7f · 2026-12-05
+macOS arm64 · Bun 1.4.4 · Node 26.13.1 · CI=1
+bun install --frozen-lockfile --ignore-scripts --registry https://registry.npmjs.org
+990 packages installed [162.27s]
+
+bun run typecheck
+$ bun check && bun check -p packages/app
+✓ No type errors in 2,933 files [2.99s]
+✓ No type errors in 2,679 files [2.56s]
+
+bun run --cwd packages/constants test:unit 
+ 87 pass
+ 0 fail
+ 309 expect() calls
+Ran 87 tests across 7 files. [104.00ms]
+
+bun run --cwd packages/mcp test:unit 
+ 25 pass
+ 0 fail
+ 55 expect() calls
+Ran 25 tests across 1 file. [600.00ms]
+
+bun run --cwd packages/skills test:unit 
+ℹ tests 399
+ℹ suites 0
+ℹ pass 399
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 191495.820833
+
+bun run --cwd packages/app test:unit --timeout=30000
+(skip) reads the original checksum-sealed concurrency CI artifact
+(skip) extracts three measured points from the original serving CI artifact
+(skip) opens the real CI artifact with both roles and native audio
+ 11609 pass
+ 3 skip
+ 0 fail
+ 308861 expect() calls
+Ran 11612 tests across 540 files. [20.94s]
+ 1444 pass
+ 0 fail
+ 16015 expect() calls
+Ran 1444 tests across 191 files. [42.31s]
+
+bun run --cwd packages/db test:unit --timeout=30000
+ 1841 pass
+ 0 fail
+ 9761 expect() calls
+Ran 1841 tests across 140 files. [32.06s]
+
+历史诊断 · 完整临时副本并行运行工作区，默认 5 秒超时
+(fail) analytics event property keys > uses canonical snake_case keys in every tracking call [5073.63ms]
+(fail) rollingRequestMetric sliding window > matches the slice-and-sort trend on randomized inputs [10446.86ms]
+(fail) zh copy — generic bilingual dictionary parity > keeps every explicit en/zh object key shape aligned [8705.92ms]
+(fail) (unnamed) [6395.45ms]
+(fail) migration 005 > drops lazy-ingest runs that would outrank uploaded runs, and forbids new ones [7030.46ms]

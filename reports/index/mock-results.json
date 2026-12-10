@@ -1,0 +1,39 @@
+[
+  {
+    "sample": "profile_export.jsonl",
+    "input_rows": 3,
+    "summary_request_count": 3.0,
+    "independent": {
+      "median_ttft": 0.01794525,
+      "p95_ttft": 0.0234022875,
+      "mean_itl": 0.05975159733333333,
+      "duration_seconds": 0.352867584,
+      "output_tput_tps": 17.003545443267466,
+      "output_tput_per_gpu": 8.501772721633733
+    },
+    "db_params": {
+      "median_ttft": 0.01795,
+      "p95_ttft": 0.0234,
+      "mean_itl": 0.05975,
+      "duration_seconds": 0.35287,
+      "output_tput_tps": 17.00355,
+      "output_tput_per_gpu": 8.50177
+    },
+    "producer_intvty": 34.92594,
+    "mapped_intvty": 16.736401673640167,
+    "reconstructed_intvty": 16.735954261127926,
+    "raw_rows": 4,
+    "accounting": {
+      "records_total": 4,
+      "records_profiled": 3,
+      "records_dropped_total": 1,
+      "records_warmup_dropped": 1,
+      "records_error_dropped": 0,
+      "error_categories": {}
+    },
+    "harness_valid": false,
+    "validity_preserved": false,
+    "producer_itl": 0.02863,
+    "full_response_itl": 0.05975
+  }
+]
