@@ -1,0 +1,276 @@
+{
+  "439242": {
+    "scenario": "inferencex-agentx-mvp",
+    "scenario_config_valid": true,
+    "log_entries": 633,
+    "profiling": 456,
+    "errors": 0,
+    "live_threshold": 0.1,
+    "grace_floor": 16,
+    "live_cancel": false,
+    "coverage": [
+      {
+        "phase_name": "profiling",
+        "expected_duration_seconds": 3600.0,
+        "required_ratio": 0.95,
+        "ttft_ratio": 0.7377341210311111,
+        "inter_token_latency_ratio": 0.7412585270044444
+      }
+    ],
+    "historical_coverage": [
+      {
+        "phase_name": "profiling",
+        "expected_duration_seconds": 3600.0,
+        "required_ratio": 0.98,
+        "ttft_ratio": 0.7377341208888889,
+        "inter_token_latency_ratio": 0.7412585268622223
+      }
+    ],
+    "historical_valid": false,
+    "historical_reasons": [
+      "insufficient_profile_metric_coverage"
+    ],
+    "validity_from_current_predicates": {
+      "scenario": "inferencex-agentx-mvp",
+      "submission_valid": false,
+      "submission_invalid_reasons": [
+        "insufficient_profile_metric_coverage"
+      ]
+    },
+    "controller_errors": [
+      {
+        "type": "ProfileMetricCoverageError",
+        "message": "Profiling metric coverage below the required 95.0% for phase 'profiling': TTFT=73.8%, inter-token latency=74.1% over the configured 3600.0s duration. Neither latency signal extended into the final 180.0s before the nominal profiling end; check inference server logs for a stalled or unavailable server."
+      }
+    ],
+    "replay_rc_implied_by_observed_errors": 1
+  },
+  "439301": {
+    "scenario": "inferencex-agentx-mvp",
+    "scenario_config_valid": true,
+    "log_entries": 152,
+    "profiling": 130,
+    "errors": 0,
+    "live_threshold": 0.1,
+    "grace_floor": 10,
+    "live_cancel": false,
+    "coverage": [
+      {
+        "phase_name": "profiling",
+        "expected_duration_seconds": 3600.0,
+        "required_ratio": 0.95,
+        "ttft_ratio": 0.9303189568,
+        "inter_token_latency_ratio": 1.0
+      }
+    ],
+    "historical_coverage": [
+      {
+        "phase_name": "profiling",
+        "expected_duration_seconds": 3600.0,
+        "required_ratio": 0.98,
+        "ttft_ratio": 0.9303189567288889,
+        "inter_token_latency_ratio": 1.0
+      }
+    ],
+    "historical_valid": false,
+    "historical_reasons": [
+      "insufficient_profile_metric_coverage"
+    ],
+    "validity_from_current_predicates": {
+      "scenario": "inferencex-agentx-mvp",
+      "submission_valid": true
+    },
+    "controller_errors": [],
+    "replay_rc_implied_by_observed_errors": 0
+  },
+  "439555": {
+    "scenario": "inferencex-agentx-mvp",
+    "scenario_config_valid": true,
+    "log_entries": 353,
+    "profiling": 309,
+    "errors": 0,
+    "live_threshold": 0.1,
+    "grace_floor": 10,
+    "live_cancel": false,
+    "coverage": [
+      {
+        "phase_name": "profiling",
+        "expected_duration_seconds": 3600.0,
+        "required_ratio": 0.95,
+        "ttft_ratio": 0.9685489636977778,
+        "inter_token_latency_ratio": 0.9750084740266667
+      }
+    ],
+    "historical_coverage": [
+      {
+        "phase_name": "profiling",
+        "expected_duration_seconds": 3600.0,
+        "required_ratio": 0.98,
+        "ttft_ratio": 0.9685489637688889,
+        "inter_token_latency_ratio": 0.9750084740977778
+      }
+    ],
+    "historical_valid": false,
+    "historical_reasons": [
+      "insufficient_profile_metric_coverage"
+    ],
+    "validity_from_current_predicates": {
+      "scenario": "inferencex-agentx-mvp",
+      "submission_valid": true
+    },
+    "controller_errors": [],
+    "replay_rc_implied_by_observed_errors": 0
+  },
+  "439560": {
+    "scenario": "inferencex-agentx-mvp",
+    "scenario_config_valid": true,
+    "log_entries": 178,
+    "profiling": 167,
+    "errors": 0,
+    "live_threshold": 0.1,
+    "grace_floor": 10,
+    "live_cancel": false,
+    "coverage": [
+      {
+        "phase_name": "profiling",
+        "expected_duration_seconds": 3600.0,
+        "required_ratio": 0.95,
+        "ttft_ratio": 0.9742196881777778,
+        "inter_token_latency_ratio": 0.9746590134044445
+      }
+    ],
+    "historical_coverage": [
+      {
+        "phase_name": "profiling",
+        "expected_duration_seconds": 3600.0,
+        "required_ratio": 0.98,
+        "ttft_ratio": 0.9742196881777778,
+        "inter_token_latency_ratio": 0.9746590134044445
+      }
+    ],
+    "historical_valid": false,
+    "historical_reasons": [
+      "insufficient_profile_metric_coverage"
+    ],
+    "validity_from_current_predicates": {
+      "scenario": "inferencex-agentx-mvp",
+      "submission_valid": true
+    },
+    "controller_errors": [],
+    "replay_rc_implied_by_observed_errors": 0
+  },
+  "439567": {
+    "scenario": "inferencex-agentx-mvp",
+    "scenario_config_valid": true,
+    "log_entries": 178,
+    "profiling": 167,
+    "errors": 0,
+    "live_threshold": 0.1,
+    "grace_floor": 10,
+    "live_cancel": false,
+    "coverage": [
+      {
+        "phase_name": "profiling",
+        "expected_duration_seconds": 3600.0,
+        "required_ratio": 0.95,
+        "ttft_ratio": 0.9718592888888888,
+        "inter_token_latency_ratio": 0.9722967576177778
+      }
+    ],
+    "historical_coverage": [
+      {
+        "phase_name": "profiling",
+        "expected_duration_seconds": 3600.0,
+        "required_ratio": 0.98,
+        "ttft_ratio": 0.9718592888177778,
+        "inter_token_latency_ratio": 0.9722967575466667
+      }
+    ],
+    "historical_valid": false,
+    "historical_reasons": [
+      "insufficient_profile_metric_coverage"
+    ],
+    "validity_from_current_predicates": {
+      "scenario": "inferencex-agentx-mvp",
+      "submission_valid": true
+    },
+    "controller_errors": [],
+    "replay_rc_implied_by_observed_errors": 0
+  },
+  "440062": {
+    "scenario": "inferencex-agentx-mvp",
+    "scenario_config_valid": true,
+    "log_entries": 929,
+    "profiling": 842,
+    "errors": 0,
+    "live_threshold": 0.1,
+    "grace_floor": 10,
+    "live_cancel": false,
+    "coverage": [
+      {
+        "phase_name": "profiling",
+        "expected_duration_seconds": 3600.0,
+        "required_ratio": 0.95,
+        "ttft_ratio": 0.6548748752355555,
+        "inter_token_latency_ratio": 0.6670125784888888
+      }
+    ],
+    "historical_coverage": [
+      {
+        "phase_name": "profiling",
+        "expected_duration_seconds": 3600.0,
+        "required_ratio": 0.95,
+        "ttft_ratio": 0.6548748753066667,
+        "inter_token_latency_ratio": 0.66701257856
+      }
+    ],
+    "historical_valid": false,
+    "historical_reasons": [
+      "insufficient_profile_metric_coverage"
+    ],
+    "validity_from_current_predicates": {
+      "scenario": "inferencex-agentx-mvp",
+      "submission_valid": false,
+      "submission_invalid_reasons": [
+        "insufficient_profile_metric_coverage"
+      ]
+    },
+    "controller_errors": [
+      {
+        "type": "ProfileMetricCoverageError",
+        "message": "Profiling metric coverage below the required 95.0% for phase 'profiling': TTFT=65.5%, inter-token latency=66.7% over the configured 3600.0s duration. Neither latency signal extended into the final 180.0s before the nominal profiling end; check inference server logs for a stalled or unavailable server."
+      }
+    ],
+    "replay_rc_implied_by_observed_errors": 1
+  },
+  "445010": {
+    "scenario": "agentx",
+    "scenario_config_valid": true,
+    "log_entries": 289,
+    "profiling": 24,
+    "errors": 23,
+    "live_threshold": 0.1,
+    "grace_floor": 24,
+    "live_cancel": true,
+    "coverage": [],
+    "historical_coverage": null,
+    "historical_valid": false,
+    "historical_reasons": [
+      "run_cancelled"
+    ],
+    "validity_from_current_predicates": {
+      "scenario": "agentx",
+      "submission_valid": false,
+      "submission_invalid_reasons": [
+        "run_cancelled"
+      ]
+    },
+    "controller_errors": [
+      {
+        "type": "ProfileAborted",
+        "message": "23/24 profiling requests failed (95.8%), exceeding the --failed-request-threshold limit of 10.0%. Check inference server logs."
+      }
+    ],
+    "replay_rc_implied_by_observed_errors": 1
+  }
+}

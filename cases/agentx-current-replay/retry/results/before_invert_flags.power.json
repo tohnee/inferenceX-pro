@@ -1,0 +1,881 @@
+{
+  "version": 1,
+  "runId": 38451594384,
+  "runAttempt": 3,
+  "points": [
+    {
+      "identity": {
+        "hardware": "mi355x",
+        "framework": "vllm",
+        "model": "kimik3",
+        "precision": "fp4",
+        "spec_method": "mtp",
+        "disagg": false,
+        "is_multinode": false,
+        "prefill_tp": 8,
+        "prefill_ep": 1,
+        "prefill_dp_attention": false,
+        "prefill_num_workers": 0,
+        "decode_tp": 8,
+        "decode_ep": 1,
+        "decode_dp_attention": false,
+        "decode_num_workers": 0,
+        "num_prefill_gpu": 8,
+        "num_decode_gpu": 8,
+        "benchmark_type": "agentic_traces",
+        "isl": null,
+        "osl": null,
+        "conc": 10,
+        "offload_mode": "on",
+        "recipe_fingerprint": "44a49a20b029e398ab8b1830347e6cb2fa428b8517abcc6b6de0fa449c9f91f2",
+        "image": "vllm/vllm-openai-rocm:nightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945",
+        "run_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/38451594384/attempts/3"
+      },
+      "metrics": {},
+      "workers": null,
+      "power_invalid_reasons": null,
+      "power_audit": null,
+      "artifact": {
+        "path": "bmk_agentic_kimik3_tp8_conc10_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-c02554620ed120ea3e32/kimik3_tp8_conc10_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-c02554620ed120ea3e32.json",
+        "sha256": "d11096934b04b8cc2dadfdd0fb1d0d0479d4dd7c6471e106fc0d67dc0ac5e5c7"
+      }
+    },
+    {
+      "identity": {
+        "hardware": "mi355x",
+        "framework": "vllm",
+        "model": "kimik3",
+        "precision": "fp4",
+        "spec_method": "mtp",
+        "disagg": false,
+        "is_multinode": false,
+        "prefill_tp": 8,
+        "prefill_ep": 1,
+        "prefill_dp_attention": false,
+        "prefill_num_workers": 0,
+        "decode_tp": 8,
+        "decode_ep": 1,
+        "decode_dp_attention": false,
+        "decode_num_workers": 0,
+        "num_prefill_gpu": 8,
+        "num_decode_gpu": 8,
+        "benchmark_type": "agentic_traces",
+        "isl": null,
+        "osl": null,
+        "conc": 16,
+        "offload_mode": "on",
+        "recipe_fingerprint": "44a49a20b029e398ab8b1830347e6cb2fa428b8517abcc6b6de0fa449c9f91f2",
+        "image": "vllm/vllm-openai-rocm:nightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945",
+        "run_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/38451594384/attempts/3"
+      },
+      "metrics": {},
+      "workers": null,
+      "power_invalid_reasons": null,
+      "power_audit": null,
+      "artifact": {
+        "path": "bmk_agentic_kimik3_tp8_conc16_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-a484b93b6d043c21d8ed/kimik3_tp8_conc16_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-a484b93b6d043c21d8ed.json",
+        "sha256": "1837b7e01976835ed9c302520947c5fa45ce6de852e98b579feeaac25d932de4"
+      }
+    },
+    {
+      "identity": {
+        "hardware": "mi355x",
+        "framework": "vllm",
+        "model": "kimik3",
+        "precision": "fp4",
+        "spec_method": "mtp",
+        "disagg": false,
+        "is_multinode": false,
+        "prefill_tp": 8,
+        "prefill_ep": 1,
+        "prefill_dp_attention": false,
+        "prefill_num_workers": 0,
+        "decode_tp": 8,
+        "decode_ep": 1,
+        "decode_dp_attention": false,
+        "decode_num_workers": 0,
+        "num_prefill_gpu": 8,
+        "num_decode_gpu": 8,
+        "benchmark_type": "agentic_traces",
+        "isl": null,
+        "osl": null,
+        "conc": 1,
+        "offload_mode": "off",
+        "recipe_fingerprint": "d352c1a40a0dd12b1b78db7acfa0cfc08e480e15bf5a1d6851f139cb45ba256b",
+        "image": "vllm/vllm-openai-rocm:nightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945",
+        "run_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/38451594384/attempts/3"
+      },
+      "metrics": {},
+      "workers": null,
+      "power_invalid_reasons": null,
+      "power_audit": null,
+      "artifact": {
+        "path": "bmk_agentic_kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc-b34f3149a4001d89c029/kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc-b34f3149a4001d89c029.json",
+        "sha256": "32f07e67eba711e44c8ba73a3ec2e7c8dee0d94b747a039efb6e4e3641f9671e"
+      }
+    },
+    {
+      "identity": {
+        "hardware": "mi355x",
+        "framework": "vllm",
+        "model": "kimik3",
+        "precision": "fp4",
+        "spec_method": "mtp",
+        "disagg": false,
+        "is_multinode": false,
+        "prefill_tp": 8,
+        "prefill_ep": 1,
+        "prefill_dp_attention": false,
+        "prefill_num_workers": 0,
+        "decode_tp": 8,
+        "decode_ep": 1,
+        "decode_dp_attention": false,
+        "decode_num_workers": 0,
+        "num_prefill_gpu": 8,
+        "num_decode_gpu": 8,
+        "benchmark_type": "agentic_traces",
+        "isl": null,
+        "osl": null,
+        "conc": 1,
+        "offload_mode": "off",
+        "recipe_fingerprint": "23bc63b6983e7a862de99f5e7d0d03ae8738abbcefcb40330a59d52c13dd1c0a",
+        "image": "vllm/vllm-openai-rocm:nightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945",
+        "run_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/38451594384/attempts/3"
+      },
+      "metrics": {},
+      "workers": null,
+      "power_invalid_reasons": null,
+      "power_audit": null,
+      "artifact": {
+        "path": "bmk_agentic_kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc-3445a8ba88a0d13d28ac/kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc-3445a8ba88a0d13d28ac.json",
+        "sha256": "33f14504716cf6a0e477b125fe12ae823038e35118c348708b5f539f1ed805d0"
+      }
+    },
+    {
+      "identity": {
+        "hardware": "mi355x",
+        "framework": "vllm",
+        "model": "kimik3",
+        "precision": "fp4",
+        "spec_method": "mtp",
+        "disagg": false,
+        "is_multinode": false,
+        "prefill_tp": 8,
+        "prefill_ep": 1,
+        "prefill_dp_attention": false,
+        "prefill_num_workers": 0,
+        "decode_tp": 8,
+        "decode_ep": 1,
+        "decode_dp_attention": false,
+        "decode_num_workers": 0,
+        "num_prefill_gpu": 8,
+        "num_decode_gpu": 8,
+        "benchmark_type": "agentic_traces",
+        "isl": null,
+        "osl": null,
+        "conc": 24,
+        "offload_mode": "on",
+        "recipe_fingerprint": "44a49a20b029e398ab8b1830347e6cb2fa428b8517abcc6b6de0fa449c9f91f2",
+        "image": "vllm/vllm-openai-rocm:nightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945",
+        "run_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/38451594384/attempts/3"
+      },
+      "metrics": {},
+      "workers": null,
+      "power_invalid_reasons": null,
+      "power_audit": null,
+      "artifact": {
+        "path": "bmk_agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31/kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31.json",
+        "sha256": "d45872ec3b26dcefebc296d52f9b3b76bbd6de58d3fdb35eafe660729692a9d5"
+      }
+    },
+    {
+      "identity": {
+        "hardware": "mi355x",
+        "framework": "vllm",
+        "model": "kimik3",
+        "precision": "fp4",
+        "spec_method": "mtp",
+        "disagg": false,
+        "is_multinode": false,
+        "prefill_tp": 8,
+        "prefill_ep": 1,
+        "prefill_dp_attention": false,
+        "prefill_num_workers": 0,
+        "decode_tp": 8,
+        "decode_ep": 1,
+        "decode_dp_attention": false,
+        "decode_num_workers": 0,
+        "num_prefill_gpu": 8,
+        "num_decode_gpu": 8,
+        "benchmark_type": "agentic_traces",
+        "isl": null,
+        "osl": null,
+        "conc": 2,
+        "offload_mode": "on",
+        "recipe_fingerprint": "44a49a20b029e398ab8b1830347e6cb2fa428b8517abcc6b6de0fa449c9f91f2",
+        "image": "vllm/vllm-openai-rocm:nightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945",
+        "run_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/38451594384/attempts/3"
+      },
+      "metrics": {},
+      "workers": null,
+      "power_invalid_reasons": null,
+      "power_audit": null,
+      "artifact": {
+        "path": "bmk_agentic_kimik3_tp8_conc2_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-8b18db5ffac3514ad8d4/kimik3_tp8_conc2_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-8b18db5ffac3514ad8d4.json",
+        "sha256": "5a565a888a9698a3d22ec0e4951f5d9b98791e27e1c926d946b63087b6b0a50f"
+      }
+    },
+    {
+      "identity": {
+        "hardware": "mi355x",
+        "framework": "vllm",
+        "model": "kimik3",
+        "precision": "fp4",
+        "spec_method": "mtp",
+        "disagg": false,
+        "is_multinode": false,
+        "prefill_tp": 8,
+        "prefill_ep": 1,
+        "prefill_dp_attention": false,
+        "prefill_num_workers": 0,
+        "decode_tp": 8,
+        "decode_ep": 1,
+        "decode_dp_attention": false,
+        "decode_num_workers": 0,
+        "num_prefill_gpu": 8,
+        "num_decode_gpu": 8,
+        "benchmark_type": "agentic_traces",
+        "isl": null,
+        "osl": null,
+        "conc": 32,
+        "offload_mode": "on",
+        "recipe_fingerprint": "44a49a20b029e398ab8b1830347e6cb2fa428b8517abcc6b6de0fa449c9f91f2",
+        "image": "vllm/vllm-openai-rocm:nightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945",
+        "run_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/38451594384/attempts/3"
+      },
+      "metrics": {},
+      "workers": null,
+      "power_invalid_reasons": null,
+      "power_audit": null,
+      "artifact": {
+        "path": "bmk_agentic_kimik3_tp8_conc32_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-1c1ab0be0fd002f84ac7/kimik3_tp8_conc32_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-1c1ab0be0fd002f84ac7.json",
+        "sha256": "5011d77c88e2b293d32d4ff7a1df0bb46dac9e1d8ece0fa2f628901058843f22"
+      }
+    },
+    {
+      "identity": {
+        "hardware": "mi355x",
+        "framework": "vllm",
+        "model": "kimik3",
+        "precision": "fp4",
+        "spec_method": "mtp",
+        "disagg": false,
+        "is_multinode": false,
+        "prefill_tp": 8,
+        "prefill_ep": 1,
+        "prefill_dp_attention": false,
+        "prefill_num_workers": 0,
+        "decode_tp": 8,
+        "decode_ep": 1,
+        "decode_dp_attention": false,
+        "decode_num_workers": 0,
+        "num_prefill_gpu": 8,
+        "num_decode_gpu": 8,
+        "benchmark_type": "agentic_traces",
+        "isl": null,
+        "osl": null,
+        "conc": 48,
+        "offload_mode": "on",
+        "recipe_fingerprint": "44a49a20b029e398ab8b1830347e6cb2fa428b8517abcc6b6de0fa449c9f91f2",
+        "image": "vllm/vllm-openai-rocm:nightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945",
+        "run_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/38451594384/attempts/3"
+      },
+      "metrics": {},
+      "workers": null,
+      "power_invalid_reasons": null,
+      "power_audit": null,
+      "artifact": {
+        "path": "bmk_agentic_kimik3_tp8_conc48_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-7f5d7b00507f43245d39/kimik3_tp8_conc48_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-7f5d7b00507f43245d39.json",
+        "sha256": "1d406ded0d715b721212bf1cf5d6e125b0f7408455f39a0f785ce594ee769aa8"
+      }
+    },
+    {
+      "identity": {
+        "hardware": "mi355x",
+        "framework": "vllm",
+        "model": "kimik3",
+        "precision": "fp4",
+        "spec_method": "mtp",
+        "disagg": false,
+        "is_multinode": false,
+        "prefill_tp": 8,
+        "prefill_ep": 1,
+        "prefill_dp_attention": false,
+        "prefill_num_workers": 0,
+        "decode_tp": 8,
+        "decode_ep": 1,
+        "decode_dp_attention": false,
+        "decode_num_workers": 0,
+        "num_prefill_gpu": 8,
+        "num_decode_gpu": 8,
+        "benchmark_type": "agentic_traces",
+        "isl": null,
+        "osl": null,
+        "conc": 4,
+        "offload_mode": "on",
+        "recipe_fingerprint": "44a49a20b029e398ab8b1830347e6cb2fa428b8517abcc6b6de0fa449c9f91f2",
+        "image": "vllm/vllm-openai-rocm:nightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945",
+        "run_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/38451594384/attempts/3"
+      },
+      "metrics": {},
+      "workers": null,
+      "power_invalid_reasons": null,
+      "power_audit": null,
+      "artifact": {
+        "path": "bmk_agentic_kimik3_tp8_conc4_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-e36bed2fbc1b1fadcd4c/kimik3_tp8_conc4_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-e36bed2fbc1b1fadcd4c.json",
+        "sha256": "7e1668913f22ce1ff6676938332950395781b3227bac474ef5ddb2e4959faca5"
+      }
+    }
+  ],
+  "ingestErrors": [],
+  "publicationWarnings": [],
+  "telemetryWarnings": [],
+  "telemetry": {
+    "version": 1,
+    "runId": 38451594384,
+    "runAttempt": 3,
+    "checkedAt": "2026-12-05T14:40:11.904Z",
+    "expectedSource": "benchmark_artifacts",
+    "plannedPointCount": null,
+    "points": [
+      {
+        "identity": {
+          "hardware": "mi355x",
+          "framework": "vllm",
+          "model": "kimik3",
+          "precision": "fp4",
+          "spec_method": "mtp",
+          "disagg": false,
+          "is_multinode": false,
+          "prefill_tp": 8,
+          "prefill_ep": 1,
+          "prefill_dp_attention": false,
+          "prefill_num_workers": 0,
+          "decode_tp": 8,
+          "decode_ep": 1,
+          "decode_dp_attention": false,
+          "decode_num_workers": 0,
+          "num_prefill_gpu": 8,
+          "num_decode_gpu": 8,
+          "benchmark_type": "agentic_traces",
+          "isl": null,
+          "osl": null,
+          "conc": 1,
+          "offload_mode": "off",
+          "recipe_fingerprint": "23bc63b6983e7a862de99f5e7d0d03ae8738abbcefcb40330a59d52c13dd1c0a",
+          "image": "vllm/vllm-openai-rocm:nightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945",
+          "run_url": ""
+        },
+        "artifactNames": [
+          "gpu_metrics_kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc-3445a8ba88a0d13d28ac",
+          "power_audit_kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc-3445a8ba88a0d13d28ac"
+        ],
+        "produced": false,
+        "key": "[\"mi355x\",\"vllm\",\"kimik3\",\"fp4\",\"mtp\",false,false,8,1,false,0,8,1,false,0,8,8,\"agentic_traces\",null,null,1,\"off\",\"23bc63b6983e7a862de99f5e7d0d03ae8738abbcefcb40330a59d52c13dd1c0a\"]",
+        "benchmarkResultId": 4,
+        "series": [],
+        "storage": {
+          "status": "incomplete",
+          "expectedSeries": null
+        },
+        "linkedSeriesIds": [],
+        "api": {
+          "status": "unknown"
+        },
+        "reasons": [
+          "artifact_missing",
+          "series_not_stored"
+        ],
+        "recovery": {
+          "runId": 38451594384,
+          "runAttempt": 3,
+          "artifactNames": [
+            "gpu_metrics_kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc-3445a8ba88a0d13d28ac",
+            "power_audit_kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc-3445a8ba88a0d13d28ac"
+          ]
+        }
+      },
+      {
+        "identity": {
+          "hardware": "mi355x",
+          "framework": "vllm",
+          "model": "kimik3",
+          "precision": "fp4",
+          "spec_method": "mtp",
+          "disagg": false,
+          "is_multinode": false,
+          "prefill_tp": 8,
+          "prefill_ep": 1,
+          "prefill_dp_attention": false,
+          "prefill_num_workers": 0,
+          "decode_tp": 8,
+          "decode_ep": 1,
+          "decode_dp_attention": false,
+          "decode_num_workers": 0,
+          "num_prefill_gpu": 8,
+          "num_decode_gpu": 8,
+          "benchmark_type": "agentic_traces",
+          "isl": null,
+          "osl": null,
+          "conc": 1,
+          "offload_mode": "off",
+          "recipe_fingerprint": "d352c1a40a0dd12b1b78db7acfa0cfc08e480e15bf5a1d6851f139cb45ba256b",
+          "image": "vllm/vllm-openai-rocm:nightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945",
+          "run_url": ""
+        },
+        "artifactNames": [
+          "gpu_metrics_kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc-b34f3149a4001d89c029",
+          "power_audit_kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc-b34f3149a4001d89c029"
+        ],
+        "produced": false,
+        "key": "[\"mi355x\",\"vllm\",\"kimik3\",\"fp4\",\"mtp\",false,false,8,1,false,0,8,1,false,0,8,8,\"agentic_traces\",null,null,1,\"off\",\"d352c1a40a0dd12b1b78db7acfa0cfc08e480e15bf5a1d6851f139cb45ba256b\"]",
+        "benchmarkResultId": 3,
+        "series": [],
+        "storage": {
+          "status": "incomplete",
+          "expectedSeries": null
+        },
+        "linkedSeriesIds": [],
+        "api": {
+          "status": "unknown"
+        },
+        "reasons": [
+          "artifact_missing",
+          "series_not_stored"
+        ],
+        "recovery": {
+          "runId": 38451594384,
+          "runAttempt": 3,
+          "artifactNames": [
+            "gpu_metrics_kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc-b34f3149a4001d89c029",
+            "power_audit_kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc-b34f3149a4001d89c029"
+          ]
+        }
+      },
+      {
+        "identity": {
+          "hardware": "mi355x",
+          "framework": "vllm",
+          "model": "kimik3",
+          "precision": "fp4",
+          "spec_method": "mtp",
+          "disagg": false,
+          "is_multinode": false,
+          "prefill_tp": 8,
+          "prefill_ep": 1,
+          "prefill_dp_attention": false,
+          "prefill_num_workers": 0,
+          "decode_tp": 8,
+          "decode_ep": 1,
+          "decode_dp_attention": false,
+          "decode_num_workers": 0,
+          "num_prefill_gpu": 8,
+          "num_decode_gpu": 8,
+          "benchmark_type": "agentic_traces",
+          "isl": null,
+          "osl": null,
+          "conc": 10,
+          "offload_mode": "on",
+          "recipe_fingerprint": "44a49a20b029e398ab8b1830347e6cb2fa428b8517abcc6b6de0fa449c9f91f2",
+          "image": "vllm/vllm-openai-rocm:nightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945",
+          "run_url": ""
+        },
+        "artifactNames": [
+          "gpu_metrics_kimik3_tp8_conc10_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-c02554620ed120ea3e32",
+          "power_audit_kimik3_tp8_conc10_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-c02554620ed120ea3e32"
+        ],
+        "produced": false,
+        "key": "[\"mi355x\",\"vllm\",\"kimik3\",\"fp4\",\"mtp\",false,false,8,1,false,0,8,1,false,0,8,8,\"agentic_traces\",null,null,10,\"on\",\"44a49a20b029e398ab8b1830347e6cb2fa428b8517abcc6b6de0fa449c9f91f2\"]",
+        "benchmarkResultId": 1,
+        "series": [],
+        "storage": {
+          "status": "incomplete",
+          "expectedSeries": null
+        },
+        "linkedSeriesIds": [],
+        "api": {
+          "status": "unknown"
+        },
+        "reasons": [
+          "artifact_missing",
+          "series_not_stored"
+        ],
+        "recovery": {
+          "runId": 38451594384,
+          "runAttempt": 3,
+          "artifactNames": [
+            "gpu_metrics_kimik3_tp8_conc10_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-c02554620ed120ea3e32",
+            "power_audit_kimik3_tp8_conc10_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-c02554620ed120ea3e32"
+          ]
+        }
+      },
+      {
+        "identity": {
+          "hardware": "mi355x",
+          "framework": "vllm",
+          "model": "kimik3",
+          "precision": "fp4",
+          "spec_method": "mtp",
+          "disagg": false,
+          "is_multinode": false,
+          "prefill_tp": 8,
+          "prefill_ep": 1,
+          "prefill_dp_attention": false,
+          "prefill_num_workers": 0,
+          "decode_tp": 8,
+          "decode_ep": 1,
+          "decode_dp_attention": false,
+          "decode_num_workers": 0,
+          "num_prefill_gpu": 8,
+          "num_decode_gpu": 8,
+          "benchmark_type": "agentic_traces",
+          "isl": null,
+          "osl": null,
+          "conc": 16,
+          "offload_mode": "on",
+          "recipe_fingerprint": "44a49a20b029e398ab8b1830347e6cb2fa428b8517abcc6b6de0fa449c9f91f2",
+          "image": "vllm/vllm-openai-rocm:nightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945",
+          "run_url": ""
+        },
+        "artifactNames": [
+          "gpu_metrics_kimik3_tp8_conc16_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-a484b93b6d043c21d8ed",
+          "power_audit_kimik3_tp8_conc16_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-a484b93b6d043c21d8ed"
+        ],
+        "produced": false,
+        "key": "[\"mi355x\",\"vllm\",\"kimik3\",\"fp4\",\"mtp\",false,false,8,1,false,0,8,1,false,0,8,8,\"agentic_traces\",null,null,16,\"on\",\"44a49a20b029e398ab8b1830347e6cb2fa428b8517abcc6b6de0fa449c9f91f2\"]",
+        "benchmarkResultId": 2,
+        "series": [],
+        "storage": {
+          "status": "incomplete",
+          "expectedSeries": null
+        },
+        "linkedSeriesIds": [],
+        "api": {
+          "status": "unknown"
+        },
+        "reasons": [
+          "artifact_missing",
+          "series_not_stored"
+        ],
+        "recovery": {
+          "runId": 38451594384,
+          "runAttempt": 3,
+          "artifactNames": [
+            "gpu_metrics_kimik3_tp8_conc16_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-a484b93b6d043c21d8ed",
+            "power_audit_kimik3_tp8_conc16_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-a484b93b6d043c21d8ed"
+          ]
+        }
+      },
+      {
+        "identity": {
+          "hardware": "mi355x",
+          "framework": "vllm",
+          "model": "kimik3",
+          "precision": "fp4",
+          "spec_method": "mtp",
+          "disagg": false,
+          "is_multinode": false,
+          "prefill_tp": 8,
+          "prefill_ep": 1,
+          "prefill_dp_attention": false,
+          "prefill_num_workers": 0,
+          "decode_tp": 8,
+          "decode_ep": 1,
+          "decode_dp_attention": false,
+          "decode_num_workers": 0,
+          "num_prefill_gpu": 8,
+          "num_decode_gpu": 8,
+          "benchmark_type": "agentic_traces",
+          "isl": null,
+          "osl": null,
+          "conc": 2,
+          "offload_mode": "on",
+          "recipe_fingerprint": "44a49a20b029e398ab8b1830347e6cb2fa428b8517abcc6b6de0fa449c9f91f2",
+          "image": "vllm/vllm-openai-rocm:nightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945",
+          "run_url": ""
+        },
+        "artifactNames": [
+          "gpu_metrics_kimik3_tp8_conc2_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-8b18db5ffac3514ad8d4",
+          "power_audit_kimik3_tp8_conc2_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-8b18db5ffac3514ad8d4"
+        ],
+        "produced": false,
+        "key": "[\"mi355x\",\"vllm\",\"kimik3\",\"fp4\",\"mtp\",false,false,8,1,false,0,8,1,false,0,8,8,\"agentic_traces\",null,null,2,\"on\",\"44a49a20b029e398ab8b1830347e6cb2fa428b8517abcc6b6de0fa449c9f91f2\"]",
+        "benchmarkResultId": 7,
+        "series": [],
+        "storage": {
+          "status": "incomplete",
+          "expectedSeries": null
+        },
+        "linkedSeriesIds": [],
+        "api": {
+          "status": "unknown"
+        },
+        "reasons": [
+          "artifact_missing",
+          "series_not_stored"
+        ],
+        "recovery": {
+          "runId": 38451594384,
+          "runAttempt": 3,
+          "artifactNames": [
+            "gpu_metrics_kimik3_tp8_conc2_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-8b18db5ffac3514ad8d4",
+            "power_audit_kimik3_tp8_conc2_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-8b18db5ffac3514ad8d4"
+          ]
+        }
+      },
+      {
+        "identity": {
+          "hardware": "mi355x",
+          "framework": "vllm",
+          "model": "kimik3",
+          "precision": "fp4",
+          "spec_method": "mtp",
+          "disagg": false,
+          "is_multinode": false,
+          "prefill_tp": 8,
+          "prefill_ep": 1,
+          "prefill_dp_attention": false,
+          "prefill_num_workers": 0,
+          "decode_tp": 8,
+          "decode_ep": 1,
+          "decode_dp_attention": false,
+          "decode_num_workers": 0,
+          "num_prefill_gpu": 8,
+          "num_decode_gpu": 8,
+          "benchmark_type": "agentic_traces",
+          "isl": null,
+          "osl": null,
+          "conc": 24,
+          "offload_mode": "on",
+          "recipe_fingerprint": "44a49a20b029e398ab8b1830347e6cb2fa428b8517abcc6b6de0fa449c9f91f2",
+          "image": "vllm/vllm-openai-rocm:nightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945",
+          "run_url": ""
+        },
+        "artifactNames": [
+          "gpu_metrics_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31",
+          "power_audit_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31"
+        ],
+        "produced": false,
+        "key": "[\"mi355x\",\"vllm\",\"kimik3\",\"fp4\",\"mtp\",false,false,8,1,false,0,8,1,false,0,8,8,\"agentic_traces\",null,null,24,\"on\",\"44a49a20b029e398ab8b1830347e6cb2fa428b8517abcc6b6de0fa449c9f91f2\"]",
+        "benchmarkResultId": 5,
+        "series": [],
+        "storage": {
+          "status": "incomplete",
+          "expectedSeries": null
+        },
+        "linkedSeriesIds": [],
+        "api": {
+          "status": "unknown"
+        },
+        "reasons": [
+          "artifact_missing",
+          "series_not_stored"
+        ],
+        "recovery": {
+          "runId": 38451594384,
+          "runAttempt": 3,
+          "artifactNames": [
+            "gpu_metrics_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31",
+            "power_audit_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31"
+          ]
+        }
+      },
+      {
+        "identity": {
+          "hardware": "mi355x",
+          "framework": "vllm",
+          "model": "kimik3",
+          "precision": "fp4",
+          "spec_method": "mtp",
+          "disagg": false,
+          "is_multinode": false,
+          "prefill_tp": 8,
+          "prefill_ep": 1,
+          "prefill_dp_attention": false,
+          "prefill_num_workers": 0,
+          "decode_tp": 8,
+          "decode_ep": 1,
+          "decode_dp_attention": false,
+          "decode_num_workers": 0,
+          "num_prefill_gpu": 8,
+          "num_decode_gpu": 8,
+          "benchmark_type": "agentic_traces",
+          "isl": null,
+          "osl": null,
+          "conc": 32,
+          "offload_mode": "on",
+          "recipe_fingerprint": "44a49a20b029e398ab8b1830347e6cb2fa428b8517abcc6b6de0fa449c9f91f2",
+          "image": "vllm/vllm-openai-rocm:nightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945",
+          "run_url": ""
+        },
+        "artifactNames": [
+          "gpu_metrics_kimik3_tp8_conc32_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-1c1ab0be0fd002f84ac7",
+          "power_audit_kimik3_tp8_conc32_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-1c1ab0be0fd002f84ac7"
+        ],
+        "produced": false,
+        "key": "[\"mi355x\",\"vllm\",\"kimik3\",\"fp4\",\"mtp\",false,false,8,1,false,0,8,1,false,0,8,8,\"agentic_traces\",null,null,32,\"on\",\"44a49a20b029e398ab8b1830347e6cb2fa428b8517abcc6b6de0fa449c9f91f2\"]",
+        "benchmarkResultId": 8,
+        "series": [],
+        "storage": {
+          "status": "incomplete",
+          "expectedSeries": null
+        },
+        "linkedSeriesIds": [],
+        "api": {
+          "status": "unknown"
+        },
+        "reasons": [
+          "artifact_missing",
+          "series_not_stored"
+        ],
+        "recovery": {
+          "runId": 38451594384,
+          "runAttempt": 3,
+          "artifactNames": [
+            "gpu_metrics_kimik3_tp8_conc32_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-1c1ab0be0fd002f84ac7",
+            "power_audit_kimik3_tp8_conc32_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-1c1ab0be0fd002f84ac7"
+          ]
+        }
+      },
+      {
+        "identity": {
+          "hardware": "mi355x",
+          "framework": "vllm",
+          "model": "kimik3",
+          "precision": "fp4",
+          "spec_method": "mtp",
+          "disagg": false,
+          "is_multinode": false,
+          "prefill_tp": 8,
+          "prefill_ep": 1,
+          "prefill_dp_attention": false,
+          "prefill_num_workers": 0,
+          "decode_tp": 8,
+          "decode_ep": 1,
+          "decode_dp_attention": false,
+          "decode_num_workers": 0,
+          "num_prefill_gpu": 8,
+          "num_decode_gpu": 8,
+          "benchmark_type": "agentic_traces",
+          "isl": null,
+          "osl": null,
+          "conc": 4,
+          "offload_mode": "on",
+          "recipe_fingerprint": "44a49a20b029e398ab8b1830347e6cb2fa428b8517abcc6b6de0fa449c9f91f2",
+          "image": "vllm/vllm-openai-rocm:nightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945",
+          "run_url": ""
+        },
+        "artifactNames": [
+          "gpu_metrics_kimik3_tp8_conc4_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-e36bed2fbc1b1fadcd4c",
+          "power_audit_kimik3_tp8_conc4_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-e36bed2fbc1b1fadcd4c"
+        ],
+        "produced": false,
+        "key": "[\"mi355x\",\"vllm\",\"kimik3\",\"fp4\",\"mtp\",false,false,8,1,false,0,8,1,false,0,8,8,\"agentic_traces\",null,null,4,\"on\",\"44a49a20b029e398ab8b1830347e6cb2fa428b8517abcc6b6de0fa449c9f91f2\"]",
+        "benchmarkResultId": 10,
+        "series": [],
+        "storage": {
+          "status": "incomplete",
+          "expectedSeries": null
+        },
+        "linkedSeriesIds": [],
+        "api": {
+          "status": "unknown"
+        },
+        "reasons": [
+          "artifact_missing",
+          "series_not_stored"
+        ],
+        "recovery": {
+          "runId": 38451594384,
+          "runAttempt": 3,
+          "artifactNames": [
+            "gpu_metrics_kimik3_tp8_conc4_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-e36bed2fbc1b1fadcd4c",
+            "power_audit_kimik3_tp8_conc4_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-e36bed2fbc1b1fadcd4c"
+          ]
+        }
+      },
+      {
+        "identity": {
+          "hardware": "mi355x",
+          "framework": "vllm",
+          "model": "kimik3",
+          "precision": "fp4",
+          "spec_method": "mtp",
+          "disagg": false,
+          "is_multinode": false,
+          "prefill_tp": 8,
+          "prefill_ep": 1,
+          "prefill_dp_attention": false,
+          "prefill_num_workers": 0,
+          "decode_tp": 8,
+          "decode_ep": 1,
+          "decode_dp_attention": false,
+          "decode_num_workers": 0,
+          "num_prefill_gpu": 8,
+          "num_decode_gpu": 8,
+          "benchmark_type": "agentic_traces",
+          "isl": null,
+          "osl": null,
+          "conc": 48,
+          "offload_mode": "on",
+          "recipe_fingerprint": "44a49a20b029e398ab8b1830347e6cb2fa428b8517abcc6b6de0fa449c9f91f2",
+          "image": "vllm/vllm-openai-rocm:nightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945",
+          "run_url": ""
+        },
+        "artifactNames": [
+          "gpu_metrics_kimik3_tp8_conc48_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-7f5d7b00507f43245d39",
+          "power_audit_kimik3_tp8_conc48_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-7f5d7b00507f43245d39"
+        ],
+        "produced": false,
+        "key": "[\"mi355x\",\"vllm\",\"kimik3\",\"fp4\",\"mtp\",false,false,8,1,false,0,8,1,false,0,8,8,\"agentic_traces\",null,null,48,\"on\",\"44a49a20b029e398ab8b1830347e6cb2fa428b8517abcc6b6de0fa449c9f91f2\"]",
+        "benchmarkResultId": 9,
+        "series": [],
+        "storage": {
+          "status": "incomplete",
+          "expectedSeries": null
+        },
+        "linkedSeriesIds": [],
+        "api": {
+          "status": "unknown"
+        },
+        "reasons": [
+          "artifact_missing",
+          "series_not_stored"
+        ],
+        "recovery": {
+          "runId": 38451594384,
+          "runAttempt": 3,
+          "artifactNames": [
+            "gpu_metrics_kimik3_tp8_conc48_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-7f5d7b00507f43245d39",
+            "power_audit_kimik3_tp8_conc48_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-7f5d7b00507f43245d39"
+          ]
+        }
+      }
+    ],
+    "counts": {
+      "expectedPoints": 9,
+      "producedPoints": 0,
+      "productionUnknownPoints": 0,
+      "storedPoints": 0,
+      "linkedPoints": 0,
+      "storageUnknownPoints": 0,
+      "notCollectedPoints": 0,
+      "apiReadablePoints": 0,
+      "apiCompletePoints": 0,
+      "apiUnknownPoints": 9,
+      "producedArtifacts": 0,
+      "storedSeries": 0,
+      "storedSamples": 0
+    }
+  }
+}

@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>八阶段纠正与回滚的前沿和指标</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.6 system-ui,sans-serif;margin:auto;max-width:1050px;padding:clamp(15px,3vw,40px);background:#f7f7f2;color:#173144}a{color:#12625d}header{border-top:4px solid #176966}header p{color:#4d6670}h1{font-size:clamp(26px,4vw,40px);line-height:1.22;margin:.5em 0}nav{display:flex;flex-wrap:wrap;gap:15px;padding:18px 0}label{display:grid;gap:4px}select{padding:8px 10px;border-radius:6px;background:white;color:#183441;border:1px solid #617784;font:inherit}section{margin:12px 0;background:white;padding:clamp(13px,2vw,24px);border:1px solid #c5d3d3;border-radius:10px}h2{font-size:21px;margin:.2em 0}svg{width:100%;max-height:340px}svg text{font:14px system-ui;fill:#284752}.hint{color:#526975}.accent{color:#a94a06}.scroll{max-width:100%;overflow-x:auto}table{border-collapse:collapse;text-align:left;font-size:14px;white-space:nowrap;width:100%;font-variant-numeric:tabular-nums}td,th{padding:6px;border-bottom:1px solid #d8e1e3}td.diff{color:#8c4404;background:#fff1df}p{margin:.5em 0}
+@media(max-width:540px){svg text{font-size:22px}section{padding:10px}nav{padding:12px 0}}
+</style>
+<header><p>INFERENCEX / 历史纠正　·　<a href="../report.html#app">阅读方法与证据</a></p><h1>原位纠正后，读数如何变化？</h1><p>切换阶段，对照原 ID 的字段和坐标。图表来自同一数据库的正式 GET，表中同时列出首次入库值和退化值。</p></header>
+<nav><label>历史点<select id="point"><option>439242</option><option>440062</option><option>445010</option></select></label><label>阶段<select id="phase"><option value="pristine">1 · 首次入库</option><option value="before">2 · 旧版二次入库</option><option value="dry-run">3 · 预览纠正</option><option value="after" selected>4 · 原位纠正</option><option value="repeat">5 · 重复纠正</option><option value="reingest">6 · 修复版再次入库</option><option value="rollback">7 · 回滚</option><option value="rollback-repeat">8 · 重复回滚</option></select></label><label>竞争范围<select id="scope"><option value="date">历史当日</option><option value="run">指定运行</option><option value="latest">归档最新</option></select></label><label>分位数<select id="pct"><option value="p90">P90</option><option value="p75">P75</option></select></label></nav>
+<section><h2 id="group"></h2><p id="state" aria-live="polite"></p><svg id="chart" role="img" viewBox="0 0 700 322" aria-label="候选点与同 SKU 前沿"></svg><p class="hint"><b class="accent">橙圈为目标</b>，绿点通过系列前沿与同 SKU 最优筛选，灰点是其余候选。悬停查看坐标。横轴按所选 ITL 分位数取倒数。</p></section>
+<section><h2>逐字段 API 读值</h2><p id="summary"></p><div class="scroll"><table><thead><tr><th>字段</th><th>首次入库</th><th>退化状态</th><th id="step">所选阶段</th></tr></thead><tbody id="values"></tbody></table></div><p class="hint">列出旧版二次入库后发生变化的全部基准指标，橙色表示与首次入库值不同。指标取自该运行的完整点查询，坐标随上方视图切换。</p></section>
+<p><a href="changes.csv">逐响应字段差分</a> · <a href="views.csv">全部图表查询</a> · <a href="points.csv">逐点快照</a></p>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id), D=JSON.parse($('data').textContent)
+function render(){
+const p=$('point').value,phase=$('phase').value,range=$('scope').value+'-'+$('pct').value,rs=[D.pristine[p],D.before[p],D[D.phases[phase]][p]],old=rs,r=rs[2],pts=r.panel[range],target=z=>z.panel[range].find(x=>x.id===p),t=target(r),front=pts.filter(x=>x.selected)
+$('group').textContent=r.model.toUpperCase()+' · '+r.sku.toUpperCase()+' FP4 · 原发布日 '+r.date
+$('state').textContent=pts.length+' 个候选，'+front.length+' 点入选。#'+p+(t?(t.selected?' 在前沿。':' 未入选。'):' 已不在此截面。')
+const hi=k=>Math.max(1,...rs.flatMap(z=>z.panel[range].map(x=>x[k])))*1.05,mx=hi('x'),my=hi('y'),X=x=>78+x*582/mx,Y=y=>240-y*199/my
+let svg='<text x="40" y="20">吞吐量 tok/s/GPU</text><text x="410" y="307">用户速度 tok/s/user</text>'
+for(let i=0;i<=4;i++){let x=mx*i/4,y=my*i/4;svg+='<path d="M77 '+Y(y)+'h582" stroke="#ced7da"/><text text-anchor="end" x="67" y="'+(Y(y)+5)+'">'+y.toFixed(0)+'</text><text text-anchor="middle" x="'+X(x)+'" y="270">'+x.toFixed(0)+'</text>'}
+for(const a of pts){svg+='<circle cx="'+X(a.x)+'" cy="'+Y(a.y)+'" r="5" fill="'+(a.selected?'#167167':'#9caab8')+'"><title>#'+a.id+' ('+a.x+', '+a.y+')</title></circle>'}
+if(t)svg+='<circle cx="'+X(t.x)+'" cy="'+Y(t.y)+'" r="10" stroke-width="3" stroke="#b75510" fill="none"/>'
+$('chart').innerHTML=svg
+const cols=Object.keys(old[0].metrics).filter(k=>old[0].metrics[k]!==old[1].metrics[k]),cnt=cols.filter(k=>r.metrics[k]!==rs[0].metrics[k]).length
+$('step').textContent=$('phase').selectedOptions[0].textContent.split(' · ')[1]
+$('summary').textContent=$('step').textContent+'后有 '+cnt+' 项基准指标与首次入库不同。点 ID '+p+'、轨迹引用 '+r.trace_id+'、主日志引用 '+r.log_id+' 均保持不变。'
+let rows=[['当前图的横坐标',rs.map(z=>target(z)?.x??'不在截面')],['当前图的纵坐标',rs.map(z=>target(z)?.y??'不在截面')],...['gpu','cpu'].map(device=>[device.toUpperCase()+' 命中率（百分比）',rs.map(z=>z[device+'_hit']==null?'—':(z[device+'_hit']*100).toFixed(2)+'%')]),...cols.map(k=>[k,rs.map(x=>Object.hasOwn(x.metrics,k)?x.metrics[k]:'字段缺失')])]
+$('values').innerHTML=rows.map(([k,vals])=>'<tr><th>'+k+'</th>'+vals.map(x=>'<td class="'+(x===vals[0]?'':'diff')+'">'+x+'</td>').join('')+'</tr>').join('')
+}
+document.querySelectorAll('select').forEach(x=>x.onchange=render);render()
+</script></html>

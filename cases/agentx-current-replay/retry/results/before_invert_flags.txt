@@ -1,0 +1,8 @@
+Source run: 38451594384 (attempt 3)
+Merge run:  38788276037 (attempt 1)
+Selected 56 of 64 source-run artifact upload(s) plus the merge-run changelog:
+  [5/11] bmk_agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7/kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7.json (4.2 KiB)
+  [6/11] bmk_agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31/kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31.json (5.7 KiB)
+  [11/11] results_bmk/agg_bmk.json (59.1 KiB)
+  Trace replay: 9 rows linked, 0 agentic point(s) missing sibling artifact
+  Benchmark results: 9 new, 10 duplicate (ON CONFLICT updates)

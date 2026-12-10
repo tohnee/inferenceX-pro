@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "runId": 38451594384,
+  "runAttempt": 3,
+  "status": "succeeded",
+  "error": null,
+  "evalsOnly": false,
+  "prLinks": [
+    "https://github.com/SemiAnalysisAI/InferenceX/pull/3951"
+  ],
+  "counts": {
+    "benchmark": {
+      "new": 9,
+      "duplicate": 0,
+      "skipped": 10,
+      "unmapped": 0,
+      "failed": 0
+    },
+    "eval": {
+      "new": 9,
+      "duplicate": 9,
+      "skipped": 9,
+      "unmapped": 0,
+      "failed": 0
+    },
+    "trace": {
+      "new": 9,
+      "duplicate": 0,
+      "skipped": 0,
+      "unmapped": 0,
+      "failed": 0
+    },
+    "power": {
+      "new": 0,
+      "duplicate": 0,
+      "skipped": 0,
+      "unmapped": 0,
+      "failed": 0
+    }
+  },
+  "detail": {
+    "benchmarkFiles": 10,
+    "unreadableBenchmarkFiles": 0,
+    "rawBenchmarkRows": 19,
+    "coveredByPerJobFiles": 10,
+    "purgedPoints": 0,
+    "failedRunRows": 0,
+    "runStatsNew": 0,
+    "runStatsDuplicate": 0,
+    "evalSamplesNew": 1319,
+    "evalSampleFiles": 1,
+    "gpuMetricSamplesNew": 0,
+    "powerPublicationPoints": 9,
+    "changelogEntriesWritten": 1
+  },
+  "unmapped": {
+    "models": [],
+    "hardware": [],
+    "precisions": [],
+    "datasets": [
+      "cc-traces-weka-062126"
+    ]
+  }
+}

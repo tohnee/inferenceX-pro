@@ -1,0 +1,8 @@
+{
+  "changed_fields": 37,
+  "changed_rows": 3,
+  "command": "apply",
+  "plan_sha256": "af14b9be1a28285034f602f65eb515b4a97a13b8b3f15c9ead1c8d68ab65cf94",
+  "state": "after",
+  "status": "changed"
+}

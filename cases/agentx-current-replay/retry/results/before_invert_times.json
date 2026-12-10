@@ -1,0 +1,39 @@
+{
+  "version": "before",
+  "commit": "ef4bdb4bba7b0466656c66e29e537f6024706912",
+  "scenario": "invert_times",
+  "retained": {
+    "11868038479": {
+      "kept": true,
+      "created_at": "2026-10-14T03:39:07Z",
+      "submission_valid": false
+    },
+    "11874120780": {
+      "kept": true,
+      "created_at": "2026-10-14T06:09:34Z",
+      "submission_valid": true
+    },
+    "11868197219": {
+      "kept": true,
+      "created_at": "2026-10-14T06:09:31Z"
+    },
+    "11874035970": {
+      "kept": true,
+      "created_at": "2026-10-14T03:39:06Z"
+    }
+  },
+  "all_count": 9,
+  "database_id": "5",
+  "run_id": "38451594384",
+  "run_attempt": 3,
+  "recipe_fingerprint": "44a49a20b029e398ab8b1830347e6cb2fa428b8517abcc6b6de0fa449c9f91f2",
+  "visible": 1,
+  "dated": 1,
+  "metrics": {
+    "median_ttft": 0.86684,
+    "median_e2el": 0.86684,
+    "tput_per_gpu": 0,
+    "output_tput_per_gpu": 0,
+    "submission_valid": null
+  }
+}

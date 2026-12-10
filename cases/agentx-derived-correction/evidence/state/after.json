@@ -1,0 +1,41 @@
+{
+  "rebuilt": {
+    "benchmark_curve_run_lines": [
+      119,
+      "9e489e9bf001c9467d54e7700fb8fd348962fa5c03930f353d8df7941dd6309b"
+    ],
+    "benchmark_presence_dirty_ids": [
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "benchmark_presence_runs": [
+      6,
+      "7fe55d33b1141ca336cc3794dab67174d20f0fb74f07f251d5a74c1ad2973e10"
+    ],
+    "latest_benchmark_dirty_scopes": [
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "latest_benchmark_points": [
+      260,
+      "378aa287504f984bfbe54b98af6efdc1ea4fca24cbed29460157679d76fb52cf"
+    ],
+    "published_availability": [
+      3,
+      "8a3130294764b72d3008b2880952223ecbe3b1dc6974c119c59af6af5a350c70"
+    ],
+    "published_availability_dates": [
+      3,
+      "139f48b020c12071dcee3be3f7042c1849a2afb4e20fc4b4d352e82d9ea8c327"
+    ],
+    "published_availability_dirty_keys": [
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "published_benchmark_pending": [
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ]
+  },
+  "state_sha256": "cb4cfdffdf3a85416f8d0b40f225e795e4643d3f09a1ee7cd4a6512cf45d59e0"
+}

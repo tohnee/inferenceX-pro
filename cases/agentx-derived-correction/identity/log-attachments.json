@@ -1,0 +1,110 @@
+{
+  "439242": {
+    "results/benchmark.log": {
+      "raw_bytes": 209647,
+      "raw_sha256": "600742c78fffaf77dcc062ea1fc468558f1ea146bb32f93546d0045c0c0f2e76",
+      "stored_bytes": 209647,
+      "stored_sha256": "600742c78fffaf77dcc062ea1fc468558f1ea146bb32f93546d0045c0c0f2e76"
+    },
+    "results/server.log": {
+      "raw_bytes": 4207902,
+      "raw_sha256": "d0add44d0bbb3935253972a4c6ab568fda204e5aa4da910045fd6a075eb97e06",
+      "stored_bytes": 4207902,
+      "stored_sha256": "d0add44d0bbb3935253972a4c6ab568fda204e5aa4da910045fd6a075eb97e06"
+    }
+  },
+  "440062": {
+    "results/benchmark.log": {
+      "raw_bytes": 165483,
+      "raw_sha256": "e5f31d1e5cdb359f9ae8cae64bac5414c63e6bb719e0e5df0619ac26e60d8f64",
+      "stored_bytes": 165483,
+      "stored_sha256": "e5f31d1e5cdb359f9ae8cae64bac5414c63e6bb719e0e5df0619ac26e60d8f64"
+    },
+    "results/server.log": {
+      "raw_bytes": 13005152,
+      "raw_sha256": "dfb32cdca69ad9915dcbda359fa66ab6a8ab452f7271562ccdbfb2810792837d",
+      "stored_bytes": 13005152,
+      "stored_sha256": "dfb32cdca69ad9915dcbda359fa66ab6a8ab452f7271562ccdbfb2810792837d"
+    }
+  },
+  "445010": {
+    "results/benchmark.log": {
+      "raw_bytes": 210145,
+      "raw_sha256": "1012b68a8f3f5d779b64074222ef1bc12bc8eb7a58cc794f913fa4f780759e31",
+      "stored_bytes": 210145,
+      "stored_sha256": "1012b68a8f3f5d779b64074222ef1bc12bc8eb7a58cc794f913fa4f780759e31"
+    },
+    "srt-setup.log": {
+      "raw_bytes": 51116,
+      "raw_sha256": "57b2d673f9095ae62105646beee4371568d12820b1a29e3bd2d2ec724eac0bdd",
+      "stored_bytes": 51116,
+      "stored_sha256": "57b2d673f9095ae62105646beee4371568d12820b1a29e3bd2d2ec724eac0bdd"
+    },
+    "srt-single-node-logs/config.yaml": {
+      "raw_bytes": 23489,
+      "raw_sha256": "2c4cf2fdf0b1580f3c9ae5048db6f952dd0670e588dcb0acf229a7e5931254d2",
+      "stored_bytes": 23489,
+      "stored_sha256": "2c4cf2fdf0b1580f3c9ae5048db6f952dd0670e588dcb0acf229a7e5931254d2"
+    },
+    "srt-single-node-logs/logs/agentic/aiperf_artifacts/logs/aiperf.log": {
+      "raw_bytes": 192508,
+      "raw_sha256": "f47312d1e862cc4387f70fcb20644662e14a3567d8f7f0d5e17f3762011f9964",
+      "stored_bytes": 192508,
+      "stored_sha256": "f47312d1e862cc4387f70fcb20644662e14a3567d8f7f0d5e17f3762011f9964"
+    },
+    "srt-single-node-logs/logs/agentic/benchmark.log": {
+      "raw_bytes": 210145,
+      "raw_sha256": "1012b68a8f3f5d779b64074222ef1bc12bc8eb7a58cc794f913fa4f780759e31",
+      "stored_bytes": 210145,
+      "stored_sha256": "1012b68a8f3f5d779b64074222ef1bc12bc8eb7a58cc794f913fa4f780759e31"
+    },
+    "srt-single-node-logs/logs/agentic/benchmark_command.txt": {
+      "raw_bytes": 373,
+      "raw_sha256": "ded1c7f443601f0d54782a5062b18c556a5bf0063cdc8654407b45dc1cc87a96",
+      "stored_bytes": 373,
+      "stored_sha256": "ded1c7f443601f0d54782a5062b18c556a5bf0063cdc8654407b45dc1cc87a96"
+    },
+    "srt-single-node-logs/logs/benchmark.out": {
+      "raw_bytes": 218006,
+      "raw_sha256": "38391044e7cc33566ace853d2fe238618261a24ed6a7d61b62a2cbf095985a91",
+      "stored_bytes": 218006,
+      "stored_sha256": "38391044e7cc33566ace853d2fe238618261a24ed6a7d61b62a2cbf095985a91"
+    },
+    "srt-single-node-logs/logs/config.yaml": {
+      "raw_bytes": 23489,
+      "raw_sha256": "2c4cf2fdf0b1580f3c9ae5048db6f952dd0670e588dcb0acf229a7e5931254d2",
+      "stored_bytes": 23489,
+      "stored_sha256": "2c4cf2fdf0b1580f3c9ae5048db6f952dd0670e588dcb0acf229a7e5931254d2"
+    },
+    "srt-single-node-logs/logs/fingerprint_agg_w0.json": {
+      "raw_bytes": 29437,
+      "raw_sha256": "7d50030aca496c7f4613ee41f9a59bc9601d82ceb07b29591c65156595d5f6f2",
+      "stored_bytes": 29437,
+      "stored_sha256": "7d50030aca496c7f4613ee41f9a59bc9601d82ceb07b29591c65156595d5f6f2"
+    },
+    "srt-single-node-logs/logs/host_setup_mia1-p01-g09.out": {
+      "raw_bytes": 733,
+      "raw_sha256": "6172728242a8c4033900385e956bbad4eb066b18f286b0d110614ac4abe3d26f",
+      "stored_bytes": 733,
+      "stored_sha256": "6172728242a8c4033900385e956bbad4eb066b18f286b0d110614ac4abe3d26f"
+    },
+    "srt-single-node-logs/logs/mia1-p01-g09_agg_w0.out": {
+      "raw_bytes": 55257059,
+      "raw_sha256": "f859980bf25b3d4e7d32a04fb04c771331ac330c80eef4029703e323b752d8dc",
+      "stored_bytes": 33554236,
+      "stored_sha256": "5af26318b90214dbdf567b50f898c3df7ec6c1e1ae02d07eed2eb69154cc9f9b"
+    },
+    "srt-single-node-logs/logs/sweep_48794.log": {
+      "raw_bytes": 11322,
+      "raw_sha256": "f0a810d2bec021f1241b215cec359615536713f095eab8803bbfcc1e47889fc7",
+      "stored_bytes": 11322,
+      "stored_sha256": "f0a810d2bec021f1241b215cec359615536713f095eab8803bbfcc1e47889fc7"
+    },
+    "srt-single-node-logs/recipe.lock.yaml": {
+      "raw_bytes": 56740,
+      "raw_sha256": "bf076011532d9eff7dd73c54010f296e7c1cd19f29e64f125fea67d8405c778f",
+      "stored_bytes": 56727,
+      "stored_sha256": "ce4361ad767ca44d750ec88cf0aef64dabcf2e8f76f41a36125311c5794102ed"
+    }
+  }
+}

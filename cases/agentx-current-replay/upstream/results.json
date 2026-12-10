@@ -1,0 +1,885 @@
+{
+  "439242": {
+    "source": {
+      "zip_sha256": "b00263c93a1a04e72bdba75ee37e6505f0ef2ccf52d205f20338935252a2cc28",
+      "zip_md5_base64": "FLTRTjbMLNXXiJZvVW7MOQ==",
+      "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-08-07/Run_Sweep_-__Klaud_Cold__glm5_2-fp4-b200-sglang-agentic-mtp__GLM-5_2_NVFP4_B200_AgentX_with_EAGLE_MT_31141585420/artifacts/agentic_glm5.2_tp8_conc16_kvdram-hicache_spec-mtp_fp4_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc16_b200-dgxc_04_8983565236.zip?generation=1791591751690401",
+      "generation": "1791591751690401",
+      "size": 17585543,
+      "summary_sha256": "e70f28b885276e999e97bafefb02e762118b2f288418993885cccb7badc014fc",
+      "requests_sha256": "12c25f7d894f0e28d2cfc516e283e97eb2f6301c989a4cd50d0b5dee731b731a"
+    },
+    "archive": "../../agentx-validity-history/publication/439242/8983565236.zip",
+    "members": [
+      "aiperf_artifacts/profile_export_aiperf.json",
+      "aiperf_artifacts/profile_export.jsonl",
+      "aiperf_artifacts/server_metrics_export.json",
+      "aiperf_artifacts/server_metrics_export.csv",
+      "server.log"
+    ],
+    "params": {
+      "RUNNER_TYPE": "cluster:b200-dgxc",
+      "CONC": "16",
+      "IMAGE": "lmsysorg/sglang:v0.5.16-cu130",
+      "MODEL": "/lustre/fsw/gharunners/models/GLM-5.2-NVFP4",
+      "MODEL_PREFIX": "glm5.2",
+      "FRAMEWORK": "sglang",
+      "PRECISION": "fp4",
+      "SPEC_DECODING": "mtp",
+      "DISAGG": "False",
+      "IS_MULTINODE": "False",
+      "TP": "8",
+      "EP_SIZE": "1",
+      "PP_SIZE": "1",
+      "DCP_SIZE": "1",
+      "PCP_SIZE": "1",
+      "DP_ATTENTION": "false",
+      "KV_OFFLOADING": "dram",
+      "KV_OFFLOAD_BACKEND": "hicache",
+      "KV_OFFLOAD_BACKEND_METADATA": "{\"name\": \"hicache\"}",
+      "GPU_COUNT": "8",
+      "GITHUB_RUN_ATTEMPT": "1"
+    },
+    "failed_request_threshold": 0.1,
+    "validation_errors": [],
+    "variants": {
+      "false": {
+        "input_sha256": "e70f28b885276e999e97bafefb02e762118b2f288418993885cccb7badc014fc",
+        "aggregate_sha256": "8ea3c8aa88a0eed3f7e72f55963153cc2a80bf5d61cece6a5be53c3cd15d7ed3",
+        "stage_codes": {
+          "agentic.process_agentic_result": 0,
+          "agentic.analyze_benchmark_distributions": 0,
+          "agentic.validate_agentic_result": 0
+        },
+        "score_with_replay_rc_0": 0,
+        "score_with_replay_rc_1": 1
+      },
+      "true": {
+        "input_sha256": "021189c25766705abe3a466f842cdf8d04236c08d5a2d7c8fe96c10da73f47c3",
+        "aggregate_sha256": "8ea3c8aa88a0eed3f7e72f55963153cc2a80bf5d61cece6a5be53c3cd15d7ed3",
+        "stage_codes": {
+          "agentic.process_agentic_result": 0,
+          "agentic.analyze_benchmark_distributions": 0,
+          "agentic.validate_agentic_result": 0
+        },
+        "score_with_replay_rc_0": 0,
+        "score_with_replay_rc_1": 1
+      },
+      "missing": {
+        "input_sha256": "fc3f93043d682b2aa461ae68536551275c9d3a3c5154f4f57f3958d74542583a",
+        "aggregate_sha256": "8ea3c8aa88a0eed3f7e72f55963153cc2a80bf5d61cece6a5be53c3cd15d7ed3",
+        "stage_codes": {
+          "agentic.process_agentic_result": 0,
+          "agentic.analyze_benchmark_distributions": 0,
+          "agentic.validate_agentic_result": 0
+        },
+        "score_with_replay_rc_0": 0,
+        "score_with_replay_rc_1": 1
+      }
+    },
+    "changes_from_historical_aggregate": [
+      [
+        "/allocated_cpu_dram_gb",
+        "removed"
+      ],
+      [
+        "/num_gpus",
+        "added"
+      ],
+      [
+        "/recipe_fingerprint",
+        "added"
+      ],
+      [
+        "/request_metrics/latency/e2e_norm_intvty",
+        "added"
+      ],
+      [
+        "/request_metrics/latency/full_response_intvty",
+        "added"
+      ],
+      [
+        "/request_metrics/latency/full_response_itl",
+        "added"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/mean",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/p50",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/p75",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/p90",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/p95",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/std",
+        "removed"
+      ],
+      [
+        "/run_attempt",
+        "added"
+      ],
+      [
+        "/warnings",
+        "added"
+      ]
+    ],
+    "outcome_key": "absent",
+    "submission_valid_key": "absent"
+  },
+  "439301": {
+    "source": {
+      "zip_sha256": "5ebb22aedd44711d19fba646ac7c34e63d333c03b392312f6057b75d39382f11",
+      "zip_md5_base64": "bvt8Y0aohkZFPn7qodwiDQ==",
+      "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-08-08/Run_Sweep_-_Refresh_GLM-5_2_FP8_MI325X_AgentX_with_MTP_31229823255/artifacts/agentic_glm5.2_tp8_conc2_kvnone_spec-mtp_fp8_sglang_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc2_mi325x-amds_03_9014449911.zip?generation=1791591809833263",
+      "generation": "1791591809833263",
+      "size": 7684347,
+      "summary_sha256": "ae67a97c1544b993fe60cc4b49881509128fda6724cf1fef0a0f2415bc6a92cf",
+      "requests_sha256": "0f2af72459f5a7162e16d7a72362d8ba1febd199fbe83ad44fd6ae8b9dd8f455"
+    },
+    "archive": "archives/9014449911.zip",
+    "members": [
+      "aiperf_artifacts/profile_export_aiperf.json",
+      "aiperf_artifacts/profile_export.jsonl",
+      "aiperf_artifacts/server_metrics_export.json",
+      "aiperf_artifacts/server_metrics_export.csv",
+      "server.log"
+    ],
+    "params": {
+      "RUNNER_TYPE": "cluster:mi325x-amds",
+      "CONC": "2",
+      "IMAGE": "lmsysorg/sglang:v0.5.16-rocm720-mi30x",
+      "MODEL": "zai-org/GLM-5.2-FP8",
+      "MODEL_PREFIX": "glm5.2",
+      "FRAMEWORK": "sglang",
+      "PRECISION": "fp8",
+      "SPEC_DECODING": "mtp",
+      "DISAGG": "False",
+      "IS_MULTINODE": "False",
+      "TP": "8",
+      "EP_SIZE": "1",
+      "PP_SIZE": "1",
+      "DCP_SIZE": "1",
+      "PCP_SIZE": "1",
+      "DP_ATTENTION": "false",
+      "KV_OFFLOADING": "none",
+      "GPU_COUNT": "8",
+      "GITHUB_RUN_ATTEMPT": "1"
+    },
+    "failed_request_threshold": 0.1,
+    "validation_errors": [],
+    "variants": {
+      "false": {
+        "input_sha256": "ae67a97c1544b993fe60cc4b49881509128fda6724cf1fef0a0f2415bc6a92cf",
+        "aggregate_sha256": "1b0eb4aab7175e9d7aa895e441e2f7101133d4c6d42a9c7dc76d69a75463ec6c",
+        "stage_codes": {
+          "agentic.process_agentic_result": 0,
+          "agentic.analyze_benchmark_distributions": 0,
+          "agentic.validate_agentic_result": 0
+        },
+        "score_with_replay_rc_0": 0,
+        "score_with_replay_rc_1": 1
+      },
+      "true": {
+        "input_sha256": "6868ad6756bd0bc1ef6a55040bdb677590434d3933901fffe845a106b6cfdb74",
+        "aggregate_sha256": "1b0eb4aab7175e9d7aa895e441e2f7101133d4c6d42a9c7dc76d69a75463ec6c",
+        "stage_codes": {
+          "agentic.process_agentic_result": 0,
+          "agentic.analyze_benchmark_distributions": 0,
+          "agentic.validate_agentic_result": 0
+        },
+        "score_with_replay_rc_0": 0,
+        "score_with_replay_rc_1": 1
+      },
+      "missing": {
+        "input_sha256": "677d5a7a97b0824ccbe08a45ca3b3e7d12ae1c358938b5ac5e12851ed432bfba",
+        "aggregate_sha256": "1b0eb4aab7175e9d7aa895e441e2f7101133d4c6d42a9c7dc76d69a75463ec6c",
+        "stage_codes": {
+          "agentic.process_agentic_result": 0,
+          "agentic.analyze_benchmark_distributions": 0,
+          "agentic.validate_agentic_result": 0
+        },
+        "score_with_replay_rc_0": 0,
+        "score_with_replay_rc_1": 1
+      }
+    },
+    "changes_from_historical_aggregate": [
+      [
+        "/allocated_cpu_dram_gb",
+        "removed"
+      ],
+      [
+        "/num_gpus",
+        "added"
+      ],
+      [
+        "/recipe_fingerprint",
+        "added"
+      ],
+      [
+        "/request_metrics/latency/e2e_norm_intvty",
+        "added"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/mean",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/p50",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/p75",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/p90",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/p95",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/std",
+        "removed"
+      ],
+      [
+        "/run_attempt",
+        "added"
+      ]
+    ],
+    "outcome_key": "absent",
+    "submission_valid_key": "absent"
+  },
+  "439555": {
+    "source": {
+      "zip_sha256": "9b0cf1c12dfb5d6b23797ae3b07634dea66ab5b4cd18931ba163d9654a3c889f",
+      "zip_md5_base64": "JGeuz+WdA55JNzMqy9yPhw==",
+      "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-08-12/Run_Sweep_-__AMD___AGENTX__MiniMax-M3_FP4_MTP_on_MI355X_31558297538/artifacts/agentic_minimaxm3_tp4_conc4_kvnone_spec-mtp_fp4_vllm_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc4_mi355x-amds_04_9142069279.zip?generation=1791592909530592",
+      "generation": "1791592909530592",
+      "size": 4901747,
+      "summary_sha256": "c0949195e7220fbd547a5d7909046bd67295dc657c1d51893fe771f74f0c81f4",
+      "requests_sha256": "44c3903c94bbca706e96c5cdc955a82e5c7d433c64de026dc817b06b86153e3f"
+    },
+    "archive": "archives/9142069279.zip",
+    "members": [
+      "aiperf_artifacts/profile_export_aiperf.json",
+      "aiperf_artifacts/profile_export.jsonl",
+      "aiperf_artifacts/server_metrics_export.json",
+      "aiperf_artifacts/server_metrics_export.csv",
+      "server.log"
+    ],
+    "params": {
+      "RUNNER_TYPE": "cluster:mi355x-amds",
+      "CONC": "4",
+      "IMAGE": "vllm/vllm-openai-rocm:v0.27.1",
+      "MODEL": "amd/MiniMax-M3-MXFP4",
+      "MODEL_PREFIX": "minimaxm3",
+      "FRAMEWORK": "vllm",
+      "PRECISION": "fp4",
+      "SPEC_DECODING": "mtp",
+      "DISAGG": "False",
+      "IS_MULTINODE": "False",
+      "TP": "4",
+      "EP_SIZE": "1",
+      "PP_SIZE": "1",
+      "DCP_SIZE": "1",
+      "PCP_SIZE": "1",
+      "DP_ATTENTION": "false",
+      "KV_OFFLOADING": "none",
+      "GPU_COUNT": "4",
+      "GITHUB_RUN_ATTEMPT": "1"
+    },
+    "failed_request_threshold": 0.1,
+    "validation_errors": [],
+    "variants": {
+      "false": {
+        "input_sha256": "c0949195e7220fbd547a5d7909046bd67295dc657c1d51893fe771f74f0c81f4",
+        "aggregate_sha256": "56087433e1cc5e335f01384ec36d97458265d6fb7160c8b881810ae5a7005216",
+        "stage_codes": {
+          "agentic.process_agentic_result": 0,
+          "agentic.analyze_benchmark_distributions": 0,
+          "agentic.validate_agentic_result": 0
+        },
+        "score_with_replay_rc_0": 0,
+        "score_with_replay_rc_1": 1
+      },
+      "true": {
+        "input_sha256": "a8d9e65b3a0e649c252c5308f050c781fad30da414b308619e3a093976c65298",
+        "aggregate_sha256": "56087433e1cc5e335f01384ec36d97458265d6fb7160c8b881810ae5a7005216",
+        "stage_codes": {
+          "agentic.process_agentic_result": 0,
+          "agentic.analyze_benchmark_distributions": 0,
+          "agentic.validate_agentic_result": 0
+        },
+        "score_with_replay_rc_0": 0,
+        "score_with_replay_rc_1": 1
+      },
+      "missing": {
+        "input_sha256": "c7610be3133feef48dad5b0c7ed342e9ea3bf12a9e51e08b6d30b410a0bc69e9",
+        "aggregate_sha256": "56087433e1cc5e335f01384ec36d97458265d6fb7160c8b881810ae5a7005216",
+        "stage_codes": {
+          "agentic.process_agentic_result": 0,
+          "agentic.analyze_benchmark_distributions": 0,
+          "agentic.validate_agentic_result": 0
+        },
+        "score_with_replay_rc_0": 0,
+        "score_with_replay_rc_1": 1
+      }
+    },
+    "changes_from_historical_aggregate": [
+      [
+        "/allocated_cpu_dram_gb",
+        "removed"
+      ],
+      [
+        "/num_gpus",
+        "added"
+      ],
+      [
+        "/recipe_fingerprint",
+        "added"
+      ],
+      [
+        "/request_metrics/latency/e2e_norm_intvty",
+        "added"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/mean",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/p50",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/p75",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/p90",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/p95",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/std",
+        "removed"
+      ],
+      [
+        "/run_attempt",
+        "added"
+      ]
+    ],
+    "outcome_key": "absent",
+    "submission_valid_key": "absent"
+  },
+  "439560": {
+    "source": {
+      "zip_sha256": "fa4d00b71ede01872f44c3b2da178075c662c27dfc435a0a3fba47fdacfb7699",
+      "zip_md5_base64": "j3DxR90a5LjYXZJ9fSsOAQ==",
+      "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-08-12/Run_Sweep_-__AMD___AGENTX__MiniMax-M3_FP4_MTP_on_MI355X_31558297538/artifacts/agentic_minimaxm3_tp4_conc1_kvnone_spec-mtp_fp4_vllm_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_07_9139381918.zip?generation=1791592919101133",
+      "generation": "1791592919101133",
+      "size": 3932295,
+      "summary_sha256": "1e92e54dce8671768cb6630c025dfa002cd6fb8e5e8ec300d3542f354805a15f",
+      "requests_sha256": "bc4d645cc20398978e4558136189e6a80249e2e9676818cade18f09bbc29ab13"
+    },
+    "archive": "archives/9139381918.zip",
+    "members": [
+      "aiperf_artifacts/profile_export_aiperf.json",
+      "aiperf_artifacts/profile_export.jsonl",
+      "aiperf_artifacts/server_metrics_export.json",
+      "aiperf_artifacts/server_metrics_export.csv",
+      "server.log"
+    ],
+    "params": {
+      "RUNNER_TYPE": "cluster:mi355x-amds",
+      "CONC": "1",
+      "IMAGE": "vllm/vllm-openai-rocm:v0.27.1",
+      "MODEL": "amd/MiniMax-M3-MXFP4",
+      "MODEL_PREFIX": "minimaxm3",
+      "FRAMEWORK": "vllm",
+      "PRECISION": "fp4",
+      "SPEC_DECODING": "mtp",
+      "DISAGG": "False",
+      "IS_MULTINODE": "False",
+      "TP": "4",
+      "EP_SIZE": "1",
+      "PP_SIZE": "1",
+      "DCP_SIZE": "1",
+      "PCP_SIZE": "1",
+      "DP_ATTENTION": "false",
+      "KV_OFFLOADING": "none",
+      "GPU_COUNT": "4",
+      "GITHUB_RUN_ATTEMPT": "1"
+    },
+    "failed_request_threshold": 0.1,
+    "validation_errors": [],
+    "variants": {
+      "false": {
+        "input_sha256": "1e92e54dce8671768cb6630c025dfa002cd6fb8e5e8ec300d3542f354805a15f",
+        "aggregate_sha256": "ebbfcfb5f89162a1c3265e764fcc1c6e117af32f1ba911ec422b6bde5c4fcf0f",
+        "stage_codes": {
+          "agentic.process_agentic_result": 0,
+          "agentic.analyze_benchmark_distributions": 0,
+          "agentic.validate_agentic_result": 0
+        },
+        "score_with_replay_rc_0": 0,
+        "score_with_replay_rc_1": 1
+      },
+      "true": {
+        "input_sha256": "9d3a88f3098d499bbd9bf4ac4f4bcb1757c175e6ae17112b50e15c8411fe68e7",
+        "aggregate_sha256": "ebbfcfb5f89162a1c3265e764fcc1c6e117af32f1ba911ec422b6bde5c4fcf0f",
+        "stage_codes": {
+          "agentic.process_agentic_result": 0,
+          "agentic.analyze_benchmark_distributions": 0,
+          "agentic.validate_agentic_result": 0
+        },
+        "score_with_replay_rc_0": 0,
+        "score_with_replay_rc_1": 1
+      },
+      "missing": {
+        "input_sha256": "42d92bf34b21d8d54a51dd2b2b52d1e6e7339411263c2d624ac70861858cb2fb",
+        "aggregate_sha256": "ebbfcfb5f89162a1c3265e764fcc1c6e117af32f1ba911ec422b6bde5c4fcf0f",
+        "stage_codes": {
+          "agentic.process_agentic_result": 0,
+          "agentic.analyze_benchmark_distributions": 0,
+          "agentic.validate_agentic_result": 0
+        },
+        "score_with_replay_rc_0": 0,
+        "score_with_replay_rc_1": 1
+      }
+    },
+    "changes_from_historical_aggregate": [
+      [
+        "/allocated_cpu_dram_gb",
+        "removed"
+      ],
+      [
+        "/num_gpus",
+        "added"
+      ],
+      [
+        "/recipe_fingerprint",
+        "added"
+      ],
+      [
+        "/request_metrics/latency/e2e_norm_intvty",
+        "added"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/mean",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/p50",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/p75",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/p90",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/p95",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/std",
+        "removed"
+      ],
+      [
+        "/run_attempt",
+        "added"
+      ]
+    ],
+    "outcome_key": "absent",
+    "submission_valid_key": "absent"
+  },
+  "439567": {
+    "source": {
+      "zip_sha256": "5649aeb88b7a328ff86beb59f5320ff568bf48c0cbf2fec1d0c8b78e344dff87",
+      "zip_md5_base64": "ExVpLIbhc80NlqCd0TQw8w==",
+      "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-08-12/Run_Sweep_-__AMD___AGENTX__MiniMax-M3_FP4_MTP_on_MI355X_31558297538/artifacts/agentic_minimaxm3_tp2_conc1_kvnone_spec-mtp_fp4_vllm_tp2-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_03_9139393996.zip?generation=1791592916094589",
+      "generation": "1791592916094589",
+      "size": 3998094,
+      "summary_sha256": "8bebe4f8668e41f531537712d02fdb30b1dd01a76b3f3cc870b13cf3cec232fd",
+      "requests_sha256": "e701315ac372b64c0f9892b23e10d3a13fefd866308467f0281f08cfb1a8e61e"
+    },
+    "archive": "archives/9139393996.zip",
+    "members": [
+      "aiperf_artifacts/profile_export_aiperf.json",
+      "aiperf_artifacts/profile_export.jsonl",
+      "aiperf_artifacts/server_metrics_export.json",
+      "aiperf_artifacts/server_metrics_export.csv",
+      "server.log"
+    ],
+    "params": {
+      "RUNNER_TYPE": "cluster:mi355x-amds",
+      "CONC": "1",
+      "IMAGE": "vllm/vllm-openai-rocm:v0.27.1",
+      "MODEL": "amd/MiniMax-M3-MXFP4",
+      "MODEL_PREFIX": "minimaxm3",
+      "FRAMEWORK": "vllm",
+      "PRECISION": "fp4",
+      "SPEC_DECODING": "mtp",
+      "DISAGG": "False",
+      "IS_MULTINODE": "False",
+      "TP": "2",
+      "EP_SIZE": "1",
+      "PP_SIZE": "1",
+      "DCP_SIZE": "1",
+      "PCP_SIZE": "1",
+      "DP_ATTENTION": "false",
+      "KV_OFFLOADING": "none",
+      "GPU_COUNT": "2",
+      "GITHUB_RUN_ATTEMPT": "1"
+    },
+    "failed_request_threshold": 0.1,
+    "validation_errors": [],
+    "variants": {
+      "false": {
+        "input_sha256": "8bebe4f8668e41f531537712d02fdb30b1dd01a76b3f3cc870b13cf3cec232fd",
+        "aggregate_sha256": "6ed4f3b614da13c61dd55dac52da5878d7b70c8c51020b5667b544aaa4053e47",
+        "stage_codes": {
+          "agentic.process_agentic_result": 0,
+          "agentic.analyze_benchmark_distributions": 0,
+          "agentic.validate_agentic_result": 0
+        },
+        "score_with_replay_rc_0": 0,
+        "score_with_replay_rc_1": 1
+      },
+      "true": {
+        "input_sha256": "3bd86e5a779b82b1c166ed1b9cde67c7505dad18908fa9556a0a4edd515eb1aa",
+        "aggregate_sha256": "6ed4f3b614da13c61dd55dac52da5878d7b70c8c51020b5667b544aaa4053e47",
+        "stage_codes": {
+          "agentic.process_agentic_result": 0,
+          "agentic.analyze_benchmark_distributions": 0,
+          "agentic.validate_agentic_result": 0
+        },
+        "score_with_replay_rc_0": 0,
+        "score_with_replay_rc_1": 1
+      },
+      "missing": {
+        "input_sha256": "646b73bfb171a31b7474e9044cb93c30ab7bc5a608eed40bc46163b01eb99ffe",
+        "aggregate_sha256": "6ed4f3b614da13c61dd55dac52da5878d7b70c8c51020b5667b544aaa4053e47",
+        "stage_codes": {
+          "agentic.process_agentic_result": 0,
+          "agentic.analyze_benchmark_distributions": 0,
+          "agentic.validate_agentic_result": 0
+        },
+        "score_with_replay_rc_0": 0,
+        "score_with_replay_rc_1": 1
+      }
+    },
+    "changes_from_historical_aggregate": [
+      [
+        "/allocated_cpu_dram_gb",
+        "removed"
+      ],
+      [
+        "/num_gpus",
+        "added"
+      ],
+      [
+        "/recipe_fingerprint",
+        "added"
+      ],
+      [
+        "/request_metrics/latency/e2e_norm_intvty",
+        "added"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/mean",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/p50",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/p75",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/p90",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/p95",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/std",
+        "removed"
+      ],
+      [
+        "/run_attempt",
+        "added"
+      ]
+    ],
+    "outcome_key": "absent",
+    "submission_valid_key": "absent"
+  },
+  "440062": {
+    "source": {
+      "zip_sha256": "026452b6d0cf9e26b8f51868632a41abdbddcf67fa23084b971bb3ae19d4846f",
+      "zip_md5_base64": "7O7l2utrNuUbcDU3wd95/A==",
+      "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-08-14/Run_Sweep_-__AMD___AGENTX__GLM-5_2_FP4_MI355X_ATOM_Agentic_MTP_31765309673/artifacts/agentic_glm5.2_tp4_conc8_kvdram-lmcache_spec-mtp_fp4_atom_tp4-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc8_mi355x-amds_08_9210205845.zip?generation=1791593893665702",
+      "generation": "1791593893665702",
+      "size": 7071023,
+      "summary_sha256": "01e98ffa783c073a6619e19d731aaaa0314236188081c88c886271454265cb3d",
+      "requests_sha256": "55b7255d8fa2ac0c93a45924225815ec51725541dacf812ee163a37113345e67"
+    },
+    "archive": "archives/9210205845.zip",
+    "members": [
+      "aiperf_artifacts/profile_export_aiperf.json",
+      "aiperf_artifacts/profile_export.jsonl",
+      "aiperf_artifacts/server_metrics_export.json",
+      "aiperf_artifacts/server_metrics_export.csv",
+      "server.log"
+    ],
+    "params": {
+      "RUNNER_TYPE": "cluster:mi355x-amds",
+      "CONC": "8",
+      "IMAGE": "rocm/atom-dev:ubuntu24.04_py3.12_pytorch_release_2.10.0_glm52_agentic_0813",
+      "MODEL": "amd/GLM-5.2-MXFP4",
+      "MODEL_PREFIX": "glm5.2",
+      "FRAMEWORK": "atom",
+      "PRECISION": "fp4",
+      "SPEC_DECODING": "mtp",
+      "DISAGG": "False",
+      "IS_MULTINODE": "False",
+      "TP": "4",
+      "EP_SIZE": "1",
+      "PP_SIZE": "1",
+      "DCP_SIZE": "1",
+      "PCP_SIZE": "1",
+      "DP_ATTENTION": "false",
+      "KV_OFFLOADING": "dram",
+      "KV_OFFLOAD_BACKEND": "lmcache",
+      "KV_OFFLOAD_BACKEND_METADATA": "{\"name\": \"lmcache\", \"version\": \"0.4.5\"}",
+      "GPU_COUNT": "4",
+      "GITHUB_RUN_ATTEMPT": "1"
+    },
+    "failed_request_threshold": 0.1,
+    "validation_errors": [],
+    "variants": {
+      "false": {
+        "input_sha256": "01e98ffa783c073a6619e19d731aaaa0314236188081c88c886271454265cb3d",
+        "aggregate_sha256": "4200b7debf189607c2f01bbb37b4bc6979cfcb485b9fa54de3271b477db4fa3d",
+        "stage_codes": {
+          "agentic.process_agentic_result": 0,
+          "agentic.analyze_benchmark_distributions": 0,
+          "agentic.validate_agentic_result": 0
+        },
+        "score_with_replay_rc_0": 0,
+        "score_with_replay_rc_1": 1
+      },
+      "true": {
+        "input_sha256": "9bbb3eb51293323447d20d0a5bb7abe863bed64bc20850e9dbb0b9b8ae84aa4e",
+        "aggregate_sha256": "4200b7debf189607c2f01bbb37b4bc6979cfcb485b9fa54de3271b477db4fa3d",
+        "stage_codes": {
+          "agentic.process_agentic_result": 0,
+          "agentic.analyze_benchmark_distributions": 0,
+          "agentic.validate_agentic_result": 0
+        },
+        "score_with_replay_rc_0": 0,
+        "score_with_replay_rc_1": 1
+      },
+      "missing": {
+        "input_sha256": "2e88d8a63517fb63a07017fca577a26c2614e6465d1e51d10cee804542f5ccf8",
+        "aggregate_sha256": "4200b7debf189607c2f01bbb37b4bc6979cfcb485b9fa54de3271b477db4fa3d",
+        "stage_codes": {
+          "agentic.process_agentic_result": 0,
+          "agentic.analyze_benchmark_distributions": 0,
+          "agentic.validate_agentic_result": 0
+        },
+        "score_with_replay_rc_0": 0,
+        "score_with_replay_rc_1": 1
+      }
+    },
+    "changes_from_historical_aggregate": [
+      [
+        "/allocated_cpu_dram_gb",
+        "removed"
+      ],
+      [
+        "/num_gpus",
+        "added"
+      ],
+      [
+        "/recipe_fingerprint",
+        "added"
+      ],
+      [
+        "/request_metrics/latency/e2e_norm_intvty",
+        "added"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/mean",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/p50",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/p75",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/p90",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/p95",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/std",
+        "removed"
+      ],
+      [
+        "/run_attempt",
+        "added"
+      ]
+    ],
+    "outcome_key": "absent",
+    "submission_valid_key": "absent"
+  },
+  "445010": {
+    "source": {
+      "zip_sha256": "34f1fb35ff4a7937ceb3fe302c3da81d52e8b3b92ac2bd8b9bb3caa8162cc04a",
+      "zip_md5_base64": "1rXJ6iG7+rmqzCxppmxD8g==",
+      "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7_11868038479.zip?generation=1792131491623847",
+      "generation": "1792131491623847",
+      "size": 1803979,
+      "summary_sha256": "6b6c0bbac8cfd2d95076af68f52f2a424ba7be6159ee326963378d501766e23a",
+      "requests_sha256": "2a1102469ce231e13c14b604fdb8eab929e46ab22ff1596d049c9ff9fa200699"
+    },
+    "archive": "../../agentx-validity-history/publication/445010/11868038479.zip",
+    "members": [
+      "aiperf_artifacts/profile_export_aiperf.json",
+      "aiperf_artifacts/profile_export.jsonl",
+      "aiperf_artifacts/server_metrics_export.json",
+      "aiperf_artifacts/server_metrics_export.csv"
+    ],
+    "params": {
+      "RUNNER_TYPE": "cluster:mi355x-amds",
+      "CONC": "24",
+      "IMAGE": "vllm/vllm-openai-rocm:nightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945",
+      "RECIPE_FINGERPRINT": "44a49a20b029e398ab8b1830347e6cb2fa428b8517abcc6b6de0fa449c9f91f2",
+      "MODEL": "moonshotai/Kimi-K3",
+      "MODEL_PREFIX": "kimik3",
+      "FRAMEWORK": "vllm",
+      "PRECISION": "fp4",
+      "SPEC_DECODING": "mtp",
+      "DISAGG": "False",
+      "IS_MULTINODE": "False",
+      "TP": "8",
+      "EP_SIZE": "1",
+      "PP_SIZE": "1",
+      "DCP_SIZE": "8",
+      "PCP_SIZE": "1",
+      "DP_ATTENTION": "false",
+      "KV_OFFLOADING": "dram",
+      "GPU_COUNT": "8",
+      "KV_OFFLOAD_BACKEND": "vllm-simple",
+      "KV_OFFLOAD_BACKEND_METADATA": "{\"name\": \"vllm-simple\"}",
+      "GITHUB_RUN_ATTEMPT": "1"
+    },
+    "failed_request_threshold": 0.1,
+    "validation_errors": [
+      "aiperf request error rate exceeded the benchmark limit: 23/24 = 95.833% > 10.000%"
+    ],
+    "variants": {
+      "false": {
+        "input_sha256": "6b6c0bbac8cfd2d95076af68f52f2a424ba7be6159ee326963378d501766e23a",
+        "aggregate_sha256": "3c82e457e044f70c318671bedba62ee3fd4e9d1d56cc5d2b8fa76e0270a888b9",
+        "stage_codes": {
+          "agentic.process_agentic_result": 0,
+          "agentic.analyze_benchmark_distributions": 0,
+          "agentic.validate_agentic_result": 1
+        },
+        "score_with_replay_rc_0": 1,
+        "score_with_replay_rc_1": 1
+      },
+      "true": {
+        "input_sha256": "d0e01c2ea516cfed25c556b90f17ff98369d5c906ca1ea67e0aa9d4e4ef51fae",
+        "aggregate_sha256": "3c82e457e044f70c318671bedba62ee3fd4e9d1d56cc5d2b8fa76e0270a888b9",
+        "stage_codes": {
+          "agentic.process_agentic_result": 0,
+          "agentic.analyze_benchmark_distributions": 0,
+          "agentic.validate_agentic_result": 1
+        },
+        "score_with_replay_rc_0": 1,
+        "score_with_replay_rc_1": 1
+      },
+      "missing": {
+        "input_sha256": "41eec5f585011a00f6e93f81e19516c5912c36150a5ccdd6957fa859a92787a9",
+        "aggregate_sha256": "3c82e457e044f70c318671bedba62ee3fd4e9d1d56cc5d2b8fa76e0270a888b9",
+        "stage_codes": {
+          "agentic.process_agentic_result": 0,
+          "agentic.analyze_benchmark_distributions": 0,
+          "agentic.validate_agentic_result": 1
+        },
+        "score_with_replay_rc_0": 1,
+        "score_with_replay_rc_1": 1
+      }
+    },
+    "changes_from_historical_aggregate": [
+      [
+        "/allocated_cpu_dram_gb",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/mean",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/p50",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/p75",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/p90",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/p95",
+        "removed"
+      ],
+      [
+        "/request_metrics/tokens/output_expected/std",
+        "removed"
+      ],
+      [
+        "/run_attempt",
+        "added"
+      ]
+    ],
+    "outcome_key": "absent",
+    "submission_valid_key": "absent"
+  }
+}

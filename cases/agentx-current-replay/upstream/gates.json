@@ -1,0 +1,179 @@
+{
+  "package": {
+    "pypi_url": "https://files.pythonhosted.org/packages/9a/1c/e1beeb57186a2b883f3e44647423029c8a12737a7854ae0afe152d618794/agentx_harness-1.0.14-py3-none-any.whl",
+    "sha256": "43707f5377ef8095d9afec60aab1ecc8782aa878d022e528332a0b793d56ceaf",
+    "tag_commit": "18015a2d77a6077bee9750c6929a889d52c7df54",
+    "module_count": 801,
+    "non_identical": [
+      "aiperf/__init__.py",
+      "aiperf/_build_info.py"
+    ]
+  },
+  "points": {
+    "439242": {
+      "source_run": 31141585420,
+      "source_conclusion": "success",
+      "run_predicate": {
+        "pinned": {
+          "passed": true
+        },
+        "unpinned": {
+          "passed": true
+        }
+      },
+      "historical": {
+        "replay_rc_observed": 1,
+        "proof": "2026-08-07T05:48:09.8293984Z ERROR: agentic trace replay exited with code 1 after writing available results",
+        "job_log": "../../agentx-validity-history/audit/inputs/31141585420-logs_attempt_1.zip",
+        "job_member": "10_agentic _ (lmsysorg_sglangv0.5.16-cu130, nvidia_GLM-5.2-NVFP4, glm5.2, fp4, sglang, clusterb200... _ p0.000  glm5.2 fp4 clusterb200-dgxc sgl TP8 mtp dram KV offload hicache c16.txt",
+        "job_member_sha256": "94e124019f5f6e8509e0829d995dc69efaed7af1b90aa1126db17f4f3526e2a5"
+      },
+      "score_with_historical_rc": 1,
+      "score_with_current_rc": 1
+    },
+    "439301": {
+      "source_run": 31229823255,
+      "source_conclusion": "failure",
+      "run_predicate": {
+        "pinned": {
+          "passed": true
+        },
+        "unpinned": {
+          "passed": false,
+          "error": "Reusable source run 31229823255 has conclusion 'failure'; expected success."
+        }
+      },
+      "historical": {
+        "replay_rc_observed": 1,
+        "proof": "2026-08-08T01:35:16.4095209Z ERROR: agentic trace replay exited with code 1 after writing available results",
+        "job_log": "../../agentx-validity-history/audit/inputs/31229823255-logs_attempt_1.zip",
+        "job_member": "13_agentic _ (lmsysorg_sglangv0.5.16-rocm720-mi30x, zai-org_GLM-5.2-FP8, glm5.2, fp8, sglang, clust... _ p0.000  glm5.2 fp8 clustermi325x-amds sgl TP8 mtp   c2.txt",
+        "job_member_sha256": "5ffdc2e6ab239b7e219595a6cd229569dff1c02576ef65cd1482dab5d8694f4f"
+      },
+      "score_with_historical_rc": 1,
+      "score_with_current_rc": 0
+    },
+    "439555": {
+      "source_run": 31558297538,
+      "source_conclusion": "success",
+      "run_predicate": {
+        "pinned": {
+          "passed": true
+        },
+        "unpinned": {
+          "passed": true
+        }
+      },
+      "historical": {
+        "replay_rc_observed": 1,
+        "proof": "2026-08-12T12:51:47.6816093Z ERROR: agentic trace replay exited with code 1 after writing available results",
+        "job_log": "../../agentx-validity-history/audit/inputs/31558297538-logs_attempt_1.zip",
+        "job_member": "9_agentic _ (vllm_vllm-openai-rocmv0.27.1, amd_MiniMax-M3-MXFP4, minimaxm3, fp4, vllm, clustermi3... _ p0.000  minimaxm3 fp4 clustermi355x-amds vllm TP4 mtp   c4.txt",
+        "job_member_sha256": "fed9e47c49192c10b9877612da148dd3b851d56e5e34778a4754d5216bea77dd"
+      },
+      "score_with_historical_rc": 1,
+      "score_with_current_rc": 0
+    },
+    "439560": {
+      "source_run": 31558297538,
+      "source_conclusion": "success",
+      "run_predicate": {
+        "pinned": {
+          "passed": true
+        },
+        "unpinned": {
+          "passed": true
+        }
+      },
+      "historical": {
+        "replay_rc_observed": 1,
+        "proof": "2026-08-12T11:24:42.4290374Z ERROR: agentic trace replay exited with code 1 after writing available results",
+        "job_log": "../../agentx-validity-history/audit/inputs/31558297538-logs_attempt_1.zip",
+        "job_member": "10_agentic _ (vllm_vllm-openai-rocmv0.27.1, amd_MiniMax-M3-MXFP4, minimaxm3, fp4, vllm, clustermi3... _ p0.000  minimaxm3 fp4 clustermi355x-amds vllm TP4 mtp   c1.txt",
+        "job_member_sha256": "0ffeaee5b2a5a65fb19c8ec91e03ba5ba0098f2aef77df0539c00c3138e49ff6"
+      },
+      "score_with_historical_rc": 1,
+      "score_with_current_rc": 0
+    },
+    "439567": {
+      "source_run": 31558297538,
+      "source_conclusion": "success",
+      "run_predicate": {
+        "pinned": {
+          "passed": true
+        },
+        "unpinned": {
+          "passed": true
+        }
+      },
+      "historical": {
+        "replay_rc_observed": 1,
+        "proof": "2026-08-12T11:25:08.3143946Z ERROR: agentic trace replay exited with code 1 after writing available results",
+        "job_log": "../../agentx-validity-history/audit/inputs/31558297538-logs_attempt_1.zip",
+        "job_member": "14_agentic _ (vllm_vllm-openai-rocmv0.27.1, amd_MiniMax-M3-MXFP4, minimaxm3, fp4, vllm, clustermi3... _ p0.000  minimaxm3 fp4 clustermi355x-amds vllm TP2 mtp   c1.txt",
+        "job_member_sha256": "6bbb2f0017a444646f9feea731aaf79f4353b7ed036406e5ba3dd7e6eb98a126"
+      },
+      "score_with_historical_rc": 1,
+      "score_with_current_rc": 0
+    },
+    "440062": {
+      "source_run": 31765309673,
+      "source_conclusion": "success",
+      "run_predicate": {
+        "pinned": {
+          "passed": true
+        },
+        "unpinned": {
+          "passed": true
+        }
+      },
+      "historical": {
+        "replay_rc_observed": 1,
+        "proof": "2026-08-14T06:36:59.0841422Z ERROR: agentic trace replay exited with code 1 after writing available results",
+        "job_log": "../../agentx-validity-history/audit/inputs/31765309673-logs_attempt_1.zip",
+        "job_member": "9_agentic _ (rocm_atom-devubuntu24.04_py3.12_pytorch_release_2.10.0_glm52_agentic_0813, amd_GLM-5.... _ p0.000  glm5.2 fp4 clustermi355x-amds atom TP4 mtp dram KV offload lmcache c8.txt",
+        "job_member_sha256": "2ec08d02df0cefff75837fcf4a3398ca979c02046c93c39256a97ca8680ae82d"
+      },
+      "score_with_historical_rc": 1,
+      "score_with_current_rc": 1
+    },
+    "445010": {
+      "source_run": 38451594384,
+      "source_conclusion": "success",
+      "run_predicate": {
+        "pinned": {
+          "passed": true
+        },
+        "unpinned": {
+          "passed": true
+        }
+      },
+      "historical": {
+        "replay_rc_observed": null,
+        "outer_rc_observed": 1,
+        "replay_rc_inferred": 1,
+        "proof": "2026-10-14T03:38:59.5233977Z 2026-10-14 03:38:59 [ERROR] Benchmark failed with exit code 1",
+        "job_log": "archives/38451594384-logs_attempt_1.zip",
+        "job_member": "19_agentic _ (vllm_vllm-openai-rocmnightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945, benchm... _ p3.300  kimik3 fp4 clustermi355x-amds vllm TP8_DCP8 mtp dram KV offload vllm-simple c24.txt",
+        "job_member_sha256": "ceef3eaa35150ac7bbadc00240131cd535cdca9921a2089645692e68604462e3",
+        "job_log_url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/logs_attempt_1.zip"
+      },
+      "score_with_historical_rc": 1,
+      "score_with_current_rc": 1
+    }
+  },
+  "collect_results": {
+    "false": {
+      "sha256": "74a189a9f4bf27924ec09b592e0370e331d29d739b08821ff09cda71171e5252",
+      "count": 7
+    },
+    "true": {
+      "sha256": "74a189a9f4bf27924ec09b592e0370e331d29d739b08821ff09cda71171e5252",
+      "count": 7
+    },
+    "missing": {
+      "sha256": "74a189a9f4bf27924ec09b592e0370e331d29d739b08821ff09cda71171e5252",
+      "count": 7
+    }
+  }
+}

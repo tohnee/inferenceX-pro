@@ -1,0 +1,138 @@
+{
+  "after_sha256": "a70c26e9812e27fa8e9cb0c3f524c4715cede6cfcee6eaca0db3dfdc5b26cceb",
+  "all_benchmark_rows_restored": true,
+  "before_sha256": "773cec17df213c889f4fdecbcbd19e7972a12ceb901757555265320c1112d27d",
+  "journal": {
+    "events": [
+      {
+        "changed_fields": 37,
+        "changed_rows": 3,
+        "digest": "af14b9be1a28285034f602f65eb515b4a97a13b8b3f15c9ead1c8d68ab65cf94",
+        "n": 1,
+        "operation": "apply"
+      },
+      {
+        "changed_fields": 37,
+        "changed_rows": 3,
+        "digest": "af14b9be1a28285034f602f65eb515b4a97a13b8b3f15c9ead1c8d68ab65cf94",
+        "n": 2,
+        "operation": "rollback"
+      }
+    ],
+    "plan_sha256": "af14b9be1a28285034f602f65eb515b4a97a13b8b3f15c9ead1c8d68ab65cf94",
+    "state": "before"
+  },
+  "status": "passed",
+  "trial_count": 15,
+  "trials": [
+    {
+      "error": "not a disposable database",
+      "name": "nonlocal_endpoint",
+      "status": "refused"
+    },
+    {
+      "error": "rollback without applied plan",
+      "name": "rollback_without_apply",
+      "status": "refused"
+    },
+    {
+      "error": "unapproved or stale plan",
+      "name": "tampered_initial_plan",
+      "status": "refused"
+    },
+    {
+      "blocked_relation": "ixfix.batch",
+      "first": {
+        "changed_fields": 37,
+        "changed_rows": 3,
+        "command": "apply",
+        "plan_sha256": "af14b9be1a28285034f602f65eb515b4a97a13b8b3f15c9ead1c8d68ab65cf94",
+        "state": "after",
+        "status": "changed"
+      },
+      "name": "two_concurrent_applies",
+      "second": {
+        "changed_fields": 0,
+        "changed_rows": 0,
+        "command": "apply",
+        "plan_sha256": "af14b9be1a28285034f602f65eb515b4a97a13b8b3f15c9ead1c8d68ab65cf94",
+        "state": "after",
+        "status": "noop"
+      }
+    },
+    {
+      "error": "unapproved or stale plan",
+      "name": "tampered_rollback_plan",
+      "status": "refused"
+    },
+    {
+      "error": "row drift at 439242",
+      "name": "changed_source",
+      "status": "refused"
+    },
+    {
+      "error": "row drift at 439242",
+      "name": "missing_trace",
+      "status": "refused"
+    },
+    {
+      "error": "row drift at 439242",
+      "name": "wrong_log",
+      "status": "refused"
+    },
+    {
+      "error": "row drift at 439242",
+      "name": "unrelated_field_drift",
+      "status": "refused"
+    },
+    {
+      "error": "row drift at 439242",
+      "name": "idempotent_apply_after_drift",
+      "status": "refused"
+    },
+    {
+      "error": "dependency drift at 445010",
+      "name": "linked_log_bytes_changed",
+      "status": "refused"
+    },
+    {
+      "error": "dependency drift at 440062",
+      "name": "linked_profile_bytes_changed",
+      "status": "refused"
+    },
+    {
+      "error": "ERROR:  probe failed on second row",
+      "name": "second_row_update_failure",
+      "status": "refused"
+    },
+    {
+      "blocked_relation": "benchmark_results",
+      "first": "external edit",
+      "name": "waiting_rollback_detects_committed_edit",
+      "second": {
+        "error": "row drift at 445010",
+        "status": "refused"
+      }
+    },
+    {
+      "blocked_relation": "ixfix.batch",
+      "first": {
+        "changed_fields": 37,
+        "changed_rows": 3,
+        "command": "rollback",
+        "plan_sha256": "af14b9be1a28285034f602f65eb515b4a97a13b8b3f15c9ead1c8d68ab65cf94",
+        "state": "before",
+        "status": "changed"
+      },
+      "name": "two_concurrent_rollbacks",
+      "second": {
+        "changed_fields": 0,
+        "changed_rows": 0,
+        "command": "rollback",
+        "plan_sha256": "af14b9be1a28285034f602f65eb515b4a97a13b8b3f15c9ead1c8d68ab65cf94",
+        "state": "before",
+        "status": "noop"
+      }
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "verified_archives": 65,
+  "verified_cases": 12,
+  "matrix": [
+    {
+      "case": "before_archive",
+      "raw_id": 11868038479,
+      "bmk_id": 11868197219,
+      "power_bmk_id": 11874035970,
+      "flag": false,
+      "total_requests_completed": 1,
+      "median_ttft": 0.86684,
+      "median_e2el": 0.86684,
+      "tput_per_gpu": 0.0,
+      "output_tput_per_gpu": 0.0
+    },
+    {
+      "case": "before_invert_flags",
+      "raw_id": 11868038479,
+      "bmk_id": 11868197219,
+      "power_bmk_id": 11874035970,
+      "flag": true,
+      "total_requests_completed": 1,
+      "median_ttft": 0.86684,
+      "median_e2el": 0.86684,
+      "tput_per_gpu": 0.0,
+      "output_tput_per_gpu": 0.0
+    },
+    {
+      "case": "before_missing_flag",
+      "raw_id": 11868038479,
+      "bmk_id": 11868197219,
+      "power_bmk_id": 11874035970,
+      "flag": false,
+      "total_requests_completed": 1,
+      "median_ttft": 0.86684,
+      "median_e2el": 0.86684,
+      "tput_per_gpu": 0.0,
+      "output_tput_per_gpu": 0.0
+    },
+    {
+      "case": "before_invert_times",
+      "raw_id": 11868038479,
+      "bmk_id": 11868197219,
+      "power_bmk_id": 11874035970,
+      "flag": false,
+      "total_requests_completed": 1,
+      "median_ttft": 0.86684,
+      "median_e2el": 0.86684,
+      "tput_per_gpu": 0.0,
+      "output_tput_per_gpu": 0.0
+    },
+    {
+      "case": "after_archive",
+      "raw_id": 11874120780,
+      "bmk_id": 11874035970,
+      "power_bmk_id": 11874035970,
+      "flag": true,
+      "total_requests_completed": 2543,
+      "median_ttft": 1.05938,
+      "median_e2el": 4.56505,
+      "tput_per_gpu": 11984.78628,
+      "output_tput_per_gpu": 86.08797
+    },
+    {
+      "case": "after_invert_flags",
+      "raw_id": 11874120780,
+      "bmk_id": 11874035970,
+      "power_bmk_id": 11874035970,
+      "flag": false,
+      "total_requests_completed": 2543,
+      "median_ttft": 1.05938,
+      "median_e2el": 4.56505,
+      "tput_per_gpu": 11984.78628,
+      "output_tput_per_gpu": 86.08797
+    },
+    {
+      "case": "after_missing_flag",
+      "raw_id": 11874120780,
+      "bmk_id": 11874035970,
+      "power_bmk_id": 11874035970,
+      "flag": null,
+      "total_requests_completed": 2543,
+      "median_ttft": 1.05938,
+      "median_e2el": 4.56505,
+      "tput_per_gpu": 11984.78628,
+      "output_tput_per_gpu": 86.08797
+    },
+    {
+      "case": "after_invert_times",
+      "raw_id": 11868038479,
+      "bmk_id": 11868197219,
+      "power_bmk_id": 11868197219,
+      "flag": false,
+      "total_requests_completed": 1,
+      "median_ttft": 0.86684,
+      "median_e2el": 0.86684,
+      "tput_per_gpu": 0.0,
+      "output_tput_per_gpu": 0.0
+    },
+    {
+      "case": "latest_archive",
+      "raw_id": 11874120780,
+      "bmk_id": 11874035970,
+      "power_bmk_id": 11874035970,
+      "flag": true,
+      "total_requests_completed": 2543,
+      "median_ttft": 1.05938,
+      "median_e2el": 4.56505,
+      "tput_per_gpu": 11984.78628,
+      "output_tput_per_gpu": 86.08797
+    },
+    {
+      "case": "latest_invert_flags",
+      "raw_id": 11874120780,
+      "bmk_id": 11874035970,
+      "power_bmk_id": 11874035970,
+      "flag": false,
+      "total_requests_completed": 2543,
+      "median_ttft": 1.05938,
+      "median_e2el": 4.56505,
+      "tput_per_gpu": 11984.78628,
+      "output_tput_per_gpu": 86.08797
+    },
+    {
+      "case": "latest_missing_flag",
+      "raw_id": 11874120780,
+      "bmk_id": 11874035970,
+      "power_bmk_id": 11874035970,
+      "flag": null,
+      "total_requests_completed": 2543,
+      "median_ttft": 1.05938,
+      "median_e2el": 4.56505,
+      "tput_per_gpu": 11984.78628,
+      "output_tput_per_gpu": 86.08797
+    },
+    {
+      "case": "latest_invert_times",
+      "raw_id": 11868038479,
+      "bmk_id": 11868197219,
+      "power_bmk_id": 11868197219,
+      "flag": false,
+      "total_requests_completed": 1,
+      "median_ttft": 0.86684,
+      "median_e2el": 0.86684,
+      "tput_per_gpu": 0.0,
+      "output_tput_per_gpu": 0.0
+    }
+  ]
+}

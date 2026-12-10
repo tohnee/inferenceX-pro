@@ -1,0 +1,29 @@
+{
+  "InferenceX": {
+    "default_branch": "main",
+    "commit": "86b4838bee9107d22b839914aee3bf01a3b823d7",
+    "tree": "c9744ac0f2114a69087f2309e535ed546a9c7507",
+    "committed_at": "2026-12-05T01:20:41-08:00",
+    "source": "https://github.com/SemiAnalysisAI/InferenceX/tree/86b4838bee9107d22b839914aee3bf01a3b823d7",
+    "remote_response": "ref: refs/heads/main\tHEAD\n86b4838bee9107d22b839914aee3bf01a3b823d7\tHEAD",
+    "observed_utc": "2026-12-05T14:39:39.561457+00:00"
+  },
+  "agentx-harness": {
+    "default_branch": "master",
+    "commit": "18015a2d77a6077bee9750c6929a889d52c7df54",
+    "tree": "980075222344e19f562aac36017d4a4fbd636183",
+    "committed_at": "2026-11-13T15:22:11-05:00",
+    "source": "https://github.com/SemiAnalysisAI/agentx-harness/tree/18015a2d77a6077bee9750c6929a889d52c7df54",
+    "remote_response": "ref: refs/heads/master\tHEAD\n18015a2d77a6077bee9750c6929a889d52c7df54\tHEAD",
+    "observed_utc": "2026-12-05T14:39:40.586820+00:00"
+  },
+  "InferenceX-app": {
+    "default_branch": "main",
+    "commit": "3aa13aded9b8636c8c1ef3594f8a75303415ee7f",
+    "tree": "7d6a345e0fbe551ffddc44c16d1c293baa8d7a4d",
+    "committed_at": "2026-12-04T22:05:11-05:00",
+    "source": "https://github.com/SemiAnalysisAI/InferenceX-app/tree/3aa13aded9b8636c8c1ef3594f8a75303415ee7f",
+    "remote_response": "ref: refs/heads/main\tHEAD\n3aa13aded9b8636c8c1ef3594f8a75303415ee7f\tHEAD",
+    "observed_utc": "2026-12-05T14:39:42.472784+00:00"
+  }
+}

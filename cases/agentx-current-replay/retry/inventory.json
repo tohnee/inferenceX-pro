@@ -1,0 +1,1446 @@
+{
+  "repository": {
+    "full_name": "SemiAnalysisAI/InferenceX",
+    "private": false,
+    "visibility": "public"
+  },
+  "38451594384": {
+    "metadata": {
+      "id": 38451594384,
+      "name": "Run Sweep - [AMD][MI355X] Kimi-K3 vLLM AgentX nightly fe4df3df with dcp8 c2-c48 sweep / [AMD][MI355X] Kimi-K3 vLLM AgentX 更新镜像至 nightly fe4df3df 并扫描 dcp8 c2-c48",
+      "display_title": "Run Sweep - [AMD][MI355X] Kimi-K3 vLLM AgentX nightly fe4df3df with dcp8 c2-c48 sweep / [AMD][MI355X] Kimi-K3 vLLM AgentX 更新镜像至 nightly fe4df3df 并扫描 dcp8 c2-c48",
+      "run_attempt": 3,
+      "status": "completed",
+      "conclusion": "success",
+      "head_branch": "amd/kimik3-mi355x-vllm-1012",
+      "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d",
+      "head_commit": {
+        "id": "489ac2752566ee7ca18ccec48483b5d8c0882c0d",
+        "tree_id": "c1b5daa03b85a9e6aad60c95061c118ec63207e8",
+        "message": "chore(amd): drop unswept Kimi-K3 MI355X vLLM recipe variants\n\n- Remove override_tp8_c4, override_tp8_c12_dcp8_simple, override_tp8_c44_dcp8_simple and override_tp8_c50_dcp8_simple; no master-config point uses them.\n- Update the recipe comments to the swept points: throughput band c48, drafts 7 at c1, 5 at c2 and c4, 4 from c10.\n\n- 删除未被 master config 使用的 override_tp8_c4、override_tp8_c12_dcp8_simple、override_tp8_c44_dcp8_simple 与 override_tp8_c50_dcp8_simple。\n- 更新 recipe 注释以对应实际扫描点：吞吐区段为 c48，草稿长度 c1 为 7、c2 与 c4 为 5、c10 起为 4。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+        "timestamp": "2026-10-13T19:01:55Z",
+        "author": {
+          "name": "seungrokj",
+          "email": "seungrok.jung@amd.com"
+        },
+        "committer": {
+          "name": "seungrokj",
+          "email": "seungrok.jung@amd.com"
+        }
+      },
+      "event": "pull_request",
+      "created_at": "2026-10-13T19:02:02Z",
+      "updated_at": "2026-10-14T08:44:21Z",
+      "run_started_at": "2026-10-14T07:00:00Z",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/38451594384",
+      "path": ".github/workflows/run-sweep.yml",
+      "pull_requests": [],
+      "run_number": 16053,
+      "workflow_id": 214438218
+    },
+    "artifacts": [
+      {
+        "id": 11881350124,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg4MTM1MDEyNA==",
+        "name": "results_bmk",
+        "size_in_bytes": 8192,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11881350124",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11881350124/zip",
+        "expired": false,
+        "digest": "sha256:4950c570e2645883062e6b4db08f66be53e60d36940efb0923b64fdcc0ddace2",
+        "created_at": "2026-10-14T08:43:39Z",
+        "updated_at": "2026-10-14T08:43:39Z",
+        "expires_at": "2027-01-12T07:00:02Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/results_bmk_11881350124.zip?generation=1792131416596475"
+      },
+      {
+        "id": 11880925731,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg4MDkyNTczMQ==",
+        "name": "bmk_agentic_kimik3_tp8_conc48_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-7f5d7b00507f43245d39",
+        "size_in_bytes": 2173,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11880925731",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11880925731/zip",
+        "expired": false,
+        "digest": "sha256:8f21563e8f1de06331acf04585f6333bbefb61bae69c63d9d5e4797aef442d84",
+        "created_at": "2026-10-14T08:42:36Z",
+        "updated_at": "2026-10-14T08:42:36Z",
+        "expires_at": "2027-01-12T07:00:02Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/bmk_agentic_kimik3_tp8_conc48_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-7f5d7b00507f43245d39_11880925731.zip?generation=1792131417718848"
+      },
+      {
+        "id": 11880786036,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg4MDc4NjAzNg==",
+        "name": "agentic_kimik3_tp8_conc48_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-7f5d7b00507f43245d39",
+        "size_in_bytes": 20798133,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11880786036",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11880786036/zip",
+        "expired": false,
+        "digest": "sha256:5246546ead5e3a65d37f2777d365390c3177f8cbfb0836cbb817b4e406c71ad3",
+        "created_at": "2026-10-14T08:42:40Z",
+        "updated_at": "2026-10-14T08:42:40Z",
+        "expires_at": "2027-01-12T07:00:02Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/agentic_kimik3_tp8_conc48_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-7f5d7b00507f43245d39_11880786036.zip?generation=1792131421265504"
+      },
+      {
+        "id": 11880696072,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg4MDY5NjA3Mg==",
+        "name": "server_logs_kimik3_tp8_conc48_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-7f5d7b00507f43245d39",
+        "size_in_bytes": 17597373,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11880696072",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11880696072/zip",
+        "expired": false,
+        "digest": "sha256:7990f3b57ff4400bad05441ea062f0f1c491b848e508ea45572aef01879cd208",
+        "created_at": "2026-10-14T08:42:42Z",
+        "updated_at": "2026-10-14T08:42:42Z",
+        "expires_at": "2027-01-12T07:00:02Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/server_logs_kimik3_tp8_conc48_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-7f5d7b00507f43245d39_11880696072.zip?generation=1792131424645802"
+      },
+      {
+        "id": 11880212280,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg4MDIxMjI4MA==",
+        "name": "changelog-metadata",
+        "size_in_bytes": 1174,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11880212280",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11880212280/zip",
+        "expired": false,
+        "digest": "sha256:08f13edac1ac72804b832cfa41fe23b28fc6ae11340b62285c3f3d90b3464cab",
+        "created_at": "2026-10-14T08:43:49Z",
+        "updated_at": "2026-10-14T08:43:49Z",
+        "expires_at": "2027-01-12T07:00:02Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/changelog-metadata_11880212280.zip?generation=1792131425769690"
+      },
+      {
+        "id": 11880207281,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg4MDIwNzI4MQ==",
+        "name": "run-stats",
+        "size_in_bytes": 276,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11880207281",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11880207281/zip",
+        "expired": false,
+        "digest": "sha256:1c1f9b3d48d7cb238f96d8d0011e9f192bca96c01e2b0de31c08e739ff53f6b2",
+        "created_at": "2026-10-14T08:44:08Z",
+        "updated_at": "2026-10-14T08:44:08Z",
+        "expires_at": "2027-01-12T07:00:02Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/run-stats_11880207281.zip?generation=1792131426863920"
+      },
+      {
+        "id": 11879970849,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg3OTk3MDg0OQ==",
+        "name": "server_logs_kimik3_tp8_conc4_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-e36bed2fbc1b1fadcd4c",
+        "size_in_bytes": 3638288,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11879970849",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11879970849/zip",
+        "expired": false,
+        "digest": "sha256:ae1203dea8206aebeb3eb37f880d48256ca81a637e5dbbd9cc983d60b951a73f",
+        "created_at": "2026-10-14T08:20:04Z",
+        "updated_at": "2026-10-14T08:20:04Z",
+        "expires_at": "2027-01-12T07:00:02Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/server_logs_kimik3_tp8_conc4_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-e36bed2fbc1b1fadcd4c_11879970849.zip?generation=1792131429253184"
+      },
+      {
+        "id": 11879911112,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg3OTkxMTExMg==",
+        "name": "agentic_kimik3_tp8_conc4_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-e36bed2fbc1b1fadcd4c",
+        "size_in_bytes": 5704678,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11879911112",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11879911112/zip",
+        "expired": false,
+        "digest": "sha256:2b2d73682e92e83c88ca83d2eaf241a839242d12edebafbc631b7601ea43a419",
+        "created_at": "2026-10-14T08:20:03Z",
+        "updated_at": "2026-10-14T08:20:03Z",
+        "expires_at": "2027-01-12T07:00:02Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/agentic_kimik3_tp8_conc4_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-e36bed2fbc1b1fadcd4c_11879911112.zip?generation=1792131431908746"
+      },
+      {
+        "id": 11878962893,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg3ODk2Mjg5Mw==",
+        "name": "bmk_agentic_kimik3_tp8_conc4_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-e36bed2fbc1b1fadcd4c",
+        "size_in_bytes": 2140,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11878962893",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11878962893/zip",
+        "expired": false,
+        "digest": "sha256:6d06d6a6d00acf68909a49154fa9e32f343f9db3f96642c254a3d4c2772d08a8",
+        "created_at": "2026-10-14T08:20:00Z",
+        "updated_at": "2026-10-14T08:20:00Z",
+        "expires_at": "2027-01-12T07:00:02Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/bmk_agentic_kimik3_tp8_conc4_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-e36bed2fbc1b1fadcd4c_11878962893.zip?generation=1792131433029441"
+      },
+      {
+        "id": 11874200476,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg3NDIwMDQ3Ng==",
+        "name": "server_logs_kimik3_tp8_conc16_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-a484b93b6d043c21d8ed",
+        "size_in_bytes": 11306309,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11874200476",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11874200476/zip",
+        "expired": false,
+        "digest": "sha256:24ab45fa74c9cb3267162e3e1afd93b79476d2054f0cd171095adf4afc467989",
+        "created_at": "2026-10-14T06:09:05Z",
+        "updated_at": "2026-10-14T06:09:05Z",
+        "expires_at": "2027-01-12T04:35:40Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/server_logs_kimik3_tp8_conc16_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-a484b93b6d043c21d8ed_11874200476.zip?generation=1792131435745804"
+      },
+      {
+        "id": 11874120780,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg3NDEyMDc4MA==",
+        "name": "agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31",
+        "size_in_bytes": 17082295,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11874120780",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11874120780/zip",
+        "expired": false,
+        "digest": "sha256:8a1cf7cbfaf5acb2f1d8e12db3935d23dc7e224ece57fd9a054648c536a2a6c7",
+        "created_at": "2026-10-14T06:09:34Z",
+        "updated_at": "2026-10-14T06:09:34Z",
+        "expires_at": "2027-01-12T04:35:40Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31_11874120780.zip?generation=1792131439323077"
+      },
+      {
+        "id": 11874036119,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg3NDAzNjExOQ==",
+        "name": "changelog-metadata",
+        "size_in_bytes": 1174,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11874036119",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11874036119/zip",
+        "expired": false,
+        "digest": "sha256:abdae2e386d3d0fe630485d2cd91e3733896fec9672c41fc0a0e097df3445a12",
+        "created_at": "2026-10-14T06:10:26Z",
+        "updated_at": "2026-10-14T06:10:26Z",
+        "expires_at": "2027-01-12T04:35:40Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/changelog-metadata_11874036119.zip?generation=1792131440571823"
+      },
+      {
+        "id": 11874035970,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg3NDAzNTk3MA==",
+        "name": "bmk_agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31",
+        "size_in_bytes": 2197,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11874035970",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11874035970/zip",
+        "expired": false,
+        "digest": "sha256:f335d277bb26b283b96bf1c3988d79a0eb2e66f6707d4be7625640551eee9465",
+        "created_at": "2026-10-14T06:09:31Z",
+        "updated_at": "2026-10-14T06:09:31Z",
+        "expires_at": "2027-01-12T04:35:40Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/bmk_agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31_11874035970.zip?generation=1792131441805721"
+      },
+      {
+        "id": 11873861199,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg3Mzg2MTE5OQ==",
+        "name": "agentic_kimik3_tp8_conc16_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-a484b93b6d043c21d8ed",
+        "size_in_bytes": 14010023,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11873861199",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11873861199/zip",
+        "expired": false,
+        "digest": "sha256:6470800ddd3f960e4bce121ec24f24f7e3fe93476f3fb2ff705907f241236f3e",
+        "created_at": "2026-10-14T06:09:03Z",
+        "updated_at": "2026-10-14T06:09:03Z",
+        "expires_at": "2027-01-12T04:35:40Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/agentic_kimik3_tp8_conc16_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-a484b93b6d043c21d8ed_11873861199.zip?generation=1792131444905832"
+      },
+      {
+        "id": 11873796531,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg3Mzc5NjUzMQ==",
+        "name": "server_logs_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31",
+        "size_in_bytes": 14304877,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11873796531",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11873796531/zip",
+        "expired": false,
+        "digest": "sha256:e9b833e4c67de002acf19683f586a24e5a6bde781bd18d5cd1086a805808373d",
+        "created_at": "2026-10-14T06:09:36Z",
+        "updated_at": "2026-10-14T06:09:36Z",
+        "expires_at": "2027-01-12T04:35:40Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/server_logs_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-d3c2150a569a6bd8df31_11873796531.zip?generation=1792131448586089"
+      },
+      {
+        "id": 11873568188,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg3MzU2ODE4OA==",
+        "name": "results_bmk",
+        "size_in_bytes": 6710,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11873568188",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11873568188/zip",
+        "expired": false,
+        "digest": "sha256:b6f43b225f09624c1f9367289522247115e49286c01db919c926ee2c95722d97",
+        "created_at": "2026-10-14T06:10:16Z",
+        "updated_at": "2026-10-14T06:10:16Z",
+        "expires_at": "2027-01-12T04:35:40Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/results_bmk_11873568188.zip?generation=1792131449764445"
+      },
+      {
+        "id": 11873382683,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg3MzM4MjY4Mw==",
+        "name": "run-stats",
+        "size_in_bytes": 275,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11873382683",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11873382683/zip",
+        "expired": false,
+        "digest": "sha256:4a76fcebc58e325b4a2eb1b81fbbc2a4b34698531362909a094c030276b3e47b",
+        "created_at": "2026-10-14T06:10:38Z",
+        "updated_at": "2026-10-14T06:10:38Z",
+        "expires_at": "2027-01-12T04:35:40Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/run-stats_11873382683.zip?generation=1792131450862653"
+      },
+      {
+        "id": 11873314202,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg3MzMxNDIwMg==",
+        "name": "bmk_agentic_kimik3_tp8_conc16_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-a484b93b6d043c21d8ed",
+        "size_in_bytes": 2169,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11873314202",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11873314202/zip",
+        "expired": false,
+        "digest": "sha256:7498ab8756b68939c40ee3aa68e76984ba5ef334a00271397e51dc92a3e94dd5",
+        "created_at": "2026-10-14T06:09:00Z",
+        "updated_at": "2026-10-14T06:09:00Z",
+        "expires_at": "2027-01-12T04:35:40Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/bmk_agentic_kimik3_tp8_conc16_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-a484b93b6d043c21d8ed_11873314202.zip?generation=1792131451937752"
+      },
+      {
+        "id": 11873057048,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg3MzA1NzA0OA==",
+        "name": "server_logs_kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc-3445a8ba88a0d13d28ac",
+        "size_in_bytes": 1859386,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11873057048",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11873057048/zip",
+        "expired": false,
+        "digest": "sha256:3c806ad678e50b9ccebbbc3800eed15fec6b86d80de6b7928e982e30fd22f791",
+        "created_at": "2026-10-14T05:51:35Z",
+        "updated_at": "2026-10-14T05:51:35Z",
+        "expires_at": "2027-01-12T04:35:40Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/server_logs_kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc-3445a8ba88a0d13d28ac_11873057048.zip?generation=1792131454060687"
+      },
+      {
+        "id": 11872907751,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg3MjkwNzc1MQ==",
+        "name": "bmk_agentic_kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc-3445a8ba88a0d13d28ac",
+        "size_in_bytes": 2130,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11872907751",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11872907751/zip",
+        "expired": false,
+        "digest": "sha256:bfa9833b788c883dc7a00d7bc5724cdb73edcb51f59eef89b5c9c549e2ac688f",
+        "created_at": "2026-10-14T05:51:32Z",
+        "updated_at": "2026-10-14T05:51:32Z",
+        "expires_at": "2027-01-12T04:35:40Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/bmk_agentic_kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc-3445a8ba88a0d13d28ac_11872907751.zip?generation=1792131455233903"
+      },
+      {
+        "id": 11872738084,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg3MjczODA4NA==",
+        "name": "agentic_kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc-3445a8ba88a0d13d28ac",
+        "size_in_bytes": 3830493,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11872738084",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11872738084/zip",
+        "expired": false,
+        "digest": "sha256:fec8ec734e8de45205dcf1d9efcb0f0ba837c4a65e1f4c16f2c2cd3a14c26235",
+        "created_at": "2026-10-14T05:51:34Z",
+        "updated_at": "2026-10-14T05:51:34Z",
+        "expires_at": "2027-01-12T04:35:40Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/agentic_kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc-3445a8ba88a0d13d28ac_11872738084.zip?generation=1792131457939739"
+      },
+      {
+        "id": 11870961687,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg3MDk2MTY4Nw==",
+        "name": "server_logs_kimik3_tp8_conc48_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-7f5d7b00507f43245d39",
+        "size_in_bytes": 44389,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11870961687",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11870961687/zip",
+        "expired": false,
+        "digest": "sha256:c3e5372551605570d51b806aae27aa474e252e7fce9380a0a64116c6aea00d89",
+        "created_at": "2026-10-14T04:44:01Z",
+        "updated_at": "2026-10-14T04:44:01Z",
+        "expires_at": "2027-01-12T04:35:40Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/server_logs_kimik3_tp8_conc48_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-7f5d7b00507f43245d39_11870961687.zip?generation=1792131459174643"
+      },
+      {
+        "id": 11870582397,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg3MDU4MjM5Nw==",
+        "name": "server_logs_kimik3_tp8_conc4_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-d0ac43e379443d6a9f59",
+        "size_in_bytes": 43705,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11870582397",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11870582397/zip",
+        "expired": false,
+        "digest": "sha256:75fb0b3b7a2f9cfd7e7154dee0b7aa1512cba732ff1d0d82455157db8b04acd4",
+        "created_at": "2026-10-14T04:42:47Z",
+        "updated_at": "2026-10-14T04:42:47Z",
+        "expires_at": "2027-01-12T04:35:40Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/server_logs_kimik3_tp8_conc4_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-d0ac43e379443d6a9f59_11870582397.zip?generation=1792131460395634"
+      },
+      {
+        "id": 11870415355,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg3MDQxNTM1NQ==",
+        "name": "bmk_agentic_kimik3_tp8_conc2_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-8b18db5ffac3514ad8d4",
+        "size_in_bytes": 2139,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11870415355",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11870415355/zip",
+        "expired": false,
+        "digest": "sha256:b4066b7b6a103e99f29626c2b45806eef43ea855225519659bd7da9bd573037e",
+        "created_at": "2026-10-14T04:23:48Z",
+        "updated_at": "2026-10-14T04:23:48Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/bmk_agentic_kimik3_tp8_conc2_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-8b18db5ffac3514ad8d4_11870415355.zip?generation=1792131461533477"
+      },
+      {
+        "id": 11870215839,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg3MDIxNTgzOQ==",
+        "name": "results_bmk",
+        "size_in_bytes": 4591,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11870215839",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11870215839/zip",
+        "expired": false,
+        "digest": "sha256:fda65eb4b070502ad0dcad90facb4a69e14a3c974c595cb11288232b2d48a629",
+        "created_at": "2026-10-14T04:24:29Z",
+        "updated_at": "2026-10-14T04:24:29Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/results_bmk_11870215839.zip?generation=1792131462627305"
+      },
+      {
+        "id": 11869823540,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2OTgyMzU0MA==",
+        "name": "run-stats",
+        "size_in_bytes": 275,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11869823540",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11869823540/zip",
+        "expired": false,
+        "digest": "sha256:63081199e26f6348c0283f4ee57121f66bee836a0802f431b33cc77553c0a3aa",
+        "created_at": "2026-10-14T04:24:48Z",
+        "updated_at": "2026-10-14T04:24:48Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/run-stats_11869823540.zip?generation=1792131463716297"
+      },
+      {
+        "id": 11869628654,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2OTYyODY1NA==",
+        "name": "agentic_kimik3_tp8_conc2_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-8b18db5ffac3514ad8d4",
+        "size_in_bytes": 4792856,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11869628654",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11869628654/zip",
+        "expired": false,
+        "digest": "sha256:9ce7edd9d0f244ec298840f2d8bbd07bc5d481a6957ffa63e1c881346491c1c8",
+        "created_at": "2026-10-14T04:23:50Z",
+        "updated_at": "2026-10-14T04:23:50Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/agentic_kimik3_tp8_conc2_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-8b18db5ffac3514ad8d4_11869628654.zip?generation=1792131467086434"
+      },
+      {
+        "id": 11869494019,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2OTQ5NDAxOQ==",
+        "name": "changelog-metadata",
+        "size_in_bytes": 1174,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11869494019",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11869494019/zip",
+        "expired": false,
+        "digest": "sha256:03efdd3fd4fadf074ac60b5681f26792546b0b4b5c8f7e156e0b05a9dc0e472b",
+        "created_at": "2026-10-14T04:24:36Z",
+        "updated_at": "2026-10-14T04:24:36Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/changelog-metadata_11869494019.zip?generation=1792131468339459"
+      },
+      {
+        "id": 11869439080,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2OTQzOTA4MA==",
+        "name": "server_logs_kimik3_tp8_conc2_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-8b18db5ffac3514ad8d4",
+        "size_in_bytes": 2769019,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11869439080",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11869439080/zip",
+        "expired": false,
+        "digest": "sha256:2a8fa49a23b92c62b78cbb7ebb0d38a0ff69dcca7091a56898cda6d54c822e0d",
+        "created_at": "2026-10-14T04:23:52Z",
+        "updated_at": "2026-10-14T04:23:52Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/server_logs_kimik3_tp8_conc2_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-8b18db5ffac3514ad8d4_11869439080.zip?generation=1792131470747464"
+      },
+      {
+        "id": 11869311601,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2OTMxMTYwMQ==",
+        "name": "bmk_agentic_kimik3_tp8_conc32_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-1c1ab0be0fd002f84ac7",
+        "size_in_bytes": 2188,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11869311601",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11869311601/zip",
+        "expired": false,
+        "digest": "sha256:8400514ace5c1501a343c137a323a70800a54440ff97e06dff611766ff76327e",
+        "created_at": "2026-10-14T04:00:28Z",
+        "updated_at": "2026-10-14T04:00:28Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/bmk_agentic_kimik3_tp8_conc32_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-1c1ab0be0fd002f84ac7_11869311601.zip?generation=1792131472012668"
+      },
+      {
+        "id": 11869276648,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2OTI3NjY0OA==",
+        "name": "agentic_kimik3_tp8_conc32_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-1c1ab0be0fd002f84ac7",
+        "size_in_bytes": 18602615,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11869276648",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11869276648/zip",
+        "expired": false,
+        "digest": "sha256:37572259307ce35377ba9f390a7bea2751f81ce00e6bf10d62b3a7ea4e9358b7",
+        "created_at": "2026-10-14T04:00:32Z",
+        "updated_at": "2026-10-14T04:00:32Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/agentic_kimik3_tp8_conc32_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-1c1ab0be0fd002f84ac7_11869276648.zip?generation=1792131475682634"
+      },
+      {
+        "id": 11868929137,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2ODkyOTEzNw==",
+        "name": "server_logs_kimik3_tp8_conc32_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-1c1ab0be0fd002f84ac7",
+        "size_in_bytes": 15724434,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11868929137",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11868929137/zip",
+        "expired": false,
+        "digest": "sha256:188b71ac48d304249d175af9081ed6286a6a8690e79eff5890fddc39cfd472d0",
+        "created_at": "2026-10-14T04:00:34Z",
+        "updated_at": "2026-10-14T04:00:34Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/server_logs_kimik3_tp8_conc32_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-1c1ab0be0fd002f84ac7_11868929137.zip?generation=1792131478835004"
+      },
+      {
+        "id": 11868812942,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2ODgxMjk0Mg==",
+        "name": "agentic_kimik3_tp8_conc10_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-c02554620ed120ea3e32",
+        "size_in_bytes": 10591739,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11868812942",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11868812942/zip",
+        "expired": false,
+        "digest": "sha256:3fdd409a0dd31046235a6c67dc72b6ef6bc59ede322fa318bb92e3eaea941901",
+        "created_at": "2026-10-14T04:01:27Z",
+        "updated_at": "2026-10-14T04:01:27Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/agentic_kimik3_tp8_conc10_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-c02554620ed120ea3e32_11868812942.zip?generation=1792131482326268"
+      },
+      {
+        "id": 11868797955,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2ODc5Nzk1NQ==",
+        "name": "bmk_agentic_kimik3_tp8_conc10_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-c02554620ed120ea3e32",
+        "size_in_bytes": 2157,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11868797955",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11868797955/zip",
+        "expired": false,
+        "digest": "sha256:9813e54d890ca0cc74acfa12b3f36ea31641b6a3836a363f5fe8bcb45c1f7f0a",
+        "created_at": "2026-10-14T04:01:25Z",
+        "updated_at": "2026-10-14T04:01:25Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/bmk_agentic_kimik3_tp8_conc10_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-c02554620ed120ea3e32_11868797955.zip?generation=1792131483470242"
+      },
+      {
+        "id": 11868762947,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2ODc2Mjk0Nw==",
+        "name": "server_logs_kimik3_tp8_conc10_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-c02554620ed120ea3e32",
+        "size_in_bytes": 8258878,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11868762947",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11868762947/zip",
+        "expired": false,
+        "digest": "sha256:d21cf2260b23779832b0126b64a8dbf21e881e31511832b6abae44dfaef2dd63",
+        "created_at": "2026-10-14T04:01:29Z",
+        "updated_at": "2026-10-14T04:01:29Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/server_logs_kimik3_tp8_conc10_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-c02554620ed120ea3e32_11868762947.zip?generation=1792131486532814"
+      },
+      {
+        "id": 11868197219,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2ODE5NzIxOQ==",
+        "name": "bmk_agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7",
+        "size_in_bytes": 1721,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11868197219",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11868197219/zip",
+        "expired": false,
+        "digest": "sha256:6fe6b6816f26919248d8fc4ee0ee3db1bf140e4e5f08b9c7ad048751ef37c9b6",
+        "created_at": "2026-10-14T03:39:06Z",
+        "updated_at": "2026-10-14T03:39:06Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/bmk_agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7_11868197219.zip?generation=1792131487678714"
+      },
+      {
+        "id": 11868130484,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2ODEzMDQ4NA==",
+        "name": "eval_server_logs_kimik3_tp8_conc48_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-428041fed95c5497c30c_lm-eval_",
+        "size_in_bytes": 187763,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11868130484",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11868130484/zip",
+        "expired": false,
+        "digest": "sha256:a7b0a2eba87e272aed1b2c3f8859d3a536f71f355e0926a7c3f3bc8292a183a3",
+        "created_at": "2026-10-14T03:23:53Z",
+        "updated_at": "2026-10-14T03:23:53Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/eval_server_logs_kimik3_tp8_conc48_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-428041fed95c5497c30c_lm-eval__11868130484.zip?generation=1792131489271135"
+      },
+      {
+        "id": 11868038479,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2ODAzODQ3OQ==",
+        "name": "agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7",
+        "size_in_bytes": 1803979,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11868038479",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11868038479/zip",
+        "expired": false,
+        "digest": "sha256:34f1fb35ff4a7937ceb3fe302c3da81d52e8b3b92ac2bd8b9bb3caa8162cc04a",
+        "created_at": "2026-10-14T03:39:07Z",
+        "updated_at": "2026-10-14T03:39:07Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/agentic_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7_11868038479.zip?generation=1792131491623847"
+      },
+      {
+        "id": 11868011164,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2ODAxMTE2NA==",
+        "name": "server_logs_kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc-3445a8ba88a0d13d28ac",
+        "size_in_bytes": 24698,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11868011164",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11868011164/zip",
+        "expired": false,
+        "digest": "sha256:b54fda46aed2af0d9d0cb6af32f25e570e02deb52a487502f7d2d6f2ab9dc7a6",
+        "created_at": "2026-10-14T03:24:38Z",
+        "updated_at": "2026-10-14T03:24:38Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/server_logs_kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc-3445a8ba88a0d13d28ac_11868011164.zip?generation=1792131492813485"
+      },
+      {
+        "id": 11867973552,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2Nzk3MzU1Mg==",
+        "name": "server_logs_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7",
+        "size_in_bytes": 582724,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11867973552",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11867973552/zip",
+        "expired": false,
+        "digest": "sha256:a18e28faa5540914b29e543b29cf1d2b2e17e9de0a14c9fd0e739ceb9fca0bac",
+        "created_at": "2026-10-14T03:39:09Z",
+        "updated_at": "2026-10-14T03:39:09Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/server_logs_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-b0e4ce8dca9586438cd7_11867973552.zip?generation=1792131494716130"
+      },
+      {
+        "id": 11867825680,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2NzgyNTY4MA==",
+        "name": "server_logs_kimik3_tp8_conc48_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-a00d824595b947d95fd5",
+        "size_in_bytes": 44249,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11867825680",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11867825680/zip",
+        "expired": false,
+        "digest": "sha256:ea7b681fde6118f39752050935aed03a2166bb8fb18a507d83ad6a416dc351af",
+        "created_at": "2026-10-14T03:04:05Z",
+        "updated_at": "2026-10-14T03:04:05Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/server_logs_kimik3_tp8_conc48_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-a00d824595b947d95fd5_11867825680.zip?generation=1792131496024808"
+      },
+      {
+        "id": 11867713608,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2NzcxMzYwOA==",
+        "name": "server_logs_kimik3_tp8_conc16_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-10983ff9ee4dd0f60f7d",
+        "size_in_bytes": 44092,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11867713608",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11867713608/zip",
+        "expired": false,
+        "digest": "sha256:5892e782dfeda2f1b98f7bc9447c6ece2a87dd3ccf7075736518acdcf1b6fc0c",
+        "created_at": "2026-10-14T03:20:44Z",
+        "updated_at": "2026-10-14T03:20:44Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/server_logs_kimik3_tp8_conc16_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-10983ff9ee4dd0f60f7d_11867713608.zip?generation=1792131497207129"
+      },
+      {
+        "id": 11867634278,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2NzYzNDI3OA==",
+        "name": "eval_results_all",
+        "size_in_bytes": 1174,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11867634278",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11867634278/zip",
+        "expired": false,
+        "digest": "sha256:70ef95508b8169b0549acbdd677c87f5f62e0762983d936efd099607d4ab464e",
+        "created_at": "2026-10-14T03:24:42Z",
+        "updated_at": "2026-10-14T03:24:42Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/eval_results_all_11867634278.zip?generation=1792131498301101"
+      },
+      {
+        "id": 11867552612,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2NzU1MjYxMg==",
+        "name": "eval_server_logs_kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_05_kimi-vendor_kimi_tool_call_schema_full",
+        "size_in_bytes": 65981,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11867552612",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11867552612/zip",
+        "expired": false,
+        "digest": "sha256:41fedc0120adf86bea2a02427fcc1acadd6c454ea8abd48c2132a01dfb87b6c7",
+        "created_at": "2026-10-14T03:12:49Z",
+        "updated_at": "2026-10-14T03:12:49Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/eval_server_logs_kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_05_kimi-vendor_kimi_tool_call_schema_full_11867552612.zip?generation=1792131499560346"
+      },
+      {
+        "id": 11867517683,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2NzUxNzY4Mw==",
+        "name": "eval_kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_05_kimi-vendor_kimi_tool_call_schema_full_1",
+        "size_in_bytes": 25380,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11867517683",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11867517683/zip",
+        "expired": false,
+        "digest": "sha256:b2fbbf7574a2d5ff262a649f6a3654e7fa230369a0b467c92cf8805970f5e12b",
+        "created_at": "2026-10-14T03:12:50Z",
+        "updated_at": "2026-10-14T03:12:50Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/eval_kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc1_mi355x-amds_05_kimi-vendor_kimi_tool_call_schema_full_1_11867517683.zip?generation=1792131500875640"
+      },
+      {
+        "id": 11867489656,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2NzQ4OTY1Ng==",
+        "name": "eval_kimik3_tp8_conc48_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-428041fed95c5497c30c_lm-eval__1",
+        "size_in_bytes": 3600307,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11867489656",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11867489656/zip",
+        "expired": false,
+        "digest": "sha256:81a560fd7ef04975cd34c1a3e673594dc66d507fe14a02fdbc987b31ad74b74d",
+        "created_at": "2026-10-14T03:23:56Z",
+        "updated_at": "2026-10-14T03:23:56Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/eval_kimik3_tp8_conc48_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-428041fed95c5497c30c_lm-eval__1_11867489656.zip?generation=1792131503695296"
+      },
+      {
+        "id": 11867240249,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2NzI0MDI0OQ==",
+        "name": "server_logs_kimik3_tp8_conc4_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-559cd7d41744feb40a0a",
+        "size_in_bytes": 43781,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11867240249",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11867240249/zip",
+        "expired": false,
+        "digest": "sha256:8284c72d05d2af0377ec3eaee9677e100b459c12e363a51b9468976b8a1be7ec",
+        "created_at": "2026-10-14T02:57:12Z",
+        "updated_at": "2026-10-14T02:57:12Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/server_logs_kimik3_tp8_conc4_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-559cd7d41744feb40a0a_11867240249.zip?generation=1792131504892649"
+      },
+      {
+        "id": 11867202455,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2NzIwMjQ1NQ==",
+        "name": "eval_kimik3_tp8_conc32_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-89d914f8b5b4ff1e977f_kimi-vendor_kimi_tool_call_schema_full_1",
+        "size_in_bytes": 22214,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11867202455",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11867202455/zip",
+        "expired": false,
+        "digest": "sha256:8cb1cb20b8c003b758ac35c60fc45f757863572dfd5f80ba42bd6e7a2a732249",
+        "created_at": "2026-10-14T03:16:17Z",
+        "updated_at": "2026-10-14T03:16:17Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/eval_kimik3_tp8_conc32_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-89d914f8b5b4ff1e977f_kimi-vendor_kimi_tool_call_schema_full_1_11867202455.zip?generation=1792131506041252"
+      },
+      {
+        "id": 11866882950,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2Njg4Mjk1MA==",
+        "name": "eval_server_logs_kimik3_tp8_conc32_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-89d914f8b5b4ff1e977f_kimi-vendor_kimi_tool_call_schema_full",
+        "size_in_bytes": 75991,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11866882950",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11866882950/zip",
+        "expired": false,
+        "digest": "sha256:bb79944a24902e24a6805d2ab80829be15ca4065b58105091afd813e064f6cd2",
+        "created_at": "2026-10-14T03:16:16Z",
+        "updated_at": "2026-10-14T03:16:16Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/eval_server_logs_kimik3_tp8_conc32_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-89d914f8b5b4ff1e977f_kimi-vendor_kimi_tool_call_schema_full_11866882950.zip?generation=1792131507411450"
+      },
+      {
+        "id": 11866478508,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2NjQ3ODUwOA==",
+        "name": "eval_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-00867780663930816f69_kimi-vendor_kimi_tool_call_schema_full_1",
+        "size_in_bytes": 23675,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11866478508",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11866478508/zip",
+        "expired": false,
+        "digest": "sha256:82fde2afa1598f47bd8885eda5d73160717bfc6c3d8ddaa272a5843dffa49378",
+        "created_at": "2026-10-14T02:49:45Z",
+        "updated_at": "2026-10-14T02:49:45Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/eval_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-00867780663930816f69_kimi-vendor_kimi_tool_call_schema_full_1_11866478508.zip?generation=1792131508596422"
+      },
+      {
+        "id": 11866224268,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2NjIyNDI2OA==",
+        "name": "eval_server_logs_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-00867780663930816f69_kimi-vendor_kimi_tool_call_schema_full",
+        "size_in_bytes": 75288,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11866224268",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11866224268/zip",
+        "expired": false,
+        "digest": "sha256:a4f19bec24598a230a03532f4618afe0c825b27ba48e85746a7daf24ddf4a6cd",
+        "created_at": "2026-10-14T02:49:44Z",
+        "updated_at": "2026-10-14T02:49:44Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/eval_server_logs_kimik3_tp8_conc24_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-00867780663930816f69_kimi-vendor_kimi_tool_call_schema_full_11866224268.zip?generation=1792131509878318"
+      },
+      {
+        "id": 11866210305,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2NjIxMDMwNQ==",
+        "name": "eval_kimik3_tp8_conc4_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-06ec3c91da029b94e94f_kimi-vendor_kimi_tool_call_schema_full_1",
+        "size_in_bytes": 23122,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11866210305",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11866210305/zip",
+        "expired": false,
+        "digest": "sha256:b9d1d42e0ec47cc26b0e9857e2349ffbf3f8491d65cefffaa8de356a471015eb",
+        "created_at": "2026-10-14T02:25:49Z",
+        "updated_at": "2026-10-14T02:25:49Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/eval_kimik3_tp8_conc4_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-06ec3c91da029b94e94f_kimi-vendor_kimi_tool_call_schema_full_1_11866210305.zip?generation=1792131511056390"
+      },
+      {
+        "id": 11865924080,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2NTkyNDA4MA==",
+        "name": "eval_kimik3_tp8_conc16_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-8a908e50de4d6d2e283c_kimi-vendor_kimi_tool_call_schema_full_1",
+        "size_in_bytes": 24540,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11865924080",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11865924080/zip",
+        "expired": false,
+        "digest": "sha256:ac89edb27ef861a64440cbdb5bc5bd797fbcfb214cc9df9043315e25c64ce776",
+        "created_at": "2026-10-14T02:49:22Z",
+        "updated_at": "2026-10-14T02:49:22Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/eval_kimik3_tp8_conc16_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-8a908e50de4d6d2e283c_kimi-vendor_kimi_tool_call_schema_full_1_11865924080.zip?generation=1792131512176695"
+      },
+      {
+        "id": 11865874021,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2NTg3NDAyMQ==",
+        "name": "eval_server_logs_kimik3_tp8_conc48_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-a011aa4195e6b123b738_kimi-vendor_kimi_tool_call_schema_full",
+        "size_in_bytes": 77259,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11865874021",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11865874021/zip",
+        "expired": false,
+        "digest": "sha256:df66bd9d4cc098d04ccf83b5c7ecb1417ee6caed9ada6e16d62f3ea773472ac7",
+        "created_at": "2026-10-14T02:47:58Z",
+        "updated_at": "2026-10-14T02:47:58Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/eval_server_logs_kimik3_tp8_conc48_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-a011aa4195e6b123b738_kimi-vendor_kimi_tool_call_schema_full_11865874021.zip?generation=1792131513438640"
+      },
+      {
+        "id": 11865726578,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2NTcyNjU3OA==",
+        "name": "eval_kimik3_tp8_conc2_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-56cb610205604465776e_kimi-vendor_kimi_tool_call_schema_full_1",
+        "size_in_bytes": 23998,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11865726578",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11865726578/zip",
+        "expired": false,
+        "digest": "sha256:bbb1c920aac03f7d288abfd47d1c94655da96336819bd8d9fb3fba74f98a31de",
+        "created_at": "2026-10-14T02:24:46Z",
+        "updated_at": "2026-10-14T02:24:46Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/eval_kimik3_tp8_conc2_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-56cb610205604465776e_kimi-vendor_kimi_tool_call_schema_full_1_11865726578.zip?generation=1792131514650481"
+      },
+      {
+        "id": 11865619551,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2NTYxOTU1MQ==",
+        "name": "eval_server_logs_kimik3_tp8_conc16_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-8a908e50de4d6d2e283c_kimi-vendor_kimi_tool_call_schema_full",
+        "size_in_bytes": 75006,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11865619551",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11865619551/zip",
+        "expired": false,
+        "digest": "sha256:1aa4cdba087a41a7cdfffc8c976ffe018787b8f5bb321b10abce8bcfe911d366",
+        "created_at": "2026-10-14T02:49:21Z",
+        "updated_at": "2026-10-14T02:49:21Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/eval_server_logs_kimik3_tp8_conc16_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-8a908e50de4d6d2e283c_kimi-vendor_kimi_tool_call_schema_full_11865619551.zip?generation=1792131515898925"
+      },
+      {
+        "id": 11865594365,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2NTU5NDM2NQ==",
+        "name": "eval_kimik3_tp8_conc48_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-a011aa4195e6b123b738_kimi-vendor_kimi_tool_call_schema_full_1",
+        "size_in_bytes": 23821,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11865594365",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11865594365/zip",
+        "expired": false,
+        "digest": "sha256:bb1d41d9dae1dcb1de49718eb2b822e5dfb33fffaf05daaa54d3d9850aa59ed8",
+        "created_at": "2026-10-14T02:47:59Z",
+        "updated_at": "2026-10-14T02:47:59Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/eval_kimik3_tp8_conc48_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-a011aa4195e6b123b738_kimi-vendor_kimi_tool_call_schema_full_1_11865594365.zip?generation=1792131517061355"
+      },
+      {
+        "id": 11865556743,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2NTU1Njc0Mw==",
+        "name": "eval_server_logs_kimik3_tp8_conc2_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-56cb610205604465776e_kimi-vendor_kimi_tool_call_schema_full",
+        "size_in_bytes": 68373,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11865556743",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11865556743/zip",
+        "expired": false,
+        "digest": "sha256:16d4b1a7739e530f8dce9f50d833e423bce06aa0cbde63d89f0a814cc2d59b59",
+        "created_at": "2026-10-14T02:24:45Z",
+        "updated_at": "2026-10-14T02:24:45Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/eval_server_logs_kimik3_tp8_conc2_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-56cb610205604465776e_kimi-vendor_kimi_tool_call_schema_full_11865556743.zip?generation=1792131518350445"
+      },
+      {
+        "id": 11865114832,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2NTExNDgzMg==",
+        "name": "eval_server_logs_kimik3_tp8_conc4_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-06ec3c91da029b94e94f_kimi-vendor_kimi_tool_call_schema_full",
+        "size_in_bytes": 69437,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11865114832",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11865114832/zip",
+        "expired": false,
+        "digest": "sha256:933034ee33f4fff68d90ac50325608d0668435de6748f76be4b88293a5a15d7b",
+        "created_at": "2026-10-14T02:25:48Z",
+        "updated_at": "2026-10-14T02:25:48Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/eval_server_logs_kimik3_tp8_conc4_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_s-06ec3c91da029b94e94f_kimi-vendor_kimi_tool_call_schema_full_11865114832.zip?generation=1792131519522556"
+      },
+      {
+        "id": 11864772118,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2NDc3MjExOA==",
+        "name": "eval_kimik3_tp8_conc10_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-6e5ec9d3e6acf8aa2469_kimi-vendor_kimi_tool_call_schema_full_1",
+        "size_in_bytes": 23674,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11864772118",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11864772118/zip",
+        "expired": false,
+        "digest": "sha256:9aee83d1f0ca08f2b33ca656ac0e64be4cdd97ce79a4b0437bb3a365211e4a33",
+        "created_at": "2026-10-14T01:57:54Z",
+        "updated_at": "2026-10-14T01:57:54Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/eval_kimik3_tp8_conc10_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-6e5ec9d3e6acf8aa2469_kimi-vendor_kimi_tool_call_schema_full_1_11864772118.zip?generation=1792131520722130"
+      },
+      {
+        "id": 11864448016,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg2NDQ0ODAxNg==",
+        "name": "eval_server_logs_kimik3_tp8_conc10_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-6e5ec9d3e6acf8aa2469_kimi-vendor_kimi_tool_call_schema_full",
+        "size_in_bytes": 71666,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11864448016",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11864448016/zip",
+        "expired": false,
+        "digest": "sha256:6ab06514b37f2bd07d170f7baae8782c6f38d9322b884cc478855b86790334af",
+        "created_at": "2026-10-14T01:57:53Z",
+        "updated_at": "2026-10-14T01:57:53Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/eval_server_logs_kimik3_tp8_conc10_kvdram-vllm-simple_spec-mtp_fp4_vllm_tp8-pp1-dcp8-pcp1-ep1-dpafalse_disagg-false_-6e5ec9d3e6acf8aa2469_kimi-vendor_kimi_tool_call_schema_full_11864448016.zip?generation=1792131521991462"
+      },
+      {
+        "id": 11847131649,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg0NzEzMTY0OQ==",
+        "name": "bmk_agentic_kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc-b34f3149a4001d89c029",
+        "size_in_bytes": 2127,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11847131649",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11847131649/zip",
+        "expired": false,
+        "digest": "sha256:8996eb502d9c161091596fd42be56522baffcc713633bf7443fa7044fe1ce460",
+        "created_at": "2026-10-13T20:29:31Z",
+        "updated_at": "2026-10-13T20:29:31Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/bmk_agentic_kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc-b34f3149a4001d89c029_11847131649.zip?generation=1792131523216273"
+      },
+      {
+        "id": 11847111653,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg0NzExMTY1Mw==",
+        "name": "agentic_kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc-b34f3149a4001d89c029",
+        "size_in_bytes": 3892480,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11847111653",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11847111653/zip",
+        "expired": false,
+        "digest": "sha256:33af7b5581e3a1f40e226772c4fc1e63bde2afb12bb54a3e62da609129e9802a",
+        "created_at": "2026-10-13T20:29:33Z",
+        "updated_at": "2026-10-13T20:29:33Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/agentic_kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc-b34f3149a4001d89c029_11847111653.zip?generation=1792131525696988"
+      },
+      {
+        "id": 11846427012,
+        "node_id": "MDg6QXJ0aWZhY3QxMTg0NjQyNzAxMg==",
+        "name": "server_logs_kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc-b34f3149a4001d89c029",
+        "size_in_bytes": 1895937,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11846427012",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11846427012/zip",
+        "expired": false,
+        "digest": "sha256:9f36483814c3af4a0150fb7de4dd6ed3a8987a57643f2ad441d44fdca83a3955",
+        "created_at": "2026-10-13T20:29:35Z",
+        "updated_at": "2026-10-13T20:29:35Z",
+        "expires_at": "2027-01-11T19:02:03Z",
+        "workflow_run": {
+          "id": 38451594384,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "amd/kimik3-mi355x-vllm-1012",
+          "head_sha": "489ac2752566ee7ca18ccec48483b5d8c0882c0d"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-13/Run_Sweep_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI355X_38451594384/artifacts/server_logs_kimik3_tp8_conc1_kvnone_spec-mtp_fp4_vllm_tp8-pp1-dcp1-pcp1-ep1-dpafalse_disagg-false_spec-mtp_conc-b34f3149a4001d89c029_11846427012.zip?generation=1792131528047982"
+      }
+    ]
+  },
+  "38788276037": {
+    "metadata": {
+      "id": 38788276037,
+      "name": "Merge Ingest - [AMD][MI355X] Kimi-K3 vLLM AgentX nightly fe4df3df with dcp8 c2-c48 sweep / [AMD][MI355X] Kimi-K3 vLLM AgentX 更新镜像至 nightly fe4df3df 并扫描 dcp8 c2-c48 (#3951)\n\n* perf(amd): Kimi-K3 MI355X vLLM AgentX c1 dcp1 with max-num-seqs 1\n\nRun only the dcp1 c1 arm and drop its max-num-seqs from 2 to 1.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* perf(amd): Kimi-K3 MI355X vLLM AgentX nightly fe4df3df with no-draft c92/c96\n\n- Update the image from nightly-rocm100-81198e97 ...",
+      "display_title": "Merge Ingest - [AMD][MI355X] Kimi-K3 vLLM AgentX nightly fe4df3df with dcp8 c2-c48 sweep / [AMD][MI355X] Kimi-K3 vLLM AgentX 更新镜像至 nightly fe4df3df 并扫描 dcp8 c2-c48 (#3951)\n\n* perf(amd): Kimi-K3 MI355X vLLM AgentX c1 dcp1 with max-num-seqs 1\n\nRun only the dcp1 c1 arm and drop its max-num-seqs from 2 to 1.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* perf(amd): Kimi-K3 MI355X vLLM AgentX nightly fe4df3df with no-draft c92/c96\n\n- Update the image from nightly-rocm100-81198e97 ...",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "head_branch": "main",
+      "head_sha": "303e296d973a9e165aa2e084e112667042deb966",
+      "head_commit": {
+        "id": "303e296d973a9e165aa2e084e112667042deb966",
+        "tree_id": "04c460c51fa7a339d071c9afadfb25878c01202a",
+        "message": "[AMD][MI355X] Kimi-K3 vLLM AgentX nightly fe4df3df with dcp8 c2-c48 sweep / [AMD][MI355X] Kimi-K3 vLLM AgentX 更新镜像至 nightly fe4df3df 并扫描 dcp8 c2-c48 (#3951)\n\n* perf(amd): Kimi-K3 MI355X vLLM AgentX c1 dcp1 with max-num-seqs 1\n\nRun only the dcp1 c1 arm and drop its max-num-seqs from 2 to 1.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* perf(amd): Kimi-K3 MI355X vLLM AgentX nightly fe4df3df with no-draft c92/c96\n\n- Update the image from nightly-rocm100-81198e97 to nightly-rocm100-fe4df3df, and update model.container to match.\n- Sweep dcp1 and dcp8 c1 GPU-resident, dcp8 c4/c10/c14/c16, and dcp8 c48/c92/c96 with the SimpleCPUOffloadConnector DRAM tier (224.875 GB/rank). c12 and c44 are dropped; c92 and c96 are new.\n- c1 (dcp1 and dcp8) admits one sequence (max-num-seqs 1, was 2).\n- c92 and c96 run without a DSpark draft and keep the mtp matrix label: dcp8 a2a, DRAM tier, max-num-seqs 184/192, max-num-batched-tokens 24576, --no-async-scheduling, FULL_AND_PIECEWISE graphs at every even size up to 2x concurrency.\n- The new image brings Kimi-K3 ROCm changes vllm-project/vllm#59591, #59069, #60717, #60446, #59523 and #59880.\n- No change to the Inferact/Kimi-K3-DSpark draft's precision: K3DSparkModel and get_draft_quant_config() are unchanged between the two images.\n\n- 将镜像由 nightly-rocm100-81198e97 更新为 nightly-rocm100-fe4df3df，并同步 model.container。\n- 扫描 dcp1 与 dcp8 c1（KV 驻留 GPU）、dcp8 c4/c10/c14/c16，以及使用 SimpleCPUOffloadConnector DRAM 卸载（每 rank 224.875 GB）的 dcp8 c48/c92/c96。去掉 c12 与 c44，新增 c92 与 c96。\n- c1（dcp1 与 dcp8）只接纳一个序列（max-num-seqs 由 2 改为 1）。\n- c92 与 c96 不使用 DSpark 草稿模型，保留 mtp 标签：dcp8 a2a、DRAM 卸载、max-num-seqs 184/192、max-num-batched-tokens 24576、--no-async-scheduling，FULL_AND_PIECEWISE CUDA graph 覆盖至 2 倍并发的所有偶数。\n- 新镜像包含 Kimi-K3 ROCm 相关改动 vllm-project/vllm#59591、#59069、#60717、#60446、#59523 与 #59880。\n- Inferact/Kimi-K3-DSpark 草稿模型精度不变：两个镜像之间 K3DSparkModel 与 get_draft_quant_config() 均未改动。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* chore(changelog): set the pr-link of the Kimi-K3 MI355X vLLM block to #3951\n\n- 将 Kimi-K3 MI355X vLLM 条目的 pr-link 设为 #3951。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* perf(amd): Kimi-K3 MI355X vLLM AgentX dcp8 c2/c24/c32, drop c14/c92/c96\n\n- Sweep dcp8 c2, c4, c10, c16, c24, c32 and c48 with the SimpleCPUOffloadConnector DRAM tier; c14 is dropped and the no-draft c92/c96 points are removed from the master config and the recipe.\n- c2 uses the c4 layout with a 5-token DSpark draft; c24 and c32 use a 4-token draft. max-num-seqs is 2x concurrency (4, 48, 64) and FULL_AND_PIECEWISE graphs cover every even size up to 2x concurrency x (1 + draft) (24, 240, 320).\n- Revise this PR's perf-changelog block to the final sweep.\n\n- 扫描使用 SimpleCPUOffloadConnector DRAM 卸载的 dcp8 c2、c4、c10、c16、c24、c32 与 c48；去掉 c14，并从 master config 与 recipe 中移除无草稿的 c92/c96。\n- c2 沿用 c4 的配置（5 token DSpark 草稿）；c24 与 c32 使用 4 token 草稿。max-num-seqs 为 2 倍并发（4、48、64），FULL_AND_PIECEWISE CUDA graph 覆盖至 2 倍并发 x (1 + 草稿长度) 的所有偶数（24、240、320）。\n- 将本 PR 的 perf-changelog 条目更新为最终扫描配置。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* chore(amd): one Kimi-K3 MI355X vLLM dcp8 DRAM row for c2-c48\n\n- Combine c48 into the dcp8 DRAM-offload row (c2, c4, c10, c16, c24, c32, c48); the arms are unchanged.\n- Update the master-config comment to the three remaining bands.\n\n- 将 c48 并入 dcp8 DRAM 卸载那一行（c2、c4、c10、c16、c24、c32、c48），各点配置不变。\n- 更新 master config 注释，只保留现存的三个区段。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* chore(amd): drop unswept Kimi-K3 MI355X vLLM recipe variants\n\n- Remove override_tp8_c4, override_tp8_c12_dcp8_simple, override_tp8_c44_dcp8_simple and override_tp8_c50_dcp8_simple; no master-config point uses them.\n- Update the recipe comments to the swept points: throughput band c48, drafts 7 at c1, 5 at c2 and c4, 4 from c10.\n\n- 删除未被 master config 使用的 override_tp8_c4、override_tp8_c12_dcp8_simple、override_tp8_c44_dcp8_simple 与 override_tp8_c50_dcp8_simple。\n- 更新 recipe 注释以对应实际扫描点：吞吐区段为 c48，草稿长度 c1 为 7、c2 与 c4 为 5、c10 起为 4。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* Update perf-changelog.yaml\n\n* Update amd-master.yaml\n\n* Update agentic.yaml\n\n* perf(amd): Kimi-K3 MI355X vLLM AgentX on nightly fe4df3df with a dcp8 c2-c48 sweep\n\nconfig-keys: kimik3-fp4-mi355x-vllm-agentic-mtp\npr-link: https://github.com/SemiAnalysisAI/InferenceX/pull/3951\n\n- Update the image from vllm/vllm-openai-rocm:nightly-rocm100-81198e97ba7eee2a22540caaa756b7fdddcb4d93 to vllm/vllm-openai-rocm:nightly-rocm100-fe4df3df0eb703862c686b256e9fe44fa94c8945, and update model.container to match.\n- Sweep dcp1 and dcp8 concurrency 1 GPU-resident, and dcp8 concurrency 2, 4, 10, 16, 24, 32 and 48 with the SimpleCPUOffloadConnector DRAM tier (224.875 GB/rank). Concurrency 12, 14 and 44 are dropped; 2, 24 and 32 are new.\n- Concurrency 1 (dcp1 and dcp8) admits one sequence (max-num-seqs 1, was 2).\n- Concurrency 2 uses the concurrency 4 layout with a 5-token DSpark draft; concurrency 24 and 32 use a 4-token draft. All three admit 2x concurrency (4, 48, 64) and capture FULL_AND_PIECEWISE CUDA graphs at every even size up to 2x concurrency x (1 + draft) (24, 240, 320).\n- The new image brings Kimi-K3 ROCm changes vllm-project/vllm#59591 (latent MoE up-proj stores only the local rank's shards), #59069 (AttnRes output fused with per-token FP8 input quantization), #60717 (vLLM's FP8 max in that fused quantization), #60446 (KDA autotune keys), #59523 (cuMem CUDA-graph pool offload on ROCm) and #59880 (speculative block reservations across KV cache groups with a KV connector).\n- No change to the Inferact/Kimi-K3-DSpark draft's precision: K3DSparkModel and get_draft_quant_config() are unchanged between the two images, so the draft keeps BF16 weights and an fp8 KV cache.\n\n- 镜像由 vllm/vllm-openai-rocm:nightly-rocm100-81198e97… 更新为 nightly-rocm100-fe4df3df…，model.container 同步更新。\n- 扫描 dcp1 与 dcp8 的并发 1（KV 常驻 GPU），以及 dcp8 + SimpleCPUOffloadConnector DRAM 卸载（每 rank 224.875 GB）的并发 2、4、10、16、24、32、48。去掉并发 12、14、44，新增 2、24、32。\n- 并发 1（dcp1 与 dcp8）只接纳一个序列（max-num-seqs 由 2 改为 1）。\n- 并发 2 沿用并发 4 的配置，DSpark 草稿长度 5；并发 24 与 32 使用 4 token 草稿。三者均接纳 2 倍并发（4、48、64），FULL_AND_PIECEWISE CUDA graph 覆盖至 2 倍并发 x (1 + 草稿长度) 的所有偶数（24、240、320）。\n- 新镜像包含 Kimi-K3 ROCm 相关改动 vllm-project/vllm#59591（latent MoE up-proj 只保存本 rank 的分片）、#59069（AttnRes 输出与逐 token FP8 输入量化融合）、#60717（该融合量化使用 vLLM 的 FP8 最大值）、#60446（KDA autotune 键）、#59523（ROCm 上 cuMem CUDA graph 内存池卸载）与 #59880（使用 KV connector 时跨 KV cache 组的推测块预留）。\n- Inferact/Kimi-K3-DSpark 草稿精度不变：两个镜像之间 K3DSparkModel 与 get_draft_quant_config() 均无改动，草稿保持 BF16 权重与 fp8 KV cache。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: billishyahao <bill.he@amd.com>\nCo-authored-by: Wenyao Gao <wenyao.gao28@gmail.com>",
+        "timestamp": "2026-10-15T18:45:30Z",
+        "author": {
+          "name": "seungrokj",
+          "email": "144636725+seungrokj@users.noreply.github.com"
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com"
+        }
+      },
+      "event": "push",
+      "created_at": "2026-10-15T18:45:34Z",
+      "updated_at": "2026-10-15T18:45:59Z",
+      "run_started_at": "2026-10-15T18:45:34Z",
+      "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/38788276037",
+      "path": ".github/workflows/merge-ingest.yml",
+      "pull_requests": [],
+      "run_number": 70,
+      "workflow_id": 370551520
+    },
+    "artifacts": [
+      {
+        "id": 11998778167,
+        "node_id": "MDg6QXJ0aWZhY3QxMTk5ODc3ODE2Nw==",
+        "name": "changelog-metadata",
+        "size_in_bytes": 1197,
+        "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11998778167",
+        "archive_download_url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/actions/artifacts/11998778167/zip",
+        "expired": false,
+        "digest": "sha256:b270bc36a56e189759df573be81d7ce1fa4b8822498cb80c0cf7fda00af94d1b",
+        "created_at": "2026-10-15T18:45:56Z",
+        "updated_at": "2026-10-15T18:45:56Z",
+        "expires_at": "2027-01-13T18:45:34Z",
+        "workflow_run": {
+          "id": 38788276037,
+          "repository_id": 1018687398,
+          "head_repository_id": 1018687398,
+          "head_branch": "main",
+          "head_sha": "303e296d973a9e165aa2e084e112667042deb966"
+        },
+        "gcs": "https://storage.googleapis.com/inferencemax-gha-backup/2026-10-15/Merge_Ingest_-__AMD__MI355X__Kimi-K3_vLLM_AgentX_nightly_fe4df3df_with_dcp8_c2-c48_sweep____AMD__MI3_38788276037/artifacts/changelog-metadata_11998778167.zip?generation=1792131865631970"
+      }
+    ]
+  }
+}

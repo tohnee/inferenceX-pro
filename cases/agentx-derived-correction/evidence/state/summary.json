@@ -1,0 +1,77 @@
+{
+  "neighbors": 977,
+  "rollback_diff": [],
+  "rollback_sequence_diff": [
+    "benchmark_results_id_seq",
+    "changelog_entries_id_seq",
+    "workflow_runs_id_seq"
+  ],
+  "rows": 980,
+  "stages": {
+    "after": {
+      "logical": [
+        "benchmark_results"
+      ],
+      "physical": [
+        "benchmark_results"
+      ],
+      "sequences": []
+    },
+    "before": {
+      "logical": [
+        "benchmark_results"
+      ],
+      "physical": [
+        "benchmark_results",
+        "changelog_entries",
+        "run_datasets",
+        "server_logs",
+        "workflow_runs"
+      ],
+      "sequences": [
+        "benchmark_results_id_seq",
+        "changelog_entries_id_seq",
+        "workflow_runs_id_seq"
+      ]
+    },
+    "dry-run": {
+      "logical": [],
+      "physical": [],
+      "sequences": []
+    },
+    "reingest": {
+      "logical": [],
+      "physical": [
+        "benchmark_results",
+        "changelog_entries",
+        "run_datasets",
+        "server_logs",
+        "workflow_runs"
+      ],
+      "sequences": [
+        "benchmark_results_id_seq",
+        "changelog_entries_id_seq",
+        "workflow_runs_id_seq"
+      ]
+    },
+    "repeat": {
+      "logical": [],
+      "physical": [],
+      "sequences": []
+    },
+    "rollback": {
+      "logical": [
+        "benchmark_results"
+      ],
+      "physical": [
+        "benchmark_results"
+      ],
+      "sequences": []
+    },
+    "rollback-repeat": {
+      "logical": [],
+      "physical": [],
+      "sequences": []
+    }
+  }
+}
