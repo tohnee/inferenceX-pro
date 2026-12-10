@@ -1,0 +1,119 @@
+{
+  "repositories": {
+    "InferenceX": {
+      "url": "https://github.com/SemiAnalysisAI/InferenceX.git",
+      "default_branch": "main",
+      "historic_tip": "8a4bef40012d6f4fc906eb8dced7771e3728d31f",
+      "cache_path": "InferenceX",
+      "bundle": "git/InferenceX-local.bundle",
+      "branches": {
+        "refs/heads/codex/agentx-validity-fix": "0251afebf1efd906478c4b74f8dd906d71fcf334"
+      },
+      "prerequisites": [
+        "86b4838bee9107d22b839914aee3bf01a3b823d7"
+      ]
+    },
+    "agentx-harness": {
+      "url": "https://github.com/SemiAnalysisAI/agentx-harness.git",
+      "default_branch": "master",
+      "historic_tip": "18015a2d77a6077bee9750c6929a889d52c7df54",
+      "cache_path": "agentx-harness"
+    },
+    "InferenceX-app": {
+      "url": "https://github.com/SemiAnalysisAI/InferenceX-app.git",
+      "default_branch": "main",
+      "historic_tip": "8514965d7c1dcac54bc890a73543f50806058f4e",
+      "cache_path": "InferenceX-app",
+      "bundle": "git/InferenceX-app-local.bundle",
+      "branches": {
+        "refs/heads/codex/agentx-ingest-idempotence": "8318b1968eb6304d5a97f857ecec5fc66206eaaa",
+        "refs/heads/codex/agentx-mixed-provenance": "22bb3c0139f816011f32d4cec3c4546b7d615e22",
+        "refs/heads/codex/agentx-validity-fix": "b219002268eec783f471365758efb3a05498cda3"
+      },
+      "prerequisites": [
+        "3aa13aded9b8636c8c1ef3594f8a75303415ee7f"
+      ]
+    },
+    "srt-slurm": {
+      "url": "https://github.com/NVIDIA/srt-slurm.git",
+      "default_branch": "main",
+      "historic_tip": "e2b674a7c3b1b0d01cef607fdeff823a06253b58",
+      "cache_path": "InferenceX/inferencex-e2e/utils/srt-slurm"
+    },
+    "torchtitan": {
+      "url": "https://github.com/pytorch/torchtitan.git",
+      "default_branch": "main",
+      "historic_tip": "a6a82b012327a3041ea1c3cf190855ed42294062",
+      "cache_path": "InferenceX/pretraining/torchtitan"
+    }
+  },
+  "checkouts": [
+    {
+      "path": "InferenceX",
+      "source": "InferenceX",
+      "head": "86b4838bee9107d22b839914aee3bf01a3b823d7",
+      "branch": "main"
+    },
+    {
+      "path": "agentx-harness",
+      "source": "agentx-harness",
+      "head": "18015a2d77a6077bee9750c6929a889d52c7df54",
+      "branch": "master"
+    },
+    {
+      "path": "InferenceX-app",
+      "source": "InferenceX-app",
+      "head": "3aa13aded9b8636c8c1ef3594f8a75303415ee7f",
+      "branch": "main"
+    },
+    {
+      "path": "InferenceX/inferencex-e2e/utils/srt-slurm",
+      "source": "srt-slurm",
+      "head": "26d75be98faec44ada73833ea96d5c49e67996b9",
+      "branch": null
+    },
+    {
+      "path": "InferenceX/pretraining/torchtitan",
+      "source": "torchtitan",
+      "head": "847fabbca08925078720beeafc174d2b1f8cbb66",
+      "branch": null
+    },
+    {
+      "path": "cases/agentx-validity-fix/worktrees/InferenceX",
+      "source": "InferenceX",
+      "head": "0251afebf1efd906478c4b74f8dd906d71fcf334",
+      "branch": "codex/agentx-validity-fix"
+    },
+    {
+      "path": "cases/agentx-validity-fix/worktrees/InferenceX-app",
+      "source": "InferenceX-app",
+      "head": "b219002268eec783f471365758efb3a05498cda3",
+      "branch": "codex/agentx-validity-fix"
+    },
+    {
+      "path": "cases/agentx-validity-fix/worktrees/InferenceX/inferencex-e2e/utils/srt-slurm",
+      "source": "srt-slurm",
+      "head": "26d75be98faec44ada73833ea96d5c49e67996b9",
+      "branch": null
+    },
+    {
+      "path": "cases/agentx-validity-fix/worktrees/InferenceX/pretraining/torchtitan",
+      "source": "torchtitan",
+      "head": "847fabbca08925078720beeafc174d2b1f8cbb66",
+      "branch": null
+    },
+    {
+      "path": "cases/agentx-mixed-provenance/worktrees/InferenceX-app",
+      "source": "InferenceX-app",
+      "head": "22bb3c0139f816011f32d4cec3c4546b7d615e22",
+      "branch": "codex/agentx-mixed-provenance"
+    },
+    {
+      "path": "cases/agentx-ingest-idempotence/worktrees/InferenceX-app",
+      "source": "InferenceX-app",
+      "head": "8318b1968eb6304d5a97f857ecec5fc66206eaaa",
+      "branch": "codex/agentx-ingest-idempotence",
+      "packaging": "materialized external worktree"
+    }
+  ]
+}
