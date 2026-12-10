@@ -1,0 +1,17 @@
+{
+  "public_baselines": 268,
+  "total_comparisons": 1072,
+  "changed": {
+    "release": 0,
+    "migration": 8,
+    "failed": 0,
+    "historical": 0
+  },
+  "frontier_changes": {
+    "release": 0,
+    "migration": 4,
+    "failed": 0,
+    "historical": 0
+  },
+  "member_changes": 102
+}

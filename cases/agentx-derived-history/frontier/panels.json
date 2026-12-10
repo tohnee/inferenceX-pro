@@ -1,0 +1,6646 @@
+{
+ "views/inference?model=qwen3.5&runId=31042542308&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=qwen3.5&runId=31042542308&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "qwen3.5",
+   "runId": 31042542308,
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "438848",
+   "438849",
+   "438850",
+   "438851",
+   "438852",
+   "438853",
+   "438854",
+   "438855",
+   "438856",
+   "438857",
+   "438858",
+   "438859",
+   "438860",
+   "438861"
+  ]
+ },
+ "views/inference?model=qwen3.5&runId=31042542308&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=qwen3.5&runId=31042542308&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "qwen3.5",
+   "runId": 31042542308,
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "438848",
+   "438849",
+   "438850",
+   "438851",
+   "438852",
+   "438853",
+   "438854",
+   "438855",
+   "438856",
+   "438857",
+   "438858",
+   "438859",
+   "438860",
+   "438861"
+  ]
+ },
+ "views/inference?model=qwen3.5&runId=31042542308&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=qwen3.5&runId=31042542308&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "qwen3.5",
+   "runId": 31042542308,
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "438848",
+   "438849",
+   "438850",
+   "438851",
+   "438852",
+   "438853",
+   "438854",
+   "438855",
+   "438856",
+   "438857",
+   "438858",
+   "438859",
+   "438860",
+   "438861"
+  ]
+ },
+ "views/inference?model=qwen3.5&runId=31042542308&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=qwen3.5&runId=31042542308&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "qwen3.5",
+   "runId": 31042542308,
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "438848",
+   "438849",
+   "438850",
+   "438851",
+   "438852",
+   "438853",
+   "438854",
+   "438855",
+   "438856",
+   "438857",
+   "438858",
+   "438859",
+   "438860",
+   "438861"
+  ]
+ },
+ "views/inference?model=qwen3.5&date=2026-08-07&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=qwen3.5&date=2026-08-07",
+  "tag": "day",
+  "opts": {
+   "model": "qwen3.5",
+   "date": "2026-08-07",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "438848",
+   "438849",
+   "438850",
+   "438851",
+   "438852",
+   "438853",
+   "438854",
+   "438855",
+   "438856",
+   "438857",
+   "438858",
+   "438859",
+   "438860",
+   "438861"
+  ]
+ },
+ "views/inference?model=qwen3.5&date=2026-08-07&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=qwen3.5&date=2026-08-07",
+  "tag": "day",
+  "opts": {
+   "model": "qwen3.5",
+   "date": "2026-08-07",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "438848",
+   "438849",
+   "438850",
+   "438851",
+   "438852",
+   "438853",
+   "438854",
+   "438855",
+   "438856",
+   "438857",
+   "438858",
+   "438859",
+   "438860",
+   "438861"
+  ]
+ },
+ "views/inference?model=qwen3.5&date=2026-08-07&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=qwen3.5&date=2026-08-07",
+  "tag": "day",
+  "opts": {
+   "model": "qwen3.5",
+   "date": "2026-08-07",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "438848",
+   "438849",
+   "438850",
+   "438851",
+   "438852",
+   "438853",
+   "438854",
+   "438855",
+   "438856",
+   "438857",
+   "438858",
+   "438859",
+   "438860",
+   "438861"
+  ]
+ },
+ "views/inference?model=qwen3.5&date=2026-08-07&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=qwen3.5&date=2026-08-07",
+  "tag": "day",
+  "opts": {
+   "model": "qwen3.5",
+   "date": "2026-08-07",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "438848",
+   "438849",
+   "438850",
+   "438851",
+   "438852",
+   "438853",
+   "438854",
+   "438855",
+   "438856",
+   "438857",
+   "438858",
+   "438859",
+   "438860",
+   "438861"
+  ]
+ },
+ "views/inference?model=qwen3.5&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=qwen3.5",
+  "tag": "latest",
+  "opts": {
+   "model": "qwen3.5",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "438848",
+   "438849",
+   "438850",
+   "438851",
+   "438852",
+   "438853",
+   "438854",
+   "438855",
+   "438856",
+   "438857",
+   "438858",
+   "438859",
+   "438860",
+   "438861"
+  ]
+ },
+ "views/inference?model=qwen3.5&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=qwen3.5",
+  "tag": "latest",
+  "opts": {
+   "model": "qwen3.5",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "438848",
+   "438849",
+   "438850",
+   "438851",
+   "438852",
+   "438853",
+   "438854",
+   "438855",
+   "438856",
+   "438857",
+   "438858",
+   "438859",
+   "438860",
+   "438861"
+  ]
+ },
+ "views/inference?model=qwen3.5&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=qwen3.5",
+  "tag": "latest",
+  "opts": {
+   "model": "qwen3.5",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "438848",
+   "438849",
+   "438850",
+   "438851",
+   "438852",
+   "438853",
+   "438854",
+   "438855",
+   "438856",
+   "438857",
+   "438858",
+   "438859",
+   "438860",
+   "438861"
+  ]
+ },
+ "views/inference?model=qwen3.5&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=qwen3.5",
+  "tag": "latest",
+  "opts": {
+   "model": "qwen3.5",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "438848",
+   "438849",
+   "438850",
+   "438851",
+   "438852",
+   "438853",
+   "438854",
+   "438855",
+   "438856",
+   "438857",
+   "438858",
+   "438859",
+   "438860",
+   "438861"
+  ]
+ },
+ "views/inference?model=qwen3.5&runId=34436606041&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=qwen3.5&runId=34436606041&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "qwen3.5",
+   "runId": 34436606041,
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "441643",
+   "441644",
+   "441645",
+   "441646",
+   "441647",
+   "441648",
+   "441649",
+   "441650",
+   "441651",
+   "441652",
+   "441653"
+  ]
+ },
+ "views/inference?model=qwen3.5&runId=34436606041&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=qwen3.5&runId=34436606041&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "qwen3.5",
+   "runId": 34436606041,
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "441643",
+   "441644",
+   "441645",
+   "441646",
+   "441647",
+   "441648",
+   "441649",
+   "441650",
+   "441651",
+   "441652",
+   "441653"
+  ]
+ },
+ "views/inference?model=qwen3.5&runId=34436606041&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=qwen3.5&runId=34436606041&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "qwen3.5",
+   "runId": 34436606041,
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "441643",
+   "441644",
+   "441645",
+   "441646",
+   "441647",
+   "441648",
+   "441649",
+   "441650",
+   "441651",
+   "441652",
+   "441653"
+  ]
+ },
+ "views/inference?model=qwen3.5&runId=34436606041&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=qwen3.5&runId=34436606041&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "qwen3.5",
+   "runId": 34436606041,
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "441643",
+   "441644",
+   "441645",
+   "441646",
+   "441647",
+   "441648",
+   "441649",
+   "441650",
+   "441651",
+   "441652",
+   "441653"
+  ]
+ },
+ "views/inference?model=qwen3.5&date=2026-09-11&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=qwen3.5&date=2026-09-11",
+  "tag": "day",
+  "opts": {
+   "model": "qwen3.5",
+   "date": "2026-09-11",
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "441643",
+   "441644",
+   "441645",
+   "441646",
+   "441647",
+   "441648",
+   "441649",
+   "441650",
+   "441651",
+   "441652",
+   "441653"
+  ]
+ },
+ "views/inference?model=qwen3.5&date=2026-09-11&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=qwen3.5&date=2026-09-11",
+  "tag": "day",
+  "opts": {
+   "model": "qwen3.5",
+   "date": "2026-09-11",
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "441643",
+   "441644",
+   "441645",
+   "441646",
+   "441647",
+   "441648",
+   "441649",
+   "441650",
+   "441651",
+   "441652",
+   "441653"
+  ]
+ },
+ "views/inference?model=qwen3.5&date=2026-09-11&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=qwen3.5&date=2026-09-11",
+  "tag": "day",
+  "opts": {
+   "model": "qwen3.5",
+   "date": "2026-09-11",
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "441643",
+   "441644",
+   "441645",
+   "441646",
+   "441647",
+   "441648",
+   "441649",
+   "441650",
+   "441651",
+   "441652",
+   "441653"
+  ]
+ },
+ "views/inference?model=qwen3.5&date=2026-09-11&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=qwen3.5&date=2026-09-11",
+  "tag": "day",
+  "opts": {
+   "model": "qwen3.5",
+   "date": "2026-09-11",
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "441643",
+   "441644",
+   "441645",
+   "441646",
+   "441647",
+   "441648",
+   "441649",
+   "441650",
+   "441651",
+   "441652",
+   "441653"
+  ]
+ },
+ "views/inference?model=qwen3.5&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=qwen3.5",
+  "tag": "latest",
+  "opts": {
+   "model": "qwen3.5",
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "441643",
+   "441644",
+   "441645",
+   "441646",
+   "441647",
+   "441648",
+   "441649",
+   "441650",
+   "441651",
+   "441652",
+   "441653"
+  ]
+ },
+ "views/inference?model=qwen3.5&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=qwen3.5",
+  "tag": "latest",
+  "opts": {
+   "model": "qwen3.5",
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "441643",
+   "441644",
+   "441645",
+   "441646",
+   "441647",
+   "441648",
+   "441649",
+   "441650",
+   "441651",
+   "441652",
+   "441653"
+  ]
+ },
+ "views/inference?model=qwen3.5&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=qwen3.5",
+  "tag": "latest",
+  "opts": {
+   "model": "qwen3.5",
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "441643",
+   "441644",
+   "441645",
+   "441646",
+   "441647",
+   "441648",
+   "441649",
+   "441650",
+   "441651",
+   "441652",
+   "441653"
+  ]
+ },
+ "views/inference?model=qwen3.5&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=qwen3.5",
+  "tag": "latest",
+  "opts": {
+   "model": "qwen3.5",
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "441643",
+   "441644",
+   "441645",
+   "441646",
+   "441647",
+   "441648",
+   "441649",
+   "441650",
+   "441651",
+   "441652",
+   "441653"
+  ]
+ },
+ "views/inference?model=minimaxm3&runId=34834280359&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=minimaxm3&runId=34834280359&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "minimaxm3",
+   "runId": 34834280359,
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "442141",
+   "442150"
+  ]
+ },
+ "views/inference?model=minimaxm3&runId=34834280359&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=minimaxm3&runId=34834280359&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "minimaxm3",
+   "runId": 34834280359,
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "442141",
+   "442150"
+  ]
+ },
+ "views/inference?model=minimaxm3&runId=34834280359&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=minimaxm3&runId=34834280359&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "minimaxm3",
+   "runId": 34834280359,
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "442141",
+   "442150"
+  ]
+ },
+ "views/inference?model=minimaxm3&runId=34834280359&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=minimaxm3&runId=34834280359&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "minimaxm3",
+   "runId": 34834280359,
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "442141",
+   "442150"
+  ]
+ },
+ "views/inference?model=minimaxm3&date=2026-09-15&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=minimaxm3&date=2026-09-15",
+  "tag": "day",
+  "opts": {
+   "model": "minimaxm3",
+   "date": "2026-09-15",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "442141",
+   "442150"
+  ]
+ },
+ "views/inference?model=minimaxm3&date=2026-09-15&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=minimaxm3&date=2026-09-15",
+  "tag": "day",
+  "opts": {
+   "model": "minimaxm3",
+   "date": "2026-09-15",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "442141",
+   "442150"
+  ]
+ },
+ "views/inference?model=minimaxm3&date=2026-09-15&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=minimaxm3&date=2026-09-15",
+  "tag": "day",
+  "opts": {
+   "model": "minimaxm3",
+   "date": "2026-09-15",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "442141",
+   "442150"
+  ]
+ },
+ "views/inference?model=minimaxm3&date=2026-09-15&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=minimaxm3&date=2026-09-15",
+  "tag": "day",
+  "opts": {
+   "model": "minimaxm3",
+   "date": "2026-09-15",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "442141",
+   "442150"
+  ]
+ },
+ "views/inference?model=minimaxm3&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=minimaxm3",
+  "tag": "latest",
+  "opts": {
+   "model": "minimaxm3",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "442141",
+   "442150",
+   "442922",
+   "442923",
+   "442925",
+   "442926",
+   "442929",
+   "442930",
+   "442931",
+   "442932",
+   "442934",
+   "442935",
+   "442936",
+   "442937",
+   "442938",
+   "442939",
+   "442940"
+  ]
+ },
+ "views/inference?model=minimaxm3&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=minimaxm3",
+  "tag": "latest",
+  "opts": {
+   "model": "minimaxm3",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "442141",
+   "442150",
+   "442922",
+   "442923",
+   "442925",
+   "442926",
+   "442929",
+   "442930",
+   "442931",
+   "442932",
+   "442934",
+   "442935",
+   "442936",
+   "442937",
+   "442938",
+   "442939",
+   "442940"
+  ]
+ },
+ "views/inference?model=minimaxm3&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=minimaxm3",
+  "tag": "latest",
+  "opts": {
+   "model": "minimaxm3",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "442141",
+   "442150",
+   "442922",
+   "442923",
+   "442925",
+   "442926",
+   "442929",
+   "442930",
+   "442931",
+   "442932",
+   "442934",
+   "442935",
+   "442936",
+   "442937",
+   "442938",
+   "442939",
+   "442940"
+  ]
+ },
+ "views/inference?model=minimaxm3&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=minimaxm3",
+  "tag": "latest",
+  "opts": {
+   "model": "minimaxm3",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "442141",
+   "442150",
+   "442922",
+   "442923",
+   "442925",
+   "442926",
+   "442929",
+   "442930",
+   "442931",
+   "442932",
+   "442934",
+   "442935",
+   "442936",
+   "442937",
+   "442938",
+   "442939",
+   "442940"
+  ]
+ },
+ "views/inference?model=minimaxm3&runId=35658497859&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=minimaxm3&runId=35658497859&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "minimaxm3",
+   "runId": 35658497859,
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "442922",
+   "442923",
+   "442925",
+   "442926",
+   "442929",
+   "442930",
+   "442931",
+   "442932",
+   "442934",
+   "442935",
+   "442936",
+   "442937",
+   "442938",
+   "442939",
+   "442940"
+  ]
+ },
+ "views/inference?model=minimaxm3&runId=35658497859&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=minimaxm3&runId=35658497859&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "minimaxm3",
+   "runId": 35658497859,
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "442922",
+   "442923",
+   "442925",
+   "442926",
+   "442929",
+   "442930",
+   "442931",
+   "442932",
+   "442934",
+   "442935",
+   "442936",
+   "442937",
+   "442938",
+   "442939",
+   "442940"
+  ]
+ },
+ "views/inference?model=minimaxm3&runId=35658497859&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=minimaxm3&runId=35658497859&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "minimaxm3",
+   "runId": 35658497859,
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "442922",
+   "442923",
+   "442925",
+   "442926",
+   "442929",
+   "442930",
+   "442931",
+   "442932",
+   "442934",
+   "442935",
+   "442936",
+   "442937",
+   "442938",
+   "442939",
+   "442940"
+  ]
+ },
+ "views/inference?model=minimaxm3&runId=35658497859&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=minimaxm3&runId=35658497859&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "minimaxm3",
+   "runId": 35658497859,
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "442922",
+   "442923",
+   "442925",
+   "442926",
+   "442929",
+   "442930",
+   "442931",
+   "442932",
+   "442934",
+   "442935",
+   "442936",
+   "442937",
+   "442938",
+   "442939",
+   "442940"
+  ]
+ },
+ "views/inference?model=minimaxm3&date=2026-09-22&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=minimaxm3&date=2026-09-22",
+  "tag": "day",
+  "opts": {
+   "model": "minimaxm3",
+   "date": "2026-09-22",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "442922",
+   "442923",
+   "442925",
+   "442926",
+   "442929",
+   "442930",
+   "442931",
+   "442932",
+   "442934",
+   "442935",
+   "442936",
+   "442937",
+   "442938",
+   "442939",
+   "442940"
+  ]
+ },
+ "views/inference?model=minimaxm3&date=2026-09-22&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=minimaxm3&date=2026-09-22",
+  "tag": "day",
+  "opts": {
+   "model": "minimaxm3",
+   "date": "2026-09-22",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "442922",
+   "442923",
+   "442925",
+   "442926",
+   "442929",
+   "442930",
+   "442931",
+   "442932",
+   "442934",
+   "442935",
+   "442936",
+   "442937",
+   "442938",
+   "442939",
+   "442940"
+  ]
+ },
+ "views/inference?model=minimaxm3&date=2026-09-22&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=minimaxm3&date=2026-09-22",
+  "tag": "day",
+  "opts": {
+   "model": "minimaxm3",
+   "date": "2026-09-22",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "442922",
+   "442923",
+   "442925",
+   "442926",
+   "442929",
+   "442930",
+   "442931",
+   "442932",
+   "442934",
+   "442935",
+   "442936",
+   "442937",
+   "442938",
+   "442939",
+   "442940"
+  ]
+ },
+ "views/inference?model=minimaxm3&date=2026-09-22&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=minimaxm3&date=2026-09-22",
+  "tag": "day",
+  "opts": {
+   "model": "minimaxm3",
+   "date": "2026-09-22",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "442922",
+   "442923",
+   "442925",
+   "442926",
+   "442929",
+   "442930",
+   "442931",
+   "442932",
+   "442934",
+   "442935",
+   "442936",
+   "442937",
+   "442938",
+   "442939",
+   "442940"
+  ]
+ },
+ "views/inference?model=minimaxm3&runId=36270056341&gpus=h200&precisions=fp8&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=minimaxm3&runId=36270056341&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "minimaxm3",
+   "runId": 36270056341,
+   "gpus": "h200",
+   "precisions": "fp8",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443232"
+  ]
+ },
+ "views/inference?model=minimaxm3&runId=36270056341&gpus=h200&precisions=fp8&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=minimaxm3&runId=36270056341&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "minimaxm3",
+   "runId": 36270056341,
+   "gpus": "h200",
+   "precisions": "fp8",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443232"
+  ]
+ },
+ "views/inference?model=minimaxm3&runId=36270056341&gpus=h200&precisions=fp8&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=minimaxm3&runId=36270056341&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "minimaxm3",
+   "runId": 36270056341,
+   "gpus": "h200",
+   "precisions": "fp8",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443232"
+  ]
+ },
+ "views/inference?model=minimaxm3&runId=36270056341&gpus=h200&precisions=fp8&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=minimaxm3&runId=36270056341&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "minimaxm3",
+   "runId": 36270056341,
+   "gpus": "h200",
+   "precisions": "fp8",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443232"
+  ]
+ },
+ "views/inference?model=minimaxm3&date=2026-09-26&gpus=h200&precisions=fp8&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=minimaxm3&date=2026-09-26",
+  "tag": "day",
+  "opts": {
+   "model": "minimaxm3",
+   "date": "2026-09-26",
+   "gpus": "h200",
+   "precisions": "fp8",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443232"
+  ]
+ },
+ "views/inference?model=minimaxm3&date=2026-09-26&gpus=h200&precisions=fp8&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=minimaxm3&date=2026-09-26",
+  "tag": "day",
+  "opts": {
+   "model": "minimaxm3",
+   "date": "2026-09-26",
+   "gpus": "h200",
+   "precisions": "fp8",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443232"
+  ]
+ },
+ "views/inference?model=minimaxm3&date=2026-09-26&gpus=h200&precisions=fp8&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=minimaxm3&date=2026-09-26",
+  "tag": "day",
+  "opts": {
+   "model": "minimaxm3",
+   "date": "2026-09-26",
+   "gpus": "h200",
+   "precisions": "fp8",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443232"
+  ]
+ },
+ "views/inference?model=minimaxm3&date=2026-09-26&gpus=h200&precisions=fp8&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=minimaxm3&date=2026-09-26",
+  "tag": "day",
+  "opts": {
+   "model": "minimaxm3",
+   "date": "2026-09-26",
+   "gpus": "h200",
+   "precisions": "fp8",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443232"
+  ]
+ },
+ "views/inference?model=minimaxm3&gpus=h200&precisions=fp8&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=minimaxm3",
+  "tag": "latest",
+  "opts": {
+   "model": "minimaxm3",
+   "gpus": "h200",
+   "precisions": "fp8",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443232"
+  ]
+ },
+ "views/inference?model=minimaxm3&gpus=h200&precisions=fp8&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=minimaxm3",
+  "tag": "latest",
+  "opts": {
+   "model": "minimaxm3",
+   "gpus": "h200",
+   "precisions": "fp8",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443232"
+  ]
+ },
+ "views/inference?model=minimaxm3&gpus=h200&precisions=fp8&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=minimaxm3",
+  "tag": "latest",
+  "opts": {
+   "model": "minimaxm3",
+   "gpus": "h200",
+   "precisions": "fp8",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443232"
+  ]
+ },
+ "views/inference?model=minimaxm3&gpus=h200&precisions=fp8&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=minimaxm3",
+  "tag": "latest",
+  "opts": {
+   "model": "minimaxm3",
+   "gpus": "h200",
+   "precisions": "fp8",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443232"
+  ]
+ },
+ "views/inference?model=dsv4&runId=36377107106&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv4&runId=36377107106&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv4",
+   "runId": 36377107106,
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443279",
+   "443280"
+  ]
+ },
+ "views/inference?model=dsv4&runId=36377107106&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv4&runId=36377107106&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv4",
+   "runId": 36377107106,
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443279",
+   "443280"
+  ]
+ },
+ "views/inference?model=dsv4&runId=36377107106&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv4&runId=36377107106&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv4",
+   "runId": 36377107106,
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443279",
+   "443280"
+  ]
+ },
+ "views/inference?model=dsv4&runId=36377107106&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv4&runId=36377107106&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv4",
+   "runId": 36377107106,
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443279",
+   "443280"
+  ]
+ },
+ "views/inference?model=dsv4&date=2026-09-28&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv4&date=2026-09-28",
+  "tag": "day",
+  "opts": {
+   "model": "dsv4",
+   "date": "2026-09-28",
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443279",
+   "443280"
+  ]
+ },
+ "views/inference?model=dsv4&date=2026-09-28&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv4&date=2026-09-28",
+  "tag": "day",
+  "opts": {
+   "model": "dsv4",
+   "date": "2026-09-28",
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443279",
+   "443280"
+  ]
+ },
+ "views/inference?model=dsv4&date=2026-09-28&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv4&date=2026-09-28",
+  "tag": "day",
+  "opts": {
+   "model": "dsv4",
+   "date": "2026-09-28",
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443279",
+   "443280"
+  ]
+ },
+ "views/inference?model=dsv4&date=2026-09-28&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv4&date=2026-09-28",
+  "tag": "day",
+  "opts": {
+   "model": "dsv4",
+   "date": "2026-09-28",
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443279",
+   "443280"
+  ]
+ },
+ "views/inference?model=dsv4&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv4",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv4",
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443279",
+   "443280"
+  ]
+ },
+ "views/inference?model=dsv4&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv4",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv4",
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443279",
+   "443280"
+  ]
+ },
+ "views/inference?model=dsv4&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv4",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv4",
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443279",
+   "443280"
+  ]
+ },
+ "views/inference?model=dsv4&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv4",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv4",
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443279",
+   "443280"
+  ]
+ },
+ "views/inference?model=dsv41flash&runId=36423355720&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash&runId=36423355720&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv41flash",
+   "runId": 36423355720,
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443341",
+   "443342",
+   "443348",
+   "443350"
+  ]
+ },
+ "views/inference?model=dsv41flash&runId=36423355720&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash&runId=36423355720&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv41flash",
+   "runId": 36423355720,
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443341",
+   "443342",
+   "443348",
+   "443350"
+  ]
+ },
+ "views/inference?model=dsv41flash&runId=36423355720&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash&runId=36423355720&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv41flash",
+   "runId": 36423355720,
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443341",
+   "443342",
+   "443348",
+   "443350"
+  ]
+ },
+ "views/inference?model=dsv41flash&runId=36423355720&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash&runId=36423355720&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv41flash",
+   "runId": 36423355720,
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443341",
+   "443342",
+   "443348",
+   "443350"
+  ]
+ },
+ "views/inference?model=dsv41flash&date=2026-09-29&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash&date=2026-09-29",
+  "tag": "day",
+  "opts": {
+   "model": "dsv41flash",
+   "date": "2026-09-29",
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443341",
+   "443342",
+   "443348",
+   "443350"
+  ]
+ },
+ "views/inference?model=dsv41flash&date=2026-09-29&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash&date=2026-09-29",
+  "tag": "day",
+  "opts": {
+   "model": "dsv41flash",
+   "date": "2026-09-29",
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443341",
+   "443342",
+   "443348",
+   "443350"
+  ]
+ },
+ "views/inference?model=dsv41flash&date=2026-09-29&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash&date=2026-09-29",
+  "tag": "day",
+  "opts": {
+   "model": "dsv41flash",
+   "date": "2026-09-29",
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443341",
+   "443342",
+   "443348",
+   "443350"
+  ]
+ },
+ "views/inference?model=dsv41flash&date=2026-09-29&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash&date=2026-09-29",
+  "tag": "day",
+  "opts": {
+   "model": "dsv41flash",
+   "date": "2026-09-29",
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443341",
+   "443342",
+   "443348",
+   "443350"
+  ]
+ },
+ "views/inference?model=dsv41flash&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv41flash",
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443341",
+   "443342",
+   "443348",
+   "443350",
+   "445107",
+   "445108",
+   "445109",
+   "445110",
+   "445112",
+   "445113",
+   "445114"
+  ]
+ },
+ "views/inference?model=dsv41flash&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv41flash",
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443341",
+   "443342",
+   "443348",
+   "443350",
+   "445107",
+   "445108",
+   "445109",
+   "445110",
+   "445112",
+   "445113",
+   "445114"
+  ]
+ },
+ "views/inference?model=dsv41flash&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv41flash",
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443341",
+   "443342",
+   "443348",
+   "443350",
+   "445107",
+   "445108",
+   "445109",
+   "445110",
+   "445112",
+   "445113",
+   "445114"
+  ]
+ },
+ "views/inference?model=dsv41flash&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv41flash",
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443341",
+   "443342",
+   "443348",
+   "443350",
+   "445107",
+   "445108",
+   "445109",
+   "445110",
+   "445112",
+   "445113",
+   "445114"
+  ]
+ },
+ "views/inference?model=dsv41flash&runId=36423355395&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash&runId=36423355395&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv41flash",
+   "runId": 36423355395,
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443386",
+   "443387",
+   "443392",
+   "443398",
+   "443400"
+  ]
+ },
+ "views/inference?model=dsv41flash&runId=36423355395&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash&runId=36423355395&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv41flash",
+   "runId": 36423355395,
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443386",
+   "443387",
+   "443392",
+   "443398",
+   "443400"
+  ]
+ },
+ "views/inference?model=dsv41flash&runId=36423355395&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash&runId=36423355395&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv41flash",
+   "runId": 36423355395,
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443386",
+   "443387",
+   "443392",
+   "443398",
+   "443400"
+  ]
+ },
+ "views/inference?model=dsv41flash&runId=36423355395&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash&runId=36423355395&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv41flash",
+   "runId": 36423355395,
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443386",
+   "443387",
+   "443392",
+   "443398",
+   "443400"
+  ]
+ },
+ "views/inference?model=dsv41flash&date=2026-09-29&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash&date=2026-09-29",
+  "tag": "day",
+  "opts": {
+   "model": "dsv41flash",
+   "date": "2026-09-29",
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443386",
+   "443387",
+   "443392",
+   "443398",
+   "443400"
+  ]
+ },
+ "views/inference?model=dsv41flash&date=2026-09-29&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash&date=2026-09-29",
+  "tag": "day",
+  "opts": {
+   "model": "dsv41flash",
+   "date": "2026-09-29",
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443386",
+   "443387",
+   "443392",
+   "443398",
+   "443400"
+  ]
+ },
+ "views/inference?model=dsv41flash&date=2026-09-29&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash&date=2026-09-29",
+  "tag": "day",
+  "opts": {
+   "model": "dsv41flash",
+   "date": "2026-09-29",
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443386",
+   "443387",
+   "443392",
+   "443398",
+   "443400"
+  ]
+ },
+ "views/inference?model=dsv41flash&date=2026-09-29&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash&date=2026-09-29",
+  "tag": "day",
+  "opts": {
+   "model": "dsv41flash",
+   "date": "2026-09-29",
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443386",
+   "443387",
+   "443392",
+   "443398",
+   "443400"
+  ]
+ },
+ "views/inference?model=dsv41flash&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv41flash",
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443386",
+   "443387",
+   "443392",
+   "443398",
+   "443400",
+   "445085",
+   "445086",
+   "445087",
+   "445088",
+   "445089",
+   "445092"
+  ]
+ },
+ "views/inference?model=dsv41flash&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv41flash",
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443386",
+   "443387",
+   "443392",
+   "443398",
+   "443400",
+   "445085",
+   "445086",
+   "445087",
+   "445088",
+   "445089",
+   "445092"
+  ]
+ },
+ "views/inference?model=dsv41flash&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv41flash",
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443386",
+   "443387",
+   "443392",
+   "443398",
+   "443400",
+   "445085",
+   "445086",
+   "445087",
+   "445088",
+   "445089",
+   "445092"
+  ]
+ },
+ "views/inference?model=dsv41flash&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv41flash",
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443386",
+   "443387",
+   "443392",
+   "443398",
+   "443400",
+   "445085",
+   "445086",
+   "445087",
+   "445088",
+   "445089",
+   "445092"
+  ]
+ },
+ "views/inference?model=kimik3&runId=36879331968&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=kimik3&runId=36879331968&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "kimik3",
+   "runId": 36879331968,
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443884",
+   "443885",
+   "443887"
+  ]
+ },
+ "views/inference?model=kimik3&runId=36879331968&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=kimik3&runId=36879331968&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "kimik3",
+   "runId": 36879331968,
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443884",
+   "443885",
+   "443887"
+  ]
+ },
+ "views/inference?model=kimik3&runId=36879331968&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=kimik3&runId=36879331968&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "kimik3",
+   "runId": 36879331968,
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443884",
+   "443885",
+   "443887"
+  ]
+ },
+ "views/inference?model=kimik3&runId=36879331968&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=kimik3&runId=36879331968&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "kimik3",
+   "runId": 36879331968,
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443884",
+   "443885",
+   "443887"
+  ]
+ },
+ "views/inference?model=kimik3&date=2026-10-02&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=kimik3&date=2026-10-02",
+  "tag": "day",
+  "opts": {
+   "model": "kimik3",
+   "date": "2026-10-02",
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443884",
+   "443885",
+   "443887"
+  ]
+ },
+ "views/inference?model=kimik3&date=2026-10-02&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=kimik3&date=2026-10-02",
+  "tag": "day",
+  "opts": {
+   "model": "kimik3",
+   "date": "2026-10-02",
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443884",
+   "443885",
+   "443887"
+  ]
+ },
+ "views/inference?model=kimik3&date=2026-10-02&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=kimik3&date=2026-10-02",
+  "tag": "day",
+  "opts": {
+   "model": "kimik3",
+   "date": "2026-10-02",
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443884",
+   "443885",
+   "443887"
+  ]
+ },
+ "views/inference?model=kimik3&date=2026-10-02&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=kimik3&date=2026-10-02",
+  "tag": "day",
+  "opts": {
+   "model": "kimik3",
+   "date": "2026-10-02",
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443884",
+   "443885",
+   "443887"
+  ]
+ },
+ "views/inference?model=kimik3&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=kimik3",
+  "tag": "latest",
+  "opts": {
+   "model": "kimik3",
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443884",
+   "443885",
+   "443887"
+  ]
+ },
+ "views/inference?model=kimik3&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=kimik3",
+  "tag": "latest",
+  "opts": {
+   "model": "kimik3",
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443884",
+   "443885",
+   "443887"
+  ]
+ },
+ "views/inference?model=kimik3&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=kimik3",
+  "tag": "latest",
+  "opts": {
+   "model": "kimik3",
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443884",
+   "443885",
+   "443887"
+  ]
+ },
+ "views/inference?model=kimik3&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=kimik3",
+  "tag": "latest",
+  "opts": {
+   "model": "kimik3",
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443884",
+   "443885",
+   "443887"
+  ]
+ },
+ "views/inference?model=glm5.2&runId=36538942770&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=glm5.2&runId=36538942770&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "glm5.2",
+   "runId": 36538942770,
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443982",
+   "443987"
+  ]
+ },
+ "views/inference?model=glm5.2&runId=36538942770&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=glm5.2&runId=36538942770&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "glm5.2",
+   "runId": 36538942770,
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443982",
+   "443987"
+  ]
+ },
+ "views/inference?model=glm5.2&runId=36538942770&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=glm5.2&runId=36538942770&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "glm5.2",
+   "runId": 36538942770,
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443982",
+   "443987"
+  ]
+ },
+ "views/inference?model=glm5.2&runId=36538942770&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=glm5.2&runId=36538942770&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "glm5.2",
+   "runId": 36538942770,
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443982",
+   "443987"
+  ]
+ },
+ "views/inference?model=glm5.2&date=2026-10-02&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=glm5.2&date=2026-10-02",
+  "tag": "day",
+  "opts": {
+   "model": "glm5.2",
+   "date": "2026-10-02",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443982",
+   "443987"
+  ]
+ },
+ "views/inference?model=glm5.2&date=2026-10-02&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=glm5.2&date=2026-10-02",
+  "tag": "day",
+  "opts": {
+   "model": "glm5.2",
+   "date": "2026-10-02",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443982",
+   "443987"
+  ]
+ },
+ "views/inference?model=glm5.2&date=2026-10-02&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=glm5.2&date=2026-10-02",
+  "tag": "day",
+  "opts": {
+   "model": "glm5.2",
+   "date": "2026-10-02",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443982",
+   "443987"
+  ]
+ },
+ "views/inference?model=glm5.2&date=2026-10-02&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=glm5.2&date=2026-10-02",
+  "tag": "day",
+  "opts": {
+   "model": "glm5.2",
+   "date": "2026-10-02",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443982",
+   "443987"
+  ]
+ },
+ "views/inference?model=glm5.2&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=glm5.2",
+  "tag": "latest",
+  "opts": {
+   "model": "glm5.2",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443982",
+   "443987",
+   "444297",
+   "444300"
+  ]
+ },
+ "views/inference?model=glm5.2&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=glm5.2",
+  "tag": "latest",
+  "opts": {
+   "model": "glm5.2",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443982",
+   "443987",
+   "444297",
+   "444300"
+  ]
+ },
+ "views/inference?model=glm5.2&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=glm5.2",
+  "tag": "latest",
+  "opts": {
+   "model": "glm5.2",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "443982",
+   "443987",
+   "444297",
+   "444300"
+  ]
+ },
+ "views/inference?model=glm5.2&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=glm5.2",
+  "tag": "latest",
+  "opts": {
+   "model": "glm5.2",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "443982",
+   "443987",
+   "444297",
+   "444300"
+  ]
+ },
+ "views/inference?model=dsv4&runId=37181045340&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv4&runId=37181045340&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv4",
+   "runId": 37181045340,
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444101"
+  ]
+ },
+ "views/inference?model=dsv4&runId=37181045340&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv4&runId=37181045340&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv4",
+   "runId": 37181045340,
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444101"
+  ]
+ },
+ "views/inference?model=dsv4&runId=37181045340&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv4&runId=37181045340&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv4",
+   "runId": 37181045340,
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444101"
+  ]
+ },
+ "views/inference?model=dsv4&runId=37181045340&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv4&runId=37181045340&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv4",
+   "runId": 37181045340,
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444101"
+  ]
+ },
+ "views/inference?model=dsv4&date=2026-10-04&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv4&date=2026-10-04",
+  "tag": "day",
+  "opts": {
+   "model": "dsv4",
+   "date": "2026-10-04",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444101"
+  ]
+ },
+ "views/inference?model=dsv4&date=2026-10-04&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv4&date=2026-10-04",
+  "tag": "day",
+  "opts": {
+   "model": "dsv4",
+   "date": "2026-10-04",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444101"
+  ]
+ },
+ "views/inference?model=dsv4&date=2026-10-04&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv4&date=2026-10-04",
+  "tag": "day",
+  "opts": {
+   "model": "dsv4",
+   "date": "2026-10-04",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444101"
+  ]
+ },
+ "views/inference?model=dsv4&date=2026-10-04&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv4&date=2026-10-04",
+  "tag": "day",
+  "opts": {
+   "model": "dsv4",
+   "date": "2026-10-04",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444101"
+  ]
+ },
+ "views/inference?model=dsv4&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv4",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv4",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444101"
+  ]
+ },
+ "views/inference?model=dsv4&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv4",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv4",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444101"
+  ]
+ },
+ "views/inference?model=dsv4&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv4",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv4",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444101"
+  ]
+ },
+ "views/inference?model=dsv4&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv4",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv4",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444101"
+  ]
+ },
+ "views/inference?model=glm5.2&runId=36997573694&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=glm5.2&runId=36997573694&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "glm5.2",
+   "runId": 36997573694,
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444297",
+   "444300"
+  ]
+ },
+ "views/inference?model=glm5.2&runId=36997573694&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=glm5.2&runId=36997573694&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "glm5.2",
+   "runId": 36997573694,
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444297",
+   "444300"
+  ]
+ },
+ "views/inference?model=glm5.2&runId=36997573694&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=glm5.2&runId=36997573694&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "glm5.2",
+   "runId": 36997573694,
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444297",
+   "444300"
+  ]
+ },
+ "views/inference?model=glm5.2&runId=36997573694&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=glm5.2&runId=36997573694&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "glm5.2",
+   "runId": 36997573694,
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444297",
+   "444300"
+  ]
+ },
+ "views/inference?model=glm5.2&date=2026-10-08&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=glm5.2&date=2026-10-08",
+  "tag": "day",
+  "opts": {
+   "model": "glm5.2",
+   "date": "2026-10-08",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444297",
+   "444300"
+  ]
+ },
+ "views/inference?model=glm5.2&date=2026-10-08&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=glm5.2&date=2026-10-08",
+  "tag": "day",
+  "opts": {
+   "model": "glm5.2",
+   "date": "2026-10-08",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444297",
+   "444300"
+  ]
+ },
+ "views/inference?model=glm5.2&date=2026-10-08&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=glm5.2&date=2026-10-08",
+  "tag": "day",
+  "opts": {
+   "model": "glm5.2",
+   "date": "2026-10-08",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444297",
+   "444300"
+  ]
+ },
+ "views/inference?model=glm5.2&date=2026-10-08&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=glm5.2&date=2026-10-08",
+  "tag": "day",
+  "opts": {
+   "model": "glm5.2",
+   "date": "2026-10-08",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444297",
+   "444300"
+  ]
+ },
+ "views/inference?model=dsv41flash&runId=37260940238&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash&runId=37260940238&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv41flash",
+   "runId": 37260940238,
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444313",
+   "444314",
+   "444315",
+   "444319"
+  ]
+ },
+ "views/inference?model=dsv41flash&runId=37260940238&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash&runId=37260940238&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv41flash",
+   "runId": 37260940238,
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444313",
+   "444314",
+   "444315",
+   "444319"
+  ]
+ },
+ "views/inference?model=dsv41flash&runId=37260940238&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash&runId=37260940238&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv41flash",
+   "runId": 37260940238,
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444313",
+   "444314",
+   "444315",
+   "444319"
+  ]
+ },
+ "views/inference?model=dsv41flash&runId=37260940238&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash&runId=37260940238&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv41flash",
+   "runId": 37260940238,
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444313",
+   "444314",
+   "444315",
+   "444319"
+  ]
+ },
+ "views/inference?model=dsv41flash&date=2026-10-08&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash&date=2026-10-08",
+  "tag": "day",
+  "opts": {
+   "model": "dsv41flash",
+   "date": "2026-10-08",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444313",
+   "444314",
+   "444315",
+   "444319"
+  ]
+ },
+ "views/inference?model=dsv41flash&date=2026-10-08&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash&date=2026-10-08",
+  "tag": "day",
+  "opts": {
+   "model": "dsv41flash",
+   "date": "2026-10-08",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444313",
+   "444314",
+   "444315",
+   "444319"
+  ]
+ },
+ "views/inference?model=dsv41flash&date=2026-10-08&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash&date=2026-10-08",
+  "tag": "day",
+  "opts": {
+   "model": "dsv41flash",
+   "date": "2026-10-08",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444313",
+   "444314",
+   "444315",
+   "444319"
+  ]
+ },
+ "views/inference?model=dsv41flash&date=2026-10-08&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash&date=2026-10-08",
+  "tag": "day",
+  "opts": {
+   "model": "dsv41flash",
+   "date": "2026-10-08",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444313",
+   "444314",
+   "444315",
+   "444319"
+  ]
+ },
+ "views/inference?model=dsv41flash&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv41flash",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444313",
+   "444314",
+   "444315",
+   "444319"
+  ]
+ },
+ "views/inference?model=dsv41flash&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv41flash",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444313",
+   "444314",
+   "444315",
+   "444319"
+  ]
+ },
+ "views/inference?model=dsv41flash&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv41flash",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444313",
+   "444314",
+   "444315",
+   "444319"
+  ]
+ },
+ "views/inference?model=dsv41flash&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv41flash",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444313",
+   "444314",
+   "444315",
+   "444319"
+  ]
+ },
+ "views/inference?model=kimik3&runId=37809542821&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=kimik3&runId=37809542821&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "kimik3",
+   "runId": 37809542821,
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444522"
+  ]
+ },
+ "views/inference?model=kimik3&runId=37809542821&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=kimik3&runId=37809542821&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "kimik3",
+   "runId": 37809542821,
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444522"
+  ]
+ },
+ "views/inference?model=kimik3&runId=37809542821&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=kimik3&runId=37809542821&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "kimik3",
+   "runId": 37809542821,
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444522"
+  ]
+ },
+ "views/inference?model=kimik3&runId=37809542821&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=kimik3&runId=37809542821&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "kimik3",
+   "runId": 37809542821,
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444522"
+  ]
+ },
+ "views/inference?model=kimik3&date=2026-10-12&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=kimik3&date=2026-10-12",
+  "tag": "day",
+  "opts": {
+   "model": "kimik3",
+   "date": "2026-10-12",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444522"
+  ]
+ },
+ "views/inference?model=kimik3&date=2026-10-12&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=kimik3&date=2026-10-12",
+  "tag": "day",
+  "opts": {
+   "model": "kimik3",
+   "date": "2026-10-12",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444522"
+  ]
+ },
+ "views/inference?model=kimik3&date=2026-10-12&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=kimik3&date=2026-10-12",
+  "tag": "day",
+  "opts": {
+   "model": "kimik3",
+   "date": "2026-10-12",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444522"
+  ]
+ },
+ "views/inference?model=kimik3&date=2026-10-12&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=kimik3&date=2026-10-12",
+  "tag": "day",
+  "opts": {
+   "model": "kimik3",
+   "date": "2026-10-12",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444522"
+  ]
+ },
+ "views/inference?model=kimik3&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=kimik3",
+  "tag": "latest",
+  "opts": {
+   "model": "kimik3",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444522",
+   "445006",
+   "445008",
+   "445012",
+   "445013"
+  ]
+ },
+ "views/inference?model=kimik3&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=kimik3",
+  "tag": "latest",
+  "opts": {
+   "model": "kimik3",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444522",
+   "445006",
+   "445008",
+   "445012",
+   "445013"
+  ]
+ },
+ "views/inference?model=kimik3&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=kimik3",
+  "tag": "latest",
+  "opts": {
+   "model": "kimik3",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444522",
+   "445006",
+   "445008",
+   "445012",
+   "445013"
+  ]
+ },
+ "views/inference?model=kimik3&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=kimik3",
+  "tag": "latest",
+  "opts": {
+   "model": "kimik3",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444522",
+   "445006",
+   "445008",
+   "445012",
+   "445013"
+  ]
+ },
+ "views/inference?model=dsv41flash&runId=38276304505&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash&runId=38276304505&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv41flash",
+   "runId": 38276304505,
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444633",
+   "444634",
+   "444635",
+   "444636",
+   "444637",
+   "444638",
+   "444639",
+   "444640",
+   "444641",
+   "444642"
+  ]
+ },
+ "views/inference?model=dsv41flash&runId=38276304505&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash&runId=38276304505&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv41flash",
+   "runId": 38276304505,
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444633",
+   "444634",
+   "444635",
+   "444636",
+   "444637",
+   "444638",
+   "444639",
+   "444640",
+   "444641",
+   "444642"
+  ]
+ },
+ "views/inference?model=dsv41flash&runId=38276304505&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash&runId=38276304505&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv41flash",
+   "runId": 38276304505,
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444633",
+   "444634",
+   "444635",
+   "444636",
+   "444637",
+   "444638",
+   "444639",
+   "444640",
+   "444641",
+   "444642"
+  ]
+ },
+ "views/inference?model=dsv41flash&runId=38276304505&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash&runId=38276304505&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv41flash",
+   "runId": 38276304505,
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444633",
+   "444634",
+   "444635",
+   "444636",
+   "444637",
+   "444638",
+   "444639",
+   "444640",
+   "444641",
+   "444642"
+  ]
+ },
+ "views/inference?model=dsv41flash&date=2026-10-13&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash&date=2026-10-13",
+  "tag": "day",
+  "opts": {
+   "model": "dsv41flash",
+   "date": "2026-10-13",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444633",
+   "444634",
+   "444635",
+   "444636",
+   "444637",
+   "444638",
+   "444639",
+   "444640",
+   "444641",
+   "444642"
+  ]
+ },
+ "views/inference?model=dsv41flash&date=2026-10-13&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash&date=2026-10-13",
+  "tag": "day",
+  "opts": {
+   "model": "dsv41flash",
+   "date": "2026-10-13",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444633",
+   "444634",
+   "444635",
+   "444636",
+   "444637",
+   "444638",
+   "444639",
+   "444640",
+   "444641",
+   "444642"
+  ]
+ },
+ "views/inference?model=dsv41flash&date=2026-10-13&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash&date=2026-10-13",
+  "tag": "day",
+  "opts": {
+   "model": "dsv41flash",
+   "date": "2026-10-13",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444633",
+   "444634",
+   "444635",
+   "444636",
+   "444637",
+   "444638",
+   "444639",
+   "444640",
+   "444641",
+   "444642"
+  ]
+ },
+ "views/inference?model=dsv41flash&date=2026-10-13&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash&date=2026-10-13",
+  "tag": "day",
+  "opts": {
+   "model": "dsv41flash",
+   "date": "2026-10-13",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444633",
+   "444634",
+   "444635",
+   "444636",
+   "444637",
+   "444638",
+   "444639",
+   "444640",
+   "444641",
+   "444642"
+  ]
+ },
+ "views/inference?model=dsv41flash&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv41flash",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444633",
+   "444634",
+   "444635",
+   "444636",
+   "444637",
+   "444638",
+   "444639",
+   "444640",
+   "444641",
+   "444642"
+  ]
+ },
+ "views/inference?model=dsv41flash&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv41flash",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444633",
+   "444634",
+   "444635",
+   "444636",
+   "444637",
+   "444638",
+   "444639",
+   "444640",
+   "444641",
+   "444642"
+  ]
+ },
+ "views/inference?model=dsv41flash&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv41flash",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444633",
+   "444634",
+   "444635",
+   "444636",
+   "444637",
+   "444638",
+   "444639",
+   "444640",
+   "444641",
+   "444642"
+  ]
+ },
+ "views/inference?model=dsv41flash&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv41flash",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444633",
+   "444634",
+   "444635",
+   "444636",
+   "444637",
+   "444638",
+   "444639",
+   "444640",
+   "444641",
+   "444642"
+  ]
+ },
+ "views/inference?model=dsv4&runId=38198902881&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv4&runId=38198902881&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv4",
+   "runId": 38198902881,
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444882",
+   "444886",
+   "444887"
+  ]
+ },
+ "views/inference?model=dsv4&runId=38198902881&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv4&runId=38198902881&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv4",
+   "runId": 38198902881,
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444882",
+   "444886",
+   "444887"
+  ]
+ },
+ "views/inference?model=dsv4&runId=38198902881&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv4&runId=38198902881&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv4",
+   "runId": 38198902881,
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444882",
+   "444886",
+   "444887"
+  ]
+ },
+ "views/inference?model=dsv4&runId=38198902881&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv4&runId=38198902881&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv4",
+   "runId": 38198902881,
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444882",
+   "444886",
+   "444887"
+  ]
+ },
+ "views/inference?model=dsv4&date=2026-10-14&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv4&date=2026-10-14",
+  "tag": "day",
+  "opts": {
+   "model": "dsv4",
+   "date": "2026-10-14",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444882",
+   "444886",
+   "444887"
+  ]
+ },
+ "views/inference?model=dsv4&date=2026-10-14&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv4&date=2026-10-14",
+  "tag": "day",
+  "opts": {
+   "model": "dsv4",
+   "date": "2026-10-14",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444882",
+   "444886",
+   "444887"
+  ]
+ },
+ "views/inference?model=dsv4&date=2026-10-14&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv4&date=2026-10-14",
+  "tag": "day",
+  "opts": {
+   "model": "dsv4",
+   "date": "2026-10-14",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444882",
+   "444886",
+   "444887"
+  ]
+ },
+ "views/inference?model=dsv4&date=2026-10-14&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv4&date=2026-10-14",
+  "tag": "day",
+  "opts": {
+   "model": "dsv4",
+   "date": "2026-10-14",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444882",
+   "444886",
+   "444887"
+  ]
+ },
+ "views/inference?model=dsv4&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv4",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv4",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444882",
+   "444886",
+   "444887"
+  ]
+ },
+ "views/inference?model=dsv4&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv4",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv4",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444882",
+   "444886",
+   "444887"
+  ]
+ },
+ "views/inference?model=dsv4&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv4",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv4",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444882",
+   "444886",
+   "444887"
+  ]
+ },
+ "views/inference?model=dsv4&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv4",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv4",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444882",
+   "444886",
+   "444887"
+  ]
+ },
+ "views/inference?model=dsv4&runId=36425419107&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv4&runId=36425419107&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv4",
+   "runId": 36425419107,
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444907",
+   "444908",
+   "444909",
+   "444910",
+   "444912",
+   "444914",
+   "444917"
+  ]
+ },
+ "views/inference?model=dsv4&runId=36425419107&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv4&runId=36425419107&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv4",
+   "runId": 36425419107,
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444907",
+   "444908",
+   "444909",
+   "444910",
+   "444912",
+   "444914",
+   "444917"
+  ]
+ },
+ "views/inference?model=dsv4&runId=36425419107&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv4&runId=36425419107&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv4",
+   "runId": 36425419107,
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444907",
+   "444908",
+   "444909",
+   "444910",
+   "444912",
+   "444914",
+   "444917"
+  ]
+ },
+ "views/inference?model=dsv4&runId=36425419107&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv4&runId=36425419107&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv4",
+   "runId": 36425419107,
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444907",
+   "444908",
+   "444909",
+   "444910",
+   "444912",
+   "444914",
+   "444917"
+  ]
+ },
+ "views/inference?model=dsv4&date=2026-10-14&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv4&date=2026-10-14",
+  "tag": "day",
+  "opts": {
+   "model": "dsv4",
+   "date": "2026-10-14",
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444907",
+   "444908",
+   "444909",
+   "444910",
+   "444912",
+   "444914",
+   "444917"
+  ]
+ },
+ "views/inference?model=dsv4&date=2026-10-14&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv4&date=2026-10-14",
+  "tag": "day",
+  "opts": {
+   "model": "dsv4",
+   "date": "2026-10-14",
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444907",
+   "444908",
+   "444909",
+   "444910",
+   "444912",
+   "444914",
+   "444917"
+  ]
+ },
+ "views/inference?model=dsv4&date=2026-10-14&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv4&date=2026-10-14",
+  "tag": "day",
+  "opts": {
+   "model": "dsv4",
+   "date": "2026-10-14",
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444907",
+   "444908",
+   "444909",
+   "444910",
+   "444912",
+   "444914",
+   "444917"
+  ]
+ },
+ "views/inference?model=dsv4&date=2026-10-14&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv4&date=2026-10-14",
+  "tag": "day",
+  "opts": {
+   "model": "dsv4",
+   "date": "2026-10-14",
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444907",
+   "444908",
+   "444909",
+   "444910",
+   "444912",
+   "444914",
+   "444917"
+  ]
+ },
+ "views/inference?model=dsv4&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv4",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv4",
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444907",
+   "444908",
+   "444909",
+   "444910",
+   "444912",
+   "444914",
+   "444917"
+  ]
+ },
+ "views/inference?model=dsv4&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv4",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv4",
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444907",
+   "444908",
+   "444909",
+   "444910",
+   "444912",
+   "444914",
+   "444917"
+  ]
+ },
+ "views/inference?model=dsv4&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv4",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv4",
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "444907",
+   "444908",
+   "444909",
+   "444910",
+   "444912",
+   "444914",
+   "444917"
+  ]
+ },
+ "views/inference?model=dsv4&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv4",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv4",
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "444907",
+   "444908",
+   "444909",
+   "444910",
+   "444912",
+   "444914",
+   "444917"
+  ]
+ },
+ "views/inference?model=kimik3&runId=38451594384&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=kimik3&runId=38451594384&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "kimik3",
+   "runId": 38451594384,
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "445006",
+   "445008",
+   "445012",
+   "445013"
+  ]
+ },
+ "views/inference?model=kimik3&runId=38451594384&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=kimik3&runId=38451594384&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "kimik3",
+   "runId": 38451594384,
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "445006",
+   "445008",
+   "445012",
+   "445013"
+  ]
+ },
+ "views/inference?model=kimik3&runId=38451594384&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=kimik3&runId=38451594384&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "kimik3",
+   "runId": 38451594384,
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "445006",
+   "445008",
+   "445012",
+   "445013"
+  ]
+ },
+ "views/inference?model=kimik3&runId=38451594384&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=kimik3&runId=38451594384&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "kimik3",
+   "runId": 38451594384,
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "445006",
+   "445008",
+   "445012",
+   "445013"
+  ]
+ },
+ "views/inference?model=kimik3&date=2026-10-15&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=kimik3&date=2026-10-15",
+  "tag": "day",
+  "opts": {
+   "model": "kimik3",
+   "date": "2026-10-15",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "445006",
+   "445008",
+   "445012",
+   "445013"
+  ]
+ },
+ "views/inference?model=kimik3&date=2026-10-15&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=kimik3&date=2026-10-15",
+  "tag": "day",
+  "opts": {
+   "model": "kimik3",
+   "date": "2026-10-15",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "445006",
+   "445008",
+   "445012",
+   "445013"
+  ]
+ },
+ "views/inference?model=kimik3&date=2026-10-15&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=kimik3&date=2026-10-15",
+  "tag": "day",
+  "opts": {
+   "model": "kimik3",
+   "date": "2026-10-15",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "445006",
+   "445008",
+   "445012",
+   "445013"
+  ]
+ },
+ "views/inference?model=kimik3&date=2026-10-15&gpus=mi355x&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=kimik3&date=2026-10-15",
+  "tag": "day",
+  "opts": {
+   "model": "kimik3",
+   "date": "2026-10-15",
+   "gpus": "mi355x",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "445006",
+   "445008",
+   "445012",
+   "445013"
+  ]
+ },
+ "views/inference?model=dsv41flash&runId=38749229680&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash&runId=38749229680&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv41flash",
+   "runId": 38749229680,
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "445068"
+  ]
+ },
+ "views/inference?model=dsv41flash&runId=38749229680&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash&runId=38749229680&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv41flash",
+   "runId": 38749229680,
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "445068"
+  ]
+ },
+ "views/inference?model=dsv41flash&runId=38749229680&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash&runId=38749229680&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv41flash",
+   "runId": 38749229680,
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "445068"
+  ]
+ },
+ "views/inference?model=dsv41flash&runId=38749229680&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash&runId=38749229680&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv41flash",
+   "runId": 38749229680,
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "445068"
+  ]
+ },
+ "views/inference?model=dsv41flash&date=2026-10-16&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash&date=2026-10-16",
+  "tag": "day",
+  "opts": {
+   "model": "dsv41flash",
+   "date": "2026-10-16",
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "445068"
+  ]
+ },
+ "views/inference?model=dsv41flash&date=2026-10-16&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash&date=2026-10-16",
+  "tag": "day",
+  "opts": {
+   "model": "dsv41flash",
+   "date": "2026-10-16",
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "445068"
+  ]
+ },
+ "views/inference?model=dsv41flash&date=2026-10-16&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash&date=2026-10-16",
+  "tag": "day",
+  "opts": {
+   "model": "dsv41flash",
+   "date": "2026-10-16",
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "445068"
+  ]
+ },
+ "views/inference?model=dsv41flash&date=2026-10-16&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash&date=2026-10-16",
+  "tag": "day",
+  "opts": {
+   "model": "dsv41flash",
+   "date": "2026-10-16",
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "445068"
+  ]
+ },
+ "views/inference?model=dsv41flash&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv41flash",
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "445068"
+  ]
+ },
+ "views/inference?model=dsv41flash&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv41flash",
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "445068"
+  ]
+ },
+ "views/inference?model=dsv41flash&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv41flash",
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "445068"
+  ]
+ },
+ "views/inference?model=dsv41flash&gpus=gb200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash",
+  "tag": "latest",
+  "opts": {
+   "model": "dsv41flash",
+   "gpus": "gb200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "445068"
+  ]
+ },
+ "views/inference?model=dsv41flash&runId=38749770474&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash&runId=38749770474&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv41flash",
+   "runId": 38749770474,
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "445085",
+   "445086",
+   "445087",
+   "445088",
+   "445089",
+   "445092"
+  ]
+ },
+ "views/inference?model=dsv41flash&runId=38749770474&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash&runId=38749770474&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv41flash",
+   "runId": 38749770474,
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "445085",
+   "445086",
+   "445087",
+   "445088",
+   "445089",
+   "445092"
+  ]
+ },
+ "views/inference?model=dsv41flash&runId=38749770474&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash&runId=38749770474&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv41flash",
+   "runId": 38749770474,
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "445085",
+   "445086",
+   "445087",
+   "445088",
+   "445089",
+   "445092"
+  ]
+ },
+ "views/inference?model=dsv41flash&runId=38749770474&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash&runId=38749770474&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv41flash",
+   "runId": 38749770474,
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "445085",
+   "445086",
+   "445087",
+   "445088",
+   "445089",
+   "445092"
+  ]
+ },
+ "views/inference?model=dsv41flash&date=2026-10-16&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash&date=2026-10-16",
+  "tag": "day",
+  "opts": {
+   "model": "dsv41flash",
+   "date": "2026-10-16",
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "445085",
+   "445086",
+   "445087",
+   "445088",
+   "445089",
+   "445092"
+  ]
+ },
+ "views/inference?model=dsv41flash&date=2026-10-16&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash&date=2026-10-16",
+  "tag": "day",
+  "opts": {
+   "model": "dsv41flash",
+   "date": "2026-10-16",
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "445085",
+   "445086",
+   "445087",
+   "445088",
+   "445089",
+   "445092"
+  ]
+ },
+ "views/inference?model=dsv41flash&date=2026-10-16&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash&date=2026-10-16",
+  "tag": "day",
+  "opts": {
+   "model": "dsv41flash",
+   "date": "2026-10-16",
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "445085",
+   "445086",
+   "445087",
+   "445088",
+   "445089",
+   "445092"
+  ]
+ },
+ "views/inference?model=dsv41flash&date=2026-10-16&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash&date=2026-10-16",
+  "tag": "day",
+  "opts": {
+   "model": "dsv41flash",
+   "date": "2026-10-16",
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "445085",
+   "445086",
+   "445087",
+   "445088",
+   "445089",
+   "445092"
+  ]
+ },
+ "views/inference?model=dsv41flash&runId=38705241139&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash&runId=38705241139&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv41flash",
+   "runId": 38705241139,
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "445107",
+   "445108",
+   "445109",
+   "445110",
+   "445112",
+   "445113",
+   "445114"
+  ]
+ },
+ "views/inference?model=dsv41flash&runId=38705241139&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash&runId=38705241139&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv41flash",
+   "runId": 38705241139,
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "445107",
+   "445108",
+   "445109",
+   "445110",
+   "445112",
+   "445113",
+   "445114"
+  ]
+ },
+ "views/inference?model=dsv41flash&runId=38705241139&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash&runId=38705241139&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv41flash",
+   "runId": 38705241139,
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "445107",
+   "445108",
+   "445109",
+   "445110",
+   "445112",
+   "445113",
+   "445114"
+  ]
+ },
+ "views/inference?model=dsv41flash&runId=38705241139&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash&runId=38705241139&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "dsv41flash",
+   "runId": 38705241139,
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "445107",
+   "445108",
+   "445109",
+   "445110",
+   "445112",
+   "445113",
+   "445114"
+  ]
+ },
+ "views/inference?model=dsv41flash&date=2026-10-16&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash&date=2026-10-16",
+  "tag": "day",
+  "opts": {
+   "model": "dsv41flash",
+   "date": "2026-10-16",
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "445107",
+   "445108",
+   "445109",
+   "445110",
+   "445112",
+   "445113",
+   "445114"
+  ]
+ },
+ "views/inference?model=dsv41flash&date=2026-10-16&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash&date=2026-10-16",
+  "tag": "day",
+  "opts": {
+   "model": "dsv41flash",
+   "date": "2026-10-16",
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "445107",
+   "445108",
+   "445109",
+   "445110",
+   "445112",
+   "445113",
+   "445114"
+  ]
+ },
+ "views/inference?model=dsv41flash&date=2026-10-16&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=dsv41flash&date=2026-10-16",
+  "tag": "day",
+  "opts": {
+   "model": "dsv41flash",
+   "date": "2026-10-16",
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "445107",
+   "445108",
+   "445109",
+   "445110",
+   "445112",
+   "445113",
+   "445114"
+  ]
+ },
+ "views/inference?model=dsv41flash&date=2026-10-16&gpus=b300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=dsv41flash&date=2026-10-16",
+  "tag": "day",
+  "opts": {
+   "model": "dsv41flash",
+   "date": "2026-10-16",
+   "gpus": "b300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "445107",
+   "445108",
+   "445109",
+   "445110",
+   "445112",
+   "445113",
+   "445114"
+  ]
+ },
+ "views/inference?model=qwen3.5&runId=38580932618&gpus=b200&precisions=fp8&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=qwen3.5&runId=38580932618&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "qwen3.5",
+   "runId": 38580932618,
+   "gpus": "b200",
+   "precisions": "fp8",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "445693",
+   "445694",
+   "445695",
+   "445696",
+   "445697",
+   "445698",
+   "445699",
+   "445700",
+   "445701",
+   "445702",
+   "445703",
+   "445704",
+   "445705",
+   "445706",
+   "445707",
+   "445708",
+   "445709",
+   "445710",
+   "445711",
+   "445712",
+   "445713",
+   "445714",
+   "445715",
+   "445716",
+   "445717",
+   "445718",
+   "445719",
+   "445720",
+   "445721",
+   "445722",
+   "445723",
+   "445724",
+   "445725"
+  ]
+ },
+ "views/inference?model=qwen3.5&runId=38580932618&gpus=b200&precisions=fp8&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=qwen3.5&runId=38580932618&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "qwen3.5",
+   "runId": 38580932618,
+   "gpus": "b200",
+   "precisions": "fp8",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "445693",
+   "445694",
+   "445695",
+   "445696",
+   "445697",
+   "445698",
+   "445699",
+   "445700",
+   "445701",
+   "445702",
+   "445703",
+   "445704",
+   "445705",
+   "445706",
+   "445707",
+   "445708",
+   "445709",
+   "445710",
+   "445711",
+   "445712",
+   "445713",
+   "445714",
+   "445715",
+   "445716",
+   "445717",
+   "445718",
+   "445719",
+   "445720",
+   "445721",
+   "445722",
+   "445723",
+   "445724",
+   "445725"
+  ]
+ },
+ "views/inference?model=qwen3.5&runId=38580932618&gpus=b200&precisions=fp8&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=qwen3.5&runId=38580932618&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "qwen3.5",
+   "runId": 38580932618,
+   "gpus": "b200",
+   "precisions": "fp8",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "445693",
+   "445694",
+   "445695",
+   "445696",
+   "445697",
+   "445698",
+   "445699",
+   "445700",
+   "445701",
+   "445702",
+   "445703",
+   "445704",
+   "445705",
+   "445706",
+   "445707",
+   "445708",
+   "445709",
+   "445710",
+   "445711",
+   "445712",
+   "445713",
+   "445714",
+   "445715",
+   "445716",
+   "445717",
+   "445718",
+   "445719",
+   "445720",
+   "445721",
+   "445722",
+   "445723",
+   "445724",
+   "445725"
+  ]
+ },
+ "views/inference?model=qwen3.5&runId=38580932618&gpus=b200&precisions=fp8&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=qwen3.5&runId=38580932618&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "qwen3.5",
+   "runId": 38580932618,
+   "gpus": "b200",
+   "precisions": "fp8",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "445693",
+   "445694",
+   "445695",
+   "445696",
+   "445697",
+   "445698",
+   "445699",
+   "445700",
+   "445701",
+   "445702",
+   "445703",
+   "445704",
+   "445705",
+   "445706",
+   "445707",
+   "445708",
+   "445709",
+   "445710",
+   "445711",
+   "445712",
+   "445713",
+   "445714",
+   "445715",
+   "445716",
+   "445717",
+   "445718",
+   "445719",
+   "445720",
+   "445721",
+   "445722",
+   "445723",
+   "445724",
+   "445725"
+  ]
+ },
+ "views/inference?model=qwen3.5&date=2026-10-21&gpus=b200&precisions=fp8&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=qwen3.5&date=2026-10-21",
+  "tag": "day",
+  "opts": {
+   "model": "qwen3.5",
+   "date": "2026-10-21",
+   "gpus": "b200",
+   "precisions": "fp8",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "445693",
+   "445694",
+   "445695",
+   "445696",
+   "445697",
+   "445698",
+   "445699",
+   "445700",
+   "445701",
+   "445702",
+   "445703",
+   "445704",
+   "445705",
+   "445706",
+   "445707",
+   "445708",
+   "445709",
+   "445710",
+   "445711",
+   "445712",
+   "445713",
+   "445714",
+   "445715",
+   "445716",
+   "445717",
+   "445718",
+   "445719",
+   "445720",
+   "445721",
+   "445722",
+   "445723",
+   "445724",
+   "445725"
+  ]
+ },
+ "views/inference?model=qwen3.5&date=2026-10-21&gpus=b200&precisions=fp8&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=qwen3.5&date=2026-10-21",
+  "tag": "day",
+  "opts": {
+   "model": "qwen3.5",
+   "date": "2026-10-21",
+   "gpus": "b200",
+   "precisions": "fp8",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "445693",
+   "445694",
+   "445695",
+   "445696",
+   "445697",
+   "445698",
+   "445699",
+   "445700",
+   "445701",
+   "445702",
+   "445703",
+   "445704",
+   "445705",
+   "445706",
+   "445707",
+   "445708",
+   "445709",
+   "445710",
+   "445711",
+   "445712",
+   "445713",
+   "445714",
+   "445715",
+   "445716",
+   "445717",
+   "445718",
+   "445719",
+   "445720",
+   "445721",
+   "445722",
+   "445723",
+   "445724",
+   "445725"
+  ]
+ },
+ "views/inference?model=qwen3.5&date=2026-10-21&gpus=b200&precisions=fp8&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=qwen3.5&date=2026-10-21",
+  "tag": "day",
+  "opts": {
+   "model": "qwen3.5",
+   "date": "2026-10-21",
+   "gpus": "b200",
+   "precisions": "fp8",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "445693",
+   "445694",
+   "445695",
+   "445696",
+   "445697",
+   "445698",
+   "445699",
+   "445700",
+   "445701",
+   "445702",
+   "445703",
+   "445704",
+   "445705",
+   "445706",
+   "445707",
+   "445708",
+   "445709",
+   "445710",
+   "445711",
+   "445712",
+   "445713",
+   "445714",
+   "445715",
+   "445716",
+   "445717",
+   "445718",
+   "445719",
+   "445720",
+   "445721",
+   "445722",
+   "445723",
+   "445724",
+   "445725"
+  ]
+ },
+ "views/inference?model=qwen3.5&date=2026-10-21&gpus=b200&precisions=fp8&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=qwen3.5&date=2026-10-21",
+  "tag": "day",
+  "opts": {
+   "model": "qwen3.5",
+   "date": "2026-10-21",
+   "gpus": "b200",
+   "precisions": "fp8",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "445693",
+   "445694",
+   "445695",
+   "445696",
+   "445697",
+   "445698",
+   "445699",
+   "445700",
+   "445701",
+   "445702",
+   "445703",
+   "445704",
+   "445705",
+   "445706",
+   "445707",
+   "445708",
+   "445709",
+   "445710",
+   "445711",
+   "445712",
+   "445713",
+   "445714",
+   "445715",
+   "445716",
+   "445717",
+   "445718",
+   "445719",
+   "445720",
+   "445721",
+   "445722",
+   "445723",
+   "445724",
+   "445725"
+  ]
+ },
+ "views/inference?model=qwen3.5&gpus=b200&precisions=fp8&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=qwen3.5",
+  "tag": "latest",
+  "opts": {
+   "model": "qwen3.5",
+   "gpus": "b200",
+   "precisions": "fp8",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "445693",
+   "445694",
+   "445695",
+   "445696",
+   "445697",
+   "445698",
+   "445699",
+   "445700",
+   "445701",
+   "445702",
+   "445703",
+   "445704",
+   "445705",
+   "445706",
+   "445707",
+   "445708",
+   "445709",
+   "445710",
+   "445711",
+   "445712",
+   "445713",
+   "445714",
+   "445715",
+   "445716",
+   "445717",
+   "445718",
+   "445719",
+   "445720",
+   "445721",
+   "445722",
+   "445723",
+   "445724",
+   "445725"
+  ]
+ },
+ "views/inference?model=qwen3.5&gpus=b200&precisions=fp8&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=qwen3.5",
+  "tag": "latest",
+  "opts": {
+   "model": "qwen3.5",
+   "gpus": "b200",
+   "precisions": "fp8",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "445693",
+   "445694",
+   "445695",
+   "445696",
+   "445697",
+   "445698",
+   "445699",
+   "445700",
+   "445701",
+   "445702",
+   "445703",
+   "445704",
+   "445705",
+   "445706",
+   "445707",
+   "445708",
+   "445709",
+   "445710",
+   "445711",
+   "445712",
+   "445713",
+   "445714",
+   "445715",
+   "445716",
+   "445717",
+   "445718",
+   "445719",
+   "445720",
+   "445721",
+   "445722",
+   "445723",
+   "445724",
+   "445725"
+  ]
+ },
+ "views/inference?model=qwen3.5&gpus=b200&precisions=fp8&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=qwen3.5",
+  "tag": "latest",
+  "opts": {
+   "model": "qwen3.5",
+   "gpus": "b200",
+   "precisions": "fp8",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "445693",
+   "445694",
+   "445695",
+   "445696",
+   "445697",
+   "445698",
+   "445699",
+   "445700",
+   "445701",
+   "445702",
+   "445703",
+   "445704",
+   "445705",
+   "445706",
+   "445707",
+   "445708",
+   "445709",
+   "445710",
+   "445711",
+   "445712",
+   "445713",
+   "445714",
+   "445715",
+   "445716",
+   "445717",
+   "445718",
+   "445719",
+   "445720",
+   "445721",
+   "445722",
+   "445723",
+   "445724",
+   "445725"
+  ]
+ },
+ "views/inference?model=qwen3.5&gpus=b200&precisions=fp8&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=qwen3.5",
+  "tag": "latest",
+  "opts": {
+   "model": "qwen3.5",
+   "gpus": "b200",
+   "precisions": "fp8",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "445693",
+   "445694",
+   "445695",
+   "445696",
+   "445697",
+   "445698",
+   "445699",
+   "445700",
+   "445701",
+   "445702",
+   "445703",
+   "445704",
+   "445705",
+   "445706",
+   "445707",
+   "445708",
+   "445709",
+   "445710",
+   "445711",
+   "445712",
+   "445713",
+   "445714",
+   "445715",
+   "445716",
+   "445717",
+   "445718",
+   "445719",
+   "445720",
+   "445721",
+   "445722",
+   "445723",
+   "445724",
+   "445725"
+  ]
+ },
+ "views/inference?model=minimaxm31flash&runId=40072566487&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=minimaxm31flash&runId=40072566487&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "minimaxm31flash",
+   "runId": 40072566487,
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "446346",
+   "446347",
+   "446348",
+   "446349",
+   "446350",
+   "446351",
+   "446352"
+  ]
+ },
+ "views/inference?model=minimaxm31flash&runId=40072566487&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=minimaxm31flash&runId=40072566487&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "minimaxm31flash",
+   "runId": 40072566487,
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "446346",
+   "446347",
+   "446348",
+   "446349",
+   "446350",
+   "446351",
+   "446352"
+  ]
+ },
+ "views/inference?model=minimaxm31flash&runId=40072566487&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=minimaxm31flash&runId=40072566487&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "minimaxm31flash",
+   "runId": 40072566487,
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "446346",
+   "446347",
+   "446348",
+   "446349",
+   "446350",
+   "446351",
+   "446352"
+  ]
+ },
+ "views/inference?model=minimaxm31flash&runId=40072566487&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=minimaxm31flash&runId=40072566487&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "minimaxm31flash",
+   "runId": 40072566487,
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "446346",
+   "446347",
+   "446348",
+   "446349",
+   "446350",
+   "446351",
+   "446352"
+  ]
+ },
+ "views/inference?model=minimaxm31flash&date=2026-10-24&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=minimaxm31flash&date=2026-10-24",
+  "tag": "day",
+  "opts": {
+   "model": "minimaxm31flash",
+   "date": "2026-10-24",
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "446346",
+   "446347",
+   "446348",
+   "446349",
+   "446350",
+   "446351",
+   "446352"
+  ]
+ },
+ "views/inference?model=minimaxm31flash&date=2026-10-24&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=minimaxm31flash&date=2026-10-24",
+  "tag": "day",
+  "opts": {
+   "model": "minimaxm31flash",
+   "date": "2026-10-24",
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "446346",
+   "446347",
+   "446348",
+   "446349",
+   "446350",
+   "446351",
+   "446352"
+  ]
+ },
+ "views/inference?model=minimaxm31flash&date=2026-10-24&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=minimaxm31flash&date=2026-10-24",
+  "tag": "day",
+  "opts": {
+   "model": "minimaxm31flash",
+   "date": "2026-10-24",
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "446346",
+   "446347",
+   "446348",
+   "446349",
+   "446350",
+   "446351",
+   "446352"
+  ]
+ },
+ "views/inference?model=minimaxm31flash&date=2026-10-24&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=minimaxm31flash&date=2026-10-24",
+  "tag": "day",
+  "opts": {
+   "model": "minimaxm31flash",
+   "date": "2026-10-24",
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "446346",
+   "446347",
+   "446348",
+   "446349",
+   "446350",
+   "446351",
+   "446352"
+  ]
+ },
+ "views/inference?model=minimaxm31flash&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=minimaxm31flash",
+  "tag": "latest",
+  "opts": {
+   "model": "minimaxm31flash",
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "446346",
+   "446347",
+   "446348",
+   "446349",
+   "446350",
+   "446351",
+   "446352"
+  ]
+ },
+ "views/inference?model=minimaxm31flash&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=minimaxm31flash",
+  "tag": "latest",
+  "opts": {
+   "model": "minimaxm31flash",
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "446346",
+   "446347",
+   "446348",
+   "446349",
+   "446350",
+   "446351",
+   "446352"
+  ]
+ },
+ "views/inference?model=minimaxm31flash&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=minimaxm31flash",
+  "tag": "latest",
+  "opts": {
+   "model": "minimaxm31flash",
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "446346",
+   "446347",
+   "446348",
+   "446349",
+   "446350",
+   "446351",
+   "446352"
+  ]
+ },
+ "views/inference?model=minimaxm31flash&gpus=b200&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=minimaxm31flash",
+  "tag": "latest",
+  "opts": {
+   "model": "minimaxm31flash",
+   "gpus": "b200",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "446346",
+   "446347",
+   "446348",
+   "446349",
+   "446350",
+   "446351",
+   "446352"
+  ]
+ },
+ "views/inference?model=minimaxm31flash&runId=40211526054&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=minimaxm31flash&runId=40211526054&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "minimaxm31flash",
+   "runId": 40211526054,
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "446461",
+   "446462",
+   "446463",
+   "446464",
+   "446465",
+   "446466",
+   "446467",
+   "446468",
+   "446469",
+   "446470",
+   "446471",
+   "446472",
+   "446473"
+  ]
+ },
+ "views/inference?model=minimaxm31flash&runId=40211526054&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=minimaxm31flash&runId=40211526054&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "minimaxm31flash",
+   "runId": 40211526054,
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "446461",
+   "446462",
+   "446463",
+   "446464",
+   "446465",
+   "446466",
+   "446467",
+   "446468",
+   "446469",
+   "446470",
+   "446471",
+   "446472",
+   "446473"
+  ]
+ },
+ "views/inference?model=minimaxm31flash&runId=40211526054&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=minimaxm31flash&runId=40211526054&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "minimaxm31flash",
+   "runId": 40211526054,
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "446461",
+   "446462",
+   "446463",
+   "446464",
+   "446465",
+   "446466",
+   "446467",
+   "446468",
+   "446469",
+   "446470",
+   "446471",
+   "446472",
+   "446473"
+  ]
+ },
+ "views/inference?model=minimaxm31flash&runId=40211526054&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=minimaxm31flash&runId=40211526054&exactRun=true",
+  "tag": "run",
+  "opts": {
+   "model": "minimaxm31flash",
+   "runId": 40211526054,
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "446461",
+   "446462",
+   "446463",
+   "446464",
+   "446465",
+   "446466",
+   "446467",
+   "446468",
+   "446469",
+   "446470",
+   "446471",
+   "446472",
+   "446473"
+  ]
+ },
+ "views/inference?model=minimaxm31flash&date=2026-10-26&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=minimaxm31flash&date=2026-10-26",
+  "tag": "day",
+  "opts": {
+   "model": "minimaxm31flash",
+   "date": "2026-10-26",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "446461",
+   "446462",
+   "446463",
+   "446464",
+   "446465",
+   "446466",
+   "446467",
+   "446468",
+   "446469",
+   "446470",
+   "446471",
+   "446472",
+   "446473"
+  ]
+ },
+ "views/inference?model=minimaxm31flash&date=2026-10-26&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=minimaxm31flash&date=2026-10-26",
+  "tag": "day",
+  "opts": {
+   "model": "minimaxm31flash",
+   "date": "2026-10-26",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "446461",
+   "446462",
+   "446463",
+   "446464",
+   "446465",
+   "446466",
+   "446467",
+   "446468",
+   "446469",
+   "446470",
+   "446471",
+   "446472",
+   "446473"
+  ]
+ },
+ "views/inference?model=minimaxm31flash&date=2026-10-26&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=minimaxm31flash&date=2026-10-26",
+  "tag": "day",
+  "opts": {
+   "model": "minimaxm31flash",
+   "date": "2026-10-26",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "446461",
+   "446462",
+   "446463",
+   "446464",
+   "446465",
+   "446466",
+   "446467",
+   "446468",
+   "446469",
+   "446470",
+   "446471",
+   "446472",
+   "446473"
+  ]
+ },
+ "views/inference?model=minimaxm31flash&date=2026-10-26&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=minimaxm31flash&date=2026-10-26",
+  "tag": "day",
+  "opts": {
+   "model": "minimaxm31flash",
+   "date": "2026-10-26",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "446461",
+   "446462",
+   "446463",
+   "446464",
+   "446465",
+   "446466",
+   "446467",
+   "446468",
+   "446469",
+   "446470",
+   "446471",
+   "446472",
+   "446473"
+  ]
+ },
+ "views/inference?model=minimaxm31flash&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=false&optimal=false": {
+  "source": "benchmarks?model=minimaxm31flash",
+  "tag": "latest",
+  "opts": {
+   "model": "minimaxm31flash",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "446461",
+   "446462",
+   "446463",
+   "446464",
+   "446465",
+   "446466",
+   "446467",
+   "446468",
+   "446469",
+   "446470",
+   "446471",
+   "446472",
+   "446473"
+  ]
+ },
+ "views/inference?model=minimaxm31flash&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p75&best=true&optimal=true": {
+  "source": "benchmarks?model=minimaxm31flash",
+  "tag": "latest",
+  "opts": {
+   "model": "minimaxm31flash",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p75",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "446461",
+   "446462",
+   "446463",
+   "446464",
+   "446465",
+   "446466",
+   "446467",
+   "446468",
+   "446469",
+   "446470",
+   "446471",
+   "446472",
+   "446473"
+  ]
+ },
+ "views/inference?model=minimaxm31flash&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=false&optimal=false": {
+  "source": "benchmarks?model=minimaxm31flash",
+  "tag": "latest",
+  "opts": {
+   "model": "minimaxm31flash",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "false",
+   "optimal": "false"
+  },
+  "targets": [
+   "446461",
+   "446462",
+   "446463",
+   "446464",
+   "446465",
+   "446466",
+   "446467",
+   "446468",
+   "446469",
+   "446470",
+   "446471",
+   "446472",
+   "446473"
+  ]
+ },
+ "views/inference?model=minimaxm31flash&gpus=gb300&precisions=fp4&scenario=agentic-traces&metric=y_tpPerGpu&xmode=interactivity&percentile=p90&best=true&optimal=true": {
+  "source": "benchmarks?model=minimaxm31flash",
+  "tag": "latest",
+  "opts": {
+   "model": "minimaxm31flash",
+   "gpus": "gb300",
+   "precisions": "fp4",
+   "scenario": "agentic-traces",
+   "metric": "y_tpPerGpu",
+   "xmode": "interactivity",
+   "percentile": "p90",
+   "best": "true",
+   "optimal": "true"
+  },
+  "targets": [
+   "446461",
+   "446462",
+   "446463",
+   "446464",
+   "446465",
+   "446466",
+   "446467",
+   "446468",
+   "446469",
+   "446470",
+   "446471",
+   "446472",
+   "446473"
+  ]
+ }
+}

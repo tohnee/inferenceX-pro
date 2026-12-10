@@ -1,0 +1,14 @@
+<h1>哪些历史测点发生了同源覆盖</h1>
+<p>以生产回执确认顺序，用原始文件和发布提交重建数值。按点 ID 查证据，或在下方对比两种纠正情景的前沿。</p>
+<div class="cards"><div class="card"><strong>6,462</strong>公开历史点</div><div class="card"><strong>6,178</strong>原件已归属</div><div class="card"><strong>142</strong>证实曾覆盖</div><div class="card"><strong>2</strong>仍读到覆盖值</div></div>
+<h2>按测点查证据</h2><div class="controls"><input aria-label="搜索点或运行号" id="search" placeholder="点 ID、工件、模型或运行号"><select id="category" aria-label="分类"><option value="">所有分类</option></select><button data-id="445708">#445708</button><button data-id="445709">#445709</button><button data-id="444916">三份来源</button></div>
+<p id="count" class="muted"></p><section><table id="ledger"><thead><tr><th>点 ID</th><th>日期</th><th>模型</th><th>来源运行</th><th>证据分类</th></tr></thead><tbody id="list"></tbody></table></section>
+<div class="controls" id="page"><button id="prev">上一页</button><button id="next">下一页</button> <a href="results/points.csv">完整 CSV</a></div>
+<div id="detail" class="stage"></div><section id="fields"></section>
+<h2>图表前沿会怎样变化</h2>
+<p>选择源运行和分位数，切换公开读数与本地预演。横轴为交互速度，纵轴为每 GPU 吞吐量。实心表示当前前沿成员，空心表示同群其他点，橙色标出重点测点。悬停可读数。</p>
+<div class="controls"><select id="scope" aria-label="情景"><option value="migration">迁移 14 点的完整响应口径</option><option value="release">恢复 2 点的历史缓存率</option></select><select id="pct" aria-label="分位数"><option value="p75">P75</option><option value="p90">P90</option></select><button id="before" class="focus">公开读数</button><button id="after">预演后</button></div>
+<svg id="plot" viewBox="0 0 770 300" aria-label="同群散点图" role="img"></svg><p id="note" class="stage"></p>
+<p><a href="frontier/changes.csv">逐点坐标差异</a> · <a href="results/historical-fields.csv">180 项历史覆盖</a> · <a href="results/dry-run.csv">恢复发布口径</a> · <a href="results/migration.csv">口径迁移</a></p>
+<script>const data=__DATA__;</script>
+<script src="reader.js"></script>

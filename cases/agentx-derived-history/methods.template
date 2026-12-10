@@ -1,0 +1,39 @@
+## 如何定位第一次偏离
+
+对每个 ID，读取 [精确源运行 API](https://inferencex.semianalysis.com/api/v1/benchmarks?model=qwen3.5&runId=38580932618&exactRun=true) 的完整指标。仅用历史列表枚举会遗漏部分时延统计，查单次运行时要传 `exactRun=true`。核查对象为 32 个时延及交互速度字段（8 种统计 × ITL/速度 × 普通/完整响应），另有 GPU 和 CPU 两个缓存率。是否存在键也参与判断。每 GPU 吞吐量作为前沿纵轴及未改字段对照。[精确运行快照](sources/exact.jsonl.gz) · [逐点比较的数值](results/evidence.jsonl.gz)
+
+| 层次 | 执行方法 | 核查覆盖 |
+|---|---|---|
+| 请求时延 | 从原始汇总将毫秒转成秒，求完整响应 ITL 的倒数，与 [生产者](https://github.com/SemiAnalysisAI/InferenceX/blob/86b4838bee9107d22b839914aee3bf01a3b823d7/inferencex-e2e/infx/results/agentic/request_metrics.py#L72-L91)和 [App 映射](https://github.com/SemiAnalysisAI/InferenceX-app/blob/3aa13aded9b8636c8c1ef3594f8a75303415ee7f/packages/db/src/etl/benchmark-mapper.ts#L218-L257)分别对比。生产者的完整响应速度使用舍入前的 ITL，App 常用的速度别名使用映射后的 ITL。检验这个顺序，避免把五位小数精度差计作损失 | 6,001 个现代点的原始汇总均含显式值，6 个 ITL 统计与聚合一致，5 个速度统计与 API 一致，采用五位小数容差。177 个旧点全部检查了完整请求文件 |
+| 逐请求复算 | 去掉错误和非 profiling 记录。优先取正的 `full_response_inter_token_latency`。否则以完整解码时间除以 `OSL−1`，完整解码时间优先取 `full_decode_duration`，缺失时取请求时长减 TTFT。仅采用有效正值。分位数线性插值，速度为对应 ITL 统计的倒数，速度标准差取逐请求倒数的总体标准差。只有当聚合缺少 `median_full_response_itl` 时 App 才合并这 32 项 | {{full}} 点已读取完整 JSONL，{{summary_only}} 点按原始汇总、聚合和公开请求元组核验，未对这些点的整份 JSONL 重新算分位数。#445010 原件无可用完整响应样本，归属可定，时延不可估。[独立代码](sources/measure.ts) · [逐工件结果](sources/requests.jsonl.gz) · [官方定义](https://github.com/SemiAnalysisAI/InferenceX-app/blob/3aa13aded9b8636c8c1ef3594f8a75303415ee7f/packages/db/src/etl/full-response-interactivity.ts#L64-L130) |
+| 服务器缓存率 | 先按 CSV 计数、引擎和缓存来源计算命中数/提示词数。单个服务器导出中按时间片去重、镜像端点、预填充角色、warmup 处理可能改变结果。对重点点读取完整服务器 JSON，提取图表所用键，执行发布时和现行的图表计算，按历史版本复算。现行分子为命中 token 数，分母为提示词数，剔除 warmup，GPU+CPU 命中数超过分母时跳过回填。按相对容差 2×10⁻¹¹、绝对容差 10⁻¹³ 比较已入库数值 | {{native}} 点已读取时间片 JSON，{{csv_only}} 点以原始 CSV 做独立筛查，45 点缺少服务器计数文件。深查优先覆盖明确顺序、疑似回退、旧口径和混用案例，以及部分 CSV 有差异的点。CSV 是筛查手段，单凭其差异不认定退化。[计数方法](scan/model.py) · [时间片](sources/native.jsonl.gz) · [现行口径](https://github.com/SemiAnalysisAI/InferenceX-app/blob/3aa13aded9b8636c8c1ef3594f8a75303415ee7f/packages/db/src/etl/trace-replay-ingest.ts#L96-L118) |
+
+**候选筛查与因果核查分两步。** 初筛查找 API 的某个目标字段等于聚合映射、且与可得原始计数或请求复算不同的情形。另检查 34 项整组退回映射值的情况，有 199 点整组相同，2 点已证实留存，2 点事务失败，150 点在现行计算中无可回填缓存率，45 点无服务器原件。逐字段检验还识别 14 点仅时延符合退化特征。其余点即使已偏离整组映射值，仍会检查生产顺序，以发现曾覆盖后变更的历史案例。深查采用有目的选样和按压缩大小扩展，未对每个工件都下载全部大成员。冻结的选择可由 [selection.py](sources/selection.py) 导出，能用 [单点脚本](recompute.sh)补查任一点。{{csv_unresolved}} 点的 CSV 与 API 有差异但未闭合时间片核验，保留为未知。只在请求或服务器确有可估算值时作数值断言。
+
+### 生产判据
+
+1. 枚举 2026-07-01 至 12-06 两条 App 入库工作流，含重跑的每一尝试。951 份日志中 630 份可读，321 份 HTTP 410。筛出 601 个明确标注生产目标、唯一 `SOURCE_RUN_ID` 且有逐文件写入回执的作业，涉及可匹配源运行的 4,979 点。另检索重算工作流及 [生产维护回执](https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/46673668773)。[工作流元数据](receipts/runs.gz) · [解析结果](receipts/jobs.jsonl.gz)
+2. 单点文件要匹配源运行和工件目录，只接受返回一个 ID 的写入。对整批文件查验归档的 `agg_bmk.json`，要求匹配槽位只有一行且与单点 JSON 完整相等，若有多个副本则每份都要符合。只将全部为冲突更新的整批回执作为第二次覆盖证明。[整批原件](receipts/bulk.jsonl.gz) · [匹配规则](scan/order.py)
+3. 同一工件先有缓存回填行，再有事务完成行。后续文件必须在事务完成之后开始处理，且确认冲突更新。跨作业还要有“无未关联行”的跳过回执。核对生产轨迹 ID、完整 profile/server 哈希及本次公开轨迹的请求元组。作业级成功、两次下载、重复配置、事务中打印“更新”和多次维护扫描都不足以单独证明该点退化。[严格判定](scan/audit.py)
+4. 142 点的后一次作业均成功。首次作业中 127 点所属作业成功，另 15 点在轨迹事务已经提交后作业整体以失败结束，仍有逐点事务完成回执和后续生产附件指纹。仅 48 点有首作业的 ID 抽样回读，38 点有后作业的 ID 抽样回读，其他点通过源运行、唯一文件、轨迹 ID 和完整性清单联接。
+5. 用作业 `head_sha` 从本地 Git 对象提取真实代码，在原件上执行两次写入各自版本的映射器。计算首次回填与后次映射的逐键差异，确认历史 SQL 将整份 `metrics` 替换、保留轨迹外键。常规性能回读只打印部分点和吞吐，缓存率数值是用记录的输入和代码复算得到的。无法从客户端时间戳推断数据库精确提交时刻，无法确定中间值对外展示持续时间。[19 个提交及函数行号](receipts/revisions.json) · [映射结果](sources/mapper.jsonl.gz)
+
+### 两个留存点的逐步证据
+
+[源运行 38580932618](https://github.com/SemiAnalysisAI/InferenceX/actions/runs/38580932618) 测量 Qwen3.5、B200、SGLang、FP8。两个生产作业均使用提交 `3ea11c8a407b093a84cd82f403322e7e9cd87812`，以下行号来自各自原始作业日志，时间为 UTC。完整工件和 JSON 的 SHA-256、测量 UUID 和生产附件指纹可从[逐点清单](results/points.csv)、[完整性记录](receipts/integrity.jsonl.gz)交叉检查。
+
+| 阶段 | #445708 | #445709 |
+|---|---|---|
+| 原始工件 → 单点聚合 | 11917426792 → 11917262247 | 11913011191 → 11912301288 |
+| [首次生产写入](https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/39651139355) 10 月 21 日约 18:23 | L1188 新行，L1294 缓存回填，L1296 事务完成，轨迹 4310 | L1218 新行，L1324 缓存回填，L1326 事务完成，轨迹 4311 |
+| [二次生产写入](https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/39651212140) 约 18:33 | L1000 冲突更新，L1006 跳过轨迹 | L1014 冲突更新，L1020 跳过轨迹 |
+| 发布时的命中速率之和 / 提示词速率之和 | 424,919,232 / 448,800,488.6565751 | 502,062,016 / 529,829,900.17572623 |
+| 现行 profiling 阶段的 HBM 命中数 / 提示词数 | 424,919,232 / 424,614,996 | 502,062,016 / 500,759,422 |
+| 现行代码 | 命中数多 304,236，返回 null | 命中数多 1,302,594，返回 null |
+
+[历史缓存率函数](https://github.com/SemiAnalysisAI/InferenceX-app/blob/3ea11c8a407b093a84cd82f403322e7e9cd87812/packages/db/src/etl/trace-replay-ingest.ts#L78-L101)计算图表各时间片的速率之和之比。[历史 SQL](https://github.com/SemiAnalysisAI/InferenceX-app/blob/3ea11c8a407b093a84cd82f403322e7e9cd87812/packages/db/src/etl/benchmark-ingest.ts#L103-L141)重新写入聚合指标，仅额外保留 KV 池容量。[轨迹写入](https://github.com/SemiAnalysisAI/InferenceX-app/blob/3ea11c8a407b093a84cd82f403322e7e9cd87812/packages/db/src/etl/trace-replay-ingest.ts#L229-L242)只处理尚未关联轨迹的行。**首次偏离发生在第二次基准行 upsert 返回时。** 其后跳过附件使这一值保留。以两个点的[原件](witness/inputs/)在临时 PostgreSQL 执行该提交的正式映射、写入和轨迹函数，逐阶段记录整份 JSON。两点各有 99 个指标键，第二次写后各仅 GPU 缓存率改变，点 ID 与轨迹外键不变。临时库分配自己的 ID，生产 ID 用于取证联接。[#445708 再次取证](witness/live-445708.json) · [#445709 再次取证](witness/live-445709.json) · [离线执行记录](witness/transaction.json) · [执行脚本](witness/run.sh)
+
+一个整批覆盖实例是 [#443232 的生产作业](https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/36280179230)。L602 确认单点写入，L705 确认回填事务完成，L762 确认整批冲突更新，整批工件 ID 为 10918332423。在 180 个字段中，142 个为 GPU 命中率、38 个为 CPU 命中率。15 项键消失，其余 165 项值改变。47 项数值差在五位小数舍入范围内，最大的可比较绝对差出现在 #442937，81.204912% → 69.134%，下降 12.070912 个百分点，现行又为 81.204912%。用“退化”描述派生字段被覆盖，数值可上升也可下降。[逐项幅度](results/historical-fields.csv)
+
+**【已证实事实】版本变化会改变恢复后的合理值。** 178 个已与现行重算一致的字段中，45 个也等于最初回填值，133 个与最初值不同，涉及 100 点。持续沿用首次计算结果会误改这些字段。5 次维护快照提供哈希和版本，无法据此锁定具体哪次维护写入了后来的每个数值。对两个留存点，也无法证明从第二次写入到采证日始终没有中间变更。
+
