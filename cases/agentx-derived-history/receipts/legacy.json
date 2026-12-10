@@ -1,0 +1,82 @@
+{
+  "source": {
+    "id": 31042542308,
+    "path": ".github/workflows/run-sweep.yml",
+    "run_attempt": 1,
+    "conclusion": "success",
+    "status": "completed",
+    "event": "pull_request",
+    "head_sha": "eb1e4107ac078fa736735066c90b2ef457babab0",
+    "created_at": "2026-08-05T20:06:44Z",
+    "updated_at": "2026-08-06T11:33:22Z",
+    "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31042542308"
+  },
+  "points": {},
+  "production_dispatches": [
+    {
+      "attempt": 1,
+      "archive": "31149129989-logs_attempt_1.zip",
+      "url": "https://storage.googleapis.com/inferencemax-gha-backup/2026-08-07/Run_Sweep_-_perf_agentx___refresh_Qwen3_5_GB300_recipes_with_correct_metrics___2477_____perf_agentx__31149129989/logs_attempt_1.zip?generation=1786083838178728",
+      "member": "0_trigger-agentic-ingest.txt",
+      "merge": {
+        "id": 31149129989,
+        "path": ".github/workflows/run-sweep.yml",
+        "run_attempt": 1,
+        "conclusion": "success",
+        "status": "completed",
+        "event": "push",
+        "head_sha": "f7d435c61101f4b62c61f5e7b62273ba4449bfe5",
+        "created_at": "2026-08-07T04:59:24Z",
+        "updated_at": "2026-08-07T05:00:11Z",
+        "html_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/31149129989"
+      },
+      "lines": [
+        {
+          "n": 38,
+          "text": "2026-08-07T05:00:09.1181527Z       \"source-run-id\": \"31042542308\","
+        },
+        {
+          "n": 39,
+          "text": "2026-08-07T05:00:09.1182302Z       \"merge-run-id\": \"31149129989\","
+        },
+        {
+          "n": 40,
+          "text": "2026-08-07T05:00:09.1182989Z       \"database-target\": \"production\""
+        }
+      ],
+      "app_candidates": [
+        {
+          "id": 31149174172,
+          "path": ".github/workflows/ingest-agentic-results.yml",
+          "run_attempt": 1,
+          "conclusion": "success",
+          "status": "completed",
+          "event": "repository_dispatch",
+          "head_sha": "c7d0313c23919a72cdee6ccd58d26a7cd6d151cb",
+          "created_at": "2026-08-07T05:00:13Z",
+          "updated_at": "2026-08-07T05:04:54Z",
+          "html_url": "https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/31149174172",
+          "gcs_job_logs": 0,
+          "jobs": [
+            {
+              "id": 92775056838,
+              "name": "Ingest agentic benchmark results",
+              "conclusion": "success",
+              "html_url": "https://github.com/SemiAnalysisAI/InferenceX-app/actions/runs/31149174172/job/92775056838",
+              "log": {
+                "http": 410
+              }
+            }
+          ],
+          "artifact_count": 0
+        }
+      ]
+    }
+  ],
+  "pr": {
+    "number": 2477,
+    "merged_at": "2026-08-07T04:59:21Z",
+    "merge_commit_sha": "f7d435c61101f4b62c61f5e7b62273ba4449bfe5",
+    "html_url": "https://github.com/SemiAnalysisAI/InferenceX/pull/2477"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "total": 6462,
+  "raw": 6178,
+  "dry": {
+    "policy_migration": 448,
+    "restore_release_definition": 2
+  },
+  "hold": {
+    "mixed_hold": 55,
+    "trace_failed_hold": 2
+  },
+  "historical_fields": 180,
+  "removed": 15,
+  "ordered": 142,
+  "persistent": [
+    "445708",
+    "445709"
+  ],
+  "confirmed_sources": 22,
+  "paths": {
+    "individual": 89,
+    "bulk": 53
+  },
+  "points_with_source_jobs": 4979,
+  "counts": {
+    "status": {
+      "no_signature": 5013,
+      "signature_only": 14,
+      "unverifiable": 1276,
+      "mixed_source": 15,
+      "confirmed": 142,
+      "trace_failed": 2
+    },
+    "why": {
+      "no_positive_evidence": 5013,
+      "consistent_pre_full_response": 14,
+      "csv_diff": 732,
+      "attachment_identifies_other_measurement": 15,
+      "no_counts": 86,
+      "guard_or_no_data": 173,
+      "raw_inventory_empty": 13,
+      "later_different": 140,
+      "source_repository_unknown": 213,
+      "db_error": 2,
+      "no_full_latency_samples": 1,
+      "persists": 2,
+      "no_positive_source_run": 8,
+      "source_outside_public_inferencex": 50
+    },
+    "repeat": {
+      "unknown": 1483,
+      "one_ack": 4452,
+      "dup_only": 59,
+      "two_ack": 468
+    },
+    "source_matches": {
+      "18": 6177,
+      "8": 1
+    },
+    "timeline_http": {
+      "ok": 6419,
+      "http_404": 43
+    },
+    "timeline": {
+      "same": 6161,
+      "other": 15,
+      "unknown": 2
+    },
+    "profile_identity": {
+      "same": 5571,
+      "other": 15,
+      "unknown": 592
+    },
+    "server_identity": {
+      "same": 1341,
+      "unknown": 4822,
+      "other": 15
+    },
+    "log_identity": {
+      "same": 6104,
+      "other": 15,
+      "ambiguous": 2,
+      "unknown": 57
+    },
+    "log_test": {
+      "prefix": 6104,
+      "whole": 17,
+      "unresolved": 57
+    },
+    "cache_test": {
+      "timeslices": 1387,
+      "csv": 4746,
+      "none": 45
+    },
+    "request_level": {
+      "full": 5984,
+      "summary": 194
+    },
+    "cache_screen": {
+      "time_match": 1195,
+      "csv_match": 3973,
+      "csv_diff": 732,
+      "time_diff": 17,
+      "no_counts": 86,
+      "guard_or_no_data": 175
+    },
+    "source_summary_delta": {
+      "0": 6178
+    },
+    "profile_summary_match": {
+      "None": 371,
+      "True": 5807
+    },
+    "csv_uuid_match": {
+      "True": 6133,
+      "None": 45
+    },
+    "summary_stats": {
+      "0": 177,
+      "6": 6001
+    },
+    "latency_diffs": {
+      "0": 6163,
+      "32": 15
+    }
+  }
+}

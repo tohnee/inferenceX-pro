@@ -1,0 +1,311 @@
+{
+  "stage": "after",
+  "context": {
+    "database": "history_lab",
+    "reader": "lab_reader",
+    "rows": 571,
+    "can_write": false
+  },
+  "responses": {
+    "/api/v1/benchmark-siblings?id=439242": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/benchmark-siblings?id=439301": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/benchmark-siblings?id=439555": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/benchmark-siblings?id=439560": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/benchmark-siblings?id=439567": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/benchmark-siblings?id=440062": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/benchmark-siblings?id=445010": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/benchmark-siblings?id=9439242": {
+      "status": 200,
+      "sha256": "e6a569f323bbabc55feb10df04bcff8dfc8b15e3b16aa70e92436dfc01c16e85"
+    },
+    "/api/v1/benchmark-siblings?id=9439301": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/benchmark-siblings?id=9439555": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/benchmark-siblings?id=9439560": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/benchmark-siblings?id=9439567": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/benchmark-siblings?id=9440062": {
+      "status": 200,
+      "sha256": "0cd665d2a6c2a0ce9ca506913b602d64fb717ee3a5e906f17b1d6fb5eb71c89b"
+    },
+    "/api/v1/benchmark-siblings?id=9445010": {
+      "status": 200,
+      "sha256": "c77e2c24c1feb592e7881d11e563bcd4e859ce6130b00fb4b586dee95080efcb"
+    },
+    "/api/v1/benchmarks/history?model=glm5.2&benchmarkType=agentic_traces": {
+      "status": 200,
+      "sha256": "d5ad22e98b14af03a6adbb787f1466ad82206ac806698efabcfe1a67b067dd41"
+    },
+    "/api/v1/benchmarks/history?model=kimik3&benchmarkType=agentic_traces": {
+      "status": 200,
+      "sha256": "bba43ba8c35ddabd2400247320553a8ee722c8eb6cd401c369c7118691996c84"
+    },
+    "/api/v1/benchmarks/history?model=minimaxm3&benchmarkType=agentic_traces": {
+      "status": 200,
+      "sha256": "15f26084ae2a1ed118fc8f35e17fe2b87745256c5b7753c512e40ed9078be54c"
+    },
+    "/api/v1/benchmarks?model=glm5.2": {
+      "status": 200,
+      "sha256": "8e87303bf552606ab859f4dc13f10b202b3cf8afbc8785d1627163f24a891234"
+    },
+    "/api/v1/benchmarks?model=glm5.2&date=2026-08-08": {
+      "status": 200,
+      "sha256": "51ab64e4e65df4365a9ceb7b5baa0f6ff3259cc1b108f66c68e49f2b74605546"
+    },
+    "/api/v1/benchmarks?model=glm5.2&date=2026-08-19": {
+      "status": 200,
+      "sha256": "92b6557d4e5ff90e64bca032c34ee843b698c011b2f29853a9730bd81fac7c6c"
+    },
+    "/api/v1/benchmarks?model=glm5.2&runId=31141585420&exactRun=true": {
+      "status": 200,
+      "sha256": "4b5b48435daf802676909008bcc4eed11b093ebdf84ed030e2cf76e5832b63a7"
+    },
+    "/api/v1/benchmarks?model=glm5.2&runId=31229823255&exactRun=true": {
+      "status": 200,
+      "sha256": "a14d2606ce272945c4b57d131bf49e61a9e737454f71d07226a8c5b1f99b72e0"
+    },
+    "/api/v1/benchmarks?model=glm5.2&runId=31765309673&exactRun=true": {
+      "status": 200,
+      "sha256": "aacb97d050af79e66ba29ec970e2068527b5a295ea4fb4e663f69f24aad7f54e"
+    },
+    "/api/v1/benchmarks?model=kimik3&runId=38451594384&exactRun=true": {
+      "status": 200,
+      "sha256": "3cf91424981a8750ef3361de695cf6ece5c07feb145aa192371344b4958f6272"
+    },
+    "/api/v1/benchmarks?model=minimaxm3&runId=31558297538&exactRun=true": {
+      "status": 200,
+      "sha256": "15f26084ae2a1ed118fc8f35e17fe2b87745256c5b7753c512e40ed9078be54c"
+    },
+    "/api/v1/request-chart-data?id=439242": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/request-chart-data?id=439301": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/request-chart-data?id=439555": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/request-chart-data?id=439560": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/request-chart-data?id=439567": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/request-chart-data?id=440062": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/request-chart-data?id=445010": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/request-chart-data?id=9439242": {
+      "status": 200,
+      "sha256": "cfd5cb106518c209f543ba893dd7442c58a34f61db470d97d69ac979ddc9edc4"
+    },
+    "/api/v1/request-chart-data?id=9439301": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/request-chart-data?id=9439555": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/request-chart-data?id=9439560": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/request-chart-data?id=9439567": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/request-chart-data?id=9440062": {
+      "status": 200,
+      "sha256": "7386ba806c5239aae34fd9c98372494c8060afe70a3fbf420793b855f42ea650"
+    },
+    "/api/v1/request-chart-data?id=9445010": {
+      "status": 200,
+      "sha256": "2f6082ad09cfbc8b163c7ff457077e8b79ee925407b8743b55655e823f27b990"
+    },
+    "/api/v1/request-timeline?id=439242": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/request-timeline?id=439301": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/request-timeline?id=439555": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/request-timeline?id=439560": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/request-timeline?id=439567": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/request-timeline?id=440062": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/request-timeline?id=445010": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/request-timeline?id=9439242": {
+      "status": 200,
+      "sha256": "a6e7dc29a48e34232d70440e7320760bd66300767db0560b9260cb43d1251e67"
+    },
+    "/api/v1/request-timeline?id=9439301": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/request-timeline?id=9439555": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/request-timeline?id=9439560": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/request-timeline?id=9439567": {
+      "status": 404,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    },
+    "/api/v1/request-timeline?id=9440062": {
+      "status": 200,
+      "sha256": "3c2de8af59a570fbed4be7a2dbaca2f2e98131aca867142ce8c5240c993a5baf"
+    },
+    "/api/v1/request-timeline?id=9445010": {
+      "status": 200,
+      "sha256": "d2f330356dc7a3aa192b2cffc505ed660513ffebb9e27df430c01635ecfbcf46"
+    },
+    "/api/v1/trace-availability?ids=439242,439301,439555,439560,439567,440062,445010,9439242,9439301,9439555,9439560,9439567,9440062,9445010": {
+      "status": 200,
+      "sha256": "b1c98865f5348b896cf881a89873068d5191cc2ad70e203d9e88c151ef10b140"
+    },
+    "/api/v1/views/inference?model=glm5.2&scenario=agentic-traces": {
+      "status": 200,
+      "sha256": "15727c4e14f3f8f75fa5e8878f4f4395189a74f0782a64bb0a53fed136eeda74"
+    },
+    "/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&date=2026-08-08": {
+      "status": 200,
+      "sha256": "3dd65e0de98f6d6e7c7465c0c561e618dba2056b9a051167d3699ad2b5e8d8d3"
+    },
+    "/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&date=2026-08-19": {
+      "status": 200,
+      "sha256": "d29a09be952a101b589bd1474585754c92d591cec632d28d740639636d5de9d8"
+    },
+    "/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi325x&precisions=fp8&best=false&optimal=false": {
+      "status": 200,
+      "sha256": "76f65ed091ae0e22a430be82a4d5726d216f446c2a6076918e39bd1b815a5163"
+    },
+    "/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi325x&precisions=fp8&best=false&optimal=false&date=2026-08-08": {
+      "status": 200,
+      "sha256": "2868483c2ca7652cc9199ebba4b486d6e18d44cb95c00d9879768fac77c3449b"
+    },
+    "/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi325x&precisions=fp8&best=false&optimal=false&runId=31229823255": {
+      "status": 200,
+      "sha256": "2797f4805950bc1993b4ad89f59238150fc77a457d700ad19cb194342bc258a3"
+    },
+    "/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi325x&precisions=fp8&best=true&optimal=true": {
+      "status": 200,
+      "sha256": "57987dec44878c2532afc9b051f5f89550f8e3d8a8a04b59d5d05cbe59008585"
+    },
+    "/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi325x&precisions=fp8&best=true&optimal=true&date=2026-08-08": {
+      "status": 200,
+      "sha256": "c771e77f0cddaa907389e10999a60b387256d377f40024d9a2948bff32c97cb2"
+    },
+    "/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi325x&precisions=fp8&best=true&optimal=true&runId=31229823255": {
+      "status": 200,
+      "sha256": "23952a81ddc56054b0f2c6bae70a2be4f55aaf7622ea503e4506a4c79df6b571"
+    },
+    "/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=false&optimal=false": {
+      "status": 200,
+      "sha256": "c5ead1a1de6af1dfac1cc772091abb8665b94a6ac4e21cf2f755d63836d0ecb8"
+    },
+    "/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=false&optimal=false&date=2026-08-19": {
+      "status": 200,
+      "sha256": "e975ca7567bb22a165b8e4dbfa43aad5ac940d3848ff768ea1ab09cd05bbc977"
+    },
+    "/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=false&optimal=false&runId=31765309673": {
+      "status": 200,
+      "sha256": "93181080cf30c31a0ae457fb6976f8e8a187932d2e55b96df1bb750c2814eb4f"
+    },
+    "/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=true&optimal=true": {
+      "status": 200,
+      "sha256": "96145b5d7d6da13584d62b9242ae50508d7289c1ed6e2588e525bfd1314f9043"
+    },
+    "/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=true&optimal=true&date=2026-08-19": {
+      "status": 200,
+      "sha256": "b5681e6ff87b9ca278cbcb8fa0ef7acaa09e230f626ff14c812e62b07d692925"
+    },
+    "/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&gpus=mi355x&precisions=fp4&best=true&optimal=true&runId=31765309673": {
+      "status": 200,
+      "sha256": "1a56d168c2e5ff9b8b4d2348439611020f38fdb16498a6c1485b405d4233a75a"
+    },
+    "/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&precisions=fp4%2Cfp8": {
+      "status": 200,
+      "sha256": "14a763749881cc79c2229b838214c3ec03c69e150bf33a5b4b81fbb2cfdc07c3"
+    },
+    "/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&precisions=fp4%2Cfp8&date=2026-08-08": {
+      "status": 200,
+      "sha256": "0be32a18eaf5f8a6d9b0e67fe05f79734f350203bcf795c629e291729204ba8d"
+    },
+    "/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&metric=y_tpPerGpu&precisions=fp4%2Cfp8&date=2026-08-19": {
+      "status": 200,
+      "sha256": "ee91e8171a55d5c71e1195ca00f41e14b67eeaa25cbd20608c3c4affbf1f3022"
+    },
+    "/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&precisions=fp4%2Cfp8": {
+      "status": 200,
+      "sha256": "d4ceca9699596d9b71b29e44c32f3c5e88da327769aaa225fc2260d8cf0affda"
+    },
+    "/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&precisions=fp4%2Cfp8&date=2026-08-08": {
+      "status": 200,
+      "sha256": "3dd65e0de98f6d6e7c7465c0c561e618dba2056b9a051167d3699ad2b5e8d8d3"
+    },
+    "/api/v1/views/inference?model=glm5.2&scenario=agentic-traces&precisions=fp4%2Cfp8&date=2026-08-19": {
+      "status": 200,
+      "sha256": "d29a09be952a101b589bd1474585754c92d591cec632d28d740639636d5de9d8"
+    }
+  }
+}

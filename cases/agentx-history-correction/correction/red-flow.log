@@ -1,0 +1,13 @@
+F
+======================================================================
+FAIL: test_cycle (__main__.LabTest.test_cycle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-history-correction/correction/test_flow.py", line 11, in test_cycle
+    self.assertEqual(len(plan['entries']),7)
+AssertionError: 0 != 7
+
+----------------------------------------------------------------------
+Ran 1 test in 0.048s
+
+FAILED (failures=1)

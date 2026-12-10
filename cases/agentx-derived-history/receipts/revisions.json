@@ -1,0 +1,1180 @@
+[
+ {
+  "commit": "3aa13aded9b8636c8c1ef3594f8a75303415ee7f",
+  "count": 6178,
+  "files": {
+   "benchmark-ingest": {
+    "sha256": "8617b54323026a5c49537480b20a40ff467a578443d26b26c30ce196ceb2d316",
+    "lines": {
+     "do update set": [
+      112,
+      321
+     ],
+     "metrics = excluded.metrics": [
+      117
+     ],
+     "returning (xmax": [
+      134,
+      322
+     ]
+    }
+   },
+   "trace-replay-ingest": {
+    "sha256": "451ea6d98395a91add1b15fee00f24a4cb57781817de66a16aa3f4670d2d074d",
+    "lines": {
+     "function cacheHitRatesFrom": [
+      96
+     ],
+     "if (unlinked.length === 0)": [
+      297
+     ],
+     "updated cache-hit": [
+      426
+     ],
+     "median_full_response_itl": [
+      433
+     ],
+     "inserted trace_replay payload": [
+      444
+     ]
+    }
+   },
+   "benchmark-mapper": {
+    "sha256": "0577ba84be0a0b15622bfa7e3546b55899dc5f55dbf2dcd17fcb19352bc10eee",
+    "lines": {
+     "flattenAgenticAggRow(row)": [
+      159
+     ],
+     "preferFullResponseMetrics(metrics)": [
+      221
+     ]
+    }
+   },
+   "compute-trace-derived": {
+    "sha256": "182213eea55fc3bb54533c9be6dc4e3ac010d011a3bcdd97dec28fca286915c5",
+    "lines": {
+     "computeChartSeriesFromMetricPhases(": [],
+     "computeChartDataFromMetricPhases(": [
+      93
+     ]
+    }
+   }
+  }
+ },
+ {
+  "commit": "2cd9ac0f8d351e0a898df6e966861ac790b7958c",
+  "count": 11,
+  "files": {
+   "benchmark-ingest": {
+    "sha256": "ef0a0904e8337411a0ba376670518c021b8df0205e41427d243e60bf774e4579",
+    "lines": {
+     "do update set": [
+      114,
+      306
+     ],
+     "metrics = excluded.metrics": [
+      119
+     ],
+     "returning (xmax": [
+      124,
+      307
+     ]
+    }
+   },
+   "trace-replay-ingest": {
+    "sha256": "bd7c32e1a2b19b5dcb83e89b487fca942bf2a13c46643e88e3ebda3632df3000",
+    "lines": {
+     "function cacheHitRatesFrom": [
+      89
+     ],
+     "if (unlinked.length === 0)": [
+      264
+     ],
+     "updated cache-hit": [
+      373
+     ],
+     "median_full_response_itl": [
+      380
+     ],
+     "inserted trace_replay payload": [
+      391
+     ]
+    }
+   },
+   "benchmark-mapper": {
+    "sha256": "165cbccd39b5573f72adca24686360a1c5ba3050825bceafcfad727dcc86ad92",
+    "lines": {
+     "flattenAgenticAggRow(row)": [
+      183
+     ],
+     "preferFullResponseMetrics(metrics)": [
+      259
+     ]
+    }
+   },
+   "compute-trace-derived": {
+    "sha256": "a6052e18a333c4d50675dcfd8ce6d87b7e0b19260dd965a9be25763491d5bfa2",
+    "lines": {
+     "computeChartSeriesFromMetricPhases(": [
+      98
+     ],
+     "computeChartDataFromMetricPhases(": []
+    }
+   }
+  }
+ },
+ {
+  "commit": "d01bf4cf64fad820682bbb1a223731de0c9650d1",
+  "count": 11,
+  "files": {
+   "benchmark-ingest": {
+    "sha256": "ef0a0904e8337411a0ba376670518c021b8df0205e41427d243e60bf774e4579",
+    "lines": {
+     "do update set": [
+      114,
+      306
+     ],
+     "metrics = excluded.metrics": [
+      119
+     ],
+     "returning (xmax": [
+      124,
+      307
+     ]
+    }
+   },
+   "trace-replay-ingest": {
+    "sha256": "bd7c32e1a2b19b5dcb83e89b487fca942bf2a13c46643e88e3ebda3632df3000",
+    "lines": {
+     "function cacheHitRatesFrom": [
+      89
+     ],
+     "if (unlinked.length === 0)": [
+      264
+     ],
+     "updated cache-hit": [
+      373
+     ],
+     "median_full_response_itl": [
+      380
+     ],
+     "inserted trace_replay payload": [
+      391
+     ]
+    }
+   },
+   "benchmark-mapper": {
+    "sha256": "165cbccd39b5573f72adca24686360a1c5ba3050825bceafcfad727dcc86ad92",
+    "lines": {
+     "flattenAgenticAggRow(row)": [
+      183
+     ],
+     "preferFullResponseMetrics(metrics)": [
+      259
+     ]
+    }
+   },
+   "compute-trace-derived": {
+    "sha256": "a6052e18a333c4d50675dcfd8ce6d87b7e0b19260dd965a9be25763491d5bfa2",
+    "lines": {
+     "computeChartSeriesFromMetricPhases(": [
+      98
+     ],
+     "computeChartDataFromMetricPhases(": []
+    }
+   }
+  }
+ },
+ {
+  "commit": "fe768b3614ca8396173e30ac510fb52279540af9",
+  "count": 15,
+  "files": {
+   "benchmark-ingest": {
+    "sha256": "9b2ddb3fc2944a7fc557f70be9d12911f23b54a0cd9b1ea5d52f86abce3b82b4",
+    "lines": {
+     "do update set": [
+      124,
+      320
+     ],
+     "metrics = excluded.metrics": [
+      129
+     ],
+     "returning (xmax": [
+      138,
+      321
+     ]
+    }
+   },
+   "trace-replay-ingest": {
+    "sha256": "bd7c32e1a2b19b5dcb83e89b487fca942bf2a13c46643e88e3ebda3632df3000",
+    "lines": {
+     "function cacheHitRatesFrom": [
+      89
+     ],
+     "if (unlinked.length === 0)": [
+      264
+     ],
+     "updated cache-hit": [
+      373
+     ],
+     "median_full_response_itl": [
+      380
+     ],
+     "inserted trace_replay payload": [
+      391
+     ]
+    }
+   },
+   "benchmark-mapper": {
+    "sha256": "4120dbb4c6b9d244786bbf4f0b042470bfe5402ce87a273578dd76a3488e4ef3",
+    "lines": {
+     "flattenAgenticAggRow(row)": [
+      210
+     ],
+     "preferFullResponseMetrics(metrics)": [
+      291
+     ]
+    }
+   },
+   "compute-trace-derived": {
+    "sha256": "a6052e18a333c4d50675dcfd8ce6d87b7e0b19260dd965a9be25763491d5bfa2",
+    "lines": {
+     "computeChartSeriesFromMetricPhases(": [
+      98
+     ],
+     "computeChartDataFromMetricPhases(": []
+    }
+   }
+  }
+ },
+ {
+  "commit": "34dddf5e74e22d6a038fcc00e6a0b3ea3eda5837",
+  "count": 15,
+  "files": {
+   "benchmark-ingest": {
+    "sha256": "9b2ddb3fc2944a7fc557f70be9d12911f23b54a0cd9b1ea5d52f86abce3b82b4",
+    "lines": {
+     "do update set": [
+      124,
+      320
+     ],
+     "metrics = excluded.metrics": [
+      129
+     ],
+     "returning (xmax": [
+      138,
+      321
+     ]
+    }
+   },
+   "trace-replay-ingest": {
+    "sha256": "bd7c32e1a2b19b5dcb83e89b487fca942bf2a13c46643e88e3ebda3632df3000",
+    "lines": {
+     "function cacheHitRatesFrom": [
+      89
+     ],
+     "if (unlinked.length === 0)": [
+      264
+     ],
+     "updated cache-hit": [
+      373
+     ],
+     "median_full_response_itl": [
+      380
+     ],
+     "inserted trace_replay payload": [
+      391
+     ]
+    }
+   },
+   "benchmark-mapper": {
+    "sha256": "4120dbb4c6b9d244786bbf4f0b042470bfe5402ce87a273578dd76a3488e4ef3",
+    "lines": {
+     "flattenAgenticAggRow(row)": [
+      210
+     ],
+     "preferFullResponseMetrics(metrics)": [
+      291
+     ]
+    }
+   },
+   "compute-trace-derived": {
+    "sha256": "a6052e18a333c4d50675dcfd8ce6d87b7e0b19260dd965a9be25763491d5bfa2",
+    "lines": {
+     "computeChartSeriesFromMetricPhases(": [
+      98
+     ],
+     "computeChartDataFromMetricPhases(": []
+    }
+   }
+  }
+ },
+ {
+  "commit": "926a8e523e00903927b10bd17e2a0b1dc384fffb",
+  "count": 1,
+  "files": {
+   "benchmark-ingest": {
+    "sha256": "9b2ddb3fc2944a7fc557f70be9d12911f23b54a0cd9b1ea5d52f86abce3b82b4",
+    "lines": {
+     "do update set": [
+      124,
+      320
+     ],
+     "metrics = excluded.metrics": [
+      129
+     ],
+     "returning (xmax": [
+      138,
+      321
+     ]
+    }
+   },
+   "trace-replay-ingest": {
+    "sha256": "bd7c32e1a2b19b5dcb83e89b487fca942bf2a13c46643e88e3ebda3632df3000",
+    "lines": {
+     "function cacheHitRatesFrom": [
+      89
+     ],
+     "if (unlinked.length === 0)": [
+      264
+     ],
+     "updated cache-hit": [
+      373
+     ],
+     "median_full_response_itl": [
+      380
+     ],
+     "inserted trace_replay payload": [
+      391
+     ]
+    }
+   },
+   "benchmark-mapper": {
+    "sha256": "4120dbb4c6b9d244786bbf4f0b042470bfe5402ce87a273578dd76a3488e4ef3",
+    "lines": {
+     "flattenAgenticAggRow(row)": [
+      210
+     ],
+     "preferFullResponseMetrics(metrics)": [
+      291
+     ]
+    }
+   },
+   "compute-trace-derived": {
+    "sha256": "a6052e18a333c4d50675dcfd8ce6d87b7e0b19260dd965a9be25763491d5bfa2",
+    "lines": {
+     "computeChartSeriesFromMetricPhases(": [
+      98
+     ],
+     "computeChartDataFromMetricPhases(": []
+    }
+   }
+  }
+ },
+ {
+  "commit": "371fc1c8b1c8de982b1d7122840d3f3ab5389e06",
+  "count": 2,
+  "files": {
+   "benchmark-ingest": {
+    "sha256": "9b2ddb3fc2944a7fc557f70be9d12911f23b54a0cd9b1ea5d52f86abce3b82b4",
+    "lines": {
+     "do update set": [
+      124,
+      320
+     ],
+     "metrics = excluded.metrics": [
+      129
+     ],
+     "returning (xmax": [
+      138,
+      321
+     ]
+    }
+   },
+   "trace-replay-ingest": {
+    "sha256": "bd7c32e1a2b19b5dcb83e89b487fca942bf2a13c46643e88e3ebda3632df3000",
+    "lines": {
+     "function cacheHitRatesFrom": [
+      89
+     ],
+     "if (unlinked.length === 0)": [
+      264
+     ],
+     "updated cache-hit": [
+      373
+     ],
+     "median_full_response_itl": [
+      380
+     ],
+     "inserted trace_replay payload": [
+      391
+     ]
+    }
+   },
+   "benchmark-mapper": {
+    "sha256": "4120dbb4c6b9d244786bbf4f0b042470bfe5402ce87a273578dd76a3488e4ef3",
+    "lines": {
+     "flattenAgenticAggRow(row)": [
+      210
+     ],
+     "preferFullResponseMetrics(metrics)": [
+      291
+     ]
+    }
+   },
+   "compute-trace-derived": {
+    "sha256": "a6052e18a333c4d50675dcfd8ce6d87b7e0b19260dd965a9be25763491d5bfa2",
+    "lines": {
+     "computeChartSeriesFromMetricPhases(": [
+      98
+     ],
+     "computeChartDataFromMetricPhases(": []
+    }
+   }
+  }
+ },
+ {
+  "commit": "5610d57511357f6c70b08fef06d64adaefa55ade",
+  "count": 9,
+  "files": {
+   "benchmark-ingest": {
+    "sha256": "9b2ddb3fc2944a7fc557f70be9d12911f23b54a0cd9b1ea5d52f86abce3b82b4",
+    "lines": {
+     "do update set": [
+      124,
+      320
+     ],
+     "metrics = excluded.metrics": [
+      129
+     ],
+     "returning (xmax": [
+      138,
+      321
+     ]
+    }
+   },
+   "trace-replay-ingest": {
+    "sha256": "bd7c32e1a2b19b5dcb83e89b487fca942bf2a13c46643e88e3ebda3632df3000",
+    "lines": {
+     "function cacheHitRatesFrom": [
+      89
+     ],
+     "if (unlinked.length === 0)": [
+      264
+     ],
+     "updated cache-hit": [
+      373
+     ],
+     "median_full_response_itl": [
+      380
+     ],
+     "inserted trace_replay payload": [
+      391
+     ]
+    }
+   },
+   "benchmark-mapper": {
+    "sha256": "4120dbb4c6b9d244786bbf4f0b042470bfe5402ce87a273578dd76a3488e4ef3",
+    "lines": {
+     "flattenAgenticAggRow(row)": [
+      210
+     ],
+     "preferFullResponseMetrics(metrics)": [
+      291
+     ]
+    }
+   },
+   "compute-trace-derived": {
+    "sha256": "a6052e18a333c4d50675dcfd8ce6d87b7e0b19260dd965a9be25763491d5bfa2",
+    "lines": {
+     "computeChartSeriesFromMetricPhases(": [
+      98
+     ],
+     "computeChartDataFromMetricPhases(": []
+    }
+   }
+  }
+ },
+ {
+  "commit": "e3a1614ef51be28d03f17b201ed2646f0949afd7",
+  "count": 5,
+  "files": {
+   "benchmark-ingest": {
+    "sha256": "9b2ddb3fc2944a7fc557f70be9d12911f23b54a0cd9b1ea5d52f86abce3b82b4",
+    "lines": {
+     "do update set": [
+      124,
+      320
+     ],
+     "metrics = excluded.metrics": [
+      129
+     ],
+     "returning (xmax": [
+      138,
+      321
+     ]
+    }
+   },
+   "trace-replay-ingest": {
+    "sha256": "bd7c32e1a2b19b5dcb83e89b487fca942bf2a13c46643e88e3ebda3632df3000",
+    "lines": {
+     "function cacheHitRatesFrom": [
+      89
+     ],
+     "if (unlinked.length === 0)": [
+      264
+     ],
+     "updated cache-hit": [
+      373
+     ],
+     "median_full_response_itl": [
+      380
+     ],
+     "inserted trace_replay payload": [
+      391
+     ]
+    }
+   },
+   "benchmark-mapper": {
+    "sha256": "4120dbb4c6b9d244786bbf4f0b042470bfe5402ce87a273578dd76a3488e4ef3",
+    "lines": {
+     "flattenAgenticAggRow(row)": [
+      210
+     ],
+     "preferFullResponseMetrics(metrics)": [
+      291
+     ]
+    }
+   },
+   "compute-trace-derived": {
+    "sha256": "a6052e18a333c4d50675dcfd8ce6d87b7e0b19260dd965a9be25763491d5bfa2",
+    "lines": {
+     "computeChartSeriesFromMetricPhases(": [
+      98
+     ],
+     "computeChartDataFromMetricPhases(": []
+    }
+   }
+  }
+ },
+ {
+  "commit": "3a153dc0f260201bb9338e917082ea6deaa7a278",
+  "count": 1,
+  "files": {
+   "benchmark-ingest": {
+    "sha256": "9b2ddb3fc2944a7fc557f70be9d12911f23b54a0cd9b1ea5d52f86abce3b82b4",
+    "lines": {
+     "do update set": [
+      124,
+      320
+     ],
+     "metrics = excluded.metrics": [
+      129
+     ],
+     "returning (xmax": [
+      138,
+      321
+     ]
+    }
+   },
+   "trace-replay-ingest": {
+    "sha256": "bd7c32e1a2b19b5dcb83e89b487fca942bf2a13c46643e88e3ebda3632df3000",
+    "lines": {
+     "function cacheHitRatesFrom": [
+      89
+     ],
+     "if (unlinked.length === 0)": [
+      264
+     ],
+     "updated cache-hit": [
+      373
+     ],
+     "median_full_response_itl": [
+      380
+     ],
+     "inserted trace_replay payload": [
+      391
+     ]
+    }
+   },
+   "benchmark-mapper": {
+    "sha256": "4120dbb4c6b9d244786bbf4f0b042470bfe5402ce87a273578dd76a3488e4ef3",
+    "lines": {
+     "flattenAgenticAggRow(row)": [
+      210
+     ],
+     "preferFullResponseMetrics(metrics)": [
+      291
+     ]
+    }
+   },
+   "compute-trace-derived": {
+    "sha256": "a6052e18a333c4d50675dcfd8ce6d87b7e0b19260dd965a9be25763491d5bfa2",
+    "lines": {
+     "computeChartSeriesFromMetricPhases(": [
+      98
+     ],
+     "computeChartDataFromMetricPhases(": []
+    }
+   }
+  }
+ },
+ {
+  "commit": "f3c6f20b688ec418eeac5be2de8ccd5b20e3439c",
+  "count": 6,
+  "files": {
+   "benchmark-ingest": {
+    "sha256": "9b2ddb3fc2944a7fc557f70be9d12911f23b54a0cd9b1ea5d52f86abce3b82b4",
+    "lines": {
+     "do update set": [
+      124,
+      320
+     ],
+     "metrics = excluded.metrics": [
+      129
+     ],
+     "returning (xmax": [
+      138,
+      321
+     ]
+    }
+   },
+   "trace-replay-ingest": {
+    "sha256": "bd7c32e1a2b19b5dcb83e89b487fca942bf2a13c46643e88e3ebda3632df3000",
+    "lines": {
+     "function cacheHitRatesFrom": [
+      89
+     ],
+     "if (unlinked.length === 0)": [
+      264
+     ],
+     "updated cache-hit": [
+      373
+     ],
+     "median_full_response_itl": [
+      380
+     ],
+     "inserted trace_replay payload": [
+      391
+     ]
+    }
+   },
+   "benchmark-mapper": {
+    "sha256": "4120dbb4c6b9d244786bbf4f0b042470bfe5402ce87a273578dd76a3488e4ef3",
+    "lines": {
+     "flattenAgenticAggRow(row)": [
+      210
+     ],
+     "preferFullResponseMetrics(metrics)": [
+      291
+     ]
+    }
+   },
+   "compute-trace-derived": {
+    "sha256": "a6052e18a333c4d50675dcfd8ce6d87b7e0b19260dd965a9be25763491d5bfa2",
+    "lines": {
+     "computeChartSeriesFromMetricPhases(": [
+      98
+     ],
+     "computeChartDataFromMetricPhases(": []
+    }
+   }
+  }
+ },
+ {
+  "commit": "c5362e558725da9ce40a53a15bc0a48ace6e0a51",
+  "count": 1,
+  "files": {
+   "benchmark-ingest": {
+    "sha256": "062c599baeadca8ff2c672bbddbaa69818243cdf318465ce9e79151123d622cd",
+    "lines": {
+     "do update set": [
+      124,
+      327
+     ],
+     "metrics = excluded.metrics": [
+      129
+     ],
+     "returning (xmax": [
+      138,
+      328
+     ]
+    }
+   },
+   "trace-replay-ingest": {
+    "sha256": "bd7c32e1a2b19b5dcb83e89b487fca942bf2a13c46643e88e3ebda3632df3000",
+    "lines": {
+     "function cacheHitRatesFrom": [
+      89
+     ],
+     "if (unlinked.length === 0)": [
+      264
+     ],
+     "updated cache-hit": [
+      373
+     ],
+     "median_full_response_itl": [
+      380
+     ],
+     "inserted trace_replay payload": [
+      391
+     ]
+    }
+   },
+   "benchmark-mapper": {
+    "sha256": "90300f50129175dd80471daa2f76eb704f11419f2671d30cfdd9568910b1f6c9",
+    "lines": {
+     "flattenAgenticAggRow(row)": [
+      209
+     ],
+     "preferFullResponseMetrics(metrics)": [
+      284
+     ]
+    }
+   },
+   "compute-trace-derived": {
+    "sha256": "a6052e18a333c4d50675dcfd8ce6d87b7e0b19260dd965a9be25763491d5bfa2",
+    "lines": {
+     "computeChartSeriesFromMetricPhases(": [
+      98
+     ],
+     "computeChartDataFromMetricPhases(": []
+    }
+   }
+  }
+ },
+ {
+  "commit": "ef45e6f96e325f03514fe8faf6a927d8415d5588",
+  "count": 10,
+  "files": {
+   "benchmark-ingest": {
+    "sha256": "062c599baeadca8ff2c672bbddbaa69818243cdf318465ce9e79151123d622cd",
+    "lines": {
+     "do update set": [
+      124,
+      327
+     ],
+     "metrics = excluded.metrics": [
+      129
+     ],
+     "returning (xmax": [
+      138,
+      328
+     ]
+    }
+   },
+   "trace-replay-ingest": {
+    "sha256": "bd7c32e1a2b19b5dcb83e89b487fca942bf2a13c46643e88e3ebda3632df3000",
+    "lines": {
+     "function cacheHitRatesFrom": [
+      89
+     ],
+     "if (unlinked.length === 0)": [
+      264
+     ],
+     "updated cache-hit": [
+      373
+     ],
+     "median_full_response_itl": [
+      380
+     ],
+     "inserted trace_replay payload": [
+      391
+     ]
+    }
+   },
+   "benchmark-mapper": {
+    "sha256": "90300f50129175dd80471daa2f76eb704f11419f2671d30cfdd9568910b1f6c9",
+    "lines": {
+     "flattenAgenticAggRow(row)": [
+      209
+     ],
+     "preferFullResponseMetrics(metrics)": [
+      284
+     ]
+    }
+   },
+   "compute-trace-derived": {
+    "sha256": "a6052e18a333c4d50675dcfd8ce6d87b7e0b19260dd965a9be25763491d5bfa2",
+    "lines": {
+     "computeChartSeriesFromMetricPhases(": [
+      98
+     ],
+     "computeChartDataFromMetricPhases(": []
+    }
+   }
+  }
+ },
+ {
+  "commit": "31ca5da70496f4745eae7ca354b4c41ff529ee80",
+  "count": 10,
+  "files": {
+   "benchmark-ingest": {
+    "sha256": "54ea1e0b94a4b6042817ca2c8ef5854c56d48b019d0d0f4909b684354adb312d",
+    "lines": {
+     "do update set": [
+      125,
+      341
+     ],
+     "metrics = excluded.metrics": [
+      130
+     ],
+     "returning (xmax": [
+      139,
+      342
+     ]
+    }
+   },
+   "trace-replay-ingest": {
+    "sha256": "bd7c32e1a2b19b5dcb83e89b487fca942bf2a13c46643e88e3ebda3632df3000",
+    "lines": {
+     "function cacheHitRatesFrom": [
+      89
+     ],
+     "if (unlinked.length === 0)": [
+      264
+     ],
+     "updated cache-hit": [
+      373
+     ],
+     "median_full_response_itl": [
+      380
+     ],
+     "inserted trace_replay payload": [
+      391
+     ]
+    }
+   },
+   "benchmark-mapper": {
+    "sha256": "90300f50129175dd80471daa2f76eb704f11419f2671d30cfdd9568910b1f6c9",
+    "lines": {
+     "flattenAgenticAggRow(row)": [
+      209
+     ],
+     "preferFullResponseMetrics(metrics)": [
+      284
+     ]
+    }
+   },
+   "compute-trace-derived": {
+    "sha256": "a6052e18a333c4d50675dcfd8ce6d87b7e0b19260dd965a9be25763491d5bfa2",
+    "lines": {
+     "computeChartSeriesFromMetricPhases(": [
+      98
+     ],
+     "computeChartDataFromMetricPhases(": []
+    }
+   }
+  }
+ },
+ {
+  "commit": "b13806f86e03eeb7d5aa436463505c1b60e14c83",
+  "count": 4,
+  "files": {
+   "benchmark-ingest": {
+    "sha256": "b9d06845ce09f9cacb40214c61d68a7331438c8d685ce46d9e7c457b2abd0186",
+    "lines": {
+     "do update set": [
+      125,
+      349
+     ],
+     "metrics = excluded.metrics": [
+      130
+     ],
+     "returning (xmax": [
+      147,
+      350
+     ]
+    }
+   },
+   "trace-replay-ingest": {
+    "sha256": "bd7c32e1a2b19b5dcb83e89b487fca942bf2a13c46643e88e3ebda3632df3000",
+    "lines": {
+     "function cacheHitRatesFrom": [
+      89
+     ],
+     "if (unlinked.length === 0)": [
+      264
+     ],
+     "updated cache-hit": [
+      373
+     ],
+     "median_full_response_itl": [
+      380
+     ],
+     "inserted trace_replay payload": [
+      391
+     ]
+    }
+   },
+   "benchmark-mapper": {
+    "sha256": "fbbccf11ee067f9460a1b02188617cbd7479730c86f0099840514bb0da81378d",
+    "lines": {
+     "flattenAgenticAggRow(row)": [
+      233
+     ],
+     "preferFullResponseMetrics(metrics)": [
+      308
+     ]
+    }
+   },
+   "compute-trace-derived": {
+    "sha256": "a6052e18a333c4d50675dcfd8ce6d87b7e0b19260dd965a9be25763491d5bfa2",
+    "lines": {
+     "computeChartSeriesFromMetricPhases(": [
+      98
+     ],
+     "computeChartDataFromMetricPhases(": []
+    }
+   }
+  }
+ },
+ {
+  "commit": "6544c10f376d5623555400e3ac8e8bf9c17d036b",
+  "count": 14,
+  "files": {
+   "benchmark-ingest": {
+    "sha256": "b9d06845ce09f9cacb40214c61d68a7331438c8d685ce46d9e7c457b2abd0186",
+    "lines": {
+     "do update set": [
+      125,
+      349
+     ],
+     "metrics = excluded.metrics": [
+      130
+     ],
+     "returning (xmax": [
+      147,
+      350
+     ]
+    }
+   },
+   "trace-replay-ingest": {
+    "sha256": "bd7c32e1a2b19b5dcb83e89b487fca942bf2a13c46643e88e3ebda3632df3000",
+    "lines": {
+     "function cacheHitRatesFrom": [
+      89
+     ],
+     "if (unlinked.length === 0)": [
+      264
+     ],
+     "updated cache-hit": [
+      373
+     ],
+     "median_full_response_itl": [
+      380
+     ],
+     "inserted trace_replay payload": [
+      391
+     ]
+    }
+   },
+   "benchmark-mapper": {
+    "sha256": "fbbccf11ee067f9460a1b02188617cbd7479730c86f0099840514bb0da81378d",
+    "lines": {
+     "flattenAgenticAggRow(row)": [
+      233
+     ],
+     "preferFullResponseMetrics(metrics)": [
+      308
+     ]
+    }
+   },
+   "compute-trace-derived": {
+    "sha256": "a6052e18a333c4d50675dcfd8ce6d87b7e0b19260dd965a9be25763491d5bfa2",
+    "lines": {
+     "computeChartSeriesFromMetricPhases(": [
+      98
+     ],
+     "computeChartDataFromMetricPhases(": []
+    }
+   }
+  }
+ },
+ {
+  "commit": "3ea11c8a407b093a84cd82f403322e7e9cd87812",
+  "count": 33,
+  "files": {
+   "benchmark-ingest": {
+    "sha256": "563828bbff2f2eff2b0acb24e68f8a505e3d8dc6469228f5443c9f57c4de111e",
+    "lines": {
+     "do update set": [
+      109,
+      313
+     ],
+     "metrics = excluded.metrics": [
+      114
+     ],
+     "returning (xmax": [
+      131,
+      314
+     ]
+    }
+   },
+   "trace-replay-ingest": {
+    "sha256": "21b481b15e2b87bdd3e520cf3e34a4bc9864fa97b472f770b69732d6a2b46b68",
+    "lines": {
+     "function cacheHitRatesFrom": [
+      78
+     ],
+     "if (unlinked.length === 0)": [
+      237
+     ],
+     "updated cache-hit": [
+      355
+     ],
+     "median_full_response_itl": [
+      362
+     ],
+     "inserted trace_replay payload": [
+      373
+     ]
+    }
+   },
+   "benchmark-mapper": {
+    "sha256": "9196f1fd3651409ec1d01f3a5720a7045689c590c8e5aa989aec44433b44d674",
+    "lines": {
+     "flattenAgenticAggRow(row)": [
+      145
+     ],
+     "preferFullResponseMetrics(metrics)": [
+      205
+     ]
+    }
+   },
+   "compute-trace-derived": {
+    "sha256": "190c75d51760fae1568a4dc0d961f708a2418d71e18572955d258f19de865c69",
+    "lines": {
+     "computeChartSeriesFromMetricPhases(": [
+      80
+     ],
+     "computeChartDataFromMetricPhases(": []
+    }
+   }
+  }
+ },
+ {
+  "commit": "619a569a6f09159aa562ced3e18cd198a148a150",
+  "count": 7,
+  "files": {
+   "benchmark-ingest": {
+    "sha256": "563828bbff2f2eff2b0acb24e68f8a505e3d8dc6469228f5443c9f57c4de111e",
+    "lines": {
+     "do update set": [
+      109,
+      313
+     ],
+     "metrics = excluded.metrics": [
+      114
+     ],
+     "returning (xmax": [
+      131,
+      314
+     ]
+    }
+   },
+   "trace-replay-ingest": {
+    "sha256": "21b481b15e2b87bdd3e520cf3e34a4bc9864fa97b472f770b69732d6a2b46b68",
+    "lines": {
+     "function cacheHitRatesFrom": [
+      78
+     ],
+     "if (unlinked.length === 0)": [
+      237
+     ],
+     "updated cache-hit": [
+      355
+     ],
+     "median_full_response_itl": [
+      362
+     ],
+     "inserted trace_replay payload": [
+      373
+     ]
+    }
+   },
+   "benchmark-mapper": {
+    "sha256": "9196f1fd3651409ec1d01f3a5720a7045689c590c8e5aa989aec44433b44d674",
+    "lines": {
+     "flattenAgenticAggRow(row)": [
+      145
+     ],
+     "preferFullResponseMetrics(metrics)": [
+      205
+     ]
+    }
+   },
+   "compute-trace-derived": {
+    "sha256": "190c75d51760fae1568a4dc0d961f708a2418d71e18572955d258f19de865c69",
+    "lines": {
+     "computeChartSeriesFromMetricPhases(": [
+      80
+     ],
+     "computeChartDataFromMetricPhases(": []
+    }
+   }
+  }
+ },
+ {
+  "commit": "9dae3e0c13f823fdcb07681add78b5a90c92f79a",
+  "count": 13,
+  "files": {
+   "benchmark-ingest": {
+    "sha256": "563828bbff2f2eff2b0acb24e68f8a505e3d8dc6469228f5443c9f57c4de111e",
+    "lines": {
+     "do update set": [
+      109,
+      313
+     ],
+     "metrics = excluded.metrics": [
+      114
+     ],
+     "returning (xmax": [
+      131,
+      314
+     ]
+    }
+   },
+   "trace-replay-ingest": {
+    "sha256": "21b481b15e2b87bdd3e520cf3e34a4bc9864fa97b472f770b69732d6a2b46b68",
+    "lines": {
+     "function cacheHitRatesFrom": [
+      78
+     ],
+     "if (unlinked.length === 0)": [
+      237
+     ],
+     "updated cache-hit": [
+      355
+     ],
+     "median_full_response_itl": [
+      362
+     ],
+     "inserted trace_replay payload": [
+      373
+     ]
+    }
+   },
+   "benchmark-mapper": {
+    "sha256": "9196f1fd3651409ec1d01f3a5720a7045689c590c8e5aa989aec44433b44d674",
+    "lines": {
+     "flattenAgenticAggRow(row)": [
+      145
+     ],
+     "preferFullResponseMetrics(metrics)": [
+      205
+     ]
+    }
+   },
+   "compute-trace-derived": {
+    "sha256": "190c75d51760fae1568a4dc0d961f708a2418d71e18572955d258f19de865c69",
+    "lines": {
+     "computeChartSeriesFromMetricPhases(": [
+      80
+     ],
+     "computeChartDataFromMetricPhases(": []
+    }
+   }
+  }
+ }
+]

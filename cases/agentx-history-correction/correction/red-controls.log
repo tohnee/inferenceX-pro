@@ -1,0 +1,13 @@
+F
+======================================================================
+FAIL: test_preserves_seed_when_every_negative_trial_is_refused (__main__.ControlTests.test_preserves_seed_when_every_negative_trial_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-history-correction/correction/test_controls.py", line 8, in test_preserves_seed_when_every_negative_trial_is_refused
+    self.assertEqual(cases.get(name),'refused',name)
+AssertionError: None != 'refused' : plan_tampered
+
+----------------------------------------------------------------------
+Ran 1 test in 0.128s
+
+FAILED (failures=1)

@@ -1,0 +1,27 @@
+{
+  "date_local": "2026-12-06",
+  "timezone": "Asia/Shanghai",
+  "completed_utc": "2026-12-06T05:04:58.406584+00:00",
+  "checkouts": {
+    "InferenceX": "86b4838bee9107d22b839914aee3bf01a3b823d7",
+    "InferenceX-app": "3aa13aded9b8636c8c1ef3594f8a75303415ee7f",
+    "agentx-harness": "18015a2d77a6077bee9750c6929a889d52c7df54"
+  },
+  "tools": {
+    "python": "3.11.7",
+    "bun": "1.4.4",
+    "postgres": "pg_ctl (PostgreSQL) 17.11 (Homebrew)",
+    "requests": "2.34.2",
+    "httpx": "0.28.1",
+    "markdown-it-py": "4.2.0",
+    "playwright": "1.60.0",
+    "ijson": "3.6.0"
+  },
+  "runtime_lock": "../agentx-mixed-provenance/history/lock/445010/bun.lock",
+  "mode": "external HTTP GET only, disposable PostgreSQL on loopback",
+  "public": [
+    "https://inferencex.semianalysis.com/api/v1/",
+    "https://api.github.com/repos/SemiAnalysisAI/",
+    "https://storage.googleapis.com/inferencemax-gha-backup/"
+  ]
+}

@@ -1,0 +1,8 @@
+SHA-256 verified 182 case files
+6462 1887 {'NVIDIA/nv-perf-sa-review': 39, 'SemiAnalysisAI/InferenceX': 6191, 'SemiAnalysisAI/InferenceX-Private-TPU': 11, 'missing_url': 213, 'negative_number': 8}
+{'no_signature': 5013, 'signature_only': 14, 'unverifiable': 1276, 'mixed_source': 15, 'confirmed': 142, 'trace_failed': 2} {'policy_migration': 448, 'restore_release_definition': 2} {'individual': 89, 'bulk': 53}
+Audit invariants, source identities, historical ordering, plans and public frontiers verified.
+Resolving dependencies
+Resolved, downloaded and extracted [1]
+Historical transaction replay and all panel projections reproduced.
+Passed local browser tests for search, filters, timeline evidence and frontier changes.

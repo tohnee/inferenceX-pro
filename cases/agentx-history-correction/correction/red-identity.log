@@ -1,0 +1,45 @@
+FFFFF.
+======================================================================
+FAIL: test_cannot_invent_replacement (__main__.TestIdentity.test_cannot_invent_replacement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-history-correction/correction/test_identity.py", line 31, in test_cannot_invent_replacement
+    with self.assertRaises(ValueError):verify_candidate(439301,'replacement',entry())
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_flag_numeric (__main__.TestIdentity.test_invalid_flag_numeric)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-history-correction/correction/test_identity.py", line 23, in test_invalid_flag_numeric
+    with self.assertRaises(ValueError):verify_candidate(445010,'original',e)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_member_drift (__main__.TestIdentity.test_member_drift)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-history-correction/correction/test_identity.py", line 26, in test_member_drift
+    with self.assertRaises(ValueError):verify_candidate(445010,'original',e)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_request_count_drift (__main__.TestIdentity.test_request_count_drift)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-history-correction/correction/test_identity.py", line 29, in test_request_count_drift
+    with self.assertRaises(ValueError):verify_candidate(445010,'original',e)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_same_slot_different_attempt (__main__.TestIdentity.test_same_slot_different_attempt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-history-correction/correction/test_identity.py", line 20, in test_same_slot_different_attempt
+    with self.assertRaises(ValueError):verify_candidate(445010,'original',e)
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (failures=5)

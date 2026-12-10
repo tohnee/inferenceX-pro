@@ -1,0 +1,21 @@
+FF
+======================================================================
+FAIL: test_rejects_wrong_metric_payload (__main__.PayloadTest.test_rejects_wrong_metric_payload)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-history-correction/correction/test_payload.py", line 12, in test_rejects_wrong_metric_payload
+    with self.assertRaisesRegex(ValueError,'metrics'):verify_payload(self.sample(),E)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rejects_wrong_profile_payload (__main__.PayloadTest.test_rejects_wrong_profile_payload)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tohnee/codex/inference-engineering/inferenceX-pro/cases/agentx-history-correction/correction/test_payload.py", line 15, in test_rejects_wrong_profile_payload
+    with self.assertRaisesRegex(ValueError,'profile'):verify_payload(data,E)
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.012s
+
+FAILED (failures=2)
