@@ -191,6 +191,16 @@ describe('estimateSkuProfit', () => {
     if (!isProfitEstimatorRow(skip)) expect(skip.reason).toBe('no-token-mix');
   });
 
+  it('withholds cache-dependent profit on a withdrawn rate', () => {
+    const skipped = estimateSkuProfit(
+      { ...result, cacheUnresolved: true },
+      { powerKwPerGpu: 1, costPerGpuHour: 1 },
+      FLAT_PRICING,
+      { utilizationPct: 60, labCutPct: 30, basis: 'gw-year' },
+    );
+    expect(skipped).toMatchObject({ reason: 'unresolved-cache' });
+  });
+
   it('skips a SKU with no power or no tier cost', () => {
     const noPower = estimateSkuProfit(
       result,

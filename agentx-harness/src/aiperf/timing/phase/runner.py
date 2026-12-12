@@ -684,19 +684,13 @@ class PhaseRunner(TaskManagerMixin):
         raising it aborts the benchmark via ``run()``'s except handler so PROFILING
         never starts with a degraded trajectory pool. No-op outside WARMUP.
 
-        In production this is a backstop, not the primary path: when the live
-        warmup early-abort is wired (``callback_handler.on_warmup_abort`` is not
-        None), the FIRST terminal failure already broadcast ProfileCancelCommand
-        and cancelled this runner, so raising here too is unnecessary and would
-        double-fire. We therefore fire only when the live path is NOT wired (and
-        the runner was not otherwise cancelled). Gating on ``on_warmup_abort is
-        None`` -- a synchronous check -- also avoids the race where the async
-        cancel round-trip has not yet set ``_was_cancelled`` at teardown.
+        A configured callback may still be in flight or have failed to
+        broadcast cancellation. Skip this check only after confirmed delivery.
         """
         return (
             self._config.phase == CreditPhase.WARMUP
             and getattr(strategy, "report_warmup_failures", None) is not None
-            and self._callback_handler.on_warmup_abort is None
+            and self._callback_handler.warmup_abort_delivered is not True
             and not self._was_cancelled
         )
 

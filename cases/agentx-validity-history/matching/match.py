@@ -7,6 +7,8 @@ from __future__ import annotations
 import argparse
 import csv
 import gzip
+import hashlib
+import tempfile
 import json
 import re
 from collections import Counter, defaultdict
@@ -15,7 +17,7 @@ from pathlib import Path
 from plan import ROOT, ident, inventory, population, rows
 
 PRIMARY = [ROOT / x / "summaries.jsonl.gz" for x in ["backup", "acquisition"]]
-DEFAULT_OUT = ROOT / "matching"
+DEFAULT_OUT = ROOT / "matching" / "recomputed"
 MAP = [
     ("time_to_first_token", "ttft", 1000),
     ("request_latency", "e2el", 1000),
@@ -84,18 +86,22 @@ def read_summaries(files):
     statuses = defaultdict(set)
     for path in files:
         if not path.is_file():
-            continue
+            raise FileNotFoundError(path)
+        nonempty = False
         src = (
             path.relative_to(ROOT).as_posix()
             if path.is_relative_to(ROOT)
             else path.name
         )
         for row in rows(path):
+            nonempty = True
             key = int(row["artifact_id"])
             statuses[key].add(row["status"])
             if row["status"] == "ok":
                 a = compact(row, src)
                 avail[a["run_id"]].append(a)
+        if not nonempty:
+            raise ValueError(f"Empty summary input: {path}")
     return avail, statuses
 
 
@@ -394,6 +400,11 @@ def false_artifacts(path, points, outputs, avail):
 
 
 def write(out, points):
+    if not points:
+        raise ValueError("Empty population")
+    res = summary(points)
+    if res["point_sha_duplicates"]:
+        raise ValueError("Same run summary matched multiple points")
     out.mkdir(exist_ok=True, parents=True)
     for name, k in [
         ("points", None),
@@ -413,7 +424,6 @@ def write(out, points):
                 )
         tmp.replace(dest)
     csv_write(out / "points.csv", points)
-    res = summary(points)
     text = json.dumps(res, ensure_ascii=False, indent=2) + "\n"
     tmp = out / "counts.tmp"
     tmp.write_text(text)
@@ -424,8 +434,35 @@ def write(out, points):
         len(res["count_disagreement"]),
         len(res["conc_disagreement"]),
     )
-    if res["point_sha_duplicates"]:
-        raise ValueError("Same run summary matched multiple points")
+
+
+def checked_sources(files, allow_partial):
+    pinned = {name: digest for digest, name in
+              (line.split("  ", 1) for line in (ROOT / "SHA256SUMS").read_text().splitlines())}
+    present, missing, hashes = [], [], {}
+    paths = set()
+    for path in files:
+        resolved = path.resolve()
+        if resolved in paths:
+            raise ValueError(f"Duplicate summary input: {path}")
+        paths.add(resolved)
+        if not path.is_file():
+            if not allow_partial or path not in PRIMARY:
+                raise FileNotFoundError(f"Missing summary input {path}. Restore the complete Release before matching.")
+            missing.append(path.relative_to(ROOT).as_posix())
+            continue
+        name = path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else str(path)
+        with path.open("rb") as f:
+            digest = hashlib.sha256()
+            for chunk in iter(lambda: f.read(1024 * 1024), b""):
+                digest.update(chunk)
+        if path in PRIMARY and pinned.get(name) != digest.hexdigest():
+            raise ValueError(f"Summary checksum mismatch: {name}")
+        present.append(path)
+        hashes[name] = digest.hexdigest()
+    if not present:
+        raise ValueError("No readable summary inputs")
+    return present, {"partial": bool(missing), "missing": missing, "sha256": hashes}
 
 
 def main():
@@ -436,14 +473,47 @@ def main():
         type=Path,
         help="Extra JSONL or JSONL.gz summary file",
     )
-    ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    ap.add_argument("--out", type=Path)
+    ap.add_argument("--allow-partial", action="store_true",
+                    help="Allow missing primary files only with a fresh, explicit output directory")
     args = ap.parse_args()
+    if args.allow_partial and (not args.out or args.out.exists()):
+        ap.error("--allow-partial requires --out pointing to a new directory")
+    destination = args.out or DEFAULT_OUT
+    try:
+        sources, provenance = checked_sources(PRIMARY + (args.summaries or []), args.allow_partial)
+        avail, statuses = read_summaries(sources)
+        if not avail:
+            raise ValueError("No readable summary members")
+    except (OSError, ValueError) as error:
+        ap.error(str(error))
+    if destination.is_dir() and any((destination / name).exists() for name in
+            ("counts.json", "points.csv", "inventory-counts.json", "points.jsonl.gz",
+             "false.jsonl.gz", "unavailable.jsonl.gz", "false-artifacts.jsonl", "sources.json")):
+        ap.error("Refusing to overwrite previous results. Use a new --out directory.")
+    destination.parent.mkdir(exist_ok=True, parents=True)
+    with tempfile.TemporaryDirectory(dir=destination.parent) as staging:
+        out = Path(staging) / "result"
+        match_all(out, avail, statuses)
+        (out / "sources.json").write_text(json.dumps(provenance, indent=2) + "\n")
+        if provenance["partial"]:
+            for name in ("counts.json", "inventory-counts.json"):
+                data = json.loads((out / name).read_text())
+                data.update(partial=True, missing_inputs=provenance["missing"])
+                (out / name).write_text(json.dumps(data, indent=2) + "\n")
+        if not destination.exists():
+            out.rename(destination)
+        else:
+            for item in out.iterdir():
+                item.rename(destination / item.name)
+
+
+def match_all(out, avail, statuses):
     points = population()
     load_runs(points)
     by_run = defaultdict(list)
     for a in inventory():
         by_run[int(a["run_id"])].append(a)
-    avail, statuses = read_summaries(PRIMARY + (args.summaries or []))
     import counterexamples
 
     proofs = {str(p["id"]): p for p in counterexamples.proof()}
@@ -453,9 +523,9 @@ def main():
         )
         for p in points
     ]
-    write(args.out, records)
+    write(out, records)
     exceptions = false_artifacts(
-        args.out / "false-artifacts.jsonl", points, records, avail
+        out / "false-artifacts.jsonl", points, records, avail
     )
     members = [a for lst in avail.values() for a in lst]
     unique = {(a["artifact_id"], a["member"], a["member_sha256"]): a for a in members}
@@ -485,7 +555,7 @@ def main():
         ),
         "conc_checked": sum(x.get("artifact_conc") is not None for x in records),
     }
-    (args.out / "inventory-counts.json").write_text(
+    (out / "inventory-counts.json").write_text(
         json.dumps(stats, ensure_ascii=False, indent=2) + "\n"
     )
 

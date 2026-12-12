@@ -10,12 +10,14 @@ from inputs import CASE, MANIFEST
 INGEST=("39651139355","39651212140")
 INTEGRITY="46673668773"
 APP="SemiAnalysisAI/InferenceX-app"
-def run(work,out,wire):
+def run(work,out,wire,refetch=False):
     logs=work/"receipts";logs.mkdir(parents=True,exist_ok=True)
     hashes=json.loads(wire.read_text()); entries={}; archive_hashes={}
     for job in INGEST:
         f=logs/(job+".zip")
         if not f.exists():
+            if not refetch:
+                raise FileNotFoundError(f"Missing {f}. Restore the Release or explicitly use --refetch.")
             with f.open("wb") as dst:
                 subprocess.run(["gh","api",f"repos/{APP}/actions/runs/{job}/logs"],stdout=dst,check=True)
         archive_hashes[job]=hashlib.sha256(f.read_bytes()).hexdigest()
@@ -43,6 +45,8 @@ def run(work,out,wire):
             entries.setdefault(point,{"receipts":{}})["receipts"][job]={"member":name,"lines":related}
     pf=work/"postflight"
     if not list(pf.rglob("*.json")):
+        if not refetch:
+            raise FileNotFoundError(f"Missing {pf}. Restore the Release or explicitly use --refetch.")
         subprocess.run(["gh","run","download",INTEGRITY,"-R",APP,"-p","agentx-integrity-*","-D",str(pf)],check=True)
     for f in pf.rglob("*.json"):
         raw=f.read_bytes()
@@ -60,4 +64,5 @@ def run(work,out,wire):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("work",type=Path);p.add_argument("wire",type=Path);p.add_argument("out",type=Path)
-    a=p.parse_args();run(a.work,a.out,a.wire)
+    p.add_argument("--refetch",action="store_true")
+    a=p.parse_args();run(a.work,a.out,a.wire,a.refetch)

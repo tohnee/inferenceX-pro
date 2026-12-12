@@ -1401,3 +1401,17 @@ class TestStickyCreditRouterDAGChildren:
         await send("pre", 1, 3, mode=spawn)
         await send("pre", 2, 3, mode=spawn)
         assert _total_active(two_worker_router) == 0
+
+
+@pytest.mark.asyncio
+async def test_targeted_abort_does_not_cancel_other_sessions(two_worker_router, send):
+    worker = await send("lost", 0, 2)
+    await send("other", 0, 2)
+    router = two_worker_router
+    router._router_client.send_to.reset_mock()
+    await router.cancel_session("lost")
+    router._router_client.send_to.assert_awaited_once()
+    destination, request = router._router_client.send_to.await_args.args
+    assert destination == worker
+    assert request.credit_ids == {0}
+    assert "lost" not in router._sticky_sessions and "other" in router._sticky_sessions

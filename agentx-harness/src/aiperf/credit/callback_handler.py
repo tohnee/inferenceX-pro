@@ -123,19 +123,19 @@ class CreditCallbackHandler:
         self._branch_orchestrator = branch_orchestrator
         self._session_tree_registry = session_tree_registry
         self._on_warmup_abort = on_warmup_abort
+        self._warmup_abort_delivered = False
         self._warmup_abort_triggered = False
         self._phase_handlers: dict[PhaseRuntimeKey, PhaseCallbackContext] = {}
 
     @property
     def on_warmup_abort(self) -> Callable[[], Awaitable[None]] | None:
-        """The wired live warmup-abort callback, or None if not enabled.
-
-        When non-None, the live path (first terminal warmup failure ->
-        ProfileCancelCommand) is authoritative and PhaseRunner skips its
-        teardown ``report_warmup_failures`` raise (which is only a backstop for
-        the un-wired case).
-        """
+        """Return the configured warmup cancellation callback."""
         return self._on_warmup_abort
+
+    @property
+    def warmup_abort_delivered(self) -> bool:
+        """True only after successful delivery in this warmup phase."""
+        return self._warmup_abort_delivered
 
     def _tree_registry_engaged(self, credit: Credit) -> bool:
         """True when per-tree session-slot accounting owns this credit's slot.
@@ -241,6 +241,9 @@ class CreditCallbackHandler:
             stop_checker: Evaluates stop conditions.
             strategy: Timing strategy for dispatching next turns.
         """
+        if phase == CreditPhase.WARMUP:
+            self._warmup_abort_triggered = False
+            self._warmup_abort_delivered = False
         handle_credit_result = getattr(strategy, "handle_credit_result", None)
         handle_first_token = getattr(strategy, "handle_first_token", None)
         key = self._phase_key(phase, phase_index)
@@ -308,11 +311,14 @@ class CreditCallbackHandler:
             return
         self._warmup_abort_triggered = True
         _logger.warning(
-            lambda: f"Terminal warmup failure for trace {credit.conversation_id}; "
-            f"aborting run early (broadcasting ProfileCancelCommand)."
+            lambda: (
+                f"Terminal warmup failure for trace {credit.conversation_id}; "
+                f"aborting run early (broadcasting ProfileCancelCommand)."
+            )
         )
         try:
             await self._on_warmup_abort()
+            self._warmup_abort_delivered = True
         except Exception as exc:
             # Mirror the records-side threshold abort: if the broadcast fails,
             # reset the flag so a later warmup return retries, and the runner's
@@ -345,16 +351,20 @@ class CreditCallbackHandler:
         handler = self._phase_handlers.get(key)
         if not handler:
             _logger.debug(
-                lambda: f"Credit return for unregistered phase {phase} key={key}, "
-                f"credit_id={credit.id}, worker={worker_id}"
+                lambda: (
+                    f"Credit return for unregistered phase {phase} key={key}, "
+                    f"credit_id={credit.id}, worker={worker_id}"
+                )
             )
             return
 
         # Late arrivals after phase complete are logged but don't affect counts
         if handler.lifecycle.is_complete:
             _logger.warning(
-                lambda: f"Credit return after phase {phase} key={key} complete, "
-                f"credit_id={credit.id}, worker={worker_id}"
+                lambda: (
+                    f"Credit return after phase {phase} key={key} complete, "
+                    f"credit_id={credit.id}, worker={worker_id}"
+                )
             )
             return
 
@@ -418,9 +428,11 @@ class CreditCallbackHandler:
                     )
             except Exception as exc:
                 _logger.warning(
-                    lambda exc=exc: f"BranchOrchestrator child-completion "
-                    f"hook failed for x_correlation_id="
-                    f"{credit.x_correlation_id}: {exc}"
+                    lambda exc=exc: (
+                        f"BranchOrchestrator child-completion "
+                        f"hook failed for x_correlation_id="
+                        f"{credit.x_correlation_id}: {exc}"
+                    )
                 )
 
         observe_credit_return = getattr(handler.strategy, "observe_credit_return", None)
@@ -523,9 +535,11 @@ class CreditCallbackHandler:
                 )
             except Exception as exc:
                 _logger.warning(
-                    lambda exc=exc: f"BranchOrchestrator on_child_stopped "
-                    f"hook failed for x_correlation_id="
-                    f"{credit.x_correlation_id}: {exc}"
+                    lambda exc=exc: (
+                        f"BranchOrchestrator on_child_stopped "
+                        f"hook failed for x_correlation_id="
+                        f"{credit.x_correlation_id}: {exc}"
+                    )
                 )
 
         # WARMUP terminal-failure handling: accumulate, and live-abort on, a
@@ -635,7 +649,9 @@ class CreditCallbackHandler:
             in_flight = handler.progress.in_flight_sessions
             if in_flight > 0:
                 _logger.debug(
-                    lambda: f"Releasing {in_flight} in-flight session slots for phase {phase}"
+                    lambda: (
+                        f"Releasing {in_flight} in-flight session slots for phase {phase}"
+                    )
                 )
                 for _ in range(in_flight):
                     concurrency.release_session_slot(phase)
@@ -660,8 +676,10 @@ class CreditCallbackHandler:
 
         if not handler:
             _logger.debug(
-                lambda: f"TTFT for unregistered phase {phase}, "
-                f"credit_id={first_token.credit_id}"
+                lambda: (
+                    f"TTFT for unregistered phase {phase}, "
+                    f"credit_id={first_token.credit_id}"
+                )
             )
             return
 

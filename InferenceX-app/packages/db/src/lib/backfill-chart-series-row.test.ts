@@ -25,10 +25,15 @@ beforeAll(async () => {
       chart_series_summary_gz bytea,
       chart_series_summary_version integer
     );
+    create table configs(id integer primary key, framework text);
+    insert into configs values (1,'sglang');
     create table benchmark_results (
+      config_id integer default 1,
       id bigint primary key,
       trace_replay_id integer,
-      metrics jsonb not null
+      metrics jsonb not null,
+      trace_cache_evidence jsonb,
+      trace_cache_metrics jsonb
     );
   `);
 });

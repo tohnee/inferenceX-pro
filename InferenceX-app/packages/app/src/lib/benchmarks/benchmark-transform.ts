@@ -439,6 +439,7 @@ export function rowToAggDataEntry(
     server_gpu_cache_hit_rate: m.server_gpu_cache_hit_rate,
     server_external_cache_hit_rate: m.server_external_cache_hit_rate,
     server_cpu_cache_hit_rate: m.server_cpu_cache_hit_rate,
+    server_cache_unresolved: m.server_cache_unresolved,
     theoretical_cache_hit_rate: m.theoretical_cache_hit_rate,
     num_requests_total: m.num_requests_total,
     num_requests_successful: m.num_requests_successful,
@@ -486,6 +487,16 @@ export function applyUncachedTokenBasis(entry: AggDataEntry): boolean {
       : undefined;
   }
   return true;
+}
+
+/** Shared chart/replay conversion. Unmeasured prefixes cannot be priced as uncached tokens. */
+export function chartEntryForBasis(
+  row: ChipBasisRow,
+  tokenBasis: TokenBasis,
+  options: Parameters<typeof rowToAggDataEntry>[1],
+): AggDataEntry | null {
+  const entry = rowToAggDataEntry(row, options);
+  return tokenBasis === 'uncached' && !applyUncachedTokenBasis(entry) ? null : entry;
 }
 
 /**
@@ -586,8 +597,8 @@ export function transformBenchmarkRows(
   const specsByHw = new Map<string, GpuSpecs>();
   const pointsByHw: Record<string, InferenceData[][]> = {};
   for (const row of rowsWithChipBasis(rows, chipBasis)) {
-    const entry = rowToAggDataEntry(row, { modelSystemPower });
-    if (tokenBasis === 'uncached' && !applyUncachedTokenBasis(entry)) continue;
+    const entry = chartEntryForBasis(row, tokenBasis, { modelSystemPower });
+    if (!entry) continue;
     const hwKey = getHardwareKey(entry);
     entry.hwKey = hwKey;
     let specs = specsByHw.get(hwKey);

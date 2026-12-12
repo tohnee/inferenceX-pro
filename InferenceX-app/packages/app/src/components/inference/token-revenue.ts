@@ -88,6 +88,11 @@ export function tokenRevenuePerGpuHour(
   point: InferenceData,
   pricing: TokenRevenuePricing,
 ): number | null {
+  if (
+    point.server_cache_unresolved &&
+    cachedInputPricePerMillion(pricing) !== pricing.inputPerMillion
+  )
+    return null;
   const total = point.tput_per_gpu ?? 0;
   const cacheHitRate = pricingCacheHitRate(point);
   const inputShare = tokenMixSetsPrice(pricing, (cacheHitRate ?? 0) > 0)

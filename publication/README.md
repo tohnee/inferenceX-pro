@@ -2,6 +2,8 @@
 
 2026-12-10 封包。三份源码和两个子模块按研究时的提交展开，十个案例保留报告、证据、补丁与复现脚本。案例涉及多个历史版本，目录中的源码快照和实验使用的历史提交分别列在 [sources.json](sources.json) 及各案例报告中。[项目索引](../README.md) · [GitHub Release](https://github.com/tohnee/inferenceX-pro/releases/tag/2026-12-10)
 
+修复分支与原始封包分开校验。此分支的 `--checkout` 会核验 2026-12-10 的清单散列，再逐项应用 [修复文件清单](checkout-delta.jsonl)。每项保留原散列和新散列，新增文件的原散列为 null。两份清单均不列出自身。清单用于比对文件内容，真实性依赖你信任的 Git 版本。直接校验 ZIP 或完整解压目录时仍只使用原清单。变更范围与升级顺序见[修复说明](../AGENTX_FIXES.md)。
+
 ## 下载与校验
 
 在 Release 下载 `inferenceX-pro-2026-12-10.zip` 和旁边的 `.sha256` 文件。ZIP 包含所有交付文件，包括原始工件。Git 仓库直接展示代码、文档、补丁及多数证据。案例中达到 1 MiB 的 ZIP 和 GZIP 工件随完整包提供。逐项大小、SHA-256、符号链接及 Git 收录状态见 [文件清单](files.jsonl)。

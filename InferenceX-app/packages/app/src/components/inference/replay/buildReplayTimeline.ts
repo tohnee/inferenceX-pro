@@ -1,5 +1,10 @@
 import type { BenchmarkRow } from '@/lib/api/api';
-import { rowToAggDataEntry } from '@/lib/benchmarks/benchmark-transform';
+import { DEFAULT_CHIP_BASIS, rowsWithChipBasis, type ChipBasis } from '@/lib/benchmarks/chip-basis';
+import {
+  chartEntryForBasis,
+  withPercentile,
+  type TokenBasis,
+} from '@/lib/benchmarks/benchmark-transform';
 import { modelSystemPower } from '@/lib/power/modeled-system-power';
 import { createChartDataPoint, getHardwareKey } from '@/lib/charts/chart-utils';
 
@@ -121,6 +126,9 @@ export function buildReplayTimeline(
   selectedYAxisMetric: string,
   selectedXAxisMetric: string | null,
   selectedPrecisions: readonly string[],
+  tokenBasis: TokenBasis = 'total',
+  chipBasis: ChipBasis = DEFAULT_CHIP_BASIS,
+  percentile?: string,
 ): ReplayTimeline {
   if (rows.length === 0) {
     return {
@@ -149,15 +157,16 @@ export function buildReplayTimeline(
   let yMax = -Infinity;
   const dateSet = new Set<string>();
 
-  for (const row of dedupeAgenticHistoryRuns(rows)) {
+  for (const row of rowsWithChipBasis(dedupeAgenticHistoryRuns(rows), chipBasis)) {
     if (!selectedPrecisions.includes(row.precision)) continue;
 
-    const entry = rowToAggDataEntry(row, { modelSystemPower });
+    const entry = chartEntryForBasis(row, tokenBasis, { modelSystemPower });
+    if (!entry) continue;
     entry.hwKey = getHardwareKey(entry);
     const point = createChartDataPoint(
       row.date,
       entry,
-      chartDef.x as keyof AggDataEntry,
+      (percentile ? withPercentile(chartDef.x, percentile) : chartDef.x) as keyof AggDataEntry,
       chartDef.y as keyof AggDataEntry,
       entry.hwKey,
     );
@@ -211,17 +220,17 @@ export function buildReplayTimeline(
 
     const stepValues: PerStepValue[] = [];
     let obsIdx = 0;
-    let latest: { x: number; y: number } | null = null;
+    let latest: InferenceData | null = null;
     for (const stepMs of dateMsList) {
       while (obsIdx < dedup.length && dedup[obsIdx].dateMs <= stepMs) {
         const p = dedup[obsIdx].point;
-        latest = { x: p.x, y: p.y };
+        latest = p;
         obsIdx++;
       }
       stepValues.push(
         latest === null
           ? { visible: false, x: 0, y: 0 }
-          : { visible: true, x: latest.x, y: latest.y },
+          : { visible: true, x: latest.x, y: latest.y, observation: latest },
       );
     }
 

@@ -128,6 +128,7 @@ export interface AggDataEntry {
   image?: string;
   date: string;
   actualDate?: string;
+  replayInterpolated?: boolean;
   run_url?: string;
   curve_date?: string;
   curve_workflow_run_id?: number;
@@ -148,6 +149,7 @@ export interface AggDataEntry {
   server_gpu_cache_hit_rate?: number;
   server_external_cache_hit_rate?: number;
   server_cpu_cache_hit_rate?: number;
+  server_cache_unresolved?: number;
   theoretical_cache_hit_rate?: number;
   num_requests_total?: number;
   num_requests_successful?: number;

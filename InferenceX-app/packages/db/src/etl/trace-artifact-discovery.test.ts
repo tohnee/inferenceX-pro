@@ -117,3 +117,16 @@ describe('discoverTraceReplayArtifacts', () => {
     );
   });
 });
+
+it('requires one attempt and never mixes a direct export with an earlier nested run', () => {
+  const root = tempDir(),
+    dir = path.join(root, 'agentic_s', 'aiperf_artifacts');
+  const run = path.join(dir, 'profile_runs', 'run_0001');
+  fs.mkdirSync(run, { recursive: true });
+  fs.writeFileSync(path.join(run, 'profile_export.jsonl'), '{}\n');
+  expect(discoverTraceReplayArtifacts(root).get('s')?.profileJsonl).toBe(
+    path.join(run, 'profile_export.jsonl'),
+  );
+  fs.writeFileSync(path.join(dir, 'server_metrics_export.json'), '{}');
+  expect(() => discoverTraceReplayArtifacts(root)).toThrow('Ambiguous AgentX');
+});

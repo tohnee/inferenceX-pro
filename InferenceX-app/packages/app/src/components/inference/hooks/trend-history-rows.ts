@@ -20,6 +20,7 @@ const TREND_METRIC_KEYS = [
   'server_gpu_cache_hit_rate',
   'server_external_cache_hit_rate',
   'server_cpu_cache_hit_rate',
+  'server_cache_unresolved',
   'theoretical_cache_hit_rate',
   'total_prompt_tokens',
   'total_generation_tokens',

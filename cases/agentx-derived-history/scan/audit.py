@@ -31,8 +31,8 @@ def feature(a,b,expected):
 def source_rates(summary):
     j=summary.get('full_response_inter_token_latency') or {}
     return {k+'_full_response_itl':j[src]/1000 for k,src in zip(('mean','median','p75','p90','p95','std'),('avg','p50','p75','p90','p95','std')) if j.get(src) is not None}
-def observations():
-    pts,cat,idx,by=build()
+def observations(*, snapshot_v1=False):
+    pts,cat,idx,by=build(snapshot_v1=snapshot_v1)
     jobs=orders(pts,cat,idx);ir=inp('integrity',R)
     rows={k:inp(k) for k in ['bound','summaries','requests','native','gzip-server','log-public','log-source','log-extra','log-redacted','log-full','timeline-status']}
     maps={(r['commit'],r['id']):r for r in lines(S/'mapper.jsonl.gz')}
@@ -178,8 +178,10 @@ def observations():
             source=cat[i],aggregate=cat[aid],tx_error=err))
     return ledger,writes,details,historical,dry,quarantine
 
-def run(out):
-    ledger,writes,details,hist,dry,blocked=observations()
+def run(out, snapshot_v1=False):
+    if out.exists() and (not out.is_dir() or any(out.iterdir())):
+        raise ValueError(f'Output must be an empty or new directory: {out}')
+    ledger,writes,details,hist,dry,blocked=observations(snapshot_v1=snapshot_v1)
     out.mkdir(exist_ok=True,parents=True)
     csvout(out/'points.csv',ledger)
     csvout(out/'historical-fields.csv',hist)
@@ -201,6 +203,19 @@ def run(out):
                  confirmed_sources=len(set(r['run'] for r in c)),
                  paths=dict(C({kind:len({r['id'] for r in h if r['path']==kind}) for kind in ['individual','bulk']})),
                  points_with_source_jobs=sum(bool(r['receipt_jobs']) for r in raw),counts=states)
+    if not snapshot_v1:
+        summary.update(csv_screening_version=2,
+                       native_chart_commit=PIN,
+                       reader_sha256={name:sha((ROOT/'scan'/name).read_bytes())
+                                      for name in ('audit.py','model.py')})
     dump(out/'summary.json',summary)
     print(summary['counts']['status'],summary['dry'],summary['paths'])
-if __name__=='__main__':run(Path(sys.argv[1]) if len(sys.argv)>1 else F)
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('out',type=Path,help='Separate output directory for the reconstruction')
+    parser.add_argument('--snapshot-v1',action='store_true',help='Reproduce the original CSV screening algorithm for archive comparisons')
+    args=parser.parse_args()
+    if args.out.resolve()==F.resolve():
+        parser.error('Use a separate output directory to preserve the archive')
+    run(args.out,args.snapshot_v1)

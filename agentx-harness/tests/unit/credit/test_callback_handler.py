@@ -1329,6 +1329,7 @@ class TestWarmupEarlyAbort:
         await early_abort_handler.on_credit_return("worker-1", credit_return)
 
         abort_cb.assert_awaited_once()
+        assert early_abort_handler.warmup_abort_delivered is True
 
     async def test_subsequent_warmup_failures_do_not_refire_abort(
         self, early_abort_handler, abort_cb, warmup_strategy
@@ -1391,6 +1392,7 @@ class TestWarmupEarlyAbort:
         failing_cb.assert_awaited_once()
         strategy.record_warmup_failure.assert_called_once()
         assert handler._warmup_abort_triggered is False
+        assert handler.warmup_abort_delivered is False
 
     def test_on_warmup_abort_property(self, mock_concurrency, abort_cb):
         """The public property exposes the wired callback (None when unwired)."""
@@ -1429,3 +1431,4 @@ class TestWarmupEarlyAbort:
 
         warmup_strategy.record_warmup_failure.assert_called_once()
         assert handler._warmup_abort_triggered is False
+        assert handler.warmup_abort_delivered is False

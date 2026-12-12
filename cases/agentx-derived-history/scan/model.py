@@ -42,7 +42,7 @@ def full(stats):
             out[stat+'_'+prefix+'itl']=v
             out[stat+'_'+prefix+'intvty']=stats['speedStd'] if stat=='std' else 1/v
     return out
-def totals(counters):
+def totals(counters, *, snapshot_v1=False):
     # A first-pass count over raw CSV series. Multi-engine reports need the JSON verification.
     pp=['vllm:prompt_tokens','sglang:prompt_tokens','atom:prompt_tokens','trtllm_prompt_tokens','trtllm_prompt_tokens_total']
     hh=['vllm:prefix_cache_hits','sglang:cached_tokens','atom:prefix_cache_cached_tokens','trtllm_prompt_cached_tokens','trtllm_prompt_cached_tokens_total']
@@ -56,19 +56,39 @@ def totals(counters):
     def scope(rows):return [c for c in rows if not pd or c['Endpoint'] in pf]
     prompt=count(scope(pr))
     gpu=count(scope(hi));cpu=0
-    if not prompt:
-        fb=count(select(['trtllm_prefill_batch_tokens']),'sum')
-        if fb:prompt=fb+gpu
+    if not prompt and snapshot_v1:
+        # Exact December 2026 CSV screening algorithm for archive verification only.
+        legacy_misses=count(select(['trtllm_prefill_batch_tokens']),'sum')
+        if legacy_misses:prompt=legacy_misses+gpu
+    elif not prompt:
+        misses=select(['trtllm_prefill_batch_tokens'])
+        endpoints={c.get('Endpoint') for c in hi}
+        def measured(c):
+            try:
+                value=float(c.get('sum'))
+            except (ValueError,TypeError):
+                return False
+            return math.isfinite(value) and value>=0
+        if (not pr and hi and hi[0]['Metric'].startswith('trtllm_')
+                and endpoints and all(endpoints)
+                and endpoints=={c.get('Endpoint') for c in misses}
+                and all(measured(c) for c in misses)):
+            prompt=count(misses,'sum')+gpu
     bs=select(['vllm:prompt_tokens_by_source','sglang:cached_tokens'])
     def by(which):
         return count([c for c in bs if (c.get('source') or c.get('cache_source') or c.get('reason') or c.get('kind','total')) in which])
-    gpu=by(('local_cache_hit','device','total')) or gpu
+    labels={c.get('source') or c.get('cache_source') or c.get('reason') or c.get('kind','total') for c in bs}
     cpu=by(('external_kv_transfer','host'))
+    if snapshot_v1:
+        gpu=by(('local_cache_hit','device','total')) or gpu
+    elif labels & {'device','local_cache_hit'}:gpu=by(('local_cache_hit','device'))
+    elif 'total' in labels:gpu=by(('total',))-cpu
+    elif 'host' in labels:gpu=0
     if pd:cpu=count(scope(select(['atom:prefix_cache_offload_tokens'])))
     rates={}
-    if prompt>0 and gpu+cpu<=prompt*(1+1e-9):
+    if prompt>0 and (snapshot_v1 or min(gpu,cpu)>=0) and gpu+cpu<=prompt*(1+1e-9):
         rates[GPU]=gpu/prompt
-        if cpu>0:rates[CPU]=cpu/prompt
+        if cpu>0 or (not snapshot_v1 and labels & {'host','external_kv_transfer'}):rates[CPU]=cpu/prompt
     return dict(rates=rates,prompt=prompt,cpu=cpu,gpu=gpu,series=len(pr),pd=pd)
 def sig(j):
     mm=j['request_metrics']
@@ -80,7 +100,7 @@ def sig(j):
     return tuple(out)
 def pubsig(a):
     return tuple(a.get(k) for _,_,k,_ in prior.FIELDS)
-def build():
+def build(*, snapshot_v1=False):
     cat=m.catalog()
     idx={r['id']:r for r in lines(S/'index.jsonl.gz')}
     by={(a['run_id'],a['artifact_name']):id for id,a in cat.items()}
@@ -116,7 +136,7 @@ def build():
             p['agg_matches']=len(candidates)
             j=idx[i]
             agg=idx.get(p['agg'],{}).get('agg',{})
-            p.update(base=mapped(agg),calc=totals(j.get('counters',[])),
+            p.update(base=mapped(agg),calc=totals(j.get('counters',[]),snapshot_v1=snapshot_v1),
                      legacy='median_full_response_itl' not in mapped(agg))
     return points,cat,idx,by
 if __name__=='__main__':

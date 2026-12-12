@@ -387,12 +387,37 @@ const benchmarkRowSchema = objectSchemaWithOptional(
         'Producer snake_case reason codes explaining a withheld measurement, present when metrics.power_valid == 0. Absent on legacy rows and validated rows.',
     },
     power_audit: powerAuditSchema,
+    agentx_source_sha256: {
+      ...nullableStringSchema,
+      description:
+        'SHA-256 identity of the selected AgentX measurement and its input members. Legacy measurements can lack this identity.',
+    },
+    agentx_submission: {
+      type: ['object', 'null'],
+      properties: {
+        version: integerSchema,
+        aiperf_version: stringSchema,
+        submission_valid: { type: ['boolean', 'null'] },
+        submission_invalid_reasons: arraySchema(stringSchema),
+        source: stringSchema,
+      },
+      description:
+        'Recorded submission decision. A null verdict means the source did not establish validity. Explicitly invalid submissions are excluded before retry selection.',
+    },
     date: { type: 'string', format: 'date' },
     workflow_run_id: integerSchema,
     run_started_at: { type: ['string', 'null'], format: 'date-time' },
     run_url: nullableStringSchema,
   },
-  ['workers', 'power_invalid_reasons', 'power_audit', 'workflow_run_id', 'run_started_at'],
+  [
+    'workers',
+    'power_invalid_reasons',
+    'power_audit',
+    'workflow_run_id',
+    'run_started_at',
+    'agentx_submission',
+    'agentx_source_sha256',
+  ],
 );
 const benchmarkRowsSchema = arraySchema(benchmarkRowSchema);
 const paretoBoundarySchema = arraySchema(
@@ -3429,8 +3454,8 @@ export const apiOperations: readonly ApiOperation[] = [
     path: '/api/v1/trace-server-metrics',
     summary: text('Read trace server metrics', '读取跟踪服务器指标'),
     description: text(
-      'Returns point metadata, including prefill/decode TP, EP, DP attention, worker counts, physical GPU counts and recipe_fingerprint for cache-reuse links, and chart-ready aggregate time series for cache usage, queue depth, prefill and decode throughput, and prompt-token sources. metricSources contains source descriptors; source-specific arrays are loaded by the point-detail UI only when selected. TokenSpeed exports device KV utilization and running/waiting request gauges; unavailable cache-hit and token-throughput measurements remain empty. Disaggregated TRT-LLM aggregate prompt and cache-hit series exclude identified decode endpoints; per-source drilldowns retain their own measurements. Source endpoint URLs, source ids and engine labels are sanitized like server logs: public addresses read ***REDACTED***, and ids that would then collide gain a #2, #3 suffix.',
-      '返回数据点元数据（含 prefill/decode TP、EP、DP attention、worker 数、物理 GPU 数及 recipe_fingerprint，用于缓存复用链接），以及可直接用于图表的聚合时间序列，涵盖缓存使用率、队列深度、prefill/decode 吞吐量和 prompt token 来源。metricSources 包含各来源的描述信息；仅当用户在数据点详情界面选择某个来源时，才会加载该来源对应的数组。TokenSpeed 提供设备 KV 使用率以及运行中和排队请求数；未提供的缓存命中率和 token 吞吐量指标保留为空。分离式 TRT-LLM 的聚合 prompt 和缓存命中率序列不计入已识别的 decode 端点；按来源查看时，仍保留各端点自身的测量值。来源端点 URL、来源 ID 和引擎标签按服务器日志的规则脱敏：公网地址显示为 ***REDACTED***，脱敏后重复的 ID 会加上 #2、#3 后缀。',
+      'Returns point metadata, including prefill/decode TP, EP, DP attention, worker counts, physical GPU counts and recipe_fingerprint for cache-reuse links, and chart-ready aggregate time series for cache usage, queue depth, prefill and decode throughput, and prompt-token sources. metricSources contains source descriptors; source-specific arrays are loaded by the point-detail UI only when selected. TokenSpeed exports device KV utilization and running/waiting request gauges; unavailable cache-hit and token-throughput measurements remain empty. Disaggregated TRT-LLM aggregate prompt and cache-hit series exclude identified decode endpoints; per-source drilldowns retain their own measurements. For a unified SGLang run, a verified warmup carry is removed from the point cache rate. Conflicting counts that cannot be reconciled yield a null rate. Source endpoint URLs, source ids and engine labels are sanitized like server logs: public addresses read ***REDACTED***, and ids that would then collide gain a #2, #3 suffix.',
+      '返回数据点元数据（含 prefill/decode TP、EP、DP attention、worker 数、物理 GPU 数及 recipe_fingerprint，用于缓存复用链接），以及可直接用于图表的聚合时间序列，涵盖缓存使用率、队列深度、prefill/decode 吞吐量和 prompt token 来源。metricSources 包含各来源的描述信息；仅当用户在数据点详情界面选择某个来源时，才会加载该来源对应的数组。TokenSpeed 提供设备 KV 使用率以及运行中和排队请求数；未提供的缓存命中率和 token 吞吐量指标保留为空。分离式 TRT-LLM 的聚合 prompt 和缓存命中率序列不计入已识别的 decode 端点；按来源查看时，仍保留各端点自身的测量值。SGLang 单引擎数据点会扣除可核实的预热命中数。计数冲突且无法核对时，缓存命中率为 null。来源端点 URL、来源 ID 和引擎标签按服务器日志的规则脱敏：公网地址显示为 ***REDACTED***，脱敏后重复的 ID 会加上 #2、#3 后缀。',
     ),
     audience: 'public',
     stability: 'beta',

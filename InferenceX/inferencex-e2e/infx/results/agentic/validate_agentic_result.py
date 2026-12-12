@@ -9,20 +9,13 @@ import sys
 from pathlib import Path
 from typing import Any
 
-
-def _resolve_aggregate_path(artifact_dir: Path) -> Path:
-    """Find aiperf's aggregate JSON in the direct or per-run artifact layout."""
-    direct = artifact_dir / "profile_export_aiperf.json"
-    if direct.is_file():
-        return direct
-
-    if artifact_dir.is_dir():
-        for child in sorted(artifact_dir.iterdir()):
-            candidate = child / "profile_export_aiperf.json"
-            if child.is_dir() and candidate.is_file():
-                return candidate
-
-    return direct
+from .artifacts import (
+    check_benchmark_id,
+    check_profile_counts,
+    load_records_with_accounting,
+    load_server_metrics,
+    resolve_profile_dir,
+)
 
 
 def _metric_avg(aggregate: dict[str, Any], name: str) -> float | None:
@@ -47,7 +40,11 @@ def _metric_avg(aggregate: dict[str, Any], name: str) -> float | None:
 
 def validate_result(artifact_dir: Path, failed_request_threshold: float) -> list[str]:
     """Return validation errors for an aiperf artifact directory."""
-    aggregate_path = _resolve_aggregate_path(artifact_dir)
+    try:
+        directory = resolve_profile_dir(artifact_dir)
+    except ValueError as exc:
+        return [str(exc)]
+    aggregate_path = directory / "profile_export_aiperf.json"
     if not aggregate_path.is_file():
         return [f"{aggregate_path} not found"]
 
@@ -56,6 +53,18 @@ def validate_result(artifact_dir: Path, failed_request_threshold: float) -> list
             aggregate = json.load(f)
         if not isinstance(aggregate, dict):
             return [f"{aggregate_path} must contain a JSON object"]
+
+        metadata = aggregate.get("metadata") or {}
+        if not isinstance(metadata, dict):
+            return ["metadata must be an object"]
+        if metadata.get("submission_valid") is False or aggregate.get("submission_valid") is False:
+            return [f"submission_valid=false: {metadata.get('submission_invalid_reasons', [])}"]
+        records = directory / "profile_export.jsonl"
+        _, accounting = load_records_with_accounting(records)
+        check_profile_counts(aggregate, accounting)
+        server = directory / "server_metrics_export.json"
+        if aggregate.get("benchmark_id") and server.is_file():
+            check_benchmark_id(aggregate, load_server_metrics(server))
 
         successes = _metric_avg(aggregate, "request_count")
         errors = _metric_avg(aggregate, "error_request_count") or 0.0
@@ -67,6 +76,8 @@ def validate_result(artifact_dir: Path, failed_request_threshold: float) -> list
         return ["request_count.avg is missing"]
     if completed is None:
         completed = successes + errors
+    if successes + errors != completed:
+        return ["completed_request_count.avg differs from successes plus errors"]
     if completed <= 0:
         return ["aiperf completed zero requests"]
 

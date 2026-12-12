@@ -383,6 +383,19 @@ async def test_child_error_fail_fast_aborts_parent(monkeypatch):
     }
     orch._descendant_counts["p"] = 3
 
+    from aiperf.common.enums import CreditPhase
+    from aiperf.timing.session_tree import SessionTreeRegistry
+
+    manager = MagicMock()
+    registry = SessionTreeRegistry(manager)
+    registry.open_tree("p", CreditPhase.PROFILING, root_pending=True)
+    registry.register_descendants("p", 2)
+    orch._session_tree_registry = registry
+    orch._child_root = {"c1": "p", "c2": "p"}
+    await orch.on_child_errored("c1")
+    await orch.on_child_errored("c2")
+    assert not registry.has_tree("p")
+    manager.release_session_slot.assert_called_once_with(CreditPhase.PROFILING)
     await orch.on_child_errored("c1")
     issuer.dispatch_join_turn.assert_not_awaited()
     assert orch.stats.parents_failed_due_to_child_error == 1

@@ -90,7 +90,8 @@ class RecordExportJSONLWriter(
             # Write using the buffered writer mixin (handles batching and flushing)
             await self.buffered_write(record_info)
 
-        except Exception as e:  # noqa: BLE001 - per-record; skip bad record and continue
+        except Exception as e:  # noqa: BLE001 - surfaced to RecordsManager at finalize
+            self._record_write_failure(e)
             self.error(f"Failed to write record metrics: {e}")
 
     async def summarize(self) -> list[MetricResult]:

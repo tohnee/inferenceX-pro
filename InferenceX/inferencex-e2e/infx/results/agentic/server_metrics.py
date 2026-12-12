@@ -13,6 +13,7 @@ from .backends.base import (
     apply_profile_totals,
     empty_server_metrics,
 )
+from .cache_window import reconcile_cache_window
 from .common import index_server_metrics
 
 
@@ -63,6 +64,8 @@ def compute_server_metrics(
         )
     nested["adapter"] = adapter.name
     adapter.populate(metrics, flat, nested)
+    if adapter.name == "sglang":
+        reconcile_cache_window(metrics, server_metrics.get("warmup_metrics") or {}, flat, nested, warnings)
 
     if framework.lower() == "dynamo-sglang" and adapter.name == "sglang":
         nested["kv_cache"]["gpu_total_tokens"] = None

@@ -6,7 +6,7 @@ import {
   type ServerMetricsContext,
 } from './server-metrics-adapters';
 
-export const CHART_SERIES_VERSION = 23;
+export const CHART_SERIES_VERSION = 25;
 
 export interface TimeSeriesPoint {
   t: number;
@@ -66,7 +66,7 @@ type RawSliceField = 'avg' | 'rate' | 'sumRate' | 'total' | 'sum';
 interface RawSeries {
   endpoint_url?: string;
   labels?: Record<string, string>;
-  stats?: { count?: number };
+  stats?: { count?: number; total?: number };
   timeslices?: RawSlice[];
   /** Set on warmup-phase series merged into the chart; kept out of token totals. */
   warmup?: true;
@@ -152,6 +152,8 @@ export interface PromptTokenTotals {
   bySource: Record<string, number>;
   /** Disaggregated TRT-LLM run whose endpoints carry no role, so the totals count every endpoint. */
   rolesUnidentified?: true;
+  cacheWindowUnresolved?: true;
+  removedWarmup?: { hits: number; misses: number };
 }
 
 export interface ChartData {
@@ -188,7 +190,96 @@ export function computeChartDataFromMetricPhases(
 ): ChartData {
   // Warmup series stay in the chart but not in the run's token totals, which must
   // match the profiling window the run reports its rates over.
-  return buildChartData(mergePhaseMetrics(profiling, warmup), context);
+  const data = buildChartData(mergePhaseMetrics(profiling, warmup), context);
+  if (!context.disagg) reconcileSglangDeviceWindow(data.promptTokenTotals, profiling, warmup);
+  return data;
+}
+
+// Some AIPerf exports replay the entire warmup device counter in a single
+// profiling boundary slice. Reconcile only a single unified device source.
+function reconcileSglangDeviceWindow(
+  totals: PromptTokenTotals,
+  profiling: MetricsMap,
+  warmup: MetricsMap,
+): void {
+  const device = (phase: MetricsMap) => {
+    const series = phase['sglang:cached_tokens']?.series;
+    const s = series?.[0];
+    return series?.length === 1 &&
+      s?.labels?.cache_source === 'device' &&
+      s.labels.engine_type === 'unified'
+      ? s
+      : undefined;
+  };
+  const observed = device(profiling);
+  const prior = device(warmup);
+  if (
+    !observed?.endpoint_url ||
+    observed.endpoint_url !== prior?.endpoint_url ||
+    observed.labels?.model_name !== prior.labels?.model_name
+  )
+    return;
+  const firstHit = observed.timeslices?.find((s) => (s.total ?? 0) > 0);
+  const boundary = prior.timeslices?.at(-1)?.end_ns;
+  if (firstHit?.start_ns === undefined || boundary === undefined || firstHit.start_ns >= boundary)
+    return;
+  const warmHits = prior.stats?.total;
+  // Ordinary adjacent windows can share a partial second. An in-range rate and an
+  // unrelated, small boundary hit do not establish warmup contamination.
+  if (totals.prefixCacheHits <= totals.prompt && firstHit.total !== warmHits) return;
+  const promptSeries = profiling['sglang:prompt_tokens']?.series;
+  const sameMeter =
+    promptSeries?.length &&
+    promptSeries.every(
+      (s) =>
+        s.endpoint_url === observed.endpoint_url &&
+        s.labels?.model_name === observed.labels?.model_name &&
+        s.labels?.engine_type === 'unified',
+    );
+
+  // An overlapping bucket alone does not identify which requests its tokens belong to.
+  // Require the warmup hits and both prefill work counters to close on the prompt total.
+  const prefill = (phase: MetricsMap, mode: string) => {
+    const series = phase['sglang:realtime_tokens']?.series?.filter(
+      (s) =>
+        s.labels?.mode === mode &&
+        s.labels.engine_type === 'unified' &&
+        s.endpoint_url === observed.endpoint_url &&
+        s.labels.model_name === observed.labels?.model_name,
+    );
+    return series?.length === 1 ? series[0]?.stats?.total : undefined;
+  };
+  const hits = totals.bySource['cache hit (HBM)'];
+  const warmMiss = prefill(warmup, 'prefill_compute');
+  const allMiss = prefill(profiling, 'prefill_compute');
+  if (
+    sameMeter &&
+    warmHits !== undefined &&
+    hits !== undefined &&
+    warmMiss !== undefined &&
+    allMiss !== undefined &&
+    [warmHits, hits, warmMiss, allMiss, totals.prompt].every(
+      (n) => Number.isSafeInteger(n) && n >= 0,
+    ) &&
+    (firstHit.end_ns ?? 0) >= boundary &&
+    firstHit.total === warmHits &&
+    warmHits > 0 &&
+    hits === observed.stats?.total &&
+    hits === totals.prefixCacheHits &&
+    hits >= warmHits &&
+    prefill(profiling, 'prefill_cache') === hits &&
+    prefill(warmup, 'prefill_cache') === warmHits &&
+    allMiss >= warmMiss &&
+    allMiss === totals.bySource['compute (miss)'] &&
+    hits - warmHits + (allMiss - warmMiss) === totals.prompt
+  ) {
+    totals.removedWarmup = { hits: warmHits, misses: warmMiss };
+    totals.prefixCacheHits = hits - warmHits;
+    totals.bySource['cache hit (HBM)'] = hits - warmHits;
+    totals.bySource['compute (miss)'] = allMiss - warmMiss;
+  } else {
+    totals.cacheWindowUnresolved = true;
+  }
 }
 
 const INTRA_ENGINE_SHARD_LABELS = new Set(['tp_rank', 'pp_rank', 'ep_rank', 'moe_ep_rank']);
@@ -866,10 +957,68 @@ function buildChartData(
     'sumRate',
     tickS,
   );
+  // Presence is independent of the rate being positive. A TRT histogram sum
+  // counts misses. With no such observation hits alone cannot define prompt.
+  const observed = (items: readonly RawSeries[] | undefined, field: 'total' | 'sum' = 'total') =>
+    items?.some(
+      (r) =>
+        !r.warmup &&
+        r.timeslices?.some(
+          (b) => Number.isFinite(b[field]) || (field === 'total' && Number.isFinite(b.rate)),
+        ),
+    );
+  const trtMiss = metrics['trtllm_prefill_batch_tokens']?.series;
+  const trtHit = pickSeries('trtllm_prompt_cached_tokens', 'trtllm_prompt_cached_tokens_total');
+  const hasPrompt = observed(pickSeries(...promptCounters));
+  // Rates can share a plotting grid despite different sample durations. Only
+  // reconstruct a token count when both meters cover the same physical slices.
+  const trtWindows = (series: readonly RawSeries[] | undefined, field: 'sum' | 'total') => {
+    const windows = new Set<string>();
+    for (const meter of series ?? []) {
+      if (meter.warmup) continue;
+      if (!meter.endpoint_url || !meter.timeslices?.length) return null;
+      for (const bucket of meter.timeslices) {
+        const { start_ns: start, end_ns: end } = bucket;
+        const count = field === 'total' ? (bucket.total ?? bucket.rate) : bucket.sum;
+        if (
+          start === undefined ||
+          end === undefined ||
+          !(end > start) ||
+          count === undefined ||
+          !Number.isFinite(count) ||
+          count < 0
+        )
+          return null;
+        windows.add(JSON.stringify([meter.endpoint_url, start, end]));
+      }
+    }
+    return windows;
+  };
+  const trtGrid = (series: readonly RawSeries[] | undefined) =>
+    new Set(series?.filter((meter) => !meter.warmup).map((meter) => meter.endpoint_url));
+  const missGrid = trtGrid(trtMiss);
+  const hitGrid = trtGrid(trtHit);
+  const hasTrtWork =
+    observed(trtMiss, 'sum') &&
+    observed(trtHit) &&
+    trtHit === pickSeries(...prefixHitCounters) &&
+    !missGrid.has(undefined) &&
+    missGrid.size === hitGrid.size &&
+    [...hitGrid].every((url) => Boolean(url) && missGrid.has(url));
+  const missWindows = hasTrtWork ? trtWindows(trtMiss, 'sum') : null;
+  const hitWindows = hasTrtWork ? trtWindows(trtHit, 'total') : null;
+  const hasTrtCounts =
+    missWindows &&
+    hitWindows &&
+    missWindows.size > 0 &&
+    missWindows.size === hitWindows.size &&
+    [...hitWindows].every((key) => missWindows.has(key));
   const prefillTps =
     promptCounterTps.length > 0
       ? promptCounterTps
-      : sumOntoGrid([trtllmComputedPromptTps, prefixCacheHitsTps], tickS);
+      : hasTrtWork
+        ? sumOntoGrid([trtllmComputedPromptTps, prefixCacheHitsTps], tickS)
+        : trtllmComputedPromptTps;
   if (prefixCacheHitRate.length === 0 && (!qsSeries || qsSeries.length === 0)) {
     const prefillByT = byT(prefillTps);
     for (const { t, value: cached } of prefixCacheHitsTps) {
@@ -942,19 +1091,25 @@ function buildChartData(
   }
   const prefixCacheHitsTotal = countTotal(pickSeries(...prefixHitCounters));
   const promptTokenTotals: PromptTokenTotals = {
-    prompt:
-      promptCounterTps.length > 0
-        ? countTotal(pickSeries(...promptCounters))
-        : countTotal(metrics['trtllm_prefill_batch_tokens']?.series, 'sum') + prefixCacheHitsTotal,
+    prompt: hasPrompt
+      ? countTotal(pickSeries(...promptCounters))
+      : hasTrtCounts
+        ? countTotal(trtMiss, 'sum') + prefixCacheHitsTotal
+        : 0,
     prefixCacheHits: prefixCacheHitsTotal,
     bySource: {},
   };
   if (rolesUnidentified) promptTokenTotals.rolesUnidentified = true;
-  for (const source of Object.keys(promptTokensBySource)) {
-    promptTokenTotals.bySource[source] = countTotal(promptBySrc.get(source));
+  for (const [source, inputs] of promptBySrc) {
+    if (observed(inputs)) promptTokenTotals.bySource[source] = countTotal(inputs);
   }
-  if (Object.keys(promptTokensBySource).length === 0) {
-    promptTokenTotals.bySource['cache hit (HBM)'] = prefixCacheHitsTotal;
+  if (!hasPrompt && !hasTrtCounts && observed(pickSeries(...prefixHitCounters))) {
+    promptTokenTotals.cacheWindowUnresolved = true;
+  }
+  if (Object.keys(promptTokenTotals.bySource).length === 0) {
+    if (observed(pickSeries(...prefixHitCounters))) {
+      promptTokenTotals.bySource['cache hit (HBM)'] = prefixCacheHitsTotal;
+    }
     if (atomPd) {
       promptTokenTotals.bySource['cache hit (CPU offload)'] = countTotal(
         pickSeries('atom:prefix_cache_offload_tokens'),

@@ -391,3 +391,25 @@ class TestBufferedJSONLWriterMixin:
             lines = [line.strip() for line in f if line.strip()]
         assert len(lines) == 1
         assert json.loads(lines[0])["id"] == 7
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("failure", ["flush", "short-write"])
+async def test_writer_retains_failed_batch_and_refuses_publication(tmp_path, failure):
+    from unittest.mock import AsyncMock
+
+    writer = BufferedJSONLWriterMixin[SampleRecord](
+        output_file=tmp_path / "records", batch_size=1
+    )
+    await writer.initialize()
+    handle = writer._file_handle
+    if failure == "flush":
+        handle.flush = AsyncMock(side_effect=OSError("full"))
+    else:
+        handle.write = AsyncMock(return_value=1)
+    await writer.buffered_write(SampleRecord(id=1, value="x"))
+    with pytest.raises(OSError, match="Incomplete JSONL"):
+        await writer._close_file()
+    assert writer.lines_written == 0
+    assert len(writer._failed_batch) == 1
+    assert writer._file_handle is None

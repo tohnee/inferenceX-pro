@@ -404,6 +404,7 @@ class BranchOrchestrator:
         # O(live lanes) per drain, which is O(50k) at the 50k target.
         self._overlap_by_root: dict[str, set[str]] = {}
         self._fail_fast = Environment.DAG.FAIL_FAST
+        self._aborted_sessions: set[str] = set()
         self._cleaning_up: bool = False
         # SPAWN children whose recorded first request starts after the branch
         # spawn dispatch through the shared replay scheduler (see
@@ -935,6 +936,10 @@ class BranchOrchestrator:
         """
         if self._cleaning_up:
             return False
+
+        if credit.x_correlation_id in self._aborted_sessions:
+            # Late worker replies still count as returned but must not fork.
+            return True
 
         # Warmup is one-shot per trajectory; strategy refuses to advance
         # child continuation turns. Spawning here leaks _descendant_counts
@@ -1897,8 +1902,7 @@ class BranchOrchestrator:
             and self._sticky_router is not None
         ):
             self._sticky_router.release_child_routing(parent)
-        if hasattr(self._issuer, "abort_session"):
-            await self._issuer.abort_session(parent)
+        self._aborted_sessions.update([parent, child_corr, *orphans])
         self.stats.parents_failed_due_to_child_error += 1
 
         for orphan in orphans:
@@ -1910,11 +1914,18 @@ class BranchOrchestrator:
                 and self._sticky_router is not None
             ):
                 self._sticky_router.release_child_routing(parent)
-            if hasattr(self._issuer, "abort_session"):
-                await self._issuer.abort_session(orphan)
 
         self._descendant_counts.pop(parent, None)
         self._parent_locks.pop(parent, None)
+        # The gated parent has no further credit return to close its root.
+        # Detach the whole sibling set before yielding to cancellation I/O.
+        if self._session_tree_registry is not None:
+            self._session_tree_registry.on_root_terminal(parent)
+        if parent in self._child_to_join:
+            await self.on_child_errored(parent)
+        if hasattr(self._issuer, "abort_session"):
+            for session in (parent, *orphans):
+                await self._issuer.abort_session(session)
         self._notify_drain()
 
     def _release_slot(self, parent_x_correlation_id: str) -> None:

@@ -481,6 +481,14 @@ series and linked row rates atomically; failure leaves the previous chart versio
 retryable. Merging changes to this parser triggers the existing
 `recompute-agentic-metrics.yml` stale-only repair and cache invalidation workflow.
 
+### SGLang device cache counts across warmup
+
+A single unified SGLang endpoint can export a profiling cache counter whose first positive bucket carries its whole warmup balance. The replay subtracts that balance when the device and prefill cache counts agree in both phases and the corrected hits plus corrected prefill work equal the measured profiling prompt count. A disputed measurement without that evidence leaves the cache tiers unknown. Older aggregates without trace evidence can still supply a rate within the unit interval.
+
+Migration 031 records the trace decision in the same transaction as the row metrics. A subsequent aggregate upsert retains the measured tier or its explicit withdrawal. Chart series version 25 makes older linked traces eligible for the existing stale backfill.
+
+The parser keeps an observed zero distinct from a missing tier. It reconstructs a missing TRT-LLM prompt denominator only when the corresponding cached counter and a prefill histogram sum are both measured. SGLang CPU and external are aliases of the host tier and move together. Other frameworks retain independently reported external rates. A conflicting window sets `server_cache_unresolved=1`. In that state the dashboard withholds cache-dependent revenue and the calculator withholds discount-dependent profit. A later verified measurement clears the flag. The `trace_cache_evidence` column records the chart parser version, framework, profiling counts, source labels and any removed warmup balance alongside the decision.
+
 ### ATOM Server Metrics
 
 ATOM exports aggregate `atom:` gauges and counters. KV usage and request queues

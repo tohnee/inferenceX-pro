@@ -132,3 +132,41 @@ class TestJoin(TestCase):
         p, a = pair({"submission_valid": False})
         with self.assertRaises(ValueError):
             check(p, [a])
+
+
+class SummaryInputTests(TestCase):
+    def test_missing_empty_and_duplicate_inputs_are_not_history(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from match import checked_sources, read_summaries
+
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "input.jsonl"
+            with self.assertRaises(FileNotFoundError):
+                checked_sources([path], False)
+            path.write_text("")
+            with self.assertRaisesRegex(ValueError, "Empty"):
+                read_summaries([path])
+            with self.assertRaisesRegex(ValueError, "Duplicate"):
+                checked_sources([path, path], False)
+
+    def test_partial_mode_records_missing_inputs_and_rejects_modified_sources(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        import match
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            primary = root / "primary.jsonl"
+            other = root / "extra.jsonl"
+            other.write_text("{}\n")
+            (root / "SHA256SUMS").write_text("0" * 64 + "  primary.jsonl\n")
+            with patch.multiple(match, ROOT=root, PRIMARY=[primary]):
+                _, data = match.checked_sources([primary, other], True)
+                self.assertEqual(data["missing"], ["primary.jsonl"])
+                self.assertTrue(data["partial"])
+                self.assertIn("extra.jsonl", data["sha256"])
+                primary.write_text("changed")
+                with self.assertRaisesRegex(ValueError, "checksum mismatch"):
+                    match.checked_sources([primary, other], True)

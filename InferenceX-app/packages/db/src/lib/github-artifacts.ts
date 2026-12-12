@@ -1,3 +1,4 @@
+import { isAgenticArtifact, stageAgenticUploads } from './agentic-upload-plan.js';
 import { execSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -31,10 +32,12 @@ export function listRunArtifacts(repo: string, runId: string): ArtifactMeta[] {
 
 export function dedupeArtifactsByLogicalName(
   artifacts: readonly ArtifactMeta[],
+  preserveAgentic = false,
 ): Map<string, ArtifactMeta> {
   const byLogical = new Map<string, ArtifactMeta>();
-  for (const a of artifacts) {
-    const key = a.name.replace(RUNNER_SUFFIX_RE, '');
+  for (const a of preserveAgentic ? stageAgenticUploads(artifacts) : artifacts) {
+    const key =
+      preserveAgentic && isAgenticArtifact(a.name) ? a.name : a.name.replace(RUNNER_SUFFIX_RE, '');
     const existing = byLogical.get(key);
     if (!existing || a.created_at > existing.created_at) byLogical.set(key, a);
   }

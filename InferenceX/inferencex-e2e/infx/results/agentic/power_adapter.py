@@ -25,7 +25,12 @@ from infx.results.power.audit import audit_summary
 from infx.results.power.common import _write_json_atomic
 from infx.results.power.multinode import WINDOWS_DIRNAME, run as run_multinode_power
 
-from .artifacts import load_aggregate, load_records, resolve_artifact_dir
+from .artifacts import (
+    check_profile_counts,
+    load_aggregate,
+    load_records_with_accounting,
+    resolve_artifact_dir,
+)
 
 _UTC_OFFSET_RE = re.compile(r"^([+-])(\d{2}):?(\d{2})$")
 _COMMIT_SHA_RE = re.compile(r"^[0-9a-f]{40}$")
@@ -76,7 +81,10 @@ def build_power_window(
     result_dir: Path,
 ) -> tuple[dict[str, int | float] | None, list[str]]:
     """Build a strict benchmark window from successful profiling requests."""
-    artifact_dir = resolve_artifact_dir(result_dir)
+    try:
+        artifact_dir = resolve_artifact_dir(result_dir)
+    except ValueError:
+        return None, ["profile_artifacts_ambiguous"]
     aggregate_path = artifact_dir / "profile_export_aiperf.json"
     records_path = artifact_dir / "profile_export.jsonl"
     if not aggregate_path.is_file() or not records_path.is_file():
@@ -84,7 +92,9 @@ def build_power_window(
 
     try:
         aggregate = load_aggregate(aggregate_path)
-        records = load_records(records_path)
+        records, accounting = load_records_with_accounting(records_path)
+        if isinstance(aggregate, dict) and "request_count" in aggregate:
+            check_profile_counts(aggregate, accounting)
     except (AttributeError, OSError, json.JSONDecodeError, TypeError, ValueError):
         return None, ["profile_artifacts_invalid"]
     if not isinstance(aggregate, dict):

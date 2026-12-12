@@ -216,6 +216,8 @@ def _check_server_metrics(artifact_dir: Path, prefix: str | None) -> None:
     """When ``prefix`` is set, raise ``BenchError`` unless ``artifact_dir`` has non-empty metrics with that prefix."""
     if not prefix:
         return
+    from infx.results.agentic.artifacts import resolve_profile_dir
+    artifact_dir = resolve_profile_dir(artifact_dir)
     exported = artifact_dir / "server_metrics_export.json"
     if not (_nonempty(exported) and _nonempty(artifact_dir / "server_metrics_export.csv")):
         raise inputs.BenchError(

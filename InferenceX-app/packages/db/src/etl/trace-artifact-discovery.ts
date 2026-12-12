@@ -2,13 +2,13 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { profileDirectory } from './agentx-submission';
+
 export interface TraceReplayArtifactPaths {
   profileJsonl: string | null;
   serverMetricsCsv: string | null;
   serverMetricsJson: string | null;
 }
-
-const TRACE_SUBDIRS = ['aiperf_artifacts', 'trace_replay'];
 
 const AGENTIC_PREFIX = /^agentic_/u;
 const MULTINODE_PREFIX = /^multinode_server_logs_/u;
@@ -16,22 +16,15 @@ const CONC_DIR_PATTERN = /^conc_(?<conc>\d+)$/u;
 const SUFFIX_CONC_PATTERN = /(?:^|_)conc(?<conc>\d+)(?:_|$)/u;
 
 function traceFilesIn(dir: string): TraceReplayArtifactPaths | null {
-  let profileJsonl: string | null = null;
-  let serverMetricsCsv: string | null = null;
-  let serverMetricsJson: string | null = null;
-
-  for (const subdir of TRACE_SUBDIRS) {
-    const traceDir = path.join(dir, subdir);
-    if (!fs.existsSync(traceDir) || !fs.statSync(traceDir).isDirectory()) continue;
-
-    const profilePath = path.join(traceDir, 'profile_export.jsonl');
-    const csvPath = path.join(traceDir, 'server_metrics_export.csv');
-    const jsonPath = path.join(traceDir, 'server_metrics_export.json');
-    if (!profileJsonl && fs.existsSync(profilePath)) profileJsonl = profilePath;
-    if (!serverMetricsCsv && fs.existsSync(csvPath)) serverMetricsCsv = csvPath;
-    if (!serverMetricsJson && fs.existsSync(jsonPath)) serverMetricsJson = jsonPath;
-  }
-
+  const traceDir = profileDirectory(dir);
+  if (!traceDir) return null;
+  const member = (name: string) => {
+    const candidate = path.join(traceDir, name);
+    return fs.existsSync(candidate) ? candidate : null;
+  };
+  const profileJsonl = member('profile_export.jsonl');
+  const serverMetricsCsv = member('server_metrics_export.csv');
+  const serverMetricsJson = member('server_metrics_export.json');
   if (!profileJsonl && !serverMetricsCsv && !serverMetricsJson) return null;
   return { profileJsonl, serverMetricsCsv, serverMetricsJson };
 }

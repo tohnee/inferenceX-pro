@@ -127,3 +127,19 @@ describe('buildArtifactPlan', () => {
     ]);
   });
 });
+
+it('stages every AgentX bmk upload before validity is known, keeping ambiguous siblings separate', () => {
+  const plan = buildArtifactPlan('1', '1', [
+    artifact(1, 'bmk_agentic_same', '2026-01-01'),
+    artifact(2, 'bmk_agentic_same', '2026-01-02'),
+    artifact(3, 'agentic_same', '2026-01-01'),
+    artifact(4, 'agentic_same', '2026-01-02'),
+    artifact(5, 'bmk_agentic_unique', '2026-01-01'),
+  ]);
+  expect(plan.artifacts.map((a) => a.id).sort()).toEqual([1, 2, 3, 4, 5]);
+  expect(new Set(plan.artifacts.map((a) => a.name)).size).toBe(5);
+  expect(plan.artifacts.find((a) => a.id === 5)?.name).toBe('bmk_agentic_unique');
+  for (const bmk of plan.artifacts.filter((a) => [1, 2].includes(a.id!))) {
+    expect(plan.artifacts.some((a) => a.name === bmk.name.slice(4))).toBe(false);
+  }
+});

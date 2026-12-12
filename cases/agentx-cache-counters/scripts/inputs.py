@@ -18,7 +18,9 @@ MEMBERS = {"profile_export.jsonl", "server_metrics_export.json", "server_metrics
 def extract(work, point, kind, refetch):
     spec = MANIFEST[point][kind]
     archive = CASE / "inputs" / f"{point}-{kind}.zip"
-    if refetch or not archive.exists():
+    if not refetch and not archive.is_file():
+        raise FileNotFoundError(f"Missing {archive}. Restore the Release or explicitly use --refetch.")
+    if refetch:
         archive.parent.mkdir(exist_ok=True)
         part = archive.with_suffix(".part")
         try:

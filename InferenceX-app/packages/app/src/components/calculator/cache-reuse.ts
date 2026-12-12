@@ -32,6 +32,7 @@ export function cacheShareOf(point: GPUDataPoint): CacheShare | null {
   const row = point.sourceRow;
   if (!row) return null;
   const m = row.metrics;
+  if (m.server_cache_unresolved) return null;
   const gpu = m.server_gpu_cache_hit_rate;
   const external = m.server_external_cache_hit_rate;
   const cpu = m.server_cpu_cache_hit_rate;

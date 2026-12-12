@@ -75,3 +75,22 @@ describe('pricingCacheHitRate', () => {
     expect([...CACHE_HIT_RATE_FALLBACK_HARDWARE]).toEqual(['gb300']);
   });
 });
+
+it('prices SGLang CPU as the host alias and keeps withdrawals distinct from zero', () => {
+  const rates = {
+    framework: 'dynamo-sglang',
+    server_gpu_cache_hit_rate: 0,
+    server_cpu_cache_hit_rate: 0.2,
+    server_external_cache_hit_rate: 0.4,
+  };
+  expect(pricingCacheHitRate(rates)).toBe(0.2);
+  expect(pricingCacheHitRate({ ...rates, server_cpu_cache_hit_rate: 0 })).toBe(0);
+  expect(
+    pricingCacheHitRate({
+      ...rates,
+      hw: 'gb300',
+      theoretical_cache_hit_rate: 0.8,
+      server_cache_unresolved: 1,
+    }),
+  ).toBeNull();
+});

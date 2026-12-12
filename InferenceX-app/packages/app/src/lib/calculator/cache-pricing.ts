@@ -1,16 +1,26 @@
 export const DEFAULT_CACHED_INPUT_PRICE_RATIO = 0.1;
 
 export interface CacheHitMetrics {
+  framework?: string;
+  benchmark_type?: string;
+  server_cache_unresolved?: number;
   server_gpu_cache_hit_rate?: number;
   server_external_cache_hit_rate?: number;
   server_cpu_cache_hit_rate?: number;
 }
 
 export function measuredCacheHitRate(metrics: CacheHitMetrics): number | null {
+  if (metrics.server_cache_unresolved) return null;
   const gpu = metrics.server_gpu_cache_hit_rate;
   const external = metrics.server_external_cache_hit_rate;
   const cpu = metrics.server_cpu_cache_hit_rate;
-  const hasExternal = typeof external === 'number';
+  const hasExternal =
+    typeof external === 'number' &&
+    !(
+      metrics.benchmark_type !== 'single_turn' &&
+      metrics.framework?.toLowerCase().includes('sglang') &&
+      typeof cpu === 'number'
+    );
   const secondary = hasExternal ? external : typeof cpu === 'number' ? cpu : undefined;
   if (typeof gpu !== 'number' && secondary === undefined) return null;
 
@@ -26,6 +36,7 @@ export interface PricingCacheHitPoint extends CacheHitMetrics {
 }
 
 export function pricingCacheHitRate(point: PricingCacheHitPoint): number | null {
+  if (point.server_cache_unresolved) return null;
   const measured = measuredCacheHitRate(point);
   if (measured !== null) return measured;
   if (point.hw === undefined || !CACHE_HIT_RATE_FALLBACK_HARDWARE.has(point.hw)) return null;

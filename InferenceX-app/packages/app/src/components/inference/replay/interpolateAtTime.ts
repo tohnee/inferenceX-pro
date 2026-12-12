@@ -1,5 +1,8 @@
+import type { InferenceData } from '../types';
 export interface PerStepValue {
   visible: boolean;
+  observation?: InferenceData;
+  interpolated?: boolean;
   x: number;
   y: number;
 }
@@ -17,14 +20,19 @@ export function interpolateAtStep(
   const a = stepValues[idxLow];
   const b = stepValues[idxHigh];
 
-  if (idxLow === idxHigh) return { visible: a.visible, x: a.x, y: a.y };
-  if (!a.visible && !b.visible) return { visible: false, x: 0, y: 0 };
-  if (a.visible && !b.visible) return { visible: true, x: a.x, y: a.y };
-  if (!a.visible && b.visible) return { visible: true, x: b.x, y: b.y };
+  if (
+    clamped === idxLow ||
+    !a.visible ||
+    !b.visible ||
+    (a.observation && a.observation === b.observation)
+  )
+    return a;
 
   const frac = clamped - idxLow;
   return {
     visible: true,
+    interpolated: true,
+    observation: a.observation,
     x: a.x + (b.x - a.x) * frac,
     y: a.y + (b.y - a.y) * frac,
   };

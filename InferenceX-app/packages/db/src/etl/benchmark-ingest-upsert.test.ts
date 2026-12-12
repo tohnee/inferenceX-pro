@@ -1,3 +1,4 @@
+import { prepareTraceReplay, persistPreparedTraceReplay } from './trace-replay-ingest';
 import type { PGlite } from '@electric-sql/pglite';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'bun:test';
 
@@ -57,6 +58,7 @@ function row(overrides: Partial<BenchmarkPersistenceInput> = {}): BenchmarkPersi
     offloadMode: 'off',
     image: 'img',
     recipeFingerprint: 'recipe-a',
+    agentxSourceSha256: 'a'.repeat(64),
     metrics: { power_valid: 1 },
     ...overrides,
   };
@@ -71,7 +73,7 @@ async function ingest(...rows: BenchmarkPersistenceInput[]) {
 }
 
 describe('bulkIngestBenchmarkRows — power_audit on conflict', () => {
-  it('keeps an agentic audit across a copy without one and lets a carried audit replace it', async () => {
+  it('keeps a same-source agentic audit across a copy without one and lets a carried audit replace it', async () => {
     expect(await ingest(row({ powerAudit: AUDIT }))).toEqual([AUDIT]);
     expect(await ingest(row())).toEqual([AUDIT]);
     expect(await ingest(row({ powerAudit: LATER }))).toEqual([LATER]);
@@ -122,5 +124,218 @@ describe('insertServerLogFiles sanitization', () => {
       { file_name: 'router.log', char_count: router.length },
       { file_name: 'server.log', char_count: server.length },
     ]);
+  });
+});
+
+function candidate(source: string | null, throughput = 1, conc = 48) {
+  return { ...row({ metrics: { tput_per_gpu: throughput }, conc }), agentxSourceSha256: source };
+}
+const saveRows = (...rows: BenchmarkPersistenceInput[]) =>
+  bulkIngestBenchmarkRows(sql, rows, 1, '2026-09-11');
+const read = async () => {
+  const [current] = await sql`select * from benchmark_results`;
+  return current!;
+};
+const prepare = async () => ({
+  ...(await prepareTraceReplay(
+    Buffer.from(
+      [10, 20, 30]
+        .map((ms) =>
+          JSON.stringify({
+            metrics: { full_response_inter_token_latency: { unit: 'ms', value: ms } },
+          }),
+        )
+        .join('\n'),
+    ),
+    null,
+  )),
+  cacheHitRates: { gpu: 0.8657529368224487, cpu: 1 / 9 },
+});
+describe('AgentX source conflicts', () => {
+  const A = 'a'.repeat(64);
+  const B = 'b'.repeat(64);
+  it.each([
+    [A, B],
+    [A, null],
+    [null, A],
+    [null, null],
+  ])(
+    'does not mix fresh metrics into a different or unknown source (%s, %s)',
+    async (old, incoming) => {
+      const first = await saveRows(candidate(old));
+      await insertServerLog(sql, first.insertedIds, 'log from A');
+      const trace =
+        await sql`insert into agentic_trace_replay(request_count) values (3) returning id`;
+      await sql`update benchmark_results set trace_replay_id=${trace[0].id}`;
+      const before = await sql`select * from benchmark_results`;
+      const result = await saveRows(candidate(incoming, 2));
+      expect(await sql`select * from benchmark_results`).toEqual(before);
+      expect(result.insertedIds).toEqual([]);
+      expect(result.sourceConflicts).toHaveLength(1);
+      expect(result.dupCount).toBe(0);
+    },
+  );
+  it('will not authorize late linkers for a different source even before the first linker runs', async () => {
+    await saveRows(candidate(A));
+    const other = await saveRows(candidate(B));
+    expect(other.insertedIds).toEqual([]);
+  });
+  it('returns the same ID when the complete source is unchanged', async () => {
+    const first = await saveRows(candidate(A));
+    const repeat = await saveRows(candidate(A));
+    expect(repeat.insertedIds).toEqual(first.insertedIds);
+    expect(repeat.dupCount).toBe(1);
+  });
+  it('refuses only the conflicting key in a two-row batch', async () => {
+    const first = await saveRows(candidate(A));
+    const result = await saveRows(candidate(B, 2), candidate(B, 3, 56));
+    expect(result.insertedIds).toHaveLength(1);
+    expect(result.insertedIds).not.toContain(first.insertedIds[0]!);
+    expect(result.sourceConflicts).toHaveLength(1);
+    expect(
+      await sql`select (metrics->>'tput_per_gpu')::int as t from benchmark_results order by conc`,
+    ).toEqual([{ t: 1 }, { t: 3 }]);
+  });
+});
+
+describe('same-source AgentX re-ingest', () => {
+  const original = {
+    median_itl: 0.03,
+    median_intvty: 33.33,
+    server_cpu_cache_hit_rate: 0.11111,
+    server_gpu_cache_hit_rate: 0.85631,
+    tput_per_gpu: 123,
+  };
+  const save = (input: BenchmarkPersistenceInput = row({ metrics: original })) =>
+    bulkIngestBenchmarkRows(sql, [input], 1, '2026-09-11');
+  it('keeps all trace-derived keys and exact values at the second and third SQL upserts', async () => {
+    const prepared = await prepare();
+    const first = await save();
+    await insertServerLog(sql, first.insertedIds, 'server log');
+    await persistPreparedTraceReplay(sql, first.insertedIds, prepared);
+    const expected = await read();
+    expect(expected.metrics).toMatchObject({
+      median_full_response_itl: 0.02,
+      median_itl: 0.02,
+      median_intvty: 50,
+      server_gpu_cache_hit_rate: 0.8657529368224487,
+      server_cpu_cache_hit_rate: 1 / 9,
+    });
+    for (let i = 0; i < 2; i++) {
+      const next = await save();
+      expect(await read()).toEqual(expected);
+      await insertServerLog(sql, next.insertedIds, 'server log');
+      await persistPreparedTraceReplay(sql, next.insertedIds, prepared);
+      expect(await read()).toEqual(expected);
+    }
+  });
+
+  it('keeps previously derived metrics while a lost trace link awaits repair', async () => {
+    const prepared = await prepare();
+    const first = await save();
+    await persistPreparedTraceReplay(sql, first.insertedIds, prepared);
+    const expected = await read();
+    await sql`update benchmark_results set trace_replay_id = null`;
+
+    const retry = await save();
+    expect(retry.insertedIds).toEqual(first.insertedIds);
+    // If the worker stops after the upsert, these metrics remain visible.
+    expect(await read()).toEqual({ ...expected, trace_replay_id: null });
+    await persistPreparedTraceReplay(sql, retry.insertedIds, prepared);
+    const repaired = await read();
+    expect(repaired.trace_replay_id).not.toBeNull();
+    expect(repaired.metrics).toEqual(expected.metrics);
+  });
+
+  it('refreshes independent aggregate fields while retaining trace cache precision', async () => {
+    const rates = {
+      ...(await prepare()),
+      fullResponseMetrics: {},
+      cacheHitRates: { cpu: null, gpu: 0.9285930687281296 },
+    };
+    const first = await save(row({ metrics: { ...original, obsolete: 42 } }));
+    await persistPreparedTraceReplay(sql, first.insertedIds, rates);
+    await save(row({ metrics: { ...original, power_valid: 0, median_itl: 0.05 } }));
+    const { metrics: got } = await read();
+    expect(got).toMatchObject({
+      power_valid: 0,
+      median_itl: 0.05,
+      server_gpu_cache_hit_rate: 0.9285930687281296,
+    });
+    expect(got).not.toHaveProperty('obsolete');
+  });
+
+  it.each(['log', 'trace', 'both'])(
+    'finishes a same-source interrupted %s attachment',
+    async (missing) => {
+      const prepared = await prepare();
+      const first = await save();
+      if (missing === 'trace') await insertServerLog(sql, first.insertedIds, 'server log');
+      if (missing === 'log') await persistPreparedTraceReplay(sql, first.insertedIds, prepared);
+      const before = await read();
+      const next = await save();
+      expect(next.insertedIds).toEqual(first.insertedIds);
+      await insertServerLog(sql, next.insertedIds, 'server log');
+      await persistPreparedTraceReplay(sql, next.insertedIds, prepared);
+      const got = await read();
+      expect(got.metrics).toMatchObject({ median_itl: 0.02, server_cpu_cache_hit_rate: 1 / 9 });
+      for (const k of ['server_log_id', 'trace_replay_id']) {
+        expect(got[k]).not.toBeNull();
+        if (before[k] !== null) expect(got[k]).toBe(before[k]);
+      }
+    },
+  );
+});
+
+describe('AgentX verdict, dataset binding and cache withdrawal', () => {
+  it('binds only accepted rows and rolls back a different slug', async () => {
+    const agentxSubmission = {
+      submission_valid: null,
+      submission_invalid_reasons: [],
+      source: 'unknown' as const,
+      raw_summary: null,
+    };
+    await saveRows(row({ datasetSlug: 'first', agentxSubmission }));
+    const conflict = await saveRows(
+      row({ agentxSourceSha256: 'b'.repeat(64), datasetSlug: 'second' }),
+    );
+    expect(conflict.insertedIds).toEqual([]);
+    await expect(saveRows(row({ conc: 77, datasetSlug: 'second' }))).rejects.toThrow(
+      'Conflicting dataset',
+    );
+    expect(await sql`select dataset_slug from run_datasets`).toEqual([{ dataset_slug: 'first' }]);
+    expect(
+      await sql`select conc, agentx_submission->'submission_valid' as valid from benchmark_results`,
+    ).toEqual([{ conc: 48, valid: null }]);
+  });
+  it('withdraws both SGLang host aliases and retains tombstones on retry', async () => {
+    const input = row({
+      metrics: {
+        server_gpu_cache_hit_rate: 0.3,
+        server_cpu_cache_hit_rate: 0.1,
+        server_external_cache_hit_rate: 0.1,
+      },
+    });
+    const saved = await saveRows(input);
+    const { writeCacheHitMetrics } = await import('./trace-replay-ingest');
+    await writeCacheHitMetrics(sql, saved.insertedIds, { gpu: 0, cpu: 0.2 });
+    await saveRows(input);
+    const synced = await read();
+    expect(synced.metrics).toEqual({
+      server_gpu_cache_hit_rate: 0,
+      server_cpu_cache_hit_rate: 0.2,
+      server_external_cache_hit_rate: 0.2,
+    });
+    await writeCacheHitMetrics(sql, saved.insertedIds, { gpu: null, cpu: null });
+    await saveRows(input);
+    const withdrawn = await read();
+    expect(withdrawn.metrics).toEqual({
+      server_cache_unresolved: 1,
+    });
+    await sql`update configs set framework='vllm'`;
+    await sql`update benchmark_results set metrics='{"server_external_cache_hit_rate":0.2}'`;
+    await writeCacheHitMetrics(sql, saved.insertedIds, { gpu: null, cpu: null });
+    const otherFramework = await read();
+    expect(otherFramework.metrics.server_external_cache_hit_rate).toBe(0.2);
   });
 });

@@ -574,3 +574,22 @@ class TestProcessResultsServerMetricsFailure:
             "Failed to process server metrics results" in str(call.args[0])
             for call in mgr.exception.call_args_list
         )
+
+
+@pytest.mark.asyncio
+async def test_record_export_failure_marks_submission_invalid():
+    exp = _make_stub_stream_exporter()
+    exp.finalize.side_effect = OSError("flush failed")
+    mgr = _make_manager_mock(
+        accumulators={
+            AccumulatorType.METRIC_RESULTS: _make_summary_accumulator(
+                [_STUB_METRIC_RESULT]
+            )
+        },
+        stream_exporters={StreamExporterType.RECORD_EXPORT: exp},
+    )
+    result = await mgr._process_results(phase=CreditPhase.PROFILING, cancelled=False)
+    assert (
+        "incomplete_record_export" in result.results.runtime_submission_invalid_reasons
+    )
+    assert result.fatal_errors[0].type == "RecordExportError"

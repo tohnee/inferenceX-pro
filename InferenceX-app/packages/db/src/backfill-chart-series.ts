@@ -120,7 +120,7 @@ async function main(): Promise<void> {
 
       // Same profiling-window rates trace-replay ingest writes, for every framework.
       const rates = cacheHitRatesFromPromptTokenTotals(promptTokenTotals);
-      const updated = await writeChartSeriesBackfill(sql, id, series, rates);
+      const updated = await writeChartSeriesBackfill(sql, id, series, rates, promptTokenTotals);
       if (!updated) return 'skipped';
       return 'ok';
     },

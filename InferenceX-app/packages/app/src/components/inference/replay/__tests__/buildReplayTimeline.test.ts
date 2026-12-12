@@ -291,3 +291,66 @@ describe('buildReplayTimeline', () => {
     expect(t.dates).toEqual(['2025-01-03']);
   });
 });
+
+it('binds each frame to that date and removes measured identity in transit', async () => {
+  const { buildFrameData } = await import('../replayFrameData');
+  const rows = [
+    baseRow({ id: 101, run_url: 'first' }),
+    baseRow({
+      id: 202,
+      date: '2025-01-02',
+      run_url: 'second',
+      metrics: { tput_per_gpu: 2000, median_intvty: 100 },
+    }),
+    baseRow({ id: 303, date: '2025-01-02', conc: 48 }),
+  ];
+  const t = buildReplayTimeline(rows, interactivityChartDef, 'y_tpPerGpu', null, ['fp4']);
+  expect(buildFrameData(t, 0).map((p) => p.id)).toEqual([101]);
+  expect(buildFrameData(t, 0.5)).toHaveLength(1);
+  expect(buildFrameData(t, 0.5)[0]).toMatchObject({ replayInterpolated: true, y: 1500 });
+  expect(buildFrameData(t, 0.5)[0].id).toBeUndefined();
+  expect(buildFrameData(t, 1).find((p) => p.conc === 32)).toMatchObject({
+    id: 202,
+    run_url: 'second',
+    y: 2000,
+  });
+});
+
+it('uses the deployed input basis, prefix deduction and percentile in replay', () => {
+  const row = baseRow({
+    benchmark_type: 'agentic_traces',
+    isl: null,
+    osl: null,
+    disagg: true,
+    num_decode_gpu: 6,
+    num_prefill_gpu: 2,
+    prefill_num_workers: 1,
+    decode_num_workers: 1,
+    metrics: {
+      tput_per_gpu: 1000,
+      input_tput_per_gpu: 2000,
+      output_tput_per_gpu: 2000 / 3,
+      median_itl: 1 / 30,
+      p90_itl: 1 / 40,
+      theoretical_cache_hit_rate: 0.75,
+    },
+  });
+  for (const chip of ['pool', 'total'] as const)
+    for (const token of ['total', 'uncached'] as const) {
+      const replay = buildReplayTimeline(
+        [row],
+        interactivityChartDef,
+        'y_tpPerGpu',
+        null,
+        ['fp4'],
+        token,
+        chip,
+        'p90',
+      );
+      expect(replay.configs[0].template).toMatchObject({
+        x: 40,
+        y: token === 'total' ? 1000 : 625,
+        input_tput_per_gpu: (chip === 'pool' ? 2000 : 500) * (token === 'total' ? 1 : 0.25),
+      });
+    }
+});

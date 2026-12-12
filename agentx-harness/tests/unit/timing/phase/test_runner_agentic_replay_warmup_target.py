@@ -300,12 +300,15 @@ class TestWarmupFailureAbortGate:
         runner._report_warmup_failures(strategy)
         strategy.report_warmup_failures.assert_called_once()
 
-    async def test_backstop_skipped_when_live_abort_wired(self) -> None:
-        """When the live early-abort is wired (on_warmup_abort is not None), the teardown backstop must NOT fire and double-abort."""
+    async def test_backstop_skipped_only_after_live_abort_delivery(self) -> None:
+        """A configured broadcast may fail during warmup."""
         strategy = MagicMock()
         strategy.report_warmup_failures = MagicMock()
         runner = self._make_warmup_runner(strategy)
-        runner._callback_handler.on_warmup_abort = AsyncMock()  # live path wired
+        runner._callback_handler.on_warmup_abort = AsyncMock()
+        runner._callback_handler.warmup_abort_delivered = False
+        assert runner._should_fire_warmup_backstop(strategy) is True
+        runner._callback_handler.warmup_abort_delivered = True
 
         assert runner._should_fire_warmup_backstop(strategy) is False
 

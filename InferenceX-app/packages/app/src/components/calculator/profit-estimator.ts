@@ -22,7 +22,10 @@
 
 import { DISPLAY_MODEL_TO_DB } from '@semianalysisai/inferencex-constants';
 
-import { tokenRevenueFromRatesPerGpuHour } from '@/components/inference/token-revenue';
+import {
+  cachedInputPricePerMillion,
+  tokenRevenueFromRatesPerGpuHour,
+} from '@/components/inference/token-revenue';
 import type { TokenRevenuePricing } from '@/components/inference/types';
 import { Model } from '@/lib/catalog/data-mappings';
 import { modelRoutesForTab } from '@/lib/routing/model-routes';
@@ -250,7 +253,8 @@ export type ProfitEstimatorSkipReason =
   | 'outside-measured-range'
   | 'no-power'
   | 'no-cost'
-  | 'no-token-mix';
+  | 'no-token-mix'
+  | 'unresolved-cache';
 
 export interface ProfitEstimatorSkipped {
   hwKey: string;
@@ -296,7 +300,14 @@ export interface ProfitEstimatorSpecs {
 export function estimateSkuProfit(
   result: Pick<
     InterpolatedResult,
-    'hwKey' | 'resultKey' | 'precision' | 'value' | 'inputTokenShare' | 'cacheHitRate' | 'clamped'
+    | 'hwKey'
+    | 'resultKey'
+    | 'precision'
+    | 'value'
+    | 'inputTokenShare'
+    | 'cacheHitRate'
+    | 'cacheUnresolved'
+    | 'clamped'
   > & { date?: string },
   specs: ProfitEstimatorSpecs,
   pricing: TokenRevenuePricing,
@@ -313,6 +324,9 @@ export function estimateSkuProfit(
   const gpuHours = assumptions.basis === 'chip-hour' ? 1 : gpuHoursPerGwYear(specs.powerKwPerGpu);
   if (gpuHours === null) return { ...base, reason: 'no-power' };
   if (!(specs.costPerGpuHour > 0)) return { ...base, reason: 'no-cost' };
+
+  if (result.cacheUnresolved && cachedInputPricePerMillion(pricing) !== pricing.inputPerMillion)
+    return { ...base, reason: 'unresolved-cache' };
 
   const revenuePerGpuHour = tokenRevenueFromRatesPerGpuHour(
     result.value,

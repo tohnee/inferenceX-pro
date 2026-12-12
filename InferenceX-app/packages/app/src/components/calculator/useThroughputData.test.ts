@@ -1218,6 +1218,26 @@ describe('buildGpuGroups', () => {
       ).toBe(0);
     });
 
+    it('uses the AgentX SGLang host tier exactly once and propagates withdrawals', () => {
+      const base = agenticRow(1, 100, 20, 900);
+      const row = {
+        ...base,
+        framework: 'sglang',
+        metrics: {
+          ...base.metrics,
+          server_external_cache_hit_rate: 0.5,
+          server_cpu_cache_hit_rate: 0,
+        },
+      };
+      expect(onlyRowFor(row, Scenario.AgenticTraces).cacheHitRate).toBe(0);
+      const unknown = onlyRowFor(
+        { ...row, metrics: { ...row.metrics, server_cache_unresolved: 1 } },
+        Scenario.AgenticTraces,
+      );
+      expect(unknown.cacheHitRate).toBeUndefined();
+      expect(unknown.cacheUnresolved).toBe(true);
+    });
+
     it('reads either metric alone', () => {
       expect(onlyRow(withMetrics({ server_gpu_cache_hit_rate: 0.4 })).cacheHitRate).toBeCloseTo(
         0.4,

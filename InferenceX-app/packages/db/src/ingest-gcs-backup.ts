@@ -15,9 +15,12 @@ import { printIngestSummaryFooter } from './etl/ingest-summary';
 import { GPU_KEYS, parseIslOsl } from './etl/normalizers';
 import { createConfigCache } from './etl/config-cache';
 import { createWorkflowRunServices, type GithubRunInfo } from './etl/workflow-run';
-import { mapBenchmarkRow, type BenchmarkParams } from './etl/benchmark-mapper';
+import { backupAgentxSource } from './etl/agentx-backup';
+import { benchmarkPointKey } from './etl/benchmark-artifacts';
+import { isAgenticRow, mapBenchmarkRow, type BenchmarkParams } from './etl/benchmark-mapper';
 import {
   bulkIngestBenchmarkRows,
+  benchmarkPointIngestKey,
   bulkIngestRunStats,
   bulkUpsertAvailability,
   insertServerLogFiles,
@@ -47,6 +50,8 @@ const sql = createAdminSql({
 
 type ChangelogEntry = ReturnType<typeof parseChangelogEntries>[number];
 
+type BackupRow = BenchmarkParams &
+  Partial<ReturnType<Awaited<ReturnType<typeof backupAgentxSource>>>>;
 interface WorkflowMapResult {
   dateDir: string;
   workflowDir: string;
@@ -58,7 +63,7 @@ interface WorkflowMapResult {
   ghInfo: GithubRunInfo | null;
   bmkZips: {
     zipFile: string;
-    rows: BenchmarkParams[];
+    rows: BackupRow[];
     serverLogArtifact?: { zipPath: string; artifactName: string };
   }[];
   statsRows: { hardware: string; nSuccess: number; total: number }[];
@@ -198,10 +203,12 @@ async function mapWorkflowDir(
   const warnings: string[] = [];
 
   const serverLogArtifacts = new Map<string, { zipPath: string; artifactName: string }>();
+  const repeatedLogKeys = new Set<string>();
   for (const zipFile of serverLogZips) {
     const artifactName = zipFile.replace(/_\d+_\d+\.zip$/u, '');
     const configKey = serverLogArtifactSuffix(artifactName);
     if (!configKey) continue;
+    if (serverLogArtifacts.has(configKey)) repeatedLogKeys.add(configKey);
     serverLogArtifacts.set(configKey, {
       zipPath: path.join(artifactsPath, zipFile),
       artifactName,
@@ -213,7 +220,7 @@ async function mapWorkflowDir(
     const idB = b.match(/_(?<artifactId>\d{10,})\.zip$/u)?.[1];
     const tsA = idA ? (artifactCreatedAt.get(Number(idA)) ?? '') : '';
     const tsB = idB ? (artifactCreatedAt.get(Number(idB)) ?? '') : '';
-    return tsA.localeCompare(tsB);
+    return tsA.localeCompare(tsB) || Number(idA ?? 0) - Number(idB ?? 0) || a.localeCompare(b);
   });
 
   const bmkSources = sortedBmkZips.length > 0 ? sortedBmkZips : resultZips;
@@ -232,14 +239,47 @@ async function mapWorkflowDir(
       else if (typeof data === 'object' && data !== null) rawRows.push(data as Record<string, any>);
     }
     const snap = local.snapshot();
-    const rows: BenchmarkParams[] = [];
-    for (const row of rawRows) {
+    let serverLogArtifact: { zipPath: string; artifactName: string } | undefined;
+    if (zipFile.startsWith('bmk_')) {
+      const bmkConfigKey = zipFile.replace(/^bmk_/u, '').replace(/_\d+_\d+\.zip$/u, '');
+      const logKey = serverLogArtifacts.has(bmkConfigKey)
+        ? bmkConfigKey
+        : bmkConfigKey.replace(/^agentic_/u, '');
+      const ambiguous =
+        bmkConfigKey.startsWith('agentic_') &&
+        (repeatedLogKeys.has(logKey) ||
+          bmkZipFiles.filter(
+            (name) => name.replace(/^bmk_/u, '').replace(/_\d+_\d+\.zip$/u, '') === bmkConfigKey,
+          ).length > 1);
+      if (ambiguous && serverLogArtifacts.has(logKey))
+        warnings.push(
+          `  [WARN] ${dateDir}/${zipFile}: ambiguous AgentX log upload, withholding link`,
+        );
+      else serverLogArtifact = serverLogArtifacts.get(logKey);
+    }
+    const provenance = rawRows.some((r) => r && isAgenticRow(r))
+      ? await backupAgentxSource(
+          artifactsPath,
+          zipFiles,
+          zipFile,
+          serverLogArtifact?.zipPath,
+          githubRunId,
+          ghInfo?.runAttempt ?? undefined,
+        )
+      : null;
+    const rows: BackupRow[] = [];
+    for (const [index, row] of rawRows.entries()) {
       if (typeof row !== 'object' || row === null) {
         local.skips.badZip++;
         continue;
       }
+      const source = isAgenticRow(row) ? provenance?.(row, index, rawRows.length) : undefined;
+      if (source?.agentxSubmission.submission_valid === false) {
+        local.skips.failedRun++;
+        continue;
+      }
       const mapped = mapBenchmarkRow(row, local, islOslFallback, githubRunId);
-      if (mapped) rows.push(mapped);
+      if (mapped) rows.push({ ...mapped, ...source });
     }
     const d = local.diff(snap);
     if (d.droppedModel + d.droppedHw + d.droppedIslOsl > 0) {
@@ -253,18 +293,27 @@ async function mapWorkflowDir(
       );
     }
     if (rows.length > 0) {
-      let serverLogArtifact: { zipPath: string; artifactName: string } | undefined;
-      if (zipFile.startsWith('bmk_')) {
-        const bmkConfigKey = zipFile.replace(/^bmk_/u, '').replace(/_\d+_\d+\.zip$/u, '');
-        serverLogArtifact =
-          serverLogArtifacts.get(bmkConfigKey) ??
-          serverLogArtifacts.get(bmkConfigKey.replace(/^agentic_/u, ''));
-      }
       bmkZips.push({ zipFile, rows, serverLogArtifact });
     }
   }
 
   const statsRows: WorkflowMapResult['statsRows'] = [];
+  // Newest valid upload wins per point, before immutable-source upserts.
+  const selected = new Set<string>();
+  for (const file of bmkZips.toReversed()) {
+    file.rows = file.rows.filter((row) => {
+      if (row.benchmarkType !== 'agentic_traces') return true;
+      const key = benchmarkPointKey(row);
+      if (selected.has(key)) return false;
+      selected.add(key);
+      return true;
+    });
+  }
+  const datasets = new Set(
+    bmkZips.flatMap((file) => file.rows.flatMap((r) => (r.datasetSlug ? [r.datasetSlug] : []))),
+  );
+  if (datasets.size > 1)
+    throw new Error(`Conflicting dataset provenance for backup run ${githubRunId}`);
   for (const zipFile of statsZips) {
     const data = readZipJson(path.join(artifactsPath, zipFile));
     if (!data || typeof data !== 'object' || Array.isArray(data)) {
@@ -596,16 +645,24 @@ async function main(): Promise<void> {
       }
       if (toInsert.length > 0) {
         try {
-          const { newCount, dupCount, insertedIds } = await bulkIngestBenchmarkRows(
-            sql,
-            toInsert,
-            workflowRunId,
-            result.dateDir,
-          );
+          const {
+            newCount,
+            dupCount,
+            insertedIds,
+            sourceConflicts = [],
+          } = await bulkIngestBenchmarkRows(sql, toInsert, workflowRunId, result.dateDir);
           wr.newBmk += newCount;
           wr.dupBmk += dupCount;
+          for (const key of sourceConflicts)
+            tracker.recordDbWarning(
+              'benchmark',
+              zipFile,
+              `AgentX source conflict at ${key}; current point retained.`,
+            );
 
-          allInserted.push(...toInsert);
+          allInserted.push(
+            ...toInsert.filter((r) => !sourceConflicts.includes(benchmarkPointIngestKey(r))),
+          );
 
           if (serverLogArtifact && insertedIds.length > 0) {
             const logFiles = await readServerLogArtifactZip(

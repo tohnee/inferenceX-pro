@@ -52,19 +52,23 @@ beforeAll(async () => {
   ]);
   // One agentic point whose trace replay has a truncated server metrics export: the point and its
   // trace are written, and the empty server-derived stats surface as a receipt warning.
+  const legacy = {
+    infmax_model_prefix: 'dsr1',
+    hw: 'h200-nv',
+    framework: 'vllm',
+    precision: 'fp8',
+    scenario_type: 'agentic-coding',
+    users: 16,
+    tp: 8,
+    ep: 1,
+    tput_per_gpu: 500,
+  };
+  const stale = { ...legacy, users: 32 };
   writeJson(`bmk_agentic_${TRACE_SUFFIX}/results.json`, [
-    {
-      infmax_model_prefix: 'dsr1',
-      hw: 'h200-nv',
-      framework: 'vllm',
-      precision: 'fp8',
-      scenario_type: 'agentic-coding',
-      users: 16,
-      tp: 8,
-      ep: 1,
-      tput_per_gpu: 500,
-    },
+    legacy,
+    { ...stale, submission_valid: false, submission_invalid_reasons: ['run_cancelled'] },
   ]);
+  writeJson('results_bmk/results.json', [stale]);
   const traceDir = path.join(dir, `agentic_${TRACE_SUFFIX}`, 'trace_replay');
   fs.mkdirSync(traceDir, { recursive: true });
   fs.writeFileSync(
@@ -184,10 +188,38 @@ describe('ingest-ci-run writes a tiny bundle to the database', () => {
       runId: RUN_ID,
       runAttempt: RUN_ATTEMPT,
       errors: [],
+      agenticSubmissions: [
+        expect.objectContaining({
+          path: `bmk_agentic_${TRACE_SUFFIX}/results.json`,
+          sha256: expect.stringMatching(/^[a-f0-9]{64}$/u),
+          agentx_source_sha256: expect.stringMatching(/^[a-f0-9]{64}$/u),
+          objectIndex: 0,
+          concurrency: 16,
+          submission_valid: null,
+          submission_invalid_reasons: [],
+          source: 'unknown',
+          raw_summary: null,
+          decision: 'written',
+        }),
+        expect.objectContaining({
+          objectIndex: 1,
+          concurrency: 32,
+          submission_valid: false,
+          submission_invalid_reasons: ['run_cancelled'],
+          source: 'aggregate',
+          decision: 'submission_invalid',
+        }),
+        expect.objectContaining({
+          path: 'results_bmk/results.json',
+          concurrency: 32,
+          submission_valid: null,
+          decision: 'covered_by_per_job',
+        }),
+      ],
       warnings: [
         {
           kind: 'trace_replay',
-          subject: TRACE_SUFFIX,
+          subject: `${TRACE_SUFFIX} conc 16`,
           message: expect.stringMatching(
             /^server metrics unreadable \(.+\), so the chart series and KV cache and prefix cache stats are empty$/u,
           ),
@@ -199,7 +231,7 @@ describe('ingest-ci-run writes a tiny bundle to the database', () => {
       runAttempt: RUN_ATTEMPT,
       status: 'succeeded',
       counts: {
-        benchmark: { new: 3, duplicate: 0, skipped: 0, unmapped: 0, failed: 0 },
+        benchmark: { new: 3, duplicate: 0, skipped: 2, unmapped: 0, failed: 0 },
         eval: { new: 1, duplicate: 0, failed: 0 },
         trace: { new: 1, duplicate: 0, skipped: 0, failed: 0 },
       },
@@ -328,5 +360,18 @@ describe('ingest-ci-run writes a tiny bundle to the database', () => {
         pr_link: 'https://github.com/SemiAnalysisAI/InferenceX/pull/1',
       },
     ]);
+  });
+});
+
+it('binds the database row to the same complete candidate as its write receipt', async () => {
+  const [point] = await rows(
+    "select agentx_source_sha256 from benchmark_results where benchmark_type='agentic_traces'",
+  );
+  const hash = point!.agentx_source_sha256;
+  expect(hash).toMatch(/^[a-f0-9]{64}$/u);
+  expect(receipt).toMatchObject({
+    agenticSubmissions: expect.arrayContaining([
+      expect.objectContaining({ decision: 'written', agentx_source_sha256: hash }),
+    ]),
   });
 });

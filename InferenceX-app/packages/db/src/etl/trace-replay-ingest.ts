@@ -16,7 +16,7 @@ import {
 
 import { updateAtomKvCachePoolTokens } from './atom-kv-capacity.js';
 import { CHART_SERIES_SUMMARY_VERSION, encodeChartSeriesSummary } from './chart-series-summary.js';
-import type { PromptTokenTotals } from './compute-chart-series.js';
+import { CHART_SERIES_VERSION, type PromptTokenTotals } from './compute-chart-series.js';
 import { REQUEST_TIMELINE_VERSION } from './compute-request-timeline.js';
 import { computeTraceDerivedPayloads } from './compute-trace-derived.js';
 import { fullResponseMetricsFromGzip } from './full-response-interactivity.js';
@@ -67,7 +67,8 @@ export interface PreparedTraceReplay {
   timelineRequests: number;
   compressionMs: number;
   computeMs: number;
-  cacheHitRates: { gpu: number; cpu: number | null } | null;
+  cacheEvidence?: PromptTokenTotals | null;
+  cacheHitRates: { gpu: number | null; cpu: number | null } | null;
   fullResponseMetrics: Record<string, number>;
   atomKvCacheBlocks?: number | null;
   /** Unreadable inputs whose derived payloads were left empty (see TraceDerivedPayloads). */
@@ -96,20 +97,44 @@ function jsonBuffer(value: unknown | null): Buffer | null {
 export function cacheHitRatesFromPromptTokenTotals(
   totals: PromptTokenTotals | null,
 ): PreparedTraceReplay['cacheHitRates'] {
-  if (!totals || !(totals.prompt > 0)) return null;
+  if (!totals) return null;
   // Totals over unidentified disaggregated endpoints count prompts twice; keep the run's own rate.
   if (totals.rolesUnidentified) return null;
   const sumPrompts = totals.prompt;
   const sumOf = (name: string): number => totals.bySource[name] ?? 0;
   const cpuHits = sumOf('cache hit (CPU offload)') + sumOf('external_kv_transfer');
-  const hbmFromBreakdown = sumOf('cache hit (HBM)') + sumOf('cache hit') + sumOf('local_cache_hit');
-  const gpuHits = hbmFromBreakdown > 0 ? hbmFromBreakdown : totals.prefixCacheHits;
-  // Counters disagreeing (hits > prompts) leave the run's own reported rate in place.
-  if (gpuHits + cpuHits > sumPrompts * (1 + 1e-9)) return null;
+  const has = (key: string) => Object.hasOwn(totals.bySource, key);
+  const host = has('cache hit (CPU offload)') || has('external_kv_transfer');
+  const device = has('cache hit (HBM)') || has('local_cache_hit');
+  const gpuHits = device
+    ? sumOf('cache hit (HBM)') + sumOf('local_cache_hit')
+    : has('cache hit')
+      ? sumOf('cache hit') - cpuHits
+      : has('cache hit (CPU offload)')
+        ? 0
+        : totals.prefixCacheHits;
+  if (
+    !device &&
+    !host &&
+    !has('cache hit') &&
+    !totals.prefixCacheHits &&
+    !totals.cacheWindowUnresolved
+  )
+    return null;
+  // No evidence leaves the aggregate alone. Contradictory evidence withdraws it.
+  if (
+    totals.cacheWindowUnresolved ||
+    (device && has('cache hit') && sumOf('cache hit') !== gpuHits + cpuHits) ||
+    ![gpuHits, cpuHits, sumPrompts].every((n) => Number.isFinite(n) && n >= 0) ||
+    gpuHits + cpuHits > sumPrompts * (1 + 1e-9)
+  ) {
+    return { gpu: null, cpu: null };
+  }
 
+  if (sumPrompts === 0) return null;
   return {
-    gpu: gpuHits / sumPrompts,
-    cpu: cpuHits > 0 ? cpuHits / sumPrompts : null,
+    gpu: Math.min(1, gpuHits / sumPrompts),
+    cpu: host ? Math.min(1, cpuHits / sumPrompts) : null,
   };
 }
 
@@ -222,6 +247,7 @@ export async function prepareTraceReplay(
     timelineRequests: requestTimeline?.requests.length ?? 0,
     compressionMs,
     computeMs,
+    cacheEvidence: promptTokenTotals,
     cacheHitRates: cacheHitRatesFromPromptTokenTotals(promptTokenTotals),
     fullResponseMetrics,
     atomKvCacheBlocks,
@@ -234,22 +260,34 @@ export async function writeCacheHitMetrics(
   sql: postgres.Sql | postgres.TransactionSql,
   benchmarkIds: readonly (number | string)[],
   rates: NonNullable<PreparedTraceReplay['cacheHitRates']>,
+  evidence?: PromptTokenTotals | null,
 ): Promise<void> {
+  const patch: Record<string, number | null> = { server_gpu_cache_hit_rate: rates.gpu };
+  if (rates.cpu !== null || rates.gpu === null) patch.server_cpu_cache_hit_rate = rates.cpu;
+  // A null entry is a tombstone, including the SGLang alias. Preserve
+  // separately measured external tiers on other engines.
+  patch.server_cache_unresolved = rates.gpu === null ? 1 : null;
+  const decision = sql.json(patch);
+  const source = JSON.stringify({
+    parser: CHART_SERIES_VERSION,
+    phase: 'profiling',
+    counters: evidence ?? null,
+  });
   await sql`
-    update benchmark_results
-    set metrics = jsonb_set(
-      case when ${rates.cpu}::numeric is not null
-        then jsonb_set(
-          metrics,
-          '{server_cpu_cache_hit_rate}',
-          to_jsonb(${rates.cpu}::numeric)
-        )
-        else metrics
-      end,
-      '{server_gpu_cache_hit_rate}',
-      to_jsonb(${rates.gpu}::numeric)
+    with decisions as (
+      select br.id, c.framework, ${decision}::jsonb ||
+        case when lower(c.framework) like '%sglang%'
+          then jsonb_build_object('server_external_cache_hit_rate', ${rates.cpu}::float8,
+                                  'server_cpu_cache_hit_rate', ${rates.cpu}::float8)
+          else '{}'::jsonb end as delta
+        from benchmark_results br join configs c on c.id = br.config_id
+        where br.id = any(${[...benchmarkIds]}::bigint[])
     )
-    where id = any(${[...benchmarkIds]}::bigint[])
+    update benchmark_results br
+    set metrics = (br.metrics - array(select jsonb_object_keys(d.delta))) || jsonb_strip_nulls(d.delta),
+        trace_cache_evidence = ${source}::jsonb || jsonb_build_object('framework', d.framework),
+        trace_cache_metrics = coalesce(br.trace_cache_metrics, '{}'::jsonb) || d.delta
+    from decisions d where br.id = d.id
   `;
 }
 
@@ -422,6 +460,7 @@ export async function persistPreparedTraceReplay(
         tx,
         unlinked.map((row) => row.id),
         cacheHitRates,
+        prepared.cacheEvidence,
       );
       log('updated cache-hit metrics from chart series');
     }

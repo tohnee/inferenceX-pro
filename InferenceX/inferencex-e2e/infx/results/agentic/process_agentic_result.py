@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import sys
@@ -13,6 +14,8 @@ from infx.results.agentic.request_metrics import replayed_trace_ids
 from infx.results.metadata import run_attempt
 
 from .artifacts import (
+    check_benchmark_id,
+    check_profile_counts,
     find_server_log_paths,
     iter_trace_blobs,
     load_aggregate,
@@ -33,18 +36,18 @@ def main() -> int:
     result_dir = Path(os.environ.get("RESULT_DIR", "results"))
     output_dir = Path(os.environ.get("AGENTIC_OUTPUT_DIR", "."))
 
-    artifact_dir = resolve_artifact_dir(result_dir)
-    aggregate_path = artifact_dir / "profile_export_aiperf.json"
-    jsonl_path = artifact_dir / "profile_export.jsonl"
-    server_metrics_path = artifact_dir / "server_metrics_export.json"
-
-    if not jsonl_path.exists():
-        print(f"ERROR: {jsonl_path} not found", file=sys.stderr)
+    try:
+        artifact_dir = resolve_artifact_dir(result_dir)
+        records, request_accounting = load_records_with_accounting(
+            artifact_dir / "profile_export.jsonl"
+        )
+        aggregate = load_aggregate(artifact_dir / "profile_export_aiperf.json")
+        check_profile_counts(aggregate, request_accounting)
+        server_metrics = load_server_metrics(artifact_dir / "server_metrics_export.json")
+        check_benchmark_id(aggregate, server_metrics)
+    except (ValueError, OSError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
         return 1
-
-    records, request_accounting = load_records_with_accounting(jsonl_path)
-    aggregate = load_aggregate(aggregate_path) if aggregate_path.exists() else {}
-    server_metrics = load_server_metrics(server_metrics_path)
     server_log_paths = find_server_log_paths(result_dir)
     agg = round_floats(
         build_result(
@@ -58,6 +61,20 @@ def main() -> int:
         )
     )
 
+    # The upload may be unpacked under a different root. Bind by file contents.
+    agg["artifact_sha256"] = {}
+    for name in (
+        "profile_export_aiperf.json",
+        "profile_export.jsonl",
+        "server_metrics_export.json",
+        "server_metrics_export.csv",
+    ):
+        member = artifact_dir / name
+        if member.is_file():
+            with member.open("rb") as stream:
+                agg["artifact_sha256"][name] = hashlib.file_digest(stream, "sha256").hexdigest()
+    if aggregate.get("benchmark_id"):
+        agg["benchmark_id"] = aggregate["benchmark_id"]
     if (attempt := run_attempt(os.environ)) is not None:
         agg["run_attempt"] = attempt
 

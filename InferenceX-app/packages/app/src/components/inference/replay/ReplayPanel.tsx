@@ -37,6 +37,7 @@ import { useLocale } from '@/lib/i18n/use-locale';
 import type { Locale } from '@/lib/i18n/i18n';
 import { RetryableQueryError } from '@/components/ui/retryable-query-error';
 
+import { tokenBasisForMetric } from '../metric-registry';
 import {
   buildReplayTimeline,
   computeFullRunDomain,
@@ -177,8 +178,13 @@ export default function ReplayPanel({
 }: ReplayPanelProps) {
   const { selectedModel, selectedScenario, selectedPrecisions, activeHwTypes } =
     useInferenceFilters();
-  const { selectedE2eXAxisMetric, selectedXAxisMetric, selectedYAxisMetric } =
-    useInferenceDisplay();
+  const {
+    selectedE2eXAxisMetric,
+    selectedXAxisMetric,
+    selectedYAxisMetric,
+    tokenBasis,
+    selectedPercentile,
+  } = useInferenceDisplay();
 
   const { isl = 0, osl = 0 } = scenarioToIslOsl(selectedScenario) ?? {};
   const history = useBenchmarkHistory(
@@ -188,7 +194,7 @@ export default function ReplayPanel({
     selectedScenario === Scenario.AgenticTraces ? { benchmarkType: 'agentic_traces' } : undefined,
   );
 
-  const { selectedDrafter } = useGlobalFilterSelection();
+  const { selectedDrafter, chipBasis } = useGlobalFilterSelection();
   const drafterRows = useMemo(
     () =>
       history.data?.filter((row) =>
@@ -208,8 +214,20 @@ export default function ReplayPanel({
       selectedYAxisMetric,
       effectiveX ?? null,
       selectedPrecisions,
+      tokenBasisForMetric(selectedYAxisMetric, tokenBasis),
+      chipBasis,
+      selectedPercentile,
     );
-  }, [drafterRows, chartDefinition, selectedYAxisMetric, effectiveX, selectedPrecisions]);
+  }, [
+    drafterRows,
+    chartDefinition,
+    selectedYAxisMetric,
+    effectiveX,
+    selectedPrecisions,
+    tokenBasis,
+    chipBasis,
+    selectedPercentile,
+  ]);
 
   const fixedExtent = useMemo(
     () => (timeline ? computeFullRunDomain(timeline, (hw) => activeHwTypes.has(hw)) : null),

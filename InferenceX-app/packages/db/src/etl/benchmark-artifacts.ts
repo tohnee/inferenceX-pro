@@ -2,8 +2,24 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { mapBenchmarkRow, type BenchmarkParams } from './benchmark-mapper.js';
-import type { SkipTracker } from './skip-tracker.js';
+import { resolveSubmission, siblingSummary, type SubmissionDecision } from './agentx-submission.js';
+import { configCacheKey } from './config-cache.js';
+import { isAgenticRow, mapBenchmarkRow, type BenchmarkParams } from './benchmark-mapper.js';
+import { createSkipTracker, type SkipTracker } from './skip-tracker.js';
+
+export function benchmarkPointKey(row: BenchmarkParams): string {
+  return JSON.stringify([
+    configCacheKey(row.config),
+    row.benchmarkType,
+    row.isl,
+    row.osl,
+    row.conc,
+    row.offloadMode,
+    row.recipeFingerprint,
+  ]);
+}
+
+export const ROW_SELECTION = 'agentx-retry-selection.json';
 
 export function isBenchmarkArtifactDir(name: string): boolean {
   return name.startsWith('bmk_') || name.startsWith('results_');
@@ -17,6 +33,9 @@ export interface BenchmarkArtifactRow {
   raw: Record<string, unknown>;
   mapped: BenchmarkParams | null;
   failed: boolean;
+  identity?: BenchmarkParams;
+  excluded?: 'submission_invalid' | 'superseded' | 'covered_by_per_job';
+  submission?: SubmissionDecision;
 }
 
 export interface BenchmarkArtifactFile {
@@ -26,6 +45,72 @@ export interface BenchmarkArtifactFile {
   rows: BenchmarkArtifactRow[];
   nonObjectRows: number;
   unreadable?: string;
+}
+
+function exclude(row: BenchmarkArtifactRow, reason: NonNullable<BenchmarkArtifactRow['excluded']>) {
+  row.identity = row.mapped ?? undefined;
+  row.mapped = null;
+  row.excluded = reason;
+  row.failed = true;
+}
+
+function applySubmissionDecisions(
+  root: string,
+  files: BenchmarkArtifactFile[],
+  runId: string | number | null,
+) {
+  const selectionPath = path.join(root, ROW_SELECTION);
+  const superseded = new Map<string, string[]>(
+    fs.existsSync(selectionPath) ? JSON.parse(fs.readFileSync(selectionPath, 'utf8')) : [],
+  );
+  const counts = new Map<string, number>();
+  const blocked = new Set<string>();
+  for (const file of files) {
+    const dir = path.posix.dirname(file.path);
+    counts.set(dir, (counts.get(dir) ?? 0) + file.rows.length);
+    for (const row of file.rows) {
+      const key = `${dir}/${Number(row.raw.users ?? row.raw.conc)}`;
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+  }
+  for (const file of files) {
+    const dir = path.posix.dirname(file.path);
+    const perJob = dir.startsWith('bmk_');
+    const suffix = dir.replace(/^bmk_(?:agentic_)?/u, '');
+    for (const row of file.rows) {
+      if (!isAgenticRow(row.raw) && !dir.startsWith('bmk_agentic_')) continue;
+      const conc = Number(row.raw.users ?? row.raw.conc);
+      const summary =
+        perJob && Number.isSafeInteger(conc) && conc > 0 && counts.get(`${dir}/${conc}`) === 1
+          ? siblingSummary(root, suffix, conc, counts.get(dir) === 1)
+          : null;
+      row.submission = resolveSubmission(row.raw, summary);
+      const key = row.mapped && benchmarkPointKey(row.mapped);
+      if (row.submission.submission_valid === false) {
+        exclude(row, 'submission_invalid');
+        // Reconstruct a tombstone key only. This never restores row.mapped.
+        if (!row.identity)
+          row.identity =
+            mapBenchmarkRow(
+              {
+                ...row.raw,
+                submission_valid: undefined,
+                benchmark_outcome: undefined,
+                num_requests_successful: undefined,
+              },
+              createSkipTracker(),
+              undefined,
+              runId,
+            ) ?? undefined;
+        if (perJob && row.identity) blocked.add(benchmarkPointKey(row.identity));
+      } else if (key && perJob && superseded.get(suffix)?.includes(key)) {
+        exclude(row, 'superseded');
+      } else if (key && !perJob && blocked.has(key)) {
+        // Files are sorted, so every bmk_* is visited before any results_*.
+        exclude(row, 'covered_by_per_job');
+      }
+    }
+  }
 }
 
 export function readBenchmarkArtifacts(
@@ -66,5 +151,6 @@ export function readBenchmarkArtifacts(
       }
     }
   }
+  applySubmissionDecisions(root, files, options.runId);
   return files;
 }

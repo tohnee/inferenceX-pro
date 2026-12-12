@@ -11,6 +11,8 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "publication/files.jsonl"
 PREFIX = "inferenceX-pro/"
+CHECKOUT_DELTA = "publication/checkout-delta.jsonl"
+RELEASE_MANIFEST_SHA256 = "fbd32bd0552ec81a5da90ebb33721eed74fb1b49af3811f19d5d52ef416c2312"
 
 def digest(stream):
     result = hashlib.sha256()
@@ -21,8 +23,32 @@ def digest(stream):
 def entries(raw):
     return [json.loads(line) for line in raw.splitlines() if line]
 
+def checkout_entries(raw, delta):
+    """Apply a file-only checkout delta to the fixed release manifest."""
+    if hashlib.sha256(raw).hexdigest() != RELEASE_MANIFEST_SHA256:
+        raise ValueError("The checkout delta requires the original release manifest.")
+    files = {item["path"]: item for item in entries(raw)}
+    seen = set()
+    for item in entries(delta):
+        name = item["path"]
+        path = Path(name)
+        original = files.get(name)
+        if not name or name in seen or path.is_absolute() or ".." in path.parts or path.as_posix() != name:
+            raise ValueError(f"Invalid or repeated checkout path: {name}")
+        if item["git"] is not True or item["type"] != "file" or name in {MANIFEST, CHECKOUT_DELTA}:
+            raise ValueError(f"Expected a regular checkout file: {name}")
+        if original and (not original["git"] or original["type"] != "file"):
+            raise ValueError(f"Cannot replace archived data or a link: {name}")
+        if item["base_sha256"] != (original["sha256"] if original else None):
+            raise ValueError(f"Incorrect base digest for {name}")
+        seen.add(name)
+        files[name] = item
+    return list(files.values())
+
 def unpacked(root, checkout):
-    manifest = entries((root / MANIFEST).read_bytes())
+    raw = (root / MANIFEST).read_bytes()
+    delta = root / CHECKOUT_DELTA
+    manifest = checkout_entries(raw, delta.read_bytes()) if checkout and delta.exists() else entries(raw)
     for item in manifest:
         if checkout and not item["git"]:
             continue

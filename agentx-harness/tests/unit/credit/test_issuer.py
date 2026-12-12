@@ -1087,3 +1087,21 @@ class TestWarmupIsolationMarkerEmission:
         sent_credit = mock_router.send_credit.call_args.kwargs["credit"]
         assert sent_credit.cache_bust_marker == "[rid:abc123def456]"
         assert sent_credit.cache_bust_target == CacheBustTarget.SYSTEM_PREFIX
+
+
+@pytest.mark.asyncio
+async def test_abort_blocks_future_turns_and_cancels_only_once(
+    credit_issuer, mock_router
+):
+    from aiperf.credit.dispatch import TurnAdmission
+
+    mock_router.cancel_session = AsyncMock()
+    await credit_issuer.abort_session("corr-lost")
+    await credit_issuer.abort_session("corr-lost")
+    mock_router.cancel_session.assert_awaited_once_with("corr-lost")
+    assert (
+        credit_issuer._turn_admission_result(make_turn("lost")) == TurnAdmission.REJECT
+    )
+    assert (
+        credit_issuer._turn_admission_result(make_turn("other")) == TurnAdmission.ADMIT
+    )

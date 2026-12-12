@@ -38,6 +38,12 @@ const NON_METRIC_KEYS = new Set([
   'image',
   'recipe_fingerprint',
   'run_attempt',
+  'aiperf_version',
+  'artifact_sha256',
+  'benchmark_id',
+  'cache_window',
+  'submission_valid',
+  'submission_invalid_reasons',
   'recipe-fingerprint',
   'disagg',
   'is_multinode',
@@ -156,6 +162,10 @@ export function mapBenchmarkRow(
   runId?: string | number | null,
   options: MapBenchmarkRowOptions = {},
 ): BenchmarkParams | null {
+  if (isAgenticRow(row) && row.submission_valid === false) {
+    tracker.skips.failedRun++;
+    return null;
+  }
   row = normalizeLegacyTpuRow(flattenAgenticAggRow(row), runId);
   if (row.benchmark_outcome?.status === 'failed') {
     tracker.skips.failedRun++;
@@ -217,6 +227,9 @@ export function mapBenchmarkRow(
 
   const topology = resolveConfigTopology(row, framework, frameworkDisagg);
   let metrics = captureNumericMetrics(row, tracker);
+  if (isAgentic && row.cache_window?.status === 'unresolved') metrics.server_cache_unresolved = 1;
+  if (isAgentic && framework.includes('sglang') && metrics.server_cpu_cache_hit_rate !== undefined)
+    metrics.server_external_cache_hit_rate = metrics.server_cpu_cache_hit_rate;
   normalizePowerContractMetrics(row, metrics);
   if (isAgentic) metrics = preferFullResponseMetrics(metrics);
   if (

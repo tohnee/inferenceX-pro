@@ -12,6 +12,7 @@ export function writeChartSeriesBackfill(
   id: number,
   series: ChartSeries,
   rates: PreparedTraceReplay['cacheHitRates'],
+  evidence?: PreparedTraceReplay['cacheEvidence'],
 ): Promise<boolean> {
   const json = JSON.stringify(series);
   return sql.begin(async (tx) => {
@@ -33,6 +34,7 @@ export function writeChartSeriesBackfill(
         tx,
         linked.map((row) => row.id),
         rates,
+        evidence,
       );
     }
     return true;

@@ -10,7 +10,19 @@ export function buildFrameData(timeline: ReplayTimeline, fraction: number): Infe
   for (const c of timeline.configs) {
     const r = interpolateAtStep(c.stepValues, idxFloat);
     if (!r.visible) continue;
-    out.push({ ...c.template, x: r.x, y: r.y, date: frameDate });
+    const source = r.observation ?? c.template;
+    const point = { ...source, x: r.x, y: r.y, date: frameDate };
+    if (r.interpolated) {
+      point.replayInterpolated = true;
+      delete point.id;
+      delete point.run_url;
+      delete point.curve_workflow_run_id;
+      delete point.curve_date;
+      delete point.actualDate;
+    } else {
+      point.actualDate = source.actualDate ?? source.date;
+    }
+    out.push(point);
   }
   return out;
 }

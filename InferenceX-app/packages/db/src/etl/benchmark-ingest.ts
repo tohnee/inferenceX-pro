@@ -1,5 +1,6 @@
 import path from 'node:path';
 
+import type { SubmissionDecision } from './agentx-submission';
 import type postgres from 'postgres';
 import {
   isLogFileName,
@@ -8,6 +9,7 @@ import {
   type ServerLogFilePath,
 } from './server-log-artifacts';
 import type { BenchmarkType, PowerAudit, WorkerPower } from './benchmark-mapper';
+import { FULL_RESPONSE_STAT_KEYS } from './full-response-interactivity';
 import { redactText } from './log-redaction';
 import { kvCachePoolTokensFromServerLog } from './server-log-metrics';
 import { serverLogBlocksEnabled, writeTextAsBlocks } from './server-log-block-writer';
@@ -16,6 +18,12 @@ import {
   maxServerLogFileBytes,
   type CappedServerLogText,
 } from './server-log-limits';
+
+// Keys emitted together by fullResponseMetricsFromSamples, including the
+// aliases selected by preferFullResponseMetrics. Keep unrelated metrics fresh.
+const fullResponseOverlayKeys = [...FULL_RESPONSE_STAT_KEYS, 'std'].flatMap((stat) =>
+  ['full_response_itl', 'full_response_intvty', 'itl', 'intvty'].map((key) => `${stat}_${key}`),
+);
 
 type Sql = ReturnType<typeof postgres>;
 
@@ -32,6 +40,9 @@ export interface BenchmarkPersistenceInput {
   workers?: WorkerPower[];
   powerInvalidReasons?: string[];
   powerAudit?: PowerAudit;
+  agentxSourceSha256?: string | null;
+  agentxSubmission?: SubmissionDecision;
+  datasetSlug?: string | null;
 }
 
 type BenchmarkPointIdentity = Pick<
@@ -56,7 +67,13 @@ export async function bulkIngestBenchmarkRows(
   rows: BenchmarkPersistenceInput[],
   workflowRunId: number,
   date: string,
-): Promise<{ newCount: number; dupCount: number; insertedIds: number[] }> {
+): Promise<{
+  newCount: number;
+  dupCount: number;
+  insertedIds: number[];
+  sourceConflicts?: string[];
+  linkedDataset?: string;
+}> {
   if (rows.length === 0) return { newCount: 0, dupCount: 0, insertedIds: [] };
 
   const seen = new Map<string, BenchmarkPersistenceInput>();
@@ -73,7 +90,40 @@ export async function bulkIngestBenchmarkRows(
   const concs = deduped.map((r) => r.conc);
   const images = deduped.map((r) => r.image);
   const recipeFingerprints = deduped.map((r) => r.recipeFingerprint);
-  const metricsJsons = deduped.map((r) => JSON.stringify(r.metrics));
+  const metricsJsons = deduped.map((r) => {
+    if (r.benchmarkType !== 'agentic_traces') return JSON.stringify(r.metrics);
+    if (r.agentxSubmission?.submission_valid === false)
+      throw new Error('Invalid AgentX submission');
+    const m = { ...r.metrics };
+    const tiers = [
+      'server_gpu_cache_hit_rate',
+      'server_cpu_cache_hit_rate',
+      'server_external_cache_hit_rate',
+    ];
+    const invalid = tiers.some(
+      (key) => m[key] !== undefined && (!Number.isFinite(m[key]) || m[key]! < 0 || m[key]! > 1),
+    );
+    if (
+      m.server_cache_unresolved ||
+      invalid ||
+      (m.server_gpu_cache_hit_rate ?? 0) + (m.server_cpu_cache_hit_rate ?? 0) > 1.00001
+    ) {
+      for (const key of tiers) delete m[key];
+      m.server_cache_unresolved = 1;
+    }
+    return JSON.stringify(m);
+  });
+  const submissions = deduped.map((r) =>
+    r.agentxSubmission
+      ? JSON.stringify({
+          version: 1,
+          aiperf_version: r.agentxSubmission.aiperf_version,
+          submission_valid: r.agentxSubmission.submission_valid,
+          submission_invalid_reasons: r.agentxSubmission.submission_invalid_reasons,
+          source: r.agentxSubmission.source,
+        })
+      : null,
+  );
   const workersJsons = deduped.map((r) =>
     r.workers === undefined ? null : JSON.stringify(r.workers),
   );
@@ -84,11 +134,13 @@ export async function bulkIngestBenchmarkRows(
     r.powerAudit === undefined ? null : JSON.stringify(r.powerAudit),
   );
 
-  const result = await sql<{ inserted: boolean; id: number }[]>`
+  const sources = deduped.map((r) => r.agentxSourceSha256 ?? null);
+  const persist = async (connection: Sql | postgres.TransactionSql) => {
+    const result = await connection<({ inserted: boolean; id: number } & BenchmarkPointIdentity)[]>`
     insert into benchmark_results (
       workflow_run_id, config_id, benchmark_type, offload_mode, date,
       isl, osl, conc, image, recipe_fingerprint, metrics, workers,
-      power_invalid_reasons, power_audit
+      power_invalid_reasons, power_audit, agentx_source_sha256, agentx_submission
     )
     select
       ${workflowRunId},
@@ -104,7 +156,9 @@ export async function bulkIngestBenchmarkRows(
       unnest(${metricsJsons}::text[])::jsonb,
       unnest(${workersJsons}::text[])::jsonb,
       unnest(${powerInvalidReasonsJsons}::text[])::jsonb,
-      unnest(${powerAuditJsons}::text[])::jsonb
+      unnest(${powerAuditJsons}::text[])::jsonb,
+      unnest(${sources}::text[]),
+      unnest(${submissions}::text[])::jsonb
     on conflict (
       workflow_run_id, config_id, benchmark_type, isl, osl, conc, offload_mode,
       recipe_fingerprint
@@ -114,9 +168,22 @@ export async function bulkIngestBenchmarkRows(
       -- kv_cache_pool_tokens: it is derived from the server log at
       -- insertServerLog time (not present in any artifact JSON), so a later
       -- upsert from the aggregated results_bmk artifact would silently wipe it.
-      metrics = excluded.metrics || jsonb_strip_nulls(
+      metrics = (excluded.metrics - array(select jsonb_object_keys(benchmark_results.trace_cache_metrics)))
+      || coalesce(jsonb_strip_nulls(benchmark_results.trace_cache_metrics), '{}'::jsonb)
+      || jsonb_strip_nulls(
         jsonb_build_object('kv_cache_pool_tokens', benchmark_results.metrics->'kv_cache_pool_tokens')
-      ),
+      ) || case
+        -- The source guard below checks the same fingerprint. Linked traces
+        -- skip their metric writers. Keep their values in this update, even
+        -- while a missing link awaits repair by the normal linker.
+        when excluded.benchmark_type = 'agentic_traces'
+        then coalesce((
+          select jsonb_object_agg(k, v) from jsonb_each(benchmark_results.metrics) as metric(k, v)
+          where (benchmark_results.metrics ? 'median_full_response_itl'
+                 and k = any(${fullResponseOverlayKeys}::text[]))
+        ), '{}'::jsonb)
+        else '{}'::jsonb
+      end,
       image = excluded.image,
       workers = excluded.workers,
       -- Like workers, the fresh artifact is authoritative for provenance: a
@@ -131,15 +198,44 @@ export async function bulkIngestBenchmarkRows(
           then coalesce(excluded.power_audit, benchmark_results.power_audit)
         else excluded.power_audit
       end
-    returning (xmax = 0) as inserted, id
+    -- Compare under the conflict row lock. Never return IDs for refused
+    -- sources: asynchronous linkers use the IDs returned by this statement.
+    where excluded.benchmark_type <> 'agentic_traces'
+       or (excluded.agentx_source_sha256 ~ '^[a-f0-9]{64}$'
+           and benchmark_results.agentx_source_sha256 = excluded.agentx_source_sha256)
+    returning (xmax = 0) as inserted, id, config_id as "configId",
+      benchmark_type as "benchmarkType", isl, osl, conc, offload_mode as "offloadMode",
+      recipe_fingerprint as "recipeFingerprint"
   `;
 
-  const newCount = result.filter((r) => r.inserted).length;
-  return {
-    newCount,
-    dupCount: deduped.length - newCount,
-    insertedIds: result.map((r) => r.id),
+    const newCount = result.filter((r) => r.inserted).length;
+    const accepted = new Set(result.map(benchmarkPointIngestKey));
+    const linked = new Set(
+      deduped.flatMap((r) =>
+        r.datasetSlug && accepted.has(benchmarkPointIngestKey(r)) ? [r.datasetSlug] : [],
+      ),
+    );
+    if (linked.size > 1) throw new Error('Conflicting dataset provenance in accepted rows');
+    const [slug] = linked;
+    if (slug) {
+      await connection`insert into run_datasets (workflow_run_id,dataset_slug)
+      values (${workflowRunId},${slug}) on conflict (workflow_run_id) do nothing`;
+      const [existing] = await connection`select dataset_slug from run_datasets
+      where workflow_run_id = ${workflowRunId} for update`;
+      if (existing?.dataset_slug !== slug)
+        throw new Error(`Conflicting dataset provenance for workflow run ${workflowRunId}`);
+    }
+    const sourceConflicts = [...seen.keys()].filter((key) => !accepted.has(key));
+    return {
+      ...(slug ? { linkedDataset: slug } : {}),
+      ...(sourceConflicts.length > 0 ? { sourceConflicts } : {}),
+      newCount,
+      dupCount: result.length - newCount,
+      insertedIds: result.map((r) => r.id),
+    };
   };
+  const result = await (deduped.some((r) => r.datasetSlug) ? sql.begin(persist) : persist(sql));
+  return result;
 }
 
 interface DeferredServerLogFile {

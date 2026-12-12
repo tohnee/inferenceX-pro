@@ -19,6 +19,7 @@ export interface GPUDataPoint {
   outputThroughput: number;
   inputThroughput: number;
   cacheHitRate?: number;
+  cacheUnresolved?: boolean;
   theoreticalCacheHitRate?: number;
   inputTokenShare?: number;
   concurrency: number;
@@ -53,6 +54,7 @@ export interface InterpolatedResult {
   inputTpPerMw: number;
   outputTpPerMw: number;
   cacheHitRate?: number;
+  cacheUnresolved?: boolean;
   theoreticalCacheHitRate?: number;
   inputTokenShare?: number;
   concurrency: number;

@@ -1,3 +1,4 @@
+import type { BenchmarkArtifactRow } from './benchmark-artifacts';
 import {
   powerWorkloadOf,
   type PowerPublicationManifest,
@@ -6,7 +7,23 @@ import {
 import type { DbWriteFailure, SkipTracker } from './skip-tracker';
 import type { TelemetryReceipt } from './telemetry-receipt';
 
+export type AgenticSubmissionDecision = NonNullable<BenchmarkArtifactRow['submission']> & {
+  path: string;
+  sha256: string;
+  objectIndex: number;
+  concurrency: number | null;
+  agentx_source_sha256?: string;
+  decision:
+    | 'source_conflict'
+    | 'submission_invalid'
+    | 'superseded'
+    | 'covered_by_per_job'
+    | 'not_written'
+    | 'written';
+};
+
 export interface DatabaseWriteReceipt {
+  agenticSubmissions?: AgenticSubmissionDecision[];
   version: 1;
   runId: number;
   runAttempt: number;
@@ -15,6 +32,7 @@ export interface DatabaseWriteReceipt {
 }
 
 export interface IngestReceiptInput {
+  agenticSubmissions?: AgenticSubmissionDecision[];
   runId: number;
   runAttempt: number;
   points: readonly PowerPublicationPoint[];
@@ -51,6 +69,7 @@ export function buildDatabaseWriteReceipt(input: IngestReceiptInput): DatabaseWr
     version: 1,
     runId: input.runId,
     runAttempt: input.runAttempt,
+    ...(input.agenticSubmissions?.length ? { agenticSubmissions: input.agenticSubmissions } : {}),
     errors: [...input.tracker.dbWriteErrors],
     warnings: [...input.tracker.dbWriteWarnings],
   };

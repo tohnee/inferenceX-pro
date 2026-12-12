@@ -245,3 +245,16 @@ describe('downloadArtifact tool failures and cleanup', () => {
     });
   });
 });
+
+it('keeps runner-specific AgentX copies in manual download mode until payloads can be inspected', () => {
+  const planned = dedupeArtifactsByLogicalName(
+    [
+      art('bmk_agentic_same_host_01', '2026-01-01'),
+      art('bmk_agentic_same_host_02', '2026-01-02'),
+      art('agentic_same_host_01', '2026-01-01'),
+      art('agentic_same_host_02', '2026-01-02'),
+    ],
+    true,
+  );
+  expect(planned.size).toBe(4);
+});

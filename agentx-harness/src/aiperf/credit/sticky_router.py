@@ -293,6 +293,7 @@ class StickyCreditRouter(CommunicationMixin):
         # x_correlation_id. Entries are keyed by the owning root's or SPAWN
         # child's own id; FORK children route via their parent's key.
         self._sticky_sessions: dict[str, _StickyEntry] = {}
+        self._credit_sessions: dict[int, str] = {}
 
         self._cancellation_pending: bool = False
         self._credits_complete: bool = False
@@ -473,9 +474,28 @@ class StickyCreditRouter(CommunicationMixin):
                     load.active_sessions -= 1
                     load.active_session_ids.discard(own_key)
 
+        self._credit_sessions[credit.id] = credit.x_correlation_id
         self._track_credit_sent(worker_id, credit.id)
 
         await self._router_client.send_to(worker_id, credit)
+
+    async def cancel_session(self, correlation_id: str) -> None:
+        """Cancel just this session. Worker returns still own credit accounting."""
+        entry = self._sticky_sessions.pop(correlation_id, None)
+        if entry is not None and (load := self._workers.get(entry.worker_id)):
+            load.active_session_ids.discard(correlation_id)
+            load.active_sessions -= 1
+        pending = []
+        for worker in self._workers_cache:
+            ids = {
+                i
+                for i in worker.active_credit_ids
+                if self._credit_sessions.get(i) == correlation_id
+            }
+            if ids:
+                pending.append((worker.worker_id, ids))
+        for worker_id, ids in pending:
+            await self._router_client.send_to(worker_id, CancelCredits(credit_ids=ids))
 
     async def cancel_all_credits(self) -> None:
         """Send cancellation requests to all workers with in-flight credits."""
@@ -534,9 +554,11 @@ class StickyCreditRouter(CommunicationMixin):
             entry.ref_count += 1
         else:
             self.warning(
-                lambda: f"register_child_routing: parent "
-                f"{parent_correlation_id!r} has no sticky entry; "
-                f"child will not co-locate with parent's worker"
+                lambda: (
+                    f"register_child_routing: parent "
+                    f"{parent_correlation_id!r} has no sticky entry; "
+                    f"child will not co-locate with parent's worker"
+                )
             )
 
     def release_child_routing(self, parent_correlation_id: str) -> None:
@@ -734,6 +756,7 @@ class StickyCreditRouter(CommunicationMixin):
         self, worker_id: str, credit_id: int, cancelled: bool, error_reported: bool
     ) -> None:
         """Update worker load: decrement in_flight_credits. Lock-free."""
+        self._credit_sessions.pop(credit_id, None)
         if worker_load := self._workers.get(worker_id):
             worker_load.active_credit_ids.discard(credit_id)
 

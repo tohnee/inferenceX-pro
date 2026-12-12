@@ -1,3 +1,4 @@
+import { bindAgentxSource } from './etl/agentx-source';
 import fs from 'fs';
 import {
   powerPublicationPoint,
@@ -34,6 +35,7 @@ import {
 } from './etl/run-overrides';
 import { createSkipTracker } from './etl/skip-tracker';
 import {
+  type AgenticSubmissionDecision,
   buildDatabaseWriteReceipt,
   buildPowerPublicationManifest,
   configWriteFailurePublicationError,
@@ -60,6 +62,7 @@ import {
   verifyRequiredPowerArtifacts,
 } from './etl/required-power-publication';
 import {
+  benchmarkPointIngestKey,
   bulkIngestBenchmarkRows,
   bulkIngestRunStats,
   bulkUpsertAvailability,
@@ -106,6 +109,7 @@ import {
   hasEvalsOnlyFlag,
 } from './etl/changelog-ingest';
 
+const agenticSubmissions: AgenticSubmissionDecision[] = [];
 const powerPublicationPoints = new Map<string, PowerPublicationPoint>();
 const powerPublicationErrors: string[] = [];
 const powerPublicationWarnings: string[] = [];
@@ -178,7 +182,7 @@ if (isDownloadMode) {
   console.log(`\n--- Downloading artifacts to ${artifactsDir} ---`);
 
   const artifacts = listRunArtifacts(REPO, runIdStr);
-  const byLogical = dedupeArtifactsByLogicalName(artifacts);
+  const byLogical = dedupeArtifactsByLogicalName(artifacts, true);
   for (const [key, artifact] of byLogical) {
     if (
       artifact.name.startsWith('server_logs_') ||
@@ -543,6 +547,24 @@ async function main(): Promise<void> {
     console.log(`  Found ${files.length} benchmark JSON file(s)`);
     report.detail.benchmarkFiles = files.length;
     const perJobPoints = perJobPointKeys(files);
+    const datasetByRow = new Map<BenchmarkParams, string>();
+    for (const file of files) {
+      for (const { raw, mapped, excluded } of file.rows) {
+        if (
+          !mapped ||
+          excluded ||
+          (!file.path.startsWith('bmk_') && perJobPoints.has(benchmarkPointKey(mapped)))
+        )
+          continue;
+        const slug = datasetSlugFromBenchmarkRow(raw);
+        if (slug) datasetByRow.set(mapped, slug);
+      }
+    }
+    const candidates = new Set(datasetByRow.values());
+    if (candidates.size > 1)
+      throw new Error(
+        `Conflicting dataset provenance in workflow run ${runId}: ${[...candidates].toSorted().join(', ')}`,
+      );
 
     for (const [fileIndex, file] of files.entries()) {
       const fileStart = Date.now();
@@ -563,16 +585,34 @@ async function main(): Promise<void> {
       report.detail.rawBenchmarkRows += file.rows.length + file.nonObjectRows;
       report.counts.benchmark.unmapped += file.nonObjectRows;
 
-      for (const { raw } of file.rows) {
-        const datasetSlug = datasetSlugFromBenchmarkRow(raw);
-        if (datasetSlug) datasetSlugs.add(datasetSlug);
-      }
-
       let fileExpectationsUnknown = file.nonObjectRows > 0;
       const aggregateFile = !file.path.startsWith('bmk_');
       let coveredRows = 0;
-      const rows = file.rows.flatMap(({ raw, mapped, failed }) => {
-        if (mapped && aggregateFile && perJobPoints.has(benchmarkPointKey(mapped))) {
+      const decisions = new Map<BenchmarkParams, AgenticSubmissionDecision>();
+      const rows = file.rows.flatMap((candidate, objectIndex) => {
+        const { raw, mapped, failed, submission, excluded, identity } = candidate;
+        const skip =
+          excluded ??
+          (mapped && aggregateFile && perJobPoints.has(benchmarkPointKey(mapped))
+            ? 'covered_by_per_job'
+            : undefined);
+        if (submission) {
+          const entry: AgenticSubmissionDecision = {
+            path: file.path,
+            sha256: file.sha256,
+            objectIndex,
+            concurrency: mapped?.conc ?? identity?.conc ?? null,
+            ...submission,
+            decision: skip ?? 'not_written',
+          };
+          agenticSubmissions.push(entry);
+          if (mapped) decisions.set(mapped, entry);
+        }
+        if (skip && skip !== 'covered_by_per_job') {
+          report.counts.benchmark.skipped++;
+          return [];
+        }
+        if (skip) {
           coveredRows++;
           return [];
         }
@@ -619,6 +659,8 @@ async function main(): Promise<void> {
           tracker.recordTelemetryError(`power audit for ${configKey}`, error);
         }
       }
+      const pending = new Map<string, AgenticSubmissionDecision>();
+      const datasetByKey = new Map<string, string | undefined>();
       const resolved: (BenchmarkParams & { configId: number })[] = [];
       for (const row of rows) {
         let configId: number;
@@ -653,11 +695,20 @@ async function main(): Promise<void> {
               `config ${configId}, conc ${row.conc}`,
           );
         }
-        resolved.push(
+        const point =
           plan.point.config === row.config
             ? plan.point
-            : { ...plan.point, configId: await getOrCreateConfig(plan.point.config) },
-        );
+            : { ...plan.point, configId: await getOrCreateConfig(plan.point.config) };
+        resolved.push(point);
+        datasetByKey.set(benchmarkPointIngestKey(point), datasetByRow.get(row));
+        const decision = decisions.get(row);
+        if (decision) {
+          // bulkIngestBenchmarkRows keeps the last row per persistence key.
+          const key = benchmarkPointIngestKey(point);
+          const previous = pending.get(key);
+          if (previous) previous.decision = 'superseded';
+          pending.set(key, decision);
+        }
       }
       const attached = attachAgentxAudits(
         windows,
@@ -674,48 +725,120 @@ async function main(): Promise<void> {
           ),
         );
       }
-      const toInsert = attached.points;
-      for (const point of toInsert) {
-        const publication = powerPublicationPoint(
-          point,
-          `https://github.com/${REPO}/actions/runs/${runIdNum}/attempts/${runAttemptNum}`,
-          { path: relativeFile, sha256: file.sha256 },
-        );
-        const identity = benchmarkPublicationIdentity(point);
-        const key = stablePowerPointIdentity(identity);
-        const sibling = parentDir.startsWith('bmk_');
-        if (publication) {
-          const id = publicationIdentity(publication.identity);
-          if (sibling || !powerPublicationPoints.has(id))
-            powerPublicationPoints.set(id, publication);
-        }
-        if (sibling || !telemetryObservations.has(key)) {
-          telemetryObservations.set(key, {
-            identity,
-            artifactNames: gpuMetricsArtifact
-              ? [gpuMetricsArtifact.artifactName]
-              : parentDir.startsWith('bmk_')
-                ? expectedTelemetryArtifactNames(suffix)
-                : [],
-            produced: parentDir.startsWith('bmk_') ? Boolean(gpuMetricsArtifact) : null,
-          });
-        }
-      }
+      let toInsert = attached.points;
       console.log(`    rows with resolved configs: ${toInsert.length}`);
 
       if (toInsert.length > 0) {
         try {
           const insertStart = Date.now();
-          const { newCount, dupCount, insertedIds } = await bulkIngestBenchmarkRows(
+          const concMatch = path.posix.basename(file.path).match(/_conc(?<conc>\d+)\.json$/u);
+          const conc = toInsert.length === 1 ? toInsert[0]!.conc : null;
+          if (
+            parentDir.startsWith('bmk_agentic_') &&
+            concMatch?.groups?.conc &&
+            conc !== null &&
+            Number(concMatch.groups.conc) !== conc
+          )
+            throw new Error(
+              `AgentX file concurrency disagrees with its benchmark row: ${file.path}`,
+            );
+          const traceSubject = conc === null ? suffix : `${suffix} conc ${conc}`;
+          // No trace can describe two measurements. Keep the original aggregate
+          // for legacy multi-point files without a per-point mapping.
+          const trace =
+            parentDir.startsWith('bmk_agentic_') && conc !== null
+              ? (traceReplayPaths.get(`${suffix}|${conc}`) ?? traceReplayPaths.get(suffix))
+              : undefined;
+
+          const logArtifact = parentDir.startsWith('bmk_')
+            ? (serverLogArtifacts.get(configKey) ?? serverLogArtifacts.get(suffix))
+            : undefined;
+          const locateLogs = async () => {
+            if (!logArtifact) return [];
+            const logRoot = await serverLogArtifactRoot(
+              logArtifact.artifactDir,
+              logArtifact.artifactName,
+            );
+            return logRoot ? listServerLogFilePaths(logRoot) : [];
+          };
+          const boundLogs = pending.size > 0 ? await locateLogs() : undefined;
+          if (boundLogs) {
+            const fingerprint = await bindAgentxSource(artifactsDir, file, trace, boundLogs, {
+              id: runIdNum,
+              attempt: runAttemptNum,
+            });
+            for (const decision of pending.values()) {
+              decision.agentx_source_sha256 = await fingerprint(
+                decision.objectIndex,
+                decision.raw_summary,
+                file.rows[decision.objectIndex]?.raw.artifact_sha256,
+              );
+            }
+          }
+          const {
+            newCount,
+            dupCount,
+            insertedIds,
+            sourceConflicts = [],
+            linkedDataset,
+          } = await bulkIngestBenchmarkRows(
             sql,
-            toInsert,
+            toInsert.map((r) => ({
+              ...r,
+              datasetSlug: datasetByKey.get(benchmarkPointIngestKey(r)),
+              agentxSubmission: pending.get(benchmarkPointIngestKey(r)),
+              agentxSourceSha256: pending.get(benchmarkPointIngestKey(r))?.agentx_source_sha256,
+            })),
             workflowRunId,
             date,
           );
+          if (linkedDataset) datasetSlugs.add(linkedDataset);
           console.log(
             `    benchmark rows: +${newCount} new, ${dupCount} dup, ` +
               `${insertedIds.length} id(s) (${elapsed(insertStart)})`,
           );
+          for (const key of sourceConflicts) {
+            const entry = pending.get(key);
+            if (entry) entry.decision = 'source_conflict';
+            tracker.recordDbWarning(
+              'benchmark',
+              relativeFile,
+              `AgentX source conflict at ${
+                key
+              }; current point retained. Review a separate correction.`,
+            );
+            report.counts.benchmark.skipped++;
+          }
+          for (const [key, entry] of pending)
+            if (!sourceConflicts.includes(key)) entry.decision = 'written';
+          toInsert = toInsert.filter((p) => !sourceConflicts.includes(benchmarkPointIngestKey(p)));
+          for (const point of toInsert) {
+            const publication = powerPublicationPoint(
+              point,
+              `https://github.com/${REPO}/actions/runs/${runIdNum}/attempts/${runAttemptNum}`,
+              { path: relativeFile, sha256: file.sha256 },
+            );
+            const identity = benchmarkPublicationIdentity(point);
+            const key = stablePowerPointIdentity(identity);
+            const sibling = parentDir.startsWith('bmk_');
+            if (publication) {
+              const id = publicationIdentity(publication.identity);
+              if (sibling || !powerPublicationPoints.has(id))
+                powerPublicationPoints.set(id, publication);
+            }
+            if (sibling || !telemetryObservations.has(key)) {
+              telemetryObservations.set(key, {
+                identity,
+                artifactNames: gpuMetricsArtifact
+                  ? [gpuMetricsArtifact.artifactName]
+                  : parentDir.startsWith('bmk_')
+                    ? expectedTelemetryArtifactNames(suffix)
+                    : [],
+                produced: parentDir.startsWith('bmk_') ? Boolean(gpuMetricsArtifact) : null,
+              });
+            }
+          }
+
           totalNewBmk += newCount;
           totalDupBmk += dupCount;
           report.counts.benchmark.new += newCount;
@@ -787,19 +910,12 @@ async function main(): Promise<void> {
                 }
               }
             }
-            const logArtifact =
-              serverLogArtifacts.get(configKey) ??
-              serverLogArtifacts.get(stripBmkAndAgenticPrefix(parentDir));
             if (logArtifact) {
               // Queued after gpu_metrics so the two never lock this config's rows at once.
               serverLogLinked = serverLogLimiter
                 .run(async () => {
                   const serverLogStart = Date.now();
-                  const logRoot = await serverLogArtifactRoot(
-                    logArtifact.artifactDir,
-                    logArtifact.artifactName,
-                  );
-                  const logFiles = logRoot ? listServerLogFilePaths(logRoot) : [];
+                  const logFiles = boundLogs ?? (await locateLogs());
                   const totalBytes = logFiles.reduce(
                     (bytes, logFile) => bytes + fs.statSync(logFile.path).size,
                     0,
@@ -820,14 +936,6 @@ async function main(): Promise<void> {
           }
 
           if (parentDir.startsWith('bmk_agentic_') && insertedIds.length > 0) {
-            const concMatch = path.posix.basename(file.path).match(/_conc(?<conc>\d+)\.json$/u);
-            const traceSubject = concMatch?.groups?.conc
-              ? `${suffix} conc ${concMatch.groups.conc}`
-              : suffix;
-            const trace =
-              (concMatch?.groups?.conc
-                ? traceReplayPaths.get(`${suffix}|${concMatch.groups.conc}`)
-                : undefined) ?? traceReplayPaths.get(suffix);
             if (trace) {
               try {
                 const traceStart = Date.now();
@@ -970,19 +1078,8 @@ async function main(): Promise<void> {
       }
     }
 
-    if (datasetSlugs.size > 1) {
-      throw new Error(
-        `Conflicting dataset provenance in workflow run ${runId}: ${[...datasetSlugs].toSorted().join(', ')}`,
-      );
-    }
     const [datasetSlug] = datasetSlugs;
     if (datasetSlug) {
-      await sql`
-        insert into run_datasets (workflow_run_id, dataset_slug)
-        values (${workflowRunId}, ${datasetSlug})
-        on conflict (workflow_run_id) do update
-        set dataset_slug = excluded.dataset_slug
-      `;
       console.log(`  Dataset: linked workflow run to ${datasetSlug}`);
       const [known] = await sql`select 1 as ok from datasets where slug = ${datasetSlug}`;
       if (!known) {
@@ -1247,6 +1344,7 @@ main()
     const publicationPath = process.env.POWER_PUBLICATION_MANIFEST;
     const writeReceiptPath = process.env.DATABASE_WRITE_RECEIPT;
     const receiptInput = {
+      agenticSubmissions,
       runId: runIdNum,
       runAttempt: runAttemptNum,
       points: [...powerPublicationPoints.values()],

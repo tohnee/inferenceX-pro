@@ -2134,15 +2134,16 @@ class RecordsManager(PullClientMixin, BaseComponentService):
 
         return records_results or None
 
-    async def _finalize_stream_exporters(self) -> None:
+    async def _finalize_stream_exporters(self) -> list[ErrorDetails]:
         """Flush all stream exporters concurrently; log per-exporter errors.
 
         Without this flush the publish below races partial files — the
         controller could write the readiness marker while the JSONL/CSV files
         were still mid-flush.
         """
+        failures = []
         if not self._stream_exporters:
-            return
+            return failures
         results = await asyncio.gather(
             *[exporter.finalize() for exporter in self._stream_exporters.values()],
             return_exceptions=True,
@@ -2152,6 +2153,11 @@ class RecordsManager(PullClientMixin, BaseComponentService):
         ):
             if isinstance(result, BaseException):
                 self.error(f"Stream exporter {exp_type} finalize failed: {result!r}")
+                if exp_type == StreamExporterType.RECORD_EXPORT:
+                    failures.append(
+                        ErrorDetails(type="RecordExportError", message=str(result))
+                    )
+        return failures
 
     async def _publish_all_results(
         self,
@@ -2271,7 +2277,7 @@ class RecordsManager(PullClientMixin, BaseComponentService):
 
         warmup_records_results = await self._summarize_warmup_metric_records()
 
-        await self._finalize_stream_exporters()
+        export_failures = await self._finalize_stream_exporters()
 
         phase_stats = RecordsManager._create_result_stats_for_phase(self, phase)
         phase_records = await RecordsManager._build_phase_profile_results(
@@ -2280,6 +2286,12 @@ class RecordsManager(PullClientMixin, BaseComponentService):
         metric_duration_coverage, fatal_errors = (
             self._validate_profile_metric_duration_coverage(phase, cancelled)
         )
+        invalid_reasons = (
+            ["insufficient_profile_metric_coverage"] if fatal_errors else []
+        )
+        if export_failures:
+            invalid_reasons.append("incomplete_record_export")
+            fatal_errors.extend(export_failures)
         # Cross-accumulator analyzer plugins (e.g. energy efficiency) run after
         # all accumulators have summarized, reading peers via the SummaryContext.
         records_results.extend(await self._run_analyzers(summary_ctx))
@@ -2303,9 +2315,7 @@ class RecordsManager(PullClientMixin, BaseComponentService):
                     phase, 0
                 ),
                 metric_duration_coverage=metric_duration_coverage,
-                runtime_submission_invalid_reasons=(
-                    ["insufficient_profile_metric_coverage"] if fatal_errors else []
-                ),
+                runtime_submission_invalid_reasons=invalid_reasons,
                 phase_records=phase_records,
                 pooled_spec_decode_acceptance_histogram=_pooled_spec_decode_histogram(
                     summary_ctx

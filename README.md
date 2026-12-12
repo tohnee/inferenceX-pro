@@ -1,5 +1,7 @@
 # InferenceX 三仓源码研究
 
+本分支已在原研究快照上应用 [AgentX 审查修复](AGENTX_FIXES.md)。下文记录封包当时的结果，历史工件与原始报告保持原样。
+
 2026 年 12 月 5 日 · 上海时间 · SemiAnalysisAI 三个默认分支的本地快照
 
 [下载完整研究包（含原始工件）](https://github.com/tohnee/inferenceX-pro/releases/tag/2026-12-10) · [文件校验与 Git 历史恢复](publication/README.md)

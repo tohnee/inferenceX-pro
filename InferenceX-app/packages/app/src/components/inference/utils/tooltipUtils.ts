@@ -1248,6 +1248,8 @@ export interface HoverTooltipConfig extends Pick<
 export const generateHoverTooltipContent = (config: HoverTooltipConfig): string => {
   const { data: d, xLabel, yLabel, selectedYAxisMetric, overlayData, color } = config;
   const locale = config.locale ?? 'en';
+  if (d.replayInterpolated)
+    return locale === 'zh' ? '回放插值，非实测点' : 'Interpolated replay position';
   const t = HOVER_STRINGS[locale];
   const detailStrings = TOOLTIP_STRINGS[locale];
   const hwEntry = (overlayData?.hardwareConfig ?? config.hardwareConfig)[d.hwKey];

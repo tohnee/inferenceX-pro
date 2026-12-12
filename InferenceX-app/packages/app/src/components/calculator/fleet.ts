@@ -79,6 +79,8 @@ export function buildFleetSchedule(
   const first = progression[0];
   const last = progression.at(-1);
   if (!first || !last || !Number.isFinite(options.anchorMs)) return null;
+  if (options.cacheReadRatio !== 1 && progression.some(({ result }) => result.cacheUnresolved))
+    return null;
   const opening = sizeFleetForResult(first.result, options);
   const latest = sizeFleetForResult(last.result, options);
   if (!opening || !latest) return null;

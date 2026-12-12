@@ -257,10 +257,24 @@ def build_result(
         agg["kv_p2p_transfer"] = kv_p2p_transfer
 
     metadata = aggregate.get("metadata")
-    if isinstance(metadata, dict):
-        dataset = metadata.get("dataset")
-        if isinstance(dataset, dict):
-            agg["dataset"] = dataset
+    if not isinstance(metadata, dict):
+        metadata = {}
+    dataset = metadata.get("dataset")
+    if isinstance(dataset, dict):
+        agg["dataset"] = dataset
+
+    # Preserve the harness verdict so ingestion can filter individual retry candidates.
+    if isinstance(aggregate.get("aiperf_version"), str):
+        agg["aiperf_version"] = aggregate["aiperf_version"]
+    verdicts = [source.get("submission_valid") for source in (metadata, aggregate)]
+    known = [value for value in verdicts if isinstance(value, bool)]
+    agg["submission_valid"] = all(known) if known else None
+    reasons = []
+    for source in (metadata, aggregate):
+        values = source.get("submission_invalid_reasons")
+        if isinstance(values, list):
+            reasons.extend(reason for reason in values if isinstance(reason, str))
+    agg["submission_invalid_reasons"] = list(dict.fromkeys(reasons))
 
     request_flat, request_nested = compute_request_metrics(records, aggregate, traces=traces)
     _, server_nested, warnings = compute_server_metrics(
@@ -281,6 +295,8 @@ def build_result(
         }
 
     agg["request_metrics"] = request_nested
+    if "cache_window" in server_nested:
+        agg["cache_window"] = server_nested.pop("cache_window")
     agg["server_metrics"] = server_nested
     agg["kv_cache_pool_tokens"] = server_nested["kv_cache"]["gpu_total_tokens"]
     if warnings:

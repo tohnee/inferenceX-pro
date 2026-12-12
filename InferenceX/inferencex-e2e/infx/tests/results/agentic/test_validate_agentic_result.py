@@ -14,6 +14,10 @@ def _write_aggregate(tmp_path: Path, aggregate: dict, *, per_run: bool = False) 
     output_dir.mkdir(parents=True)
     with open(output_dir / "profile_export_aiperf.json", "w") as f:
         json.dump(aggregate, f)
+    with (output_dir / "profile_export.jsonl").open("w") as output:
+        for metric, row in (("request_count", {}), ("error_request_count", {"error": "failed"})):
+            for _ in range(aggregate.get(metric, {}).get("avg", 0)):
+                print(json.dumps(row), file=output)
     return artifact_dir
 
 

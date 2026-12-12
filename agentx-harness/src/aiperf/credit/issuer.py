@@ -132,6 +132,7 @@ class CreditIssuer:
         )
         self._cache_bust_target = cache_bust_target
         self._issuing_stopped = False
+        self._aborted_sessions: set[str] = set()
         self._max_tokens_override: int | None = None
         self._turn_admission: Callable[[TurnToSend], TurnAdmission | bool] | None = None
         self.replay_gate = ReplayIssueGate(replay_barrier)
@@ -144,6 +145,8 @@ class CreditIssuer:
 
     def _turn_admission_result(self, turn: TurnToSend) -> TurnAdmission:
         """Run the optional final admission check."""
+        if turn.x_correlation_id in getattr(self, "_aborted_sessions", ()):
+            return TurnAdmission.REJECT
         callback = getattr(self, "_turn_admission", None)
         if callback is None:
             return TurnAdmission.ADMIT
@@ -622,21 +625,13 @@ class CreditIssuer:
         return await self.issue_credit(turn)
 
     async def abort_session(self, x_correlation_id: str) -> None:
-        """Abort an in-flight session (FORK/SPAWN parent or orphan).
-
-        Currently a no-op: the credit-return slot-release path covers every
-        reachable case under the current orchestrator. This method exists so
-        the orchestrator's ``hasattr(self._issuer, "abort_session")`` guard
-        resolves; under ``AIPERF_DAG_FAIL_FAST=true`` the orchestrator calls
-        this when a child errors and the parent / orphan siblings must be torn
-        down.
-
-        If implemented in the future, the contract is:
-
-        - Cancel any in-flight credit for ``x_correlation_id`` (via the router).
-        - Release the session slot (do NOT release sibling sessions' slots).
-        - Be idempotent -- orchestrator calls it once per session, but errors
-          mid-tear-down may re-enter.
-        - Be exception-safe -- orchestrator does not retry.
-        """
-        return None
+        """Block future turns and request targeted cancellation exactly once."""
+        if x_correlation_id in self._aborted_sessions:
+            return
+        self._aborted_sessions.add(x_correlation_id)
+        cancel = getattr(self._credit_router, "cancel_session", None)
+        if cancel is not None:
+            try:
+                await cancel(x_correlation_id)
+            except Exception as exc:
+                _logger.warning(lambda exc=exc: f"Session cancellation failed: {exc!r}")

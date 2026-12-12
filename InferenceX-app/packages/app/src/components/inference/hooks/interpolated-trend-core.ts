@@ -20,6 +20,7 @@ import {
   inputTokenShareForRevenue,
   NORMALIZED_TOKEN_REVENUE_PRICING,
   tokenMixSetsPrice,
+  cachedInputPricePerMillion,
   tokenRevenueFromRatesPerGpuHour,
   tokenRevenuePerGpuHour,
 } from '@/components/inference/token-revenue';
@@ -117,6 +118,7 @@ type TrendPointBase = Pick<
   | 'server_gpu_cache_hit_rate'
   | 'server_external_cache_hit_rate'
   | 'server_cpu_cache_hit_rate'
+  | 'server_cache_unresolved'
   | 'theoretical_cache_hit_rate'
 >;
 
@@ -258,6 +260,7 @@ function createTrendRowPreparer(): (row: ChipBasisRow) => TrendRow | null {
         server_gpu_cache_hit_rate: metrics.server_gpu_cache_hit_rate,
         server_external_cache_hit_rate: metrics.server_external_cache_hit_rate,
         server_cpu_cache_hit_rate: metrics.server_cpu_cache_hit_rate,
+        server_cache_unresolved: metrics.server_cache_unresolved,
         theoretical_cache_hit_rate: metrics.theoretical_cache_hit_rate,
       },
       derivedThroughput: {
@@ -480,6 +483,11 @@ function buildInterpolationCurve(
   // already-multiplied dollar values. A partly measured cache frontier opts out
   // of the discount as a whole rather than inventing a zero-hit knot.
   if (metricKey === 'tokenRevenuePerGpuHour' && tokenRevenuePricing) {
+    if (
+      sorted.some((p) => p.server_cache_unresolved) &&
+      cachedInputPricePerMillion(tokenRevenuePricing) !== tokenRevenuePricing.inputPerMillion
+    )
+      return null;
     const interpolateBounded = (ys: number[]) => {
       const slopes = monotoneSlopes(xs, ys);
       const min = Math.min(...ys);

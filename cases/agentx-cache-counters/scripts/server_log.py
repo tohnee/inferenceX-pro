@@ -20,11 +20,13 @@ def run(directory, out, refresh, ledger):
     results={}
     for point,info in manifest.items():
         f=CASE/"inputs"/(point+"-logs.zip")
-        if refresh or not f.exists():
+        if not refresh and not f.is_file():
+            raise FileNotFoundError(f"Missing {f}. Restore the Release or explicitly use --refetch.")
+        if refresh:
             with urllib.request.urlopen(info["url"],timeout=180) as response: data=response.read()
         else:data=f.read_bytes()
         assert len(data)==info["size"] and base64.b64encode(hashlib.md5(data).digest()).decode()==info["md5Hash"]
-        if refresh or not f.exists(): f.write_bytes(data)
+        if refresh: f.write_bytes(data)
         with zipfile.ZipFile(io.BytesIO(data)) as zip_:
             def member(name):return zip_.read(next(n for n in zip_.namelist() if n.endswith(name)))
             assert member("/benchmark.log")== (directory/point/"benchmark.log").read_bytes()

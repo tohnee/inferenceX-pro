@@ -426,7 +426,7 @@ export async function readTelemetryReceipt(
 export async function verifyTelemetryApi(
   receipt: TelemetryReceipt,
   origin: string,
-  options: { fetch?: typeof fetch; headers?: HeadersInit } = {},
+  options: { fetch?: typeof fetch; headers?: RequestInit['headers'] } = {},
 ): Promise<TelemetryReceipt> {
   for (const point of receipt.points) {
     if (point.benchmarkResultId === null || point.notCollected) continue;
@@ -440,7 +440,14 @@ export async function verifyTelemetryApi(
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const payload = await response.json();
-      if (payload?.benchmarkResultId !== point.benchmarkResultId || !Array.isArray(payload.series))
+      if (
+        !payload ||
+        typeof payload !== 'object' ||
+        !('benchmarkResultId' in payload) ||
+        payload.benchmarkResultId !== point.benchmarkResultId ||
+        !('series' in payload) ||
+        !Array.isArray(payload.series)
+      )
         throw new Error('Point API returned a different identity or invalid series');
       if (point.series.length === 0 || payload.series.length !== point.series.length)
         throw new Error('Point API series set differs from stored telemetry');

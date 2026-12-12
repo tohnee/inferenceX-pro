@@ -1422,3 +1422,7 @@ own measurements. The row's `server_gpu_cache_hit_rate` uses the same prefill to
 totals as chart derivation. Historical rows require the chart-series backfill before
 stored row rates reflect this calculation. Missing prefill measurements remain missing
 when only decode measurements are available.
+
+For single-engine SGLang points, a profiling cache bucket can include the entire warmup balance. Ingest verifies the device and prefill work counters before removing that balance. When the counters conflict and the ratio cannot be recovered, the benchmarks endpoint omits the affected metric and trace-server-metrics returns null in point metadata.
+
+An observed zero remains a measurement. A missing denominator cannot establish full reuse. SGLang host and external describe the same tier. `server_cache_unresolved=1` withdraws a contradictory rate from cache-dependent pricing. Benchmark rows may include `agentx_source_sha256` and `agentx_submission`. The nullable verdict distinguishes unknown submissions from explicitly valid measurements. The archived history has no inferred verdict.

@@ -1,4 +1,5 @@
 import { serverLogArtifactSuffix } from '../etl/server-log-artifacts.js';
+import { stageAgenticUploads } from './agentic-upload-plan.js';
 import type { ArtifactMeta } from './github-artifacts.js';
 
 export const CHANGELOG_ARTIFACT_NAME = 'changelog-metadata';
@@ -31,7 +32,7 @@ export function buildArtifactPlan(
 ): ArtifactPlan {
   const reused = sourceRunId !== mergeRunId;
   const selected = new Map<string, ArtifactMeta>();
-  for (const artifact of sourceArtifacts) {
+  for (const artifact of stageAgenticUploads(sourceArtifacts)) {
     if (artifact.expired || (reused && artifact.name === CHANGELOG_ARTIFACT_NAME)) continue;
     const current = selected.get(artifact.name);
     if (!current || artifact.created_at > current.created_at) {

@@ -18,13 +18,15 @@ describe('interpolateAtStep', () => {
   it('lerps linearly between two visible steps', () => {
     const steps = [v(true, 0, 0), v(true, 100, 100)];
     const r = interpolateAtStep(steps, 0.5);
-    expect(r).toEqual({ visible: true, x: 50, y: 50 });
+    expect(r).toMatchObject({ visible: true, x: 50, y: 50, interpolated: true });
   });
 
-  it('pops in at the destination during an invisible→visible segment', () => {
+  it('waits for the observation date before first appearance', () => {
     const steps = [v(false, 0, 0), v(true, 200, 75)];
     const r = interpolateAtStep(steps, 0.25);
-    expect(r).toEqual({ visible: true, x: 200, y: 75 });
+    expect(r.visible).toBe(false);
+    expect(interpolateAtStep(steps, 0).visible).toBe(false);
+    expect(interpolateAtStep(steps, 1).visible).toBe(true);
   });
 
   it('keeps both endpoints invisible across an invisible→invisible segment', () => {

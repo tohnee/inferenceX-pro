@@ -94,6 +94,8 @@ def main() -> None:
     artifacts_dir = Path(args.artifacts_dir)
     output_dir = Path(args.output) if args.output else artifacts_dir
 
+    from .artifacts import resolve_profile_dir
+    artifacts_dir = resolve_profile_dir(artifacts_dir)
     aiperf_jsonl = artifacts_dir / "profile_export.jsonl"
     if not aiperf_jsonl.exists():
         print(f"No profile_export.jsonl found in {artifacts_dir}")

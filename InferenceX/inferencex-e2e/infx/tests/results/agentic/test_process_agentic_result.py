@@ -2345,7 +2345,9 @@ def test_builder_uses_explicit_inputs_without_environment_or_file_access(monkeyp
         "total_tput_tps": 37.5, "output_tput_tps": 12.5, "input_tput_tps": 25.0,
     }
     assert second["request_metrics"]["throughput"]["per_gpu"]["total_tput_tps"] == 75.0
-    assert result["request_metrics"]["tokens"]["output_expected"]["mean"] == 20
+    # The child has no source indices. Its parent's second turn is unrelated.
+    assert result["request_metrics"]["tokens"]["output_expected"]["mean"] == 11
+    assert result["request_metrics"]["tokens"]["output_expected"]["unmatched"] == 1
     assert second["request_metrics"]["tokens"]["output_expected"] == {}
     assert result["server_metrics"]["cache"]["gpu_cache_hit_rate"] == 0.25
     assert result["kv_cache_pool_tokens"] == 2000
@@ -2519,3 +2521,56 @@ def test_expected_output_tokens_ignore_out_of_range_trace_turns(invalid_turn):
     _, metrics = compute_request_metrics(records, traces=traces)
     assert metrics["tokens"]["output_expected"]["mean"] == 20
     assert metrics["tokens"]["output_expected"]["std"] == 9
+
+
+@pytest.mark.parametrize(
+    ("metadata", "valid", "reasons"),
+    [
+        (
+            {"submission_valid": False, "submission_invalid_reasons": ["run_cancelled"]},
+            False,
+            ["run_cancelled"],
+        ),
+        (
+            {"submission_valid": True, "submission_invalid_reasons": ["prior_reason"]},
+            True,
+            ["prior_reason"],
+        ),
+        ({"submission_invalid_reasons": ["prior_reason"]}, None, ["prior_reason"]),
+        ({"submission_valid": True}, True, []),
+        ({"submission_valid": False}, False, []),
+        ({"submission_valid": None}, None, []),
+        ({"submission_valid": "false", "submission_invalid_reasons": "run_cancelled"}, None, []),
+        (
+            {"submission_valid": 0, "submission_invalid_reasons": ["a", 0, None, "b"]},
+            None,
+            ["a", "b"],
+        ),
+        ({}, None, []),
+        (None, None, []),
+    ],
+)
+def test_agentic_result_carries_harness_verdict(metadata, valid, reasons):
+    row = build_result(
+        [], {"metadata": metadata, "aiperf_version": "0.8"}, {},
+        {"KV_OFFLOADING": "none", "GPU_COUNT": "1"},
+    )
+    assert row["aiperf_version"] == "0.8"
+
+    assert row.get("submission_valid", "absent") is valid
+    assert row.get("submission_invalid_reasons") == reasons
+
+
+def test_invalid_top_level_verdict_cannot_be_restored_by_metadata():
+    row = build_result(
+        [],
+        {
+            "metadata": {"submission_valid": True},
+            "submission_valid": False,
+            "submission_invalid_reasons": ["run_cancelled"],
+        },
+        {},
+        {"KV_OFFLOADING": "none", "GPU_COUNT": "1"},
+    )
+    assert row["submission_valid"] is False
+    assert row["submission_invalid_reasons"] == ["run_cancelled"]

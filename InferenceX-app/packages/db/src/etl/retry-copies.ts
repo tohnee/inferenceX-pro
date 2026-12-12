@@ -1,9 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { readBenchmarkArtifacts, type BenchmarkArtifactFile } from './benchmark-artifacts.js';
-import type { BenchmarkParams } from './benchmark-mapper.js';
-import { configCacheKey } from './config-cache.js';
+import {
+  benchmarkPointKey,
+  ROW_SELECTION,
+  readBenchmarkArtifacts,
+  type BenchmarkArtifactFile,
+} from './benchmark-artifacts.js';
 import { createSkipTracker } from './skip-tracker.js';
 
 const JOB_ARTIFACT_PREFIXES = [
@@ -35,23 +38,16 @@ export interface RetryCopySelection {
   unordered: string[];
 }
 
-export function benchmarkPointKey(row: BenchmarkParams): string {
-  return JSON.stringify([
-    configCacheKey(row.config),
-    row.benchmarkType,
-    row.isl,
-    row.osl,
-    row.conc,
-    row.offloadMode,
-    row.recipeFingerprint,
-  ]);
-}
+export { benchmarkPointKey } from './benchmark-artifacts.js';
 
 export function perJobPointKeys(files: readonly BenchmarkArtifactFile[]): Set<string> {
   const keys = new Set<string>();
   for (const file of files) {
     if (!file.path.startsWith('bmk_')) continue;
-    for (const { mapped } of file.rows) if (mapped) keys.add(benchmarkPointKey(mapped));
+    for (const { mapped, identity } of file.rows) {
+      const point = mapped ?? identity;
+      if (point) keys.add(benchmarkPointKey(point));
+    }
   }
   return keys;
 }
@@ -86,6 +82,10 @@ export function dropSupersededJobCopies(
   const metaByName = new Map<string, RetryArtifactMeta>();
   for (const artifact of artifacts) metaByName.set(artifact.name, artifact);
 
+  const selectionPath = path.join(root, ROW_SELECTION);
+  fs.rmSync(selectionPath, { force: true });
+  const invalidPoints = new Set<string>();
+  const invalidSuffixes = new Set<string>();
   const pointsBySuffix = new Map<string, Set<string>>();
   const metaBySuffix = new Map<string, CopyOrder>();
   for (const file of readBenchmarkArtifacts(root, { runId, tracker: createSkipTracker() })) {
@@ -93,14 +93,22 @@ export function dropSupersededJobCopies(
     const suffix = benchmarkSuffix(dir);
     if (suffix === null) continue;
     const meta = metaByName.get(dir);
-    const attempts = file.rows.map(({ raw }) => raw.run_attempt);
+    const attempts = file.rows
+      .filter(({ excluded }) => excluded !== 'submission_invalid')
+      .map(({ raw }) => raw.run_attempt);
     const runAttempt =
       attempts.length > 0 && attempts.every((value) => Number.isInteger(value))
         ? Math.max(...(attempts as number[]))
         : undefined;
     if (meta) metaBySuffix.set(suffix, { ...meta, runAttempt });
     const points = pointsBySuffix.get(suffix) ?? new Set<string>();
-    for (const row of file.rows) if (row.mapped) points.add(benchmarkPointKey(row.mapped));
+    for (const row of file.rows) {
+      if (row.excluded === 'submission_invalid') {
+        invalidSuffixes.add(suffix);
+        if (row.identity) invalidPoints.add(benchmarkPointKey(row.identity));
+      }
+      if (row.mapped) points.add(benchmarkPointKey(row.mapped));
+    }
     pointsBySuffix.set(suffix, points);
   }
 
@@ -131,6 +139,7 @@ export function dropSupersededJobCopies(
     winnerByPoint.set(point, winner);
   }
 
+  const partial: [string, string[]][] = [];
   const dropped = new Map<string, string>();
   for (const [suffix, points] of pointsBySuffix) {
     const winners = [...points]
@@ -138,6 +147,18 @@ export function dropSupersededJobCopies(
       .filter((winner) => winner !== undefined);
     const lost = winners.filter((winner) => winner !== suffix);
     if (lost.length === 0) continue;
+    // Keep invalid rows for the receipt and to reserve their per-job slots.
+    // For a mixed sweep, exclude only the losing points, preserving file hashes.
+    if (
+      invalidSuffixes.has(suffix) ||
+      (lost.length !== points.size && [...points].some((point) => invalidPoints.has(point)))
+    ) {
+      partial.push([
+        suffix,
+        [...points].filter((p) => winnerByPoint.has(p) && winnerByPoint.get(p) !== suffix),
+      ]);
+      continue;
+    }
     if (lost.length !== points.size) {
       throw new Error(
         `Retry copy ${suffix} lost only some of its points to newer copies; ` +
@@ -146,6 +167,7 @@ export function dropSupersededJobCopies(
     }
     dropped.set(suffix, lost[0]!);
   }
+  if (partial.length > 0) fs.writeFileSync(selectionPath, JSON.stringify(partial));
   if (dropped.size === 0) return { superseded: [], unordered };
 
   const removedBySuffix = new Map<string, string[]>();

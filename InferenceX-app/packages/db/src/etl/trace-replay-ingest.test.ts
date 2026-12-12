@@ -20,7 +20,7 @@ import {
   requestChartDataFromTimelineGz,
 } from '../queries/request-chart-data';
 import { CHART_SERIES_SUMMARY_VERSION } from './chart-series-summary';
-import { computeChartData } from './compute-chart-series';
+import { computeChartData, computeChartDataFromMetricPhases } from './compute-chart-series';
 import { encodeRequestChartColumns } from './request-chart-columns';
 import {
   REQUEST_TIMELINE_VERSION,
@@ -155,7 +155,7 @@ describe('cacheHitRatesFromPromptTokenTotals sanity', () => {
     const result = await rates(prompts, boundaryHits, [slice(2, 3, 30)]);
     // Totals cover the profiling window only; warmup slices stay in the chart series.
     expect(result).toEqual({ gpu: 1900 / 2000, cpu: 30 / 2000 });
-    expect(result!.gpu + result!.cpu!).toBeLessThanOrEqual(1);
+    expect(result!.gpu! + result!.cpu!).toBeLessThanOrEqual(1);
   });
 
   it('integrates rate-only slices by their duration', async () => {
@@ -197,13 +197,13 @@ describe('cacheHitRatesFromPromptTokenTotals sanity', () => {
     const totals = { prompt: 100, prefixCacheHits: 0, bySource: {} };
     expect(
       cacheHitRatesFromPromptTokenTotals({ ...totals, bySource: { 'cache hit (HBM)': 101 } }),
-    ).toBeNull();
+    ).toEqual({ gpu: null, cpu: null });
     expect(
       cacheHitRatesFromPromptTokenTotals({
         ...totals,
         bySource: { 'cache hit (HBM)': 90, 'cache hit (CPU offload)': 11 },
       }),
-    ).toBeNull();
+    ).toEqual({ gpu: null, cpu: null });
     // Float error from rate x duration must not reject a genuine 100% hit rate.
     expect(
       cacheHitRatesFromPromptTokenTotals({
@@ -212,6 +212,9 @@ describe('cacheHitRatesFromPromptTokenTotals sanity', () => {
       })?.gpu,
     ).toBeCloseTo(1, 12);
     expect(cacheHitRatesFromPromptTokenTotals({ ...totals, prompt: 0 })).toBeNull();
+    expect(
+      cacheHitRatesFromPromptTokenTotals({ ...totals, prompt: 0, prefixCacheHits: 7 }),
+    ).toEqual({ gpu: null, cpu: null });
     expect(cacheHitRatesFromPromptTokenTotals(null)).toBeNull();
   });
 });
@@ -613,4 +616,102 @@ describe('TRT-LLM prefill cache-hit ingestion', () => {
       ).toEqual([{ t: 0, value: 1000 }]);
     },
   );
+});
+
+const windowSlice = (start: number, total: number) => ({
+  start_ns: start * 1e9,
+  end_ns: (start + 1) * 1e9,
+  total,
+  rate: total,
+});
+const windowSeries = (
+  labels: Record<string, string>,
+  total: number,
+  timeslices: ReturnType<typeof windowSlice>[],
+) => ({
+  endpoint_url: 'http://engine/metrics',
+  labels: { model_name: 'test', engine_type: 'unified', ...labels },
+  stats: { total },
+  timeslices,
+});
+function decide(warmMiss: number, boundaryHits = 30, otherSource = false) {
+  const phases = (warm: boolean) => {
+    const hits = warm ? 30 : 110;
+    const miss = warm ? warmMiss : 30;
+    const windows = warm
+      ? [windowSlice(8, hits)]
+      : [windowSlice(1, 0), windowSlice(8, boundaryHits), windowSlice(10, hits - boundaryHits)];
+    const device = windowSeries({ cache_source: 'device' }, hits, windows);
+    return {
+      'sglang:cached_tokens': {
+        series: otherSource
+          ? [device, windowSeries({ cache_source: 'host' }, 1, [windowSlice(10, 1)])]
+          : [device],
+      },
+      'sglang:prompt_tokens': {
+        series: [windowSeries({}, warm ? 40 : 100, [windowSlice(warm ? 8 : 10, warm ? 40 : 100)])],
+      },
+      'sglang:realtime_tokens': {
+        series: [
+          windowSeries({ mode: 'prefill_cache' }, hits, windows),
+          windowSeries({ mode: 'prefill_compute' }, miss, [windowSlice(warm ? 8 : 10, miss)]),
+        ],
+      },
+    };
+  };
+  const actual = computeChartDataFromMetricPhases(phases(false), phases(true), {
+    framework: 'sglang',
+  });
+  return cacheHitRatesFromPromptTokenTotals(actual.promptTokenTotals);
+}
+describe('SGLang device counts spanning warmup', () => {
+  it('requires the warmup hit spike and an independent prompt work balance', () => {
+    expect(decide(10)).toEqual({ gpu: 0.8, cpu: null });
+    expect(decide(11)).toEqual({ gpu: null, cpu: null });
+    expect(decide(10, 29)).toEqual({ gpu: null, cpu: null });
+    expect(decide(10, 30, true)).toEqual({ gpu: null, cpu: null });
+  });
+});
+
+describe('cache meter presence', () => {
+  const zeros = [slice(0, 1, 0), slice(1, 2, 0), slice(2, 3, 0)];
+  const ten = [...zeros.slice(0, 2), slice(2, 3, 10)];
+  const hundred = [...zeros.slice(0, 2), slice(2, 3, 100)];
+  it('keeps explicit zero layers and never counts host twice', async () => {
+    expect(await rates(hundred, zeros, ten.slice(2))).toEqual({ gpu: 0, cpu: 0.1 });
+    expect(await rates(hundred, [], ten.slice(2))).toEqual({ gpu: 0, cpu: 0.1 });
+    expect(await rates(hundred, ten, zeros.slice(2))).toEqual({ gpu: 0.1, cpu: 0 });
+    expect(await rates(hundred, zeros)).toEqual({ gpu: 0, cpu: null });
+  });
+  it('distinguishes missing denominator from no measurement', async () => {
+    expect(await rates([], ten)).toEqual({ gpu: null, cpu: null });
+    expect(await rates(hundred, [])).toBeNull();
+  });
+});
+
+const trtReconstructedRate = (url: string, start: number, sum?: number) => {
+  const { promptTokenTotals } = computeChartDataFromMetricPhases(
+    {
+      trtllm_prompt_cached_tokens: {
+        series: [{ endpoint_url: 'a', timeslices: [slice(0, 1, 30)] }],
+      },
+      trtllm_prefill_batch_tokens: {
+        series: [{ endpoint_url: url, timeslices: [{ start_ns: start, end_ns: 1e9, sum }] }],
+      },
+    },
+    {},
+    { framework: 'trtllm' },
+  );
+  return cacheHitRatesFromPromptTokenTotals(promptTokenTotals);
+};
+it('requires matching TensorRT-LLM meter windows to reconstruct a prompt count', () => {
+  expect(trtReconstructedRate('a', 0, 70)).toEqual({ gpu: 0.3, cpu: null });
+  expect(trtReconstructedRate('a', 0, 0)).toEqual({ gpu: 1, cpu: null });
+  for (const actual of [
+    trtReconstructedRate('a', 0),
+    trtReconstructedRate('a', 1, 70),
+    trtReconstructedRate('b', 0, 70),
+    trtReconstructedRate('a', 0, -1),
+  ])
+    expect(actual).toEqual({ gpu: null, cpu: null });
 });

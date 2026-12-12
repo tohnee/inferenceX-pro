@@ -217,6 +217,9 @@ def compute_workload_stats(
         "output_actual": _nest_stats("output_tokens_actual", flat),
         "output_expected": _nest_stats("output_tokens_expected", flat),
     }
+    if expected:
+        nested["output_expected"]["samples"] = len(expected)
+        nested["output_expected"]["unmatched"] = len(records) - len(expected)
     return flat, nested
 
 
@@ -328,53 +331,76 @@ def compute_request_metrics(
     return flat, nested
 
 
-def _trace_output_lengths(traces: Iterable[dict[str, Any]]) -> dict[str, list[int]]:
-    """Index trace turns in input order; the last nonempty duplicate wins."""
-    out: dict[str, list[int]] = {}
-    for blob in traces:
-        trace_id = blob.get("id")
-        if not trace_id:
-            continue
-        per_turn: list[int] = []
-        for req in blob.get("requests", []):
-            if req.get("type") not in ("n", "s"):
-                continue
-            output_length = req.get("output_length")
-            if output_length is None:
-                output_length = req.get("out")
-            per_turn.append(int(output_length or 0))
-        if per_turn:
-            out[str(trace_id)] = per_turn
-
-    return out
+def _source_id(metadata: dict[str, Any]) -> str | None:
+    source = metadata.get("source_trace_id")
+    if source:
+        return str(source)
+    conversation = metadata.get("conversation_id")
+    return conversation.split("::", 1)[0] if isinstance(conversation, str) else None
 
 
 def replayed_trace_ids(records: list[dict[str, Any]]) -> set[str] | None:
-    """Return the trace ids ``records`` look up, or None when a conversation id is not text."""
-    conversations = [record.get("metadata", {}).get("conversation_id") for record in records]
-    if not all(isinstance(conversation, str) for conversation in conversations if conversation):
-        return None
-    return {conversation.split("::", 1)[0] for conversation in conversations if conversation}
+    """Limit the dataset scan to original trace ids, including split sessions."""
+    wanted = set()
+    for record in records:
+        meta = record.get("metadata", {})
+        source = _source_id(meta)
+        if source:
+            wanted.add(source)
+        elif meta.get("conversation_id"):
+            return None
+    return wanted
 
 
 def _expected_output_lengths(
     records: list[dict[str, Any]], traces: Iterable[dict[str, Any]]
 ) -> list[int]:
-    """Return the trace-declared output length for each record's conversation turn, skipping unmatched ones."""
-    metadata = _trace_output_lengths(traces)
-    if not metadata:
-        return []
+    """Use original positions before filtering tools, branching or splitting sessions."""
+    positions: dict[str, dict[tuple[int, int | None], int]] = {}
+    legacy: dict[str, list[int | None]] = {}
+    for blob in traces:
+        if not blob.get("id"):
+            continue
+        turns = {}
+        main = []
+        for outer, request in enumerate(blob.get("requests", [])):
+            children = request.get("requests")
+            for i, turn in enumerate(children if isinstance(children, list) else [request]):
+                if turn.get("type") not in ("n", "s"):
+                    continue
+                length = turn.get("output_length")
+                if length is None:
+                    length = turn.get("out")
+                key = (outer, i if children is not None else None)
+                if length is not None:
+                    turns[key] = int(length)
+                if children is None:
+                    main.append(turns.get(key))
+        if turns:
+            source = str(blob["id"])
+            positions[source], legacy[source] = turns, main
 
-    expected: list[int] = []
+    expected = []
     for record in records:
-        record_metadata = record.get("metadata", {})
-        conv_id = record_metadata.get("conversation_id")
-        trace_id = conv_id.split("::", 1)[0] if conv_id else None
-        turn_index = record_metadata.get("turn_index")
-        if trace_id is None or turn_index is None:
+        meta = record.get("metadata", {})
+        source = _source_id(meta)
+        if source not in positions:
             continue
-        turns = metadata.get(trace_id)
-        if not turns or not 0 <= turn_index < len(turns):
+        outer, inner = meta.get("source_outer_idx"), meta.get("source_inner_idx")
+        conv = meta.get("conversation_id") or ""
+        child = meta.get("source_kind") == "weka_subagent" or "::sa:" in conv
+        if child and inner is None:
             continue
-        expected.append(turns[int(turn_index)])
+        if outer is not None or inner is not None:
+            length = positions[source].get((outer, inner))
+        elif "::" in conv or meta.get("source_kind") == "weka_flat":
+            continue
+        else:
+            index = meta.get("turn_index")
+            main = legacy[source]
+            if not isinstance(index, int) or not 0 <= index < len(main):
+                continue
+            length = main[index]
+        if length is not None:
+            expected.append(length)
     return expected

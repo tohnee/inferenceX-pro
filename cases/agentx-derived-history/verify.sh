@@ -12,7 +12,7 @@ assert parse.parse()==parse.lines(parse.S/'jobs.jsonl.gz')
 PY
 t=$(mktemp -d /tmp/ixhistderive.XXXXXXXX)
 trap 'rm -rf "$t"' EXIT
-python3 -B scan/audit.py "$t/results"
+python3 -B scan/audit.py "$t/results" --snapshot-v1
 for f in results/*;do cmp "$f" "$t/results/${f#results/}";done
 python3 -B check.py
 if [[ "${1:-}" != --light ]]; then

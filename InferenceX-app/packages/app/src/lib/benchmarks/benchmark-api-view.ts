@@ -9,6 +9,7 @@ const CALCULATOR_METRIC_KEYS = new Set([
   'server_gpu_cache_hit_rate',
   'server_external_cache_hit_rate',
   'server_cpu_cache_hit_rate',
+  'server_cache_unresolved',
   'theoretical_cache_hit_rate',
   ...['median', 'p75', 'p90'].flatMap((percentile) =>
     ['intvty', 'itl', 'full_response_itl', 'e2el', 'ttlt', 'ttft'].map(

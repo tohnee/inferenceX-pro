@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 from collections.abc import Collection, Iterator, Mapping
 from pathlib import Path
@@ -11,16 +12,66 @@ from typing import Any
 _AFTER_ID_KEY = re.compile(r'[ \t\r\n]*(:[ \t\r\n]*(?:"([^"]*)")?)?')
 
 
-def resolve_artifact_dir(result_dir: Path) -> Path:
-    """Find the dir containing aiperf's profile_export* files."""
-    base = result_dir / "aiperf_artifacts"
-    if (base / "profile_export.jsonl").is_file():
-        return base
+def resolve_profile_dir(base: Path, run: str | None = None) -> Path:
+    """Resolve one attempt as a unit, including incomplete/stale attempts in ambiguity checks."""
+    files = (
+        "profile_export.jsonl",
+        "profile_export_aiperf.json",
+        "server_metrics_export.json",
+        "server_metrics_export.csv",
+    )
+    paths = [base]
     if base.is_dir():
-        for child in sorted(base.iterdir()):
-            if child.is_dir() and (child / "profile_export.jsonl").is_file():
-                return child
-    return base
+        paths.extend(sorted(p for p in base.iterdir() if p.is_dir()))
+        paths.extend(sorted(p for p in base.glob("profile_runs/run_*") if p.is_dir()))
+    candidates = [p for p in paths if any((p / name).is_file() for name in files)]
+    selector = run if run is not None else os.getenv("AIPERF_PROFILE_RUN")
+    if selector:
+        matches = [p for p in candidates if selector in (p.relative_to(base).as_posix(), p.name)]
+        if len(matches) == 1:
+            return matches[0]
+        raise ValueError(f"AIPERF_PROFILE_RUN={selector!r} must select one run below {base}")
+    if len(candidates) > 1:
+        names = ", ".join(p.relative_to(base).as_posix() for p in candidates)
+        raise ValueError(f"ambiguous AIPerf runs ({names}) in {base}; set AIPERF_PROFILE_RUN")
+    return candidates[0] if candidates else base
+
+
+def resolve_artifact_dir(result_dir: Path) -> Path:
+    return resolve_profile_dir(result_dir / "aiperf_artifacts")
+
+
+def check_profile_counts(summary: dict, accounting: dict) -> None:
+    """AIPerf metric objects count profiling successes separately from errors."""
+    check_benchmark_id(summary, accounting)
+    successful = accounting["records_profiled"]
+    failed = accounting["records_error_dropped"]
+    for key, count in (
+        ("request_count", successful),
+        ("error_request_count", failed),
+        ("completed_request_count", successful + failed),
+    ):
+        metric = summary.get(key)
+        if (
+            metric is None
+            and key == "error_request_count"
+            and isinstance(summary.get("request_count"), dict)
+        ):
+            metric = {"avg": 0}
+        if metric is None and key == "request_count":
+            raise ValueError("request_count.avg is missing")
+        if metric is not None:
+            value = metric.get("avg") if isinstance(metric, dict) else metric
+            if isinstance(value, bool) or value != count:
+                raise ValueError(f"{key}.avg={value!r}, profiling detail count={count}")
+
+
+def check_benchmark_id(summary: dict, server: dict) -> None:
+    expected, observed = summary.get("benchmark_id"), server.get("benchmark_id")
+    if expected and observed and observed != expected:
+        raise ValueError(
+            f"benchmark_id differs between summary ({expected}) and artifact ({observed})"
+        )
 
 
 def load_aggregate(path: Path) -> dict[str, Any]:
@@ -52,24 +103,47 @@ def load_records_with_accounting(
         "records_error_dropped": 0,
         "error_categories": {},
     }
+    seen = set()
     with open(path) as f:
-        for line in f:
+        for line_number, line in enumerate(f, 1):
             line = line.strip()
             if not line:
                 continue
             obj = json.loads(line)
             accounting["records_total"] += 1
-            phase = obj.get("metadata", {}).get("benchmark_phase")
+            if not isinstance(obj, dict) or not isinstance(obj.get("metadata", {}), dict):
+                raise ValueError(f"{path}:{line_number}: invalid profiling row")
+            meta = obj.get("metadata", {})
+            phase = meta.get("benchmark_phase") or "profiling"
+            export_id = meta.get("benchmark_id") or obj.get("benchmark_id")
+            if export_id and accounting.setdefault("benchmark_id", export_id) != export_id:
+                raise ValueError(f"{path}:{line_number}: mixed benchmark_id values")
+            request_id = meta.get("x_request_id")
+            if request_id:
+                if not isinstance(request_id, str):
+                    raise ValueError(f"{path}:{line_number}: invalid x_request_id")
+                key = (phase, meta.get("phase_index"), request_id)
+                if key in seen:
+                    raise ValueError(
+                        f"{path}:{line_number}: duplicate {phase} x_request_id {request_id}"
+                    )
+                seen.add(key)
             is_warmup = phase is not None and phase != "profiling"
             error = obj.get("error")
             if is_warmup:
                 accounting["records_warmup_dropped"] += 1
+                continue
+            if meta.get("context_overflow_skip") or meta.get("was_cancelled"):
+                key = (
+                    "records_skipped" if meta.get("context_overflow_skip") else "records_cancelled"
+                )
+                accounting[key] = accounting.get(key, 0) + 1
+                continue
             if error:
                 accounting["records_error_dropped"] += 1
                 category = _error_category(error)
                 categories = accounting["error_categories"]
                 categories[category] = categories.get(category, 0) + 1
-            if error or is_warmup:
                 continue
             records.append(obj)
     accounting["records_profiled"] = len(records)

@@ -52,6 +52,14 @@ export interface BenchmarkRow {
   power_invalid_reasons?: string[] | null;
   /** Narrowed measurement-window audit; null/undefined on legacy rows. */
   power_audit?: PowerAudit | null;
+  agentx_source_sha256?: string | null;
+  agentx_submission?: {
+    version: number;
+    aiperf_version?: string;
+    submission_valid: boolean | null;
+    submission_invalid_reasons: string[];
+    source: string;
+  } | null;
   date: string;
   /** Producer identity and timestamp; preserved for per-point provenance. */
   workflow_run_id?: number;
@@ -229,6 +237,8 @@ function executeRecursiveBenchmarkQuery(
       br.workers,
       br.power_invalid_reasons,
       br.power_audit,
+      br.agentx_source_sha256,
+      br.agentx_submission,
       br.date::text,
       br.workflow_run_id,
       wr.run_started_at::text,
@@ -436,6 +446,8 @@ export async function getLatestBenchmarks(
       lb.workers,
       lb.power_invalid_reasons,
       lb.power_audit,
+      lb.agentx_source_sha256,
+      lb.agentx_submission,
       lb.date::text,
       lb.workflow_run_id,
       wr.run_started_at::text,

@@ -355,6 +355,14 @@ jobs:
           DATABASE_WRITE_RECEIPT: ${{ github.workspace }}/database-writes.json
         run: bash .github/scripts/check-database-writes.sh "$DATABASE_WRITE_RECEIPT"
 
+      - name: Retain database write receipt
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: database-writes-${{ steps.artifacts.outputs.source-run-id }}
+          path: database-writes.json
+          if-no-files-found: ignore
+
       - name: Retain PowerX publication receipt
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7

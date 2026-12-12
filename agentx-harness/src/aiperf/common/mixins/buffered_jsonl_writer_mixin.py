@@ -61,6 +61,8 @@ class BufferedJSONLWriterMixin(AIPerfLifecycleMixin, Generic[BaseModelT]):
         super().__init__(**kwargs)
         self.output_file = output_file
         self.lines_written = 0
+        self._write_failure: BaseException | None = None
+        self._failed_batch: list[bytes] = []
         self._file_handle = None
         self._file_lock = asyncio.Lock()
         self._buffer: list[bytes] = []  # Store bytes for binary mode
@@ -104,6 +106,21 @@ class BufferedJSONLWriterMixin(AIPerfLifecycleMixin, Generic[BaseModelT]):
             # Binary mode for optimal performance with orjson
             self._file_handle = await aiofiles.open(self.output_file, mode="wb")
 
+    def _record_write_failure(
+        self, error: BaseException, batch: list[bytes] | None = None
+    ) -> None:
+        # A partial write is not safe to append again. Retain the first failed
+        # batch for diagnosis and refuse publication, without unbounded retries.
+        if self._write_failure is None:
+            self._write_failure = error
+            self._failed_batch = batch or []
+
+    def _raise_write_failure(self) -> None:
+        if self._write_failure is not None:
+            raise OSError(
+                f"Incomplete JSONL export: {self.output_file}"
+            ) from self._write_failure
+
     async def buffered_write(self, record: BaseModelT) -> None:
         """Write a Pydantic model to the buffer with automatic flushing.
 
@@ -119,6 +136,7 @@ class BufferedJSONLWriterMixin(AIPerfLifecycleMixin, Generic[BaseModelT]):
         Args:
             record: A Pydantic BaseModel instance to write
         """
+        self._raise_write_failure()
         try:
             # Serialize to bytes using orjson (faster for large records)
             # Use exclude_none=True to omit None fields (smaller output)
@@ -136,7 +154,6 @@ class BufferedJSONLWriterMixin(AIPerfLifecycleMixin, Generic[BaseModelT]):
 
             buffer_to_flush = None
             self._buffer.append(json_bytes)
-            self.lines_written += 1
 
             # Check if we need to flush
             if len(self._buffer) >= self._batch_size:
@@ -146,10 +163,22 @@ class BufferedJSONLWriterMixin(AIPerfLifecycleMixin, Generic[BaseModelT]):
             if buffer_to_flush:
                 task = self.execute_async(self._flush_buffer(buffer_to_flush))
                 self._flush_tasks.add(task)
-                task.add_done_callback(self._flush_tasks.discard)
+
+                def done(completed: asyncio.Task) -> None:
+                    self._flush_tasks.discard(completed)
+                    if completed.cancelled():
+                        self._record_write_failure(
+                            asyncio.CancelledError(), buffer_to_flush
+                        )
+                    elif failure := completed.exception():
+                        self._record_write_failure(failure, buffer_to_flush)
+
+                task.add_done_callback(done)
 
         except Exception as e:
+            self._record_write_failure(e)
             self.error(f"Failed to write record: {e!r}")
+            raise
 
     async def flush_buffer(self) -> None:
         """Flush the current internal buffer to disk.
@@ -175,21 +204,26 @@ class BufferedJSONLWriterMixin(AIPerfLifecycleMixin, Generic[BaseModelT]):
         if not buffer_to_flush:
             return
         async with self._file_lock:
-            if self._file_handle is None:
-                self.error(
-                    f"Tried to flush buffer, but file handle is not open: {self.output_file}"
-                )
-                return
-
             try:
+                if self._file_handle is None:
+                    raise OSError(f"JSONL file is not open: {self.output_file}")
                 self.debug(lambda: f"Flushing {len(buffer_to_flush)} records to file")
                 # Bulk write: join all records and write in one operation
                 # This is 9-10x faster than line-by-line writes
                 bulk_data = b"\n".join(buffer_to_flush) + b"\n"
-                await self._file_handle.write(bulk_data)
+                written = await self._file_handle.write(bulk_data)
+                if isinstance(written, int) and written != len(bulk_data):
+                    raise OSError(
+                        f"Short JSONL write: {written}/{len(bulk_data)} bytes"
+                    )
                 await self._file_handle.flush()
+                self.lines_written += len(buffer_to_flush)
                 self._last_flush_monotonic = time.monotonic()
+            except asyncio.CancelledError as exc:
+                self._record_write_failure(exc, buffer_to_flush)
+                raise
             except Exception as e:
+                self._record_write_failure(e, buffer_to_flush)
                 self.exception(f"Failed to flush buffer: {e!r}")
 
     @on_start
@@ -303,6 +337,7 @@ class BufferedJSONLWriterMixin(AIPerfLifecycleMixin, Generic[BaseModelT]):
         try:
             await self._flush_buffer(buffer_to_flush)
         except Exception as e:
+            self._record_write_failure(e, buffer_to_flush)
             self.error(f"Failed to flush remaining buffer during shutdown: {e}")
 
         async with self._file_lock:
@@ -311,6 +346,7 @@ class BufferedJSONLWriterMixin(AIPerfLifecycleMixin, Generic[BaseModelT]):
                     await self._file_handle.close()
                     self.debug(lambda: f"File handle closed: {self.output_file}")
                 except Exception as e:
+                    self._record_write_failure(e)
                     self.exception(f"Failed to close file handle during shutdown: {e}")
                 finally:
                     self._file_handle = None
@@ -351,7 +387,8 @@ class BufferedJSONLWriterMixin(AIPerfLifecycleMixin, Generic[BaseModelT]):
                     asyncio.gather(*list(self._flush_tasks)),
                     timeout=Environment.SERVICE.TASK_CANCEL_TIMEOUT_SHORT,
                 )
-            except TimeoutError:
+            except TimeoutError as exc:
+                self._record_write_failure(exc)
                 self.warning(
                     f"Timeout waiting for {len(self._flush_tasks)} pending flush tasks during shutdown. "
                     "Cancelling tasks and proceeding with cleanup."
@@ -372,6 +409,7 @@ class BufferedJSONLWriterMixin(AIPerfLifecycleMixin, Generic[BaseModelT]):
             f"{self.__class__.__name__}: {self.lines_written} JSONL lines written to {self.output_file}"
         )
 
+        self._raise_write_failure()
         if self.lines_written == 0:
             self.debug(f"No lines written, deleting output file: {self.output_file}")
             self.output_file.unlink(missing_ok=True)
