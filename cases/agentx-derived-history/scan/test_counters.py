@@ -20,6 +20,15 @@ class Counters(unittest.TestCase):
             ])
             self.assertEqual(result["rates"], {GPU: device / 100, CPU: host / 100})
 
+    def test_sglang_csv_requires_consistent_sources_when_screening(self):
+        p = dict(Metric="sglang:prompt_tokens", Endpoint="a", total=100, start_ns=10, end_ns=11)
+        h = dict(p, Metric="sglang:cached_tokens", cache_source="device", total=80)
+        self.assertEqual(totals([p,h])["rates"], {GPU: 0.8})
+        for change in [dict(Endpoint="b"), dict(start_ns=20,end_ns=21), dict(total=101)]:
+            self.assertEqual(totals([p,dict(h, **change)])["rates"], {})
+        self.assertEqual(totals([p,dict(h,Endpoint="b")], snapshot_v1=True)["rates"], {GPU: 0.8})
+        self.assertEqual(totals([p,h,dict(p,Endpoint="b"),dict(h,Endpoint="b",total=101)])["rates"], {})
+
     def test_trt_misses_need_measured_sum_and_same_endpoint(self):
         hits = {"Metric": "trtllm_prompt_cached_tokens", "Endpoint": "a", "total": 10}
         for endpoint, value, expected in [

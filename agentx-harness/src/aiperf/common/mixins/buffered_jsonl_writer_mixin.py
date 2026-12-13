@@ -152,33 +152,34 @@ class BufferedJSONLWriterMixin(AIPerfLifecycleMixin, Generic[BaseModelT]):
                 )
             )
 
-            buffer_to_flush = None
-            self._buffer.append(json_bytes)
-
-            # Check if we need to flush
-            if len(self._buffer) >= self._batch_size:
-                buffer_to_flush = self._buffer
-                self._buffer = []
-
-            if buffer_to_flush:
-                task = self.execute_async(self._flush_buffer(buffer_to_flush))
-                self._flush_tasks.add(task)
-
-                def done(completed: asyncio.Task) -> None:
-                    self._flush_tasks.discard(completed)
-                    if completed.cancelled():
-                        self._record_write_failure(
-                            asyncio.CancelledError(), buffer_to_flush
-                        )
-                    elif failure := completed.exception():
-                        self._record_write_failure(failure, buffer_to_flush)
-
-                task.add_done_callback(done)
-
+            self._enqueue_jsonl(json_bytes)
         except Exception as e:
             self._record_write_failure(e)
             self.error(f"Failed to write record: {e!r}")
             raise
+
+    def _enqueue_jsonl(self, json_bytes: bytes) -> None:
+        """Use one flush lifecycle for normal JSON and wire-exact raw payloads."""
+        self._raise_write_failure()
+        self._buffer.append(json_bytes)
+        if len(self._buffer) < self._batch_size:
+            return
+        batch, self._buffer = self._buffer, []
+        try:
+            task = self.execute_async(self._flush_buffer(batch))
+        except Exception as exc:
+            self._record_write_failure(exc, batch)
+            raise
+        self._flush_tasks.add(task)
+
+        def done(completed: asyncio.Task) -> None:
+            self._flush_tasks.discard(completed)
+            if completed.cancelled():
+                self._record_write_failure(asyncio.CancelledError(), batch)
+            elif failure := completed.exception():
+                self._record_write_failure(failure, batch)
+
+        task.add_done_callback(done)
 
     async def flush_buffer(self) -> None:
         """Flush the current internal buffer to disk.

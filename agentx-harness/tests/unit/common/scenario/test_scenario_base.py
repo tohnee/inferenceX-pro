@@ -58,3 +58,24 @@ def test_trajectory_warmup_failed_error_lists_trace_ids() -> None:
     err = TrajectoryWarmupFailedError(["trace_a", "trace_b"])
     assert "trace_a" in str(err)
     assert "trace_b" in str(err)
+
+
+@pytest.mark.parametrize("value", [float("inf"), float("-inf"), float("nan")])
+def test_scenario_environment_defaults_reject_non_finite_numbers(value: float) -> None:
+    settings = dict(
+        name="test",
+        timing_mode=TimingMode.REQUEST_RATE,
+        require_ignore_eos=True,
+        require_use_think_time_only=True,
+        forbid_input_truncation=True,
+        require_loader="weka_trace",
+        min_benchmark_duration_seconds=900,
+        inter_turn_delay_cap_seconds=60.0,
+    )
+    valid = {"RECORD": {"LIMIT": 0.0, "ENABLED": False, "BATCH": 3, "MODE": "fast"}}
+    assert (
+        ScenarioSpec(**settings, environment_defaults=valid).environment_defaults
+        == valid
+    )
+    with pytest.raises(ValidationError):
+        ScenarioSpec(**settings, environment_defaults={"RECORD": {"LIMIT": value}})

@@ -7,6 +7,12 @@ export interface ModelEntry {
    * what groups them under one model in the UI. Queries pass the whole list.
    */
   dbKeys: readonly string[];
+  /**
+   * The point releases stand in for one another: on a chart line that several have run, the
+   * latest run holds the line whichever release made it, as a re-run of one release would.
+   * Without it each release's latest curve is drawn on the line.
+   */
+  interchangeableReleases?: boolean;
   /** Name of a point-release bucket where it differs from the model name. */
   releaseNames?: Readonly<Record<string, string>>;
   /** Retired or misspelled names API clients still send for this model. */
@@ -80,6 +86,23 @@ export interface DrafterVariant {
  * is checkable by eye at review time.
  */
 const MODELS = {
+  Ergo: {
+    // Amazon Ergo (Amazon-FMR/Ergo): 1.1T-total / 55B-active MoE with native MXFP4
+    // routed experts and a native DSpark drafter (Amazon-FMR/Ergo-dspark).
+    dbKeys: ['ergo'],
+    label: 'Amazon Ergo 1.1T',
+    slug: 'amazon-ergo',
+    seoName: 'Amazon Ergo',
+    category: 'default',
+    // Amazon announced Ergo at re:Invent on 2026-12-01 with the weights on
+    // Hugging Face under the Amazon Ergo Open-Weights License
+    // (https://www.aboutamazon.com/amazon-ergo, published 2026-12-01).
+    // sweep: 2026-12-11 (InferenceX#5545).
+    releaseDate: '2026-12-01',
+    logo: 'amazon-color.svg',
+    openRouterModelId: 'amazon/ergo-1.0',
+    specMethodLabels: { mtp: 'DSpark' },
+  },
   'Muse-Spark-Open': {
     dbKeys: ['musespark'],
     label: 'Muse Spark 1.3/Open 816B',
@@ -262,6 +285,7 @@ const MODELS = {
     // under its own `glm5.3` prefix (InferenceX#3330); it shares the GLM-5.2
     // display bucket the same way glm5.1 folds into GLM-5.
     dbKeys: ['glm5.2', 'glm5.3'],
+    interchangeableReleases: true,
     releaseNames: { 'glm5.3': 'GLM-5.3' },
     label: 'GLM5.2/GLM5.3 744B',
     // Cards and compare pages name the bucket's current release only.
@@ -447,6 +471,17 @@ export const DB_MODEL_RELEASE_NAMES: Record<string, string> = Object.fromEntries
   ),
 );
 
+/**
+ * DB model key → its model, for the models whose point releases are interchangeable (see
+ * `ModelEntry.interchangeableReleases`). These keys share a chart line, which the latest run
+ * of any of them holds.
+ */
+export const INTERCHANGEABLE_RELEASE_MODEL: Record<string, string> = Object.fromEntries(
+  Object.entries(MODEL_REGISTRY).flatMap(([name, entry]: [string, ModelEntry]) =>
+    entry.interchangeableReleases ? entry.dbKeys.map((dbKey) => [dbKey, name]) : [],
+  ),
+);
+
 /** Release date for a display model name, or null when we have no sourced date. */
 export function getModelReleaseDate(displayModel: string): string | null {
   return MODEL_REGISTRY[displayModel as ModelName]?.releaseDate ?? null;
@@ -498,6 +533,7 @@ export const MODEL_TO_KEY: Record<string, DbModelKey> = {
   'amd/Kimi-K2.7-Code-MXFP4': 'kimik2.7-code',
   'moonshotai/Kimi-K3': 'kimik3',
   'moonshotai/Kimi-K3.1-Pro': 'kimik3.1',
+  'Amazon-FMR/Ergo': 'ergo',
   'MiniMaxAI/MiniMax-M2.5': 'minimaxm2.5',
   'MiniMaxAI/MiniMax-M3': 'minimaxm3',
   'MiniMaxAI/MiniMax-M3.1-Flash': 'minimaxm31flash',

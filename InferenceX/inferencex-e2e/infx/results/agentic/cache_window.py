@@ -37,6 +37,108 @@ def _sum(series: Series) -> float | None:
     return sum(counts) if all(_valid(n) for n in counts) else None
 
 
+_METER_LABELS = (
+    "model_name",
+    "engine_type",
+    "component",
+    "dynamo_component",
+    "disaggregation_mode",
+    "worker_id",
+    "dp_rank",
+    "tp_rank",
+    "pp_rank",
+    "ep_rank",
+    "moe_ep_rank",
+)
+
+
+def _meter(row: dict[str, Any]) -> tuple[Any, ...]:
+    labels = row.get("labels", {})
+    return (row.get("endpoint_url"), *(labels.get(k) for k in _METER_LABELS))
+
+
+def _span(row: dict[str, Any], deducted: float = 0) -> tuple[int, int, int] | None:
+    """Return start, end and first nonzero bucket end, after a proved warmup carry."""
+    buckets = row.get("timeslices") or []
+    if not buckets:
+        return None
+    start = end = first = None
+    for bucket in buckets:
+        a, b, n = (bucket.get(k) for k in ("start_ns", "end_ns", "total"))
+        if not (type(a) is int and type(b) is int and a < b and _valid(n)):
+            raise ValueError("Invalid SGLang counter bucket")
+        if deducted:
+            if n:
+                if n != deducted:
+                    raise ValueError("Unexpected warmup carry")
+                deducted = 0
+            continue
+        if end is not None and a != end:
+            raise ValueError("Non-contiguous SGLang counter buckets")
+        if start is None:
+            start = a
+        if first is None and n:
+            first = b
+        end = b
+    if start is None or end is None:
+        raise ValueError("Missing profiling window")
+    return start, end, first if first is not None else end
+
+
+def _compatible(prompt: dict[str, Any], hit: dict[str, Any], deducted: float) -> bool:
+    left, right = _span(prompt), _span(hit, deducted)
+    if left is None or right is None:
+        return left is right  # Legacy paired summary counters, no bucket evidence.
+    a, b, first = left
+    c, d, _ = right
+    if b != d:
+        return False
+    # A cold meter can have zero padding before the first request (#439242).
+    # Allow only the first request bucket to straddle the origin of a late meter.
+    if a == c or (
+        a < c < first
+        and first < b
+        and any(x["total"] == 0 and x["end_ns"] <= c for x in prompt["timeslices"])
+    ):
+        return True
+    if deducted:
+        # The crossing slice was accounted for by the independent work identity.
+        return a <= c < b and c <= prompt["timeslices"][0]["end_ns"]
+    return False
+
+
+def _comparable(prompts: Series, hits: Series, deducted: float) -> bool:
+    """Validate individual endpoint budgets before summing token counts."""
+    if not prompts:
+        return False
+    for key in {_meter(r) for r in prompts + hits}:
+        p = [r for r in prompts if _meter(r) == key]
+        h = [r for r in hits if _meter(r) == key]
+        if not p or not h:
+            return False
+        # SGLang exports an inactive non-streaming prompt series next to the active one.
+        active = [r for r in p if _sum([r]) != 0] or p
+        if not all(_compatible(x, y, deducted) for x in active for y in h):
+            return False
+        total = _sum(p)
+        if total is None:
+            return False
+        groups: dict[str, int] = {}
+        for row in h:
+            layer = row.get("labels", {}).get("cache_source", "total")
+            n = _sum([row])
+            if n is None or layer in groups:
+                return False
+            groups[layer] = int(n)
+        reported = groups.pop("total", None)
+        if reported is not None and groups and sum(groups.values()) != reported:
+            return False
+        count = reported if reported is not None else sum(groups.values())
+        if not 0 <= count - deducted <= total:
+            return False
+    return True
+
+
 def _warmup_adjustment(
     profile: Metrics, warmup: Metrics, prompt: float | None, hits: float | None
 ) -> tuple[float, float] | None:
@@ -60,7 +162,7 @@ def _warmup_adjustment(
         labels = item.get("labels", {})
         return (
             bool(row.get("endpoint_url"))
-            and item.get("endpoint_url") == row["endpoint_url"]
+            and _meter(item) == _meter(row)
             and labels.get("engine_type") == "unified"
             and labels.get("model_name") == row.get("labels", {}).get("model_name")
         )
@@ -69,9 +171,29 @@ def _warmup_adjustment(
         matching = [
             r
             for r in _series(phase, "realtime_tokens")
-            if same_meter(r) and r["labels"].get("mode") == mode
+            if r.get("endpoint_url") == row.get("endpoint_url")
+            and r.get("labels", {}).get("mode") == mode
         ]
-        return matching[0].get("stats", {}).get("total") if len(matching) == 1 else None
+        if len(matching) != 1:
+            return None
+        # On a single unified endpoint, realtime_tokens alone can carry explicit rank zero.
+        # Never discard a second worker in order to manufacture this correspondence.
+        labels = matching[0].get("labels", {})
+        base = row.get("labels", {})
+        for key in _METER_LABELS:
+            if labels.get(key) != base.get(key) and not (
+                key.endswith("_rank") and key not in base and labels.get(key) == "0"
+            ):
+                return None
+        # A matching total on a stale worker or an earlier export is not proof of carry.
+        ref = row if phase is profile else prior
+        buckets = matching[0].get("timeslices") or []
+        reference = ref.get("timeslices") or []
+        if not buckets or not reference or buckets[-1].get("end_ns") != reference[-1].get("end_ns"):
+            return None
+        if mode == "prefill_cache" and buckets[0].get("start_ns") != reference[0].get("start_ns"):
+            return None
+        return matching[0].get("stats", {}).get("total")
 
     miss, warm_miss = (work(p, "prefill_compute") for p in (profile, warmup))
     if (
@@ -112,7 +234,7 @@ def reconcile_cache_window(
     if prompt is not None:
         flat["total_prompt_tokens"] = tokens["prompt_total"] = int(prompt)
     evidence = {
-        "version": 1,
+        "version": 2,
         "phase": "profiling",
         "prompt": prompt,
         "source": "timeslices"
@@ -133,8 +255,15 @@ def reconcile_cache_window(
     total = counts.get("total")
     if total is None and all(_valid(x) for x in layers):
         total = sum(layers)
+    try:
+        comparable = _comparable(prompt_rows, cached, evidence.get("deducted_hits", 0))
+    except (ValueError, TypeError, KeyError):
+        comparable = False
+    if not comparable:
+        evidence["meter_conflict"] = True
     valid = (
-        prompt
+        comparable
+        and prompt
         and _valid(total)
         and all(_valid(x) for x in counts.values())
         and adjustment is not None

@@ -178,7 +178,9 @@ class TestBufferedWritePayloadBytesFastPath:
         async with raw_record_processor("processor-empty", run_raw) as processor:
             await processor.buffered_write(record)
             assert processor.dropped_record_count == 0
-            assert processor.lines_written == 1
+            assert processor.lines_written == 0
+
+        assert processor.lines_written == 1
 
         line = processor.output_file.read_bytes().splitlines()[0]
         # Spliced verbatim -> the line is no longer valid JSON.
@@ -200,7 +202,9 @@ class TestBufferedWritePayloadBytesFastPath:
         async with raw_record_processor("processor-bad-json", run_raw) as processor:
             await processor.buffered_write(record)
             assert processor.dropped_record_count == 0
-            assert processor.lines_written == 1
+            assert processor.lines_written == 0
+
+        assert processor.lines_written == 1
 
         line = processor.output_file.read_bytes().splitlines()[0]
         with pytest.raises(orjson.JSONDecodeError):
@@ -221,7 +225,9 @@ class TestBufferedWritePayloadBytesFastPath:
         async with raw_record_processor("processor-trunc", run_raw) as processor:
             await processor.buffered_write(record)
             assert processor.dropped_record_count == 0
-            assert processor.lines_written == 1
+            assert processor.lines_written == 0
+
+        assert processor.lines_written == 1
 
         line = processor.output_file.read_bytes().splitlines()[0]
         with pytest.raises(orjson.JSONDecodeError):
@@ -334,7 +340,7 @@ class TestBufferedWritePayloadBytesFastPath:
         run_raw,
     ):
         """After ``batch_size`` writes the buffer is drained and scheduled
-        for async flush; ``lines_written`` increments per-record and the
+        for async flush. Only the completed flush counts and the
         in-memory ``_buffer`` is emptied.
         """
         async with raw_record_processor("processor-flush", run_raw) as processor:
@@ -347,10 +353,11 @@ class TestBufferedWritePayloadBytesFastPath:
                     _make_raw_record(payload_bytes=payload_bytes)
                 )
 
-            assert processor.lines_written == batch_size
+            assert processor.lines_written == 0
             # Buffer should have been handed off to a flush task
             assert processor._buffer == []
 
+        assert processor.lines_written == batch_size
         # After stop(), the flush has completed and file has N lines
         lines = processor.output_file.read_text().splitlines()
         assert len(lines) == batch_size

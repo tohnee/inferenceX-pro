@@ -1,10 +1,12 @@
 # InferenceX 三仓源码研究
 
-本分支已在原研究快照上应用 [AgentX 审查修复](AGENTX_FIXES.md)。下文记录封包当时的结果，历史工件与原始报告保持原样。
+**2026-12-13 版本** 同步三个官方默认分支，保留 [15 项 AgentX 审查修复](AGENTX_FIXES.md)，并增加 SGLang 逐端点和采样窗口校验。[合并与回归报告](publication/sync-2026-12-13/README.md) · [逐点结果](publication/sync-2026-12-13/results.json) · [分仓补丁](publication/sync-2026-12-13/patches/) · [版本清单](publication/sync-2026-12-13/upstreams.json)
+
+下文为原研究结论。工件、生产回执和历史图表均保留当时的观测时间。
 
 2026 年 12 月 5 日 · 上海时间 · SemiAnalysisAI 三个默认分支的本地快照
 
-[下载完整研究包（含原始工件）](https://github.com/tohnee/inferenceX-pro/releases/tag/2026-12-10) · [文件校验与 Git 历史恢复](publication/README.md)
+[下载完整研究包（含原始工件）](https://github.com/tohnee/inferenceX-pro/releases/tag/2026-12-13) · [文件校验与 Git 历史恢复](publication/README.md)
 
 **核心结论。** 看板上的一个点经过了三次选择。InferenceX 选择部署配方、设备拓扑和实验窗口，agentx-harness 在 AgentX 场景中选择轨迹、调度时序并测量请求，InferenceX-app 决定指标别名、数据发布和曲线成员。复现性能结论需要保留这三层的证据。固定长度、视频、通信与算子等其他实验各有独立路径。
 

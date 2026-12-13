@@ -1,0 +1,558 @@
+{
+  "proBase": "40f1fdd8a719771a164ec194afa189362d95a05b",
+  "sources": {
+    "InferenceX": {
+      "base": "86b4838bee9107d22b839914aee3bf01a3b823d7",
+      "head": "6f8b2877da5f05df4edbec7178f419b915dba980",
+      "path": "InferenceX",
+      "url": "https://github.com/SemiAnalysisAI/InferenceX.git",
+      "branch": "main",
+      "commits": 115,
+      "files": 1649
+    },
+    "agentx-harness": {
+      "base": "18015a2d77a6077bee9750c6929a889d52c7df54",
+      "head": "18015a2d77a6077bee9750c6929a889d52c7df54",
+      "path": "agentx-harness",
+      "url": "https://github.com/SemiAnalysisAI/agentx-harness.git",
+      "branch": "master",
+      "commits": 0,
+      "files": 2408
+    },
+    "InferenceX-app": {
+      "base": "3aa13aded9b8636c8c1ef3594f8a75303415ee7f",
+      "head": "826bfed45bb529d849b8e98a2545414c4110fee2",
+      "path": "InferenceX-app",
+      "url": "https://github.com/SemiAnalysisAI/InferenceX-app.git",
+      "branch": "main",
+      "commits": 157,
+      "files": 5671
+    },
+    "srt-slurm": {
+      "base": "26d75be98faec44ada73833ea96d5c49e67996b9",
+      "head": "ecadb98b869fd2820708ce2f1a3c42ec18a1fa3f",
+      "path": "InferenceX/inferencex-e2e/utils/srt-slurm",
+      "url": "https://github.com/NVIDIA/srt-slurm.git",
+      "branch": null,
+      "commits": 14,
+      "files": 878
+    },
+    "torchtitan": {
+      "path": "InferenceX/pretraining/torchtitan",
+      "base": "847fabbca08925078720beeafc174d2b1f8cbb66",
+      "head": "847fabbca08925078720beeafc174d2b1f8cbb66",
+      "url": "https://github.com/pytorch/torchtitan.git",
+      "branch": null,
+      "commits": 0,
+      "files": 1167
+    }
+  },
+  "conflicts": [
+    "InferenceX-app/docs/data-pipeline.md",
+    "InferenceX-app/packages/app/src/lib/api/api-documentation.ts",
+    "InferenceX-app/packages/app/src/lib/api/api-route-catalog.ts",
+    "InferenceX-app/packages/db/src/etl/benchmark-artifacts.ts",
+    "InferenceX-app/packages/db/src/etl/benchmark-ingest.ts",
+    "InferenceX-app/packages/db/src/etl/compute-chart-series.ts",
+    "InferenceX-app/packages/db/src/etl/retry-copies.test.ts",
+    "InferenceX-app/packages/db/src/etl/trace-replay-ingest.test.ts",
+    "InferenceX-app/packages/db/src/etl/trace-replay-ingest.ts",
+    "InferenceX-app/packages/db/src/ingest-ci-run-pglite.test.ts",
+    "InferenceX-app/packages/db/src/ingest-ci-run.ts",
+    "InferenceX-app/packages/db/src/ingest-gcs-backup.ts",
+    "InferenceX-app/packages/db/src/lib/backfill-chart-series-row.ts",
+    "InferenceX-app/packages/skills/skills/inferencex-api/integrity.json"
+  ],
+  "overlays": [
+    {
+      "path": "InferenceX-app/.github/workflows/ingest-results.yml",
+      "upstream": "4a250adca78573198e0ff7fdb02c0f609b396456",
+      "pro": "9fea8821b340d66c4d25af6cf4891d6b7c98ca21"
+    },
+    {
+      "path": "InferenceX-app/docs/data-pipeline.md",
+      "upstream": "22b4fdf4dddccd43e5394013caeae67078ad30c3",
+      "pro": "835b7cc8bc9373b464d5c3d508f0cf1e7d16ce60"
+    },
+    {
+      "path": "InferenceX-app/docs/ingesting-runs.md",
+      "upstream": "478ce8aa3aec9c9db004cffb95b544cccee0529a",
+      "pro": "d49daf9ff9009f2058490eefc83fb09e486e6b58"
+    },
+    {
+      "path": "InferenceX-app/packages/app/src/components/calculator/cache-reuse.ts",
+      "upstream": "b29902b8f934ed16ce5e60241822c68e6f173bb2",
+      "pro": "a2e5a65a0312ae91ec81ee0f1cdd13174ad46505"
+    },
+    {
+      "path": "InferenceX-app/packages/app/src/components/calculator/fleet.ts",
+      "upstream": "b3a0fd7718fb1ba7c0822c09e3bfd369abd19e14",
+      "pro": "b13aaf5bf742ece107b2028270d4e7c9a99126c5"
+    },
+    {
+      "path": "InferenceX-app/packages/app/src/components/calculator/interpolation.ts",
+      "upstream": "69186582c15505e10e82ddcc91a79c3fc30b19ad",
+      "pro": "736e1eee8d188dde90e84fcff5710c38966b906a"
+    },
+    {
+      "path": "InferenceX-app/packages/app/src/components/calculator/profit-estimator.test.ts",
+      "upstream": "271f46bc358b1f06e59ba2fb594ae838362ac87f",
+      "pro": "dc11fc4e114fb547bb48c54af0076497b557b246"
+    },
+    {
+      "path": "InferenceX-app/packages/app/src/components/calculator/profit-estimator.ts",
+      "upstream": "983d0c17f264f31020ac0635901c3214d5e02ef9",
+      "pro": "7deba2ae09a15e14852e03752c146335af02fc48"
+    },
+    {
+      "path": "InferenceX-app/packages/app/src/components/calculator/throughput-data.ts",
+      "upstream": "cfc38cb11aa4ee1f7bde8ce024901e37869dcbd1",
+      "pro": "634ab7d745e9e6d1ecc4062afca1c9823a7b684c"
+    },
+    {
+      "path": "InferenceX-app/packages/app/src/components/calculator/types.ts",
+      "upstream": "c62016cdd3ec225001e9eb9bca049b10d69ce987",
+      "pro": "f51c0396bbe0cbeda8179f6a3a29f7372511cf36"
+    },
+    {
+      "path": "InferenceX-app/packages/app/src/components/calculator/useThroughputData.test.ts",
+      "upstream": "50991fbc979b1d2bdb9481327ce3ad9961c11288",
+      "pro": "b1a9d5cc57a9d8608cce253b98fb9f0d77c9211b"
+    },
+    {
+      "path": "InferenceX-app/packages/app/src/components/inference/hooks/interpolated-trend-core.ts",
+      "upstream": "424eb2abfa27d90e21390e205819fa74374453ca",
+      "pro": "f9711047a5f983cd2a8c372ed204c5feb58c8b69"
+    },
+    {
+      "path": "InferenceX-app/packages/app/src/components/inference/hooks/trend-history-rows.ts",
+      "upstream": "1ed9f5c3041fd7d22f1298812d8bf568075bd9c0",
+      "pro": "f62fd2cbaef7894df431054335684d55ab85b587"
+    },
+    {
+      "path": "InferenceX-app/packages/app/src/components/inference/replay/ReplayPanel.tsx",
+      "upstream": "228220a908c556678752d76bd8b3a8c1d834be70",
+      "pro": "5c93aaea72fb122b67b9ffb0fff20c7cbc5dc0cf"
+    },
+    {
+      "path": "InferenceX-app/packages/app/src/components/inference/replay/__tests__/buildReplayTimeline.test.ts",
+      "upstream": "c2837947e766086d012305639b752c94c2f89f9c",
+      "pro": "d01c8438d45eebd20157ec6abc30e0f32a9b30d9"
+    },
+    {
+      "path": "InferenceX-app/packages/app/src/components/inference/replay/__tests__/interpolateAtTime.test.ts",
+      "upstream": "d690f3e6496be726fa02bab29f295f488ad7673e",
+      "pro": "2fc07d1c3aa42261954943cad11e183b58a02503"
+    },
+    {
+      "path": "InferenceX-app/packages/app/src/components/inference/replay/buildReplayTimeline.ts",
+      "upstream": "2210a372e9acf7e71afbb9a20785bc9b03b4352a",
+      "pro": "c2d49de136872a5cb25c3f0b0a9544e1722fc288"
+    },
+    {
+      "path": "InferenceX-app/packages/app/src/components/inference/replay/interpolateAtTime.ts",
+      "upstream": "f767b5dad8a28b20b2e2afdec47e2522e4293983",
+      "pro": "95a6deb4b2525ef8433dd10c0e687cbf07a922df"
+    },
+    {
+      "path": "InferenceX-app/packages/app/src/components/inference/replay/replayFrameData.ts",
+      "upstream": "5de93a4c10196b708c2fe9e978306f8e1b8e8db9",
+      "pro": "73d9da12f451806f7fe5d6be2039b2d387ce7a2d"
+    },
+    {
+      "path": "InferenceX-app/packages/app/src/components/inference/token-revenue.ts",
+      "upstream": "2a9b400c0aba46e3f68e637c8f54ba274f73ed02",
+      "pro": "c0bf7df6d7b89bf41756d709ed5d900aea6be9f2"
+    },
+    {
+      "path": "InferenceX-app/packages/app/src/components/inference/types.ts",
+      "upstream": "2bd0d91ff0145b7ac839812ec1e853e9654121ce",
+      "pro": "ada99e7e8560a0a8a64111102831b324792543f9"
+    },
+    {
+      "path": "InferenceX-app/packages/app/src/components/inference/utils/tooltipUtils.ts",
+      "upstream": "b9cc3493f093ea4f9090ea3935e8ddaf05da6ff2",
+      "pro": "091c9bc74409b8e96fca001d1b7623b312e98642"
+    },
+    {
+      "path": "InferenceX-app/packages/app/src/lib/api/api-documentation.ts",
+      "upstream": "78eec32af7a112f039898c81b1b59cd7a282feac",
+      "pro": "a4b6b9ef4af367a515bd141238e10bd2d2ca534c"
+    },
+    {
+      "path": "InferenceX-app/packages/app/src/lib/api/api-route-catalog.ts",
+      "upstream": "25cc55ce95b2a324b46e82515fc80ccc0de5062e",
+      "pro": "20630e3c1d684b87369b90051df3c92cead1d5b4"
+    },
+    {
+      "path": "InferenceX-app/packages/app/src/lib/benchmarks/benchmark-api-view.ts",
+      "upstream": "da4b67bab81a23725033c56588225258f2dbb7b8",
+      "pro": "b1c3296edf8befa291e069df6eeaec33853283cc"
+    },
+    {
+      "path": "InferenceX-app/packages/app/src/lib/benchmarks/benchmark-transform.ts",
+      "upstream": "cb7ae4c3cc3b74b842cd4f0241813667bf10e4d3",
+      "pro": "157339fc9a5f7143f62141f63f02d95df070f686"
+    },
+    {
+      "path": "InferenceX-app/packages/app/src/lib/calculator/cache-pricing.test.ts",
+      "upstream": "104e881ab558027efabc4f2a88fb2b54c9568107",
+      "pro": "48374414753a6b03781cf83a093c947e8724ef3a"
+    },
+    {
+      "path": "InferenceX-app/packages/app/src/lib/calculator/cache-pricing.ts",
+      "upstream": "0d4b434a8a243c65de84a20e58820bbbdfca83e1",
+      "pro": "637516f031fe281a0ec43207429cd14fbf812ca3"
+    },
+    {
+      "path": "InferenceX-app/packages/db/migrations/030_agentx_source.sql",
+      "upstream": null,
+      "pro": "6f8da615e9610d47a0b0664078a2b5c90abe3eba"
+    },
+    {
+      "path": "InferenceX-app/packages/db/migrations/031_trace_cache_metrics.sql",
+      "upstream": null,
+      "pro": "e59b5cd67680953fe54ec0bf47b6cf475204f69d"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/backfill-chart-series.ts",
+      "upstream": "f0950b2a6c1f1f5662e91251da0a2f5bd6c508d1",
+      "pro": "0c626a8e64e4bfd96ae35d12d7d00eb5447ad406"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/etl/agentx-backup.test.ts",
+      "upstream": null,
+      "pro": "0d937cbbf6b5d01a3d643b9eaa5f7680cf88dd2c"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/etl/agentx-backup.ts",
+      "upstream": null,
+      "pro": "819a6d6423c9aa51c5f011946492afe830b961f8"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/etl/agentx-source.test.ts",
+      "upstream": null,
+      "pro": "9ccd9095a01885e9b507050bf34f63849a28d5af"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/etl/agentx-source.ts",
+      "upstream": null,
+      "pro": "4a771ef1203bd533eea99510b2c0b9730d1dee5e"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/etl/agentx-submission.ts",
+      "upstream": null,
+      "pro": "4f355bc704425121af61fa8e486e7828f7b2dd33"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/etl/benchmark-artifacts.ts",
+      "upstream": "f40cd209b2ab4d92bd7b8005f6f2290921fc8cdb",
+      "pro": "edb56d1421d07f49f647654d638db463a0c09823"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/etl/benchmark-ingest-upsert.test.ts",
+      "upstream": "c2da7539805e1ec60a816ddf431042680c53cb7d",
+      "pro": "74623c03e8d3aa86be8f202e13ca6cd945f15146"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/etl/benchmark-ingest.test.ts",
+      "upstream": "039ee9a8b72f2d627ce84ce7464605ee2acb80a2",
+      "pro": "64d9bf0ed6a830932edcb4aa4affb7b9bbf5e0bd"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/etl/benchmark-ingest.ts",
+      "upstream": "5ec18dedf03524a9b9ddb95d34dd89fbe6f7fe1c",
+      "pro": "dc1de5e963b278bf03add46500b69de79b25d2e0"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/etl/benchmark-mapper.ts",
+      "upstream": "1b502a08960b10ac9ee2314f752b551b751d5285",
+      "pro": "1d09e5c1486fd7b6f30eebfeeb0d513b683b149b"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/etl/compute-chart-series.ts",
+      "upstream": "3ff2dfe6ad2924fd6b606a87660e20a32452e9ce",
+      "pro": "b26d280a04d42fb0ef7e0cf2ba38455ed5e9a289"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/etl/ingest-receipts.ts",
+      "upstream": "eb725f7f7a4bbd4d421259843879b57a26671798",
+      "pro": "dc39a989081f0cbe4cdd8c599ae4d5e18b4164f3"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/etl/retry-copies.test.ts",
+      "upstream": "49bcceccd7abc2b265587bb2baf6dd3e858a7a24",
+      "pro": "36bf81fc8021532c25f5bd757015776b87208bbc"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/etl/retry-copies.ts",
+      "upstream": "fa623317bcb28bb713adb2bd939413cb25492bba",
+      "pro": "01d117462cf343ba12c35b52cc8eb282a7062038"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/etl/sglang-window.test.ts",
+      "upstream": null,
+      "pro": "a4ab28b53b2559bffb8c96d27c001e6dbf6f64b7"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/etl/sglang-window.ts",
+      "upstream": null,
+      "pro": "578ff8ac2288da5f6f182b541f06e2534d246465"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/etl/telemetry-receipt.ts",
+      "upstream": "0eb7de331b5907bc1ab08aa4b21712e56b3fa7d9",
+      "pro": "4f2fe0df6671539cc16200884d4ca78c09d296d2"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/etl/trace-artifact-discovery.test.ts",
+      "upstream": "1079e2706579cf22a56e09e1c8fd63639462c7ed",
+      "pro": "69e6814758b1fa4d3f9a324c95687ebe78e3a7a6"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/etl/trace-artifact-discovery.ts",
+      "upstream": "7c8bc857e80d72567666bbd01b697ad88c5a62ff",
+      "pro": "219b14b1ad7b9ed0ed65ce611b48e7d6cd2f4050"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/etl/trace-replay-ingest.test.ts",
+      "upstream": "26e57e51eab34ec7d504fb47b25ba9dcee66a84a",
+      "pro": "f2232594fdfbb7e6124123df8a30e1076c743ff8"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/etl/trace-replay-ingest.ts",
+      "upstream": "23be696fa6cb3a33419911c9e2621e3001337851",
+      "pro": "0c21ccd6d172433b3f676f3e663a7ca8774413ee"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/ingest-ci-run-pglite.test.ts",
+      "upstream": "0bd0bd6da3a9f8408440412b27a84fa8513baa1b",
+      "pro": "5d4300e63ee327609f520b1a3af34b6046e8114d"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/ingest-ci-run.ts",
+      "upstream": "536cc3a6afec1cd395e120166a8bbc7d6ad9b194",
+      "pro": "7f720b0dc5a3a3245bf973efbe400100fcfe9ba7"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/ingest-gcs-backup.ts",
+      "upstream": "8810b686ef680af960e05c2f56cfdf7b2a00b43f",
+      "pro": "a233cd4065934bd95355a80a8b245759f6466dad"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/lib/agentic-upload-plan.ts",
+      "upstream": null,
+      "pro": "9c6671982e81f2ed2c034ab71d5fb89b43b73189"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/lib/backfill-chart-series-row.test.ts",
+      "upstream": "0ed72d7961652e83385c46d0e9cb6d95865924f5",
+      "pro": "8250ac450e0dc36cc96be7d9c2e447aada61459d"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/lib/backfill-chart-series-row.ts",
+      "upstream": "997ffa61a0d92467da0f08cacb8b10f87785d581",
+      "pro": "fa3e0ce042972468f331377d80cdad32b691bd71"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/lib/ci-artifact-preparation.test.ts",
+      "upstream": "de18fe1589c23bbf6bdd5838cb196b36e9b704c5",
+      "pro": "a6236723e9413bbf9eb998146aaa37516ab5d74c"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/lib/ci-artifact-preparation.ts",
+      "upstream": "61695aa64c26c4cc3c7b5e7c9d35c50c8b38fa56",
+      "pro": "bc61c2b98ae9bfc301c2e1898f159814e7e25d98"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/lib/github-artifacts.test.ts",
+      "upstream": "5123540722a7fc3ba490f9567576d3e438087e7c",
+      "pro": "c798a1f35a022ec542838eac6d576a5ce1a856d3"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/lib/github-artifacts.ts",
+      "upstream": "c53506649e0e936b9e126d54ed35ace0ab9b7764",
+      "pro": "8e99278175aa749c4e8dff261c16b46b50165179"
+    },
+    {
+      "path": "InferenceX-app/packages/db/src/queries/benchmarks.ts",
+      "upstream": "408ffe55cbd00ebfb9956838f0ed7bde27056d2a",
+      "pro": "c2707abfdbf8e9b95f5e2d05394401ec9ed9d6ef"
+    },
+    {
+      "path": "InferenceX-app/packages/skills/skills/inferencex-api/integrity.json",
+      "upstream": "928fa9d8a637fa1b2720933a0b8bd69fa11d4bc3",
+      "pro": "ea48e0e978fa6002321c70a2c8814bb65c36f849"
+    },
+    {
+      "path": "InferenceX-app/packages/skills/skills/inferencex-api/references/dashboard-views.md",
+      "upstream": "2430c3453266a0ad2e0ff82081e5584f9b2ec086",
+      "pro": "6e1d67ea469914a3e2d07d9945d98417546933b2"
+    },
+    {
+      "path": "InferenceX/inferencex-e2e/infx/bench/agentic/run.py",
+      "upstream": "91bed3256fe2934093fe42a148770f64a7bf5f1b",
+      "pro": "c50f174ef34541c616ffad1689220e31d2ef9afe"
+    },
+    {
+      "path": "InferenceX/inferencex-e2e/infx/results/agentic/__init__.py",
+      "upstream": "2c86605cd322cf0f2bbfc740db9ba27fe2a07b86",
+      "pro": "f03faf787b2ccc77e2e0fa086d06bf168242f871"
+    },
+    {
+      "path": "InferenceX/inferencex-e2e/infx/results/agentic/analyze_benchmark_distributions.py",
+      "upstream": "978f0802ad37231270901e23afd6419260087b6b",
+      "pro": "9c06153624ea31c42528926108b444c0ef875359"
+    },
+    {
+      "path": "InferenceX/inferencex-e2e/infx/results/agentic/artifacts.py",
+      "upstream": "0e2694352d18f93dbfd7487e8e48d8012ca0d4a2",
+      "pro": "aac28d0c2c31e548c08bc773be73e90c72ecd98c"
+    },
+    {
+      "path": "InferenceX/inferencex-e2e/infx/results/agentic/cache_window.py",
+      "upstream": null,
+      "pro": "a05b63d15728cc2662b59e74c1ae6f17d6137d91"
+    },
+    {
+      "path": "InferenceX/inferencex-e2e/infx/results/agentic/power_adapter.py",
+      "upstream": "2653f48010e6b9412e86bf4aaa0cff755e189b99",
+      "pro": "a68be058a0607175749deb0d62b63edd603905d1"
+    },
+    {
+      "path": "InferenceX/inferencex-e2e/infx/results/agentic/process_agentic_result.py",
+      "upstream": "c8c061f06356182b6ad74fabf3b796f185ff772a",
+      "pro": "45bc505d4c2ef6aa6a858d4d855225e45adb30d6"
+    },
+    {
+      "path": "InferenceX/inferencex-e2e/infx/results/agentic/request_metrics.py",
+      "upstream": "03e3385f68857bcce4352df957fc089ddaa839fc",
+      "pro": "b2bfb381113e82721c30347bbf47f10d03df7e47"
+    },
+    {
+      "path": "InferenceX/inferencex-e2e/infx/results/agentic/server_metrics.py",
+      "upstream": "ff78e50cb573a559fd50f87fd047261d9fb9ee07",
+      "pro": "741c8cf88689ac70fa5a7a11f7df128f848a4d8a"
+    },
+    {
+      "path": "InferenceX/inferencex-e2e/infx/results/agentic/validate_agentic_result.py",
+      "upstream": "6e5a114c48c1785a0058504a5ea23f14098f5cf4",
+      "pro": "317e819aa75c600cd90f1be20bffb4bdb8cdc8bb"
+    },
+    {
+      "path": "InferenceX/inferencex-e2e/infx/tests/results/agentic/test_cache_meter_alignment.py",
+      "upstream": null,
+      "pro": "39e562b2cf6f99c7bf128a1e109e7ad1db938861"
+    },
+    {
+      "path": "InferenceX/inferencex-e2e/infx/tests/results/agentic/test_process_agentic_result.py",
+      "upstream": "6b9dc37ed6fee759b70d1eb2f6fac7ce53724465",
+      "pro": "e7c2cbe43c49f509c6cb5678fc6a4006aaabebf7"
+    },
+    {
+      "path": "InferenceX/inferencex-e2e/infx/tests/results/agentic/test_profile_integrity.py",
+      "upstream": null,
+      "pro": "96591fe15e2c1147a4c71af65e69f71865ba6fc3"
+    },
+    {
+      "path": "InferenceX/inferencex-e2e/infx/tests/results/agentic/test_validate_agentic_result.py",
+      "upstream": "b1c7028fcf17bca8e80c983a83b43d72e083a335",
+      "pro": "3fadb25835aa47eeff392501dde9d3d9ac58e3a8"
+    },
+    {
+      "path": "agentx-harness/src/aiperf/common/mixins/buffered_jsonl_writer_mixin.py",
+      "upstream": "283f86610838cf91ea084f16aa17f8207d3d368c",
+      "pro": "ee565963e981e352f2277159e0d29be1d3128a47"
+    },
+    {
+      "path": "agentx-harness/src/aiperf/common/scenario/base.py",
+      "upstream": "f61dfa8576adb1a42fdc03594c02097b1a32ed3d",
+      "pro": "a2739f2947e597ea4f5a512bce679bf7517ab6da"
+    },
+    {
+      "path": "agentx-harness/src/aiperf/credit/callback_handler.py",
+      "upstream": "8b7053d31f288216aa4510fd40fc351529b07886",
+      "pro": "6a3b36df36ec383305680f1d89aa80d1cdf462aa"
+    },
+    {
+      "path": "agentx-harness/src/aiperf/credit/issuer.py",
+      "upstream": "86a1c922374b77c437486c04bfbfb93ca6bac53a",
+      "pro": "782c14ab891ab061918666800b0a064b88cf989f"
+    },
+    {
+      "path": "agentx-harness/src/aiperf/credit/sticky_router.py",
+      "upstream": "b67df8674f0b3de0f939d1c6eb0526c12e8bc6ee",
+      "pro": "4dd6494d6688e3fba294589ecd22323ae419127c"
+    },
+    {
+      "path": "agentx-harness/src/aiperf/post_processors/raw_record_writer_processor.py",
+      "upstream": "c0fb7ec09ec6fbbf43270235aabf2bb81eefbd6f",
+      "pro": "d824f5a6bc3117a48f6e378c56b077fe51aad20e"
+    },
+    {
+      "path": "agentx-harness/src/aiperf/post_processors/record_export_jsonl_writer.py",
+      "upstream": "3e531043a3dff9a3ba89d947d3daf4f7c0606e55",
+      "pro": "4e1355fd7e0950875b79d16dd57766b159f0cbc7"
+    },
+    {
+      "path": "agentx-harness/src/aiperf/records/records_manager.py",
+      "upstream": "03fb7af0e1f802f815a27af0e67d4f4390698aeb",
+      "pro": "7c72f80399cb66f8aa913cca89aa2acf814fca6b"
+    },
+    {
+      "path": "agentx-harness/src/aiperf/timing/branch_orchestrator.py",
+      "upstream": "8d0932782949422295fd7de50eee7b9794d6bd65",
+      "pro": "ecd84cafd5c30b7923155b182aeea3553069de67"
+    },
+    {
+      "path": "agentx-harness/src/aiperf/timing/phase/runner.py",
+      "upstream": "ca3c07797303aabea33c5db8e9fac3a04c619f4e",
+      "pro": "8eae4af4e8568d181de071b723b5eace54d2e866"
+    },
+    {
+      "path": "agentx-harness/tests/unit/common/mixins/test_buffered_jsonl_writer_mixin.py",
+      "upstream": "117768f49c511152e2c0241c4fefafc64f6ec996",
+      "pro": "21173daeb4d8a364e0ba1843264b1e26deb9fb79"
+    },
+    {
+      "path": "agentx-harness/tests/unit/common/scenario/test_scenario_base.py",
+      "upstream": "3fb065b90f5dcadad91634664de6b8034e0f9aa1",
+      "pro": "59b31752073d0af0a6be7296a418ac1524d99324"
+    },
+    {
+      "path": "agentx-harness/tests/unit/credit/test_callback_handler.py",
+      "upstream": "eabd9b99ed8e48f66b6e19651b3a4658e591692d",
+      "pro": "3d914624fdd20cb57664daab6c6de8debc03381e"
+    },
+    {
+      "path": "agentx-harness/tests/unit/credit/test_issuer.py",
+      "upstream": "6657bd557ad1ff3febf2c7addbb4e42915c9edfa",
+      "pro": "b46533f98532acb48021cc79f09b6b502bf4f377"
+    },
+    {
+      "path": "agentx-harness/tests/unit/credit/test_sticky_router.py",
+      "upstream": "9307fee6e2f10f65bbc57d3433e20dfdf7be39dd",
+      "pro": "23214ec5acf824dff9245bfb406c331c361344fa"
+    },
+    {
+      "path": "agentx-harness/tests/unit/post_processors/test_raw_record_writer_adversarial.py",
+      "upstream": "6aa45f48c136997c1548bfc758af3e01827afb40",
+      "pro": "aecdf1e9e1a85425368fa44a502434fda3a1e916"
+    },
+    {
+      "path": "agentx-harness/tests/unit/records/test_records_manager_process_results.py",
+      "upstream": "abd09d805320dda871c85cf5937955e4d5d0a7c8",
+      "pro": "3ea97faf31e0872dba5f3dff5493a92a6334ce8c"
+    },
+    {
+      "path": "agentx-harness/tests/unit/timing/phase/test_runner_agentic_replay_warmup_target.py",
+      "upstream": "3024e0525bf3ad101078e3bc51bc1fbf40d273ff",
+      "pro": "ddd07cca1f12cb44686c67d91c785880a5671a8c"
+    },
+    {
+      "path": "agentx-harness/tests/unit/timing/test_branch_orchestrator.py",
+      "upstream": "6aa22831477075e690082ef6a3e61cd2cc5cf8f4",
+      "pro": "3321e257d4f7bd8f185b944e64ac194c2d651f45"
+    }
+  ]
+}

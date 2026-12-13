@@ -67,6 +67,8 @@ export interface PreparedTraceReplay {
   timelineRequests: number;
   compressionMs: number;
   computeMs: number;
+  /** ATOM P/D: the producer's rates sum both roles, so ingest never keeps them. */
+  producerCacheHitRatesSumRoles?: true;
   cacheEvidence?: PromptTokenTotals | null;
   cacheHitRates: { gpu: number | null; cpu: number | null } | null;
   fullResponseMetrics: Record<string, number>;
@@ -99,6 +101,7 @@ export function cacheHitRatesFromPromptTokenTotals(
 ): PreparedTraceReplay['cacheHitRates'] {
   if (!totals) return null;
   // Totals over unidentified disaggregated endpoints count prompts twice; keep the run's own rate.
+  if (totals.cacheWindowUnresolved) return { gpu: null, cpu: null };
   if (totals.rolesUnidentified) return null;
   const sumPrompts = totals.prompt;
   const sumOf = (name: string): number => totals.bySource[name] ?? 0;
@@ -113,17 +116,9 @@ export function cacheHitRatesFromPromptTokenTotals(
       : has('cache hit (CPU offload)')
         ? 0
         : totals.prefixCacheHits;
-  if (
-    !device &&
-    !host &&
-    !has('cache hit') &&
-    !totals.prefixCacheHits &&
-    !totals.cacheWindowUnresolved
-  )
-    return null;
+  if (!device && !host && !has('cache hit') && !totals.prefixCacheHits) return null;
   // No evidence leaves the aggregate alone. Contradictory evidence withdraws it.
   if (
-    totals.cacheWindowUnresolved ||
     (device && has('cache hit') && sumOf('cache hit') !== gpuHits + cpuHits) ||
     ![gpuHits, cpuHits, sumPrompts].every((n) => Number.isFinite(n) && n >= 0) ||
     gpuHits + cpuHits > sumPrompts * (1 + 1e-9)
@@ -134,8 +129,16 @@ export function cacheHitRatesFromPromptTokenTotals(
   if (sumPrompts === 0) return null;
   return {
     gpu: Math.min(1, gpuHits / sumPrompts),
-    cpu: host ? Math.min(1, cpuHits / sumPrompts) : null,
+    cpu: host || totals.hostCacheConfigured ? Math.min(1, cpuHits / sumPrompts) : null,
   };
+}
+
+/**
+ * The producer's ATOM adapter sums every endpoint, and ATOM P/D endpoints carry no role, so its
+ * rate counts decode's re-reported prompts and received KV. The trace counters read prefill only.
+ */
+function producerSumsAtomRoles({ framework, disagg }: ServerMetricsContext): boolean {
+  return disagg === true && (framework?.includes('atom') ?? false);
 }
 
 export async function gzipTraceReplayInput(
@@ -249,43 +252,86 @@ export async function prepareTraceReplay(
     computeMs,
     cacheEvidence: promptTokenTotals,
     cacheHitRates: cacheHitRatesFromPromptTokenTotals(promptTokenTotals),
+    ...(producerSumsAtomRoles(metricsContext) && { producerCacheHitRatesSumRoles: true as const }),
     fullResponseMetrics,
     atomKvCacheBlocks,
     warnings,
   };
 }
 
-/** Overwrite row cache-hit metrics with rates derived from the trace replay's chart series. */
+/**
+ * Store each row's cache-hit rates with their source: `producer` when the row's own pair is valid
+ * and `producerSumsRoles` is unset, else `trace_counters` with `rates`. An unlabelled row that is
+ * not `newlyLinked` gets `rates` without a label.
+ */
 export async function writeCacheHitMetrics(
   sql: postgres.Sql | postgres.TransactionSql,
   benchmarkIds: readonly (number | string)[],
-  rates: NonNullable<PreparedTraceReplay['cacheHitRates']>,
+  rates: PreparedTraceReplay['cacheHitRates'],
+  {
+    newlyLinked,
+    producerSumsRoles = false,
+  }: { newlyLinked: boolean; producerSumsRoles?: boolean } = { newlyLinked: false },
   evidence?: PromptTokenTotals | null,
 ): Promise<void> {
-  const patch: Record<string, number | null> = { server_gpu_cache_hit_rate: rates.gpu };
-  if (rates.cpu !== null || rates.gpu === null) patch.server_cpu_cache_hit_rate = rates.cpu;
-  // A null entry is a tombstone, including the SGLang alias. Preserve
-  // separately measured external tiers on other engines.
-  patch.server_cache_unresolved = rates.gpu === null ? 1 : null;
-  const decision = sql.json(patch);
-  const source = JSON.stringify({
+  // The producer normally wins. Phase-aligned SGLang counters on a bound trace
+  // can prove a warmup overlap even when the reported ratio fits in [0, 1].
+  const evidenceJson = JSON.stringify({
     parser: CHART_SERIES_VERSION,
     phase: 'profiling',
     counters: evidence ?? null,
   });
+  const withdraw = rates?.gpu === null;
   await sql`
-    with decisions as (
-      select br.id, c.framework, ${decision}::jsonb ||
-        case when lower(c.framework) like '%sglang%'
-          then jsonb_build_object('server_external_cache_hit_rate', ${rates.cpu}::float8,
-                                  'server_cpu_cache_hit_rate', ${rates.cpu}::float8)
-          else '{}'::jsonb end as delta
-        from benchmark_results br join configs c on c.id = br.config_id
-        where br.id = any(${[...benchmarkIds]}::bigint[])
+    with stored as (
+      select br.id, c.framework, lower(c.framework) like '%sglang%' as sglang,
+        br.agentx_source_sha256 is not null and lower(c.framework) ~ '(atom|vllm)' as bound_tokens,
+        br.metrics->>'server_cache_hit_rate_source' as source,
+        case when jsonb_typeof(br.metrics->'server_gpu_cache_hit_rate') = 'number'
+             then (br.metrics->>'server_gpu_cache_hit_rate')::numeric end as gpu,
+        case coalesce(jsonb_typeof(br.metrics->'server_cpu_cache_hit_rate'), 'null')
+          when 'null' then 0
+          when 'number' then (br.metrics->>'server_cpu_cache_hit_rate')::numeric end as cpu,
+        br.metrics->'server_cpu_cache_hit_rate' as producer_cpu
+      from benchmark_results br join configs c on c.id=br.config_id
+      where br.id = any(${[...benchmarkIds]}::bigint[])
+      for update of br
+    ), selected as (
+      select *, case
+        when ${withdraw}::boolean then 'withdraw'
+        when not ${producerSumsRoles}::boolean
+          and (${newlyLinked}::boolean or source='producer')
+          and not (sglang and ${rates !== null && (newlyLinked || !!evidence)}::boolean)
+          -- Bound AgentX vLLM / ATOM traces retain profiling token precision.
+          -- TRT block ratios and TokenSpeed admission semantics stay producer-first.
+          and not (bound_tokens and ${!!evidence && rates?.gpu != null}::boolean)
+          and gpu between 0 and 1 and cpu between 0 and 1 and gpu+cpu <= 1+1e-9
+          then 'producer'
+        when ${rates !== null}::boolean then 'trace_counters'
+      end as chosen
+      from stored
+    ), decisions as (
+      select id, framework, jsonb_build_object(
+        'server_gpu_cache_hit_rate',case when chosen='producer' then gpu else ${rates?.gpu ?? null}::numeric end,
+        'server_cache_hit_rate_source',case when chosen<>'withdraw' and
+          (${newlyLinked}::boolean or source is not null) then chosen end,
+        'server_cache_unresolved',case when chosen='withdraw' then 1 end
+      ) || case when chosen='producer' then jsonb_build_object('server_cpu_cache_hit_rate',producer_cpu)
+                when bound_tokens and lower(framework) like '%atom%' and chosen='trace_counters'
+                  and ${!producerSumsRoles && rates?.cpu == null}::boolean
+                  and cpu >= 0 and cpu + ${rates?.gpu ?? null}::numeric <= 1
+                  then jsonb_build_object('server_cpu_cache_hit_rate',producer_cpu)
+                when sglang or chosen='withdraw' or ${newlyLinked || rates?.cpu != null}::boolean or source is not null
+                  then jsonb_build_object('server_cpu_cache_hit_rate',${rates?.cpu ?? null}::numeric)
+                else '{}'::jsonb end
+        || case when sglang then jsonb_build_object('server_external_cache_hit_rate',
+            case when chosen='producer' then producer_cpu else to_jsonb(${rates?.cpu ?? null}::numeric) end)
+                else '{}'::jsonb end as delta
+      from selected where chosen is not null
     )
     update benchmark_results br
     set metrics = (br.metrics - array(select jsonb_object_keys(d.delta))) || jsonb_strip_nulls(d.delta),
-        trace_cache_evidence = ${source}::jsonb || jsonb_build_object('framework', d.framework),
+        trace_cache_evidence = ${evidenceJson}::jsonb || jsonb_build_object('framework', d.framework),
         trace_cache_metrics = coalesce(br.trace_cache_metrics, '{}'::jsonb) || d.delta
     from decisions d where br.id = d.id
   `;
@@ -318,6 +364,7 @@ export async function persistPreparedTraceReplay(
     requestChartDataGz,
     timelineRequests,
     cacheHitRates,
+    producerCacheHitRatesSumRoles,
     fullResponseMetrics,
   } = prepared;
 
@@ -455,15 +502,14 @@ export async function persistPreparedTraceReplay(
     `;
     log(`linked benchmark rows (${elapsed(updateStart)})`);
 
-    if (cacheHitRates) {
-      await writeCacheHitMetrics(
-        tx,
-        unlinked.map((row) => row.id),
-        cacheHitRates,
-        prepared.cacheEvidence,
-      );
-      log('updated cache-hit metrics from chart series');
-    }
+    await writeCacheHitMetrics(
+      tx,
+      unlinked.map((row) => row.id),
+      cacheHitRates,
+      { newlyLinked: true, producerSumsRoles: producerCacheHitRatesSumRoles === true },
+      prepared.cacheEvidence,
+    );
+    log('stored cache-hit metrics and their source');
     if (Object.keys(fullResponseMetrics).length > 0) {
       await tx`
         update benchmark_results

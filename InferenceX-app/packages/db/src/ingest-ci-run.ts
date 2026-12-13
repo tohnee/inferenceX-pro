@@ -28,7 +28,6 @@ import { materializePowerSeriesForRun } from './queries/gpu-power-series';
 import {
   applyChangelogBackfills,
   applyRunFrameworkOverridesToChangelogs,
-  backfilledPoints,
   isRunAttemptPurged,
   planBenchmarkPoint,
   validateRunBackfills,
@@ -49,18 +48,13 @@ import {
   readReusedIngestMetadata,
 } from './etl/reused-ingest-metadata';
 import type { BenchmarkParams } from './etl/benchmark-mapper';
-import { readBenchmarkArtifacts, type BenchmarkArtifactFile } from './etl/benchmark-artifacts';
+import { readBenchmarkArtifacts } from './etl/benchmark-artifacts';
 import {
   benchmarkPointKey,
   describeRetryCopySelection,
   dropSupersededJobCopies,
   perJobPointKeys,
 } from './etl/retry-copies';
-import { preflightRequiredPowerCurves } from './etl/required-power-curve';
-import {
-  assertRequiredPowerPointsRetained,
-  verifyRequiredPowerArtifacts,
-} from './etl/required-power-publication';
 import {
   benchmarkPointIngestKey,
   bulkIngestBenchmarkRows,
@@ -83,6 +77,7 @@ import {
 } from './etl/server-log-artifacts';
 import {
   discoverGpuMetricsArtifacts,
+  expectedRunTelemetryArtifacts,
   expectedTelemetryArtifactNames,
   readPowerAuditValidations,
 } from './etl/gpu-metrics-artifacts';
@@ -347,29 +342,6 @@ async function main(): Promise<void> {
     }
   }
 
-  let benchmarkFilesRead: BenchmarkArtifactFile[] | undefined;
-  const benchmarkFiles = () =>
-    (benchmarkFilesRead ??= readBenchmarkArtifacts(artifactsDir, {
-      runId: runIdStr,
-      tracker,
-    }));
-
-  const powerSource = {
-    runId,
-    runAttempt: runAttemptNum,
-    headSha: ghInfo?.headSha ?? null,
-  };
-  const requiredPower = verifyRequiredPowerArtifacts(
-    artifactsDir,
-    powerSource,
-    process.env.INGEST_REQUIRE_POWER === 'true',
-    benchmarkFiles,
-  );
-  if (requiredPower)
-    console.log(
-      `  Required power: ${requiredPower.points.length} source benchmark points verified`,
-    );
-
   await preloadConfigs();
   console.log(`  ${configCache.size} configs preloaded`);
 
@@ -439,15 +411,6 @@ async function main(): Promise<void> {
   report.prLinks = [
     ...new Set(changelogs.flatMap((c) => c.entries.flatMap((e) => (e.prLink ? [e.prLink] : [])))),
   ];
-  if (evalsOnly && requiredPower)
-    throw new Error('Required power: benchmark scope cannot be published as an evals-only run');
-
-  if (requiredPower)
-    await preflightRequiredPowerCurves(sql, requiredPower, benchmarkFiles(), powerSource, {
-      date,
-      runStartedAt: workflowGhInfo?.runStartedAt ?? null,
-      appendOnly,
-    });
 
   const workflowRunId = await getOrCreateWorkflowRun({
     githubRunId: runId,
@@ -501,7 +464,6 @@ async function main(): Promise<void> {
   }
 
   console.log('\n--- Benchmark Results ---');
-  const retainedPowerPoints: BenchmarkParams[] = [];
   if (evalsOnly) {
     console.log('  Skipped (evals-only run)');
   } else {
@@ -531,28 +493,19 @@ async function main(): Promise<void> {
       );
     }
 
-    const files = benchmarkFiles();
-    const expectedRunArtifacts = [
-      ...new Set(
-        files.flatMap((file) => {
-          const parentDir = path.posix.basename(path.posix.dirname(file.path));
-          const artifact =
-            gpuMetricsArtifacts.get(parentDir.replace(/^bmk_/u, '')) ??
-            gpuMetricsArtifacts.get(stripBmkAndAgenticPrefix(parentDir));
-          return artifact ? [artifact.artifactName] : [];
-        }),
-      ),
-    ].sort();
+    const files = readBenchmarkArtifacts(artifactsDir, { runId: runIdStr, tracker });
+    const expectedRunArtifacts = expectedRunTelemetryArtifacts(files, gpuMetricsArtifacts);
     const seenPointIdentities = new Map<string, string>();
     console.log(`  Found ${files.length} benchmark JSON file(s)`);
     report.detail.benchmarkFiles = files.length;
     const perJobPoints = perJobPointKeys(files);
     const datasetByRow = new Map<BenchmarkParams, string>();
     for (const file of files) {
-      for (const { raw, mapped, excluded } of file.rows) {
+      for (const { raw, mapped, excluded, withheld } of file.rows) {
         if (
           !mapped ||
           excluded ||
+          withheld ||
           (!file.path.startsWith('bmk_') && perJobPoints.has(benchmarkPointKey(mapped)))
         )
           continue;
@@ -590,7 +543,7 @@ async function main(): Promise<void> {
       let coveredRows = 0;
       const decisions = new Map<BenchmarkParams, AgenticSubmissionDecision>();
       const rows = file.rows.flatMap((candidate, objectIndex) => {
-        const { raw, mapped, failed, submission, excluded, identity } = candidate;
+        const { raw, mapped, failed, submission, excluded, identity, withheld } = candidate;
         const skip =
           excluded ??
           (mapped && aggregateFile && perJobPoints.has(benchmarkPointKey(mapped))
@@ -614,6 +567,14 @@ async function main(): Promise<void> {
         }
         if (skip) {
           coveredRows++;
+          return [];
+        }
+        if (withheld) {
+          const point = `${relativeFile}: ${withheld}`;
+          console.log(`    withheld required-power point: ${point}`);
+          report.counts.benchmark.skipped++;
+          report.withheldRequiredPower.push(point);
+          powerPublicationWarnings.push(`Required-power point not published: ${point}`);
           return [];
         }
         if (mapped) return [mapped];
@@ -843,7 +804,6 @@ async function main(): Promise<void> {
           totalDupBmk += dupCount;
           report.counts.benchmark.new += newCount;
           report.counts.benchmark.duplicate += dupCount;
-          if (requiredPower) retainedPowerPoints.push(...toInsert);
 
           for (const r of toInsert) {
             availRows.push({
@@ -1040,15 +1000,6 @@ async function main(): Promise<void> {
       await Promise.all(traceTasks);
     }
     await traceWorkerPool.close();
-    if (requiredPower)
-      assertRequiredPowerPointsRetained(
-        backfilledPoints(
-          { githubRunId: runIdNum, runAttempt: runAttemptNum },
-          requiredPower.points,
-        ),
-        retainedPowerPoints,
-        'after_insert',
-      );
     console.log(`  Benchmarks: +${totalNewBmk} new, ${totalDupBmk} dup`);
     if (totalTraceReplayLinked > 0 || tracker.skips.traceReplayMissing > 0) {
       console.log(

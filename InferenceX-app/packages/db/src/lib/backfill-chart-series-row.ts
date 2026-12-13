@@ -34,6 +34,7 @@ export function writeChartSeriesBackfill(
         tx,
         linked.map((row) => row.id),
         rates,
+        { newlyLinked: false },
         evidence,
       );
     }

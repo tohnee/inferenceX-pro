@@ -148,24 +148,13 @@ class RawRecordWriterProcessor(BufferedJSONLWriterMixin[RawRecordInfo]):
             dumped["payload"] = orjson.Fragment(record.payload_bytes)
             json_bytes = orjson.dumps(dumped)
 
-            buffer_to_flush = None
-            self._buffer.append(json_bytes)
-            self.lines_written += 1
-            if len(self._buffer) >= self._batch_size:
-                buffer_to_flush = self._buffer
-                self._buffer = []
-            if buffer_to_flush:
-                # Register the flush task in ``_flush_tasks`` (mirroring the
-                # parent mixin) so ``_close_file`` awaits it on shutdown.
-                # Without this the fire-and-forget task lives only in
-                # ``self.tasks``, which ``_stop_all_tasks`` cancels before the
-                # file is closed — losing the whole batch on stop.
-                task = self.execute_async(self._flush_buffer(buffer_to_flush))
-                self._flush_tasks.add(task)
-                task.add_done_callback(self._flush_tasks.discard)
         except Exception as e:
             self.error(f"Failed to write raw record: {e!r}")
             self.dropped_record_count += 1
+            return
+
+        # Count records only when the shared writer has flushed the whole batch.
+        self._enqueue_jsonl(json_bytes)
 
     async def observe(self, ctx: RecordObserverContext) -> None:
         """Write the raw request/response data for a single record."""

@@ -42,6 +42,41 @@ def full(stats):
             out[stat+'_'+prefix+'itl']=v
             out[stat+'_'+prefix+'intvty']=stats['speedStd'] if stat=='std' else 1/v
     return out
+def _sglang_csv_compatible(prompts, hits):
+    """Reject incompatible sources at screening. CSV without bounds cannot prove coverage."""
+    identity = ("Endpoint", "model_name", "engine_type", "worker_id", "component",
+                "dynamo_component", "disaggregation_mode", "tp_rank", "pp_rank",
+                "dp_rank", "ep_rank", "moe_ep_rank", "phase", "start_ns", "end_ns")
+    def key(row):
+        return tuple(row.get(k) if row.get(k) is not None else "" for k in identity)
+    for source in set(map(key, prompts + hits)):
+        p = [r for r in prompts if key(r) == source]
+        h = [r for r in hits if key(r) == source]
+        if not p or not h:
+            return False
+        if source[-2] or source[-1]:
+            try:
+                if int(source[-2]) >= int(source[-1]):
+                    return False
+            except (TypeError, ValueError):
+                return False
+        try:
+            counts = [float(r.get("total")) for r in p + h]
+        except (TypeError, ValueError):
+            return False
+        if any(not math.isfinite(n) or n < 0 or not n.is_integer() for n in counts):
+            return False
+        parts = {r.get("cache_source") or "total": float(r["total"]) for r in h}
+        if len(parts) != len(h):
+            return False
+        total = parts.pop("total", None)
+        if total is not None and parts and total != sum(parts.values()):
+            return False
+        if (total if total is not None else sum(parts.values())) > sum(counts[:len(p)]):
+            return False
+    return True
+
+
 def totals(counters, *, snapshot_v1=False):
     # A first-pass count over raw CSV series. Multi-engine reports need the JSON verification.
     pp=['vllm:prompt_tokens','sglang:prompt_tokens','atom:prompt_tokens','trtllm_prompt_tokens','trtllm_prompt_tokens_total']
@@ -89,6 +124,9 @@ def totals(counters, *, snapshot_v1=False):
     if prompt>0 and (snapshot_v1 or min(gpu,cpu)>=0) and gpu+cpu<=prompt*(1+1e-9):
         rates[GPU]=gpu/prompt
         if cpu>0 or (not snapshot_v1 and labels & {'host','external_kv_transfer'}):rates[CPU]=cpu/prompt
+    if not snapshot_v1 and any(c["Metric"].startswith("sglang:") for c in pr + hi):
+        if not all(c["Metric"].startswith("sglang:") for c in pr+hi) or not _sglang_csv_compatible(pr,hi):
+            rates={}
     return dict(rates=rates,prompt=prompt,cpu=cpu,gpu=gpu,series=len(pr),pd=pd)
 def sig(j):
     mm=j['request_metrics']

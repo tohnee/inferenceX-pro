@@ -1,6 +1,6 @@
 // @test-environment jsdom
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import React, { act } from 'react';
+import { act } from 'react';
 import { createRoot, hydrateRoot, type Root } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { afterEach, expect, it, vi, mock } from 'bun:test';
@@ -108,6 +108,83 @@ it.each([true, false])(
   },
 );
 
+it('defers distant phone posters until their tiles approach the strip without changing the stage', async () => {
+  stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+  vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {});
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+  let enter: (tile: Element) => void;
+  stubGlobal(
+    'IntersectionObserver',
+    class {
+      constructor(callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
+        if (
+          options?.root instanceof HTMLElement &&
+          options.root.dataset.testid === 'video-results-prompt-strip'
+        ) {
+          enter = (tile) =>
+            callback(
+              [{ target: tile, isIntersecting: true } as IntersectionObserverEntry],
+              this as unknown as IntersectionObserver,
+            );
+        }
+      }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  );
+  const { stored } = referenceQualityFixture(20);
+  stored.sources[0].assets = Array.from({ length: 20 }, (_, index) => {
+    const slot = String(index + 1).padStart(3, '0');
+    return [
+      `gpu/c1/baseline/artifacts/measurement-r${slot}-c001.mp4`,
+      { url: `/${slot}.mp4`, downloadUrl: `/${slot}.mp4`, posterUrl: `/${slot}.jpg` },
+    ];
+  });
+  const point = namedRunPoints(
+    [{ schemaVersion: 1, entries: [videoHistoryEntry(stored, null)], nextPage: null }],
+    stored.runId,
+  ).find((candidate) => candidate.cell === 'c1')!;
+  const tree = (
+    <QueryClientProvider client={new QueryClient()}>
+      <VideoResultsClips
+        points={[point]}
+        phone
+        initialSides={{ [videoClipSourceKey(point)]: publishedResultsSide(stored, point) }}
+        colorFor={() => 'black'}
+        against="reference"
+        onAgainstChange={() => {}}
+        onSubjectChange={() => {}}
+        onShow={() => {}}
+        reveal={0}
+      />
+    </QueryClientProvider>
+  );
+  container = document.createElement('div');
+  container.innerHTML = renderToString(tree);
+  document.body.append(container);
+  const tiles = container.querySelectorAll('[data-strip-prompt]');
+  expect(tiles).toHaveLength(20);
+  expect(tiles[0].querySelector('img')?.getAttribute('src')).toBe('/001.jpg');
+  expect(tiles[4].querySelector('source')?.getAttribute('media')).toBe('(min-width: 25rem)');
+  expect(tiles[7].querySelector('source')?.getAttribute('srcset')).toBe('/008.jpg');
+  expect(tiles[19].querySelector('img[src]')).toBeNull();
+  const hydrationError = vi.fn();
+  await act(() => {
+    root = hydrateRoot(container!, tree, { onRecoverableError: hydrationError });
+  });
+  expect(hydrationError).not.toHaveBeenCalled();
+  expect(tiles[19].querySelector('img[src]')).toBeNull();
+  act(() => enter(tiles[19]));
+  expect(tiles[19].querySelector('img')?.getAttribute('src')).toBe('/020.jpg');
+  expect(tiles[10].querySelector('img[src]')).toBeNull();
+  expect(tiles[0].getAttribute('aria-pressed')).toBe('true');
+  expect(container.querySelector('video')?.getAttribute('preload')).toBe('none');
+  act(() => (tiles[10] as HTMLElement).click());
+  act(() => (tiles[0] as HTMLElement).click());
+  expect(tiles[10].querySelector('img')?.getAttribute('src')).toBe('/011.jpg');
+});
+
 it('shows a newly read clip while another selected source is still pending', async () => {
   stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {});
@@ -193,6 +270,25 @@ it('holds the prompt row and stage with a skeleton while the subject is read', (
   expect(container.querySelector('[data-testid="video-results-clips-skeleton"]')).not.toBeNull();
   expect(container.querySelector('[data-testid="video-results-stage"]')).toBeNull();
   expect(container.querySelector('[role="status"]')?.textContent).toBe('Loading retained clips…');
+  // Before the cohort arrives there are no points at all: the stage still holds its height at
+  // every width and never claims that no clips exist.
+  act(() => {
+    root!.render(
+      <VideoResultsClips
+        points={[]}
+        cohortLoading
+        colorFor={() => 'black'}
+        against="reference"
+        onAgainstChange={() => {}}
+        onSubjectChange={() => {}}
+        onShow={() => {}}
+        reveal={0}
+      />,
+    );
+  });
+  const skeleton = container.querySelector('[data-testid="video-results-clips-skeleton"]');
+  expect(skeleton?.className).not.toContain('md:hidden');
+  expect(container.textContent).not.toContain('No retained clips');
 });
 
 it('waits for a newly wanted side before a reveal scrolls, even after an earlier read failed', async () => {

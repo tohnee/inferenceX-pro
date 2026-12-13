@@ -5,6 +5,7 @@ import type * as React from 'react';
 import { useEffect, useRef } from 'react';
 
 import { Button } from '@/components/ui/button';
+import { useIsMobileViewport } from '@/hooks/useMediaQuery';
 import { useLocale } from '@/lib/i18n/use-locale';
 import { cn } from '@/lib/shared/utils';
 
@@ -36,6 +37,8 @@ export interface ChartPointDetailsLink<A extends string = string> {
 }
 
 export interface ChartPointDetailsProps<A extends string = string> {
+  /** Identifies a point when its metrics are rendered as custom children. */
+  pointKey?: string;
   title: string;
   subtitle?: string;
   color?: string;
@@ -46,10 +49,13 @@ export interface ChartPointDetailsProps<A extends string = string> {
   links?: readonly ChartPointDetailsLink<A>[];
   onClose: () => void;
   onAction?: (action: A, event: React.MouseEvent<HTMLElement>) => void;
+  /** Leads the details, so it shows in full above them when the panel opens. */
+  media?: React.ReactNode;
   children?: React.ReactNode;
 }
 
 export function ChartPointDetails<A extends string = string>({
+  pointKey,
   title,
   subtitle,
   color,
@@ -60,18 +66,31 @@ export function ChartPointDetails<A extends string = string>({
   links = [],
   onClose,
   onAction,
+  media,
   children,
 }: ChartPointDetailsProps<A>) {
   const t = STRINGS[useLocale()];
   const ref = useRef<HTMLElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const mobile = useIsMobileViewport();
+  // Callers often rebuild the arrays on hover. Only new values should reset a reader's scroll.
+  const mobilePoint = mobile ? (pointKey ?? JSON.stringify([metrics, rows])) : undefined;
 
   useEffect(() => {
     const panel = ref.current;
-    if (!panel) return;
+    const body = bodyRef.current;
+    if (!panel || !body) return;
+    if (mobile) body.scrollTop = 0;
     const { top, bottom } = panel.getBoundingClientRect();
-    if (bottom > 0 && top < window.innerHeight) return;
+    if (bottom > 0 && top < window.innerHeight) {
+      if (!mobile) return;
+      // A sliver of the header below the plot isn't enough to read a pinned point.
+      const first = body.querySelector(':is(.pinned-metrics, dl) > div');
+      const visibleThrough = first?.getBoundingClientRect().bottom ?? bottom;
+      if (top >= 0 && visibleThrough <= window.innerHeight) return;
+    }
     panel.scrollIntoView?.({ block: 'nearest' });
-  }, [title, subtitle, date]);
+  }, [title, subtitle, date, mobile, mobilePoint]);
 
   const externalLinks = links.filter((link) => link.external && link.href);
   const actions = links.filter((link) => !externalLinks.includes(link));
@@ -118,7 +137,7 @@ export function ChartPointDetails<A extends string = string>({
             size="icon-2xs"
             data-testid="point-details-close"
             aria-label={t.close}
-            className="-mr-1 -mt-1 shrink-0 text-muted-foreground"
+            className="-mr-1 -mt-1 shrink-0 text-muted-foreground max-md:size-11"
             onClick={onClose}
           >
             <X />
@@ -126,9 +145,11 @@ export function ChartPointDetails<A extends string = string>({
         </div>
       </div>
       <div
+        ref={bodyRef}
         data-slot="point-details-body"
         className="-mx-2 min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 [scrollbar-width:thin]"
       >
+        {media && <div className="mt-1.5">{media}</div>}
         {(metrics.length > 0 || rows.length > 0) && (
           <div className="inferencex-pinned-tooltip">
             {metrics.length > 0 && (

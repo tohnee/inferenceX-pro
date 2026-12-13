@@ -51,7 +51,7 @@
     {
       "path": "InferenceX",
       "source": "InferenceX",
-      "head": "86b4838bee9107d22b839914aee3bf01a3b823d7",
+      "head": "6f8b2877da5f05df4edbec7178f419b915dba980",
       "branch": "main"
     },
     {
@@ -63,13 +63,13 @@
     {
       "path": "InferenceX-app",
       "source": "InferenceX-app",
-      "head": "3aa13aded9b8636c8c1ef3594f8a75303415ee7f",
+      "head": "826bfed45bb529d849b8e98a2545414c4110fee2",
       "branch": "main"
     },
     {
       "path": "InferenceX/inferencex-e2e/utils/srt-slurm",
       "source": "srt-slurm",
-      "head": "26d75be98faec44ada73833ea96d5c49e67996b9",
+      "head": "ecadb98b869fd2820708ce2f1a3c42ec18a1fa3f",
       "branch": null
     },
     {

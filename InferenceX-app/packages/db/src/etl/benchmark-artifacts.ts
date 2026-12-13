@@ -4,7 +4,12 @@ import path from 'node:path';
 
 import { resolveSubmission, siblingSummary, type SubmissionDecision } from './agentx-submission.js';
 import { configCacheKey } from './config-cache.js';
-import { isAgenticRow, mapBenchmarkRow, type BenchmarkParams } from './benchmark-mapper.js';
+import {
+  isAgenticRow,
+  mapBenchmarkRow,
+  requiredPowerFailure,
+  type BenchmarkParams,
+} from './benchmark-mapper.js';
 import { createSkipTracker, type SkipTracker } from './skip-tracker.js';
 
 export function benchmarkPointKey(row: BenchmarkParams): string {
@@ -33,6 +38,8 @@ export interface BenchmarkArtifactRow {
   raw: Record<string, unknown>;
   mapped: BenchmarkParams | null;
   failed: boolean;
+  /** Why ingest must not publish this mapped point; it still identifies the point for retry copies. */
+  withheld: string | null;
   identity?: BenchmarkParams;
   excluded?: 'submission_invalid' | 'superseded' | 'covered_by_per_job';
   submission?: SubmissionDecision;
@@ -147,7 +154,12 @@ export function readBenchmarkArtifacts(
         const raw = value as Record<string, unknown>;
         const failedBefore = options.tracker.skips.failedRun;
         const mapped = mapBenchmarkRow(raw, options.tracker, undefined, options.runId);
-        file.rows.push({ raw, mapped, failed: options.tracker.skips.failedRun !== failedBefore });
+        file.rows.push({
+          raw,
+          mapped,
+          failed: options.tracker.skips.failedRun !== failedBefore,
+          withheld: mapped && requiredPowerFailure(raw, mapped),
+        });
       }
     }
   }

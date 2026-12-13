@@ -1,0 +1,1210 @@
+diff --git a/inferencex-e2e/infx/bench/agentic/run.py b/inferencex-e2e/infx/bench/agentic/run.py
+index 91bed3256fe2934093fe42a148770f64a7bf5f1b..c50f174ef34541c616ffad1689220e31d2ef9afe 100644
+--- a/inferencex-e2e/infx/bench/agentic/run.py
++++ b/inferencex-e2e/infx/bench/agentic/run.py
+@@ -237,6 +237,8 @@ def _check_server_metrics(artifact_dir: Path, prefix: str | None) -> None:
+     """When ``prefix`` is set, raise ``BenchError`` unless ``artifact_dir`` has non-empty metrics with that prefix."""
+     if not prefix:
+         return
++    from infx.results.agentic.artifacts import resolve_profile_dir
++    artifact_dir = resolve_profile_dir(artifact_dir)
+     exported = artifact_dir / "server_metrics_export.json"
+     if not (_nonempty(exported) and _nonempty(artifact_dir / "server_metrics_export.csv")):
+         raise inputs.BenchError(
+diff --git a/inferencex-e2e/infx/results/agentic/__init__.py b/inferencex-e2e/infx/results/agentic/__init__.py
+index 2c86605cd322cf0f2bbfc740db9ba27fe2a07b86..f03faf787b2ccc77e2e0fa086d06bf168242f871 100644
+--- a/inferencex-e2e/infx/results/agentic/__init__.py
++++ b/inferencex-e2e/infx/results/agentic/__init__.py
+@@ -264,10 +264,24 @@ def build_result(
+         agg["kv_p2p_transfer"] = kv_p2p_transfer
+ 
+     metadata = aggregate.get("metadata")
+-    if isinstance(metadata, dict):
+-        dataset = metadata.get("dataset")
+-        if isinstance(dataset, dict):
+-            agg["dataset"] = dataset
++    if not isinstance(metadata, dict):
++        metadata = {}
++    dataset = metadata.get("dataset")
++    if isinstance(dataset, dict):
++        agg["dataset"] = dataset
++
++    # Preserve the harness verdict so ingestion can filter individual retry candidates.
++    if isinstance(aggregate.get("aiperf_version"), str):
++        agg["aiperf_version"] = aggregate["aiperf_version"]
++    verdicts = [source.get("submission_valid") for source in (metadata, aggregate)]
++    known = [value for value in verdicts if isinstance(value, bool)]
++    agg["submission_valid"] = all(known) if known else None
++    reasons = []
++    for source in (metadata, aggregate):
++        values = source.get("submission_invalid_reasons")
++        if isinstance(values, list):
++            reasons.extend(reason for reason in values if isinstance(reason, str))
++    agg["submission_invalid_reasons"] = list(dict.fromkeys(reasons))
+ 
+     request_flat, request_nested = compute_request_metrics(records, aggregate, traces=traces)
+     _, server_nested, warnings = compute_server_metrics(
+@@ -288,6 +302,8 @@ def build_result(
+         }
+ 
+     agg["request_metrics"] = request_nested
++    if "cache_window" in server_nested:
++        agg["cache_window"] = server_nested.pop("cache_window")
+     agg["server_metrics"] = server_nested
+     agg["kv_cache_pool_tokens"] = server_nested["kv_cache"]["gpu_total_tokens"]
+     if warnings:
+diff --git a/inferencex-e2e/infx/results/agentic/analyze_benchmark_distributions.py b/inferencex-e2e/infx/results/agentic/analyze_benchmark_distributions.py
+index 978f0802ad37231270901e23afd6419260087b6b..9c06153624ea31c42528926108b444c0ef875359 100644
+--- a/inferencex-e2e/infx/results/agentic/analyze_benchmark_distributions.py
++++ b/inferencex-e2e/infx/results/agentic/analyze_benchmark_distributions.py
+@@ -94,6 +94,8 @@ def main() -> None:
+     artifacts_dir = Path(args.artifacts_dir)
+     output_dir = Path(args.output) if args.output else artifacts_dir
+ 
++    from .artifacts import resolve_profile_dir
++    artifacts_dir = resolve_profile_dir(artifacts_dir)
+     aiperf_jsonl = artifacts_dir / "profile_export.jsonl"
+     if not aiperf_jsonl.exists():
+         print(f"No profile_export.jsonl found in {artifacts_dir}")
+diff --git a/inferencex-e2e/infx/results/agentic/artifacts.py b/inferencex-e2e/infx/results/agentic/artifacts.py
+index 0e2694352d18f93dbfd7487e8e48d8012ca0d4a2..aac28d0c2c31e548c08bc773be73e90c72ecd98c 100644
+--- a/inferencex-e2e/infx/results/agentic/artifacts.py
++++ b/inferencex-e2e/infx/results/agentic/artifacts.py
+@@ -3,6 +3,7 @@
+ from __future__ import annotations
+ 
+ import json
++import os
+ import re
+ from collections.abc import Collection, Iterator, Mapping
+ from pathlib import Path
+@@ -11,16 +12,66 @@ from typing import Any
+ _AFTER_ID_KEY = re.compile(r'[ \t\r\n]*(:[ \t\r\n]*(?:"([^"]*)")?)?')
+ 
+ 
+-def resolve_artifact_dir(result_dir: Path) -> Path:
+-    """Find the dir containing aiperf's profile_export* files."""
+-    base = result_dir / "aiperf_artifacts"
+-    if (base / "profile_export.jsonl").is_file():
+-        return base
++def resolve_profile_dir(base: Path, run: str | None = None) -> Path:
++    """Resolve one attempt as a unit, including incomplete/stale attempts in ambiguity checks."""
++    files = (
++        "profile_export.jsonl",
++        "profile_export_aiperf.json",
++        "server_metrics_export.json",
++        "server_metrics_export.csv",
++    )
++    paths = [base]
+     if base.is_dir():
+-        for child in sorted(base.iterdir()):
+-            if child.is_dir() and (child / "profile_export.jsonl").is_file():
+-                return child
+-    return base
++        paths.extend(sorted(p for p in base.iterdir() if p.is_dir()))
++        paths.extend(sorted(p for p in base.glob("profile_runs/run_*") if p.is_dir()))
++    candidates = [p for p in paths if any((p / name).is_file() for name in files)]
++    selector = run if run is not None else os.getenv("AIPERF_PROFILE_RUN")
++    if selector:
++        matches = [p for p in candidates if selector in (p.relative_to(base).as_posix(), p.name)]
++        if len(matches) == 1:
++            return matches[0]
++        raise ValueError(f"AIPERF_PROFILE_RUN={selector!r} must select one run below {base}")
++    if len(candidates) > 1:
++        names = ", ".join(p.relative_to(base).as_posix() for p in candidates)
++        raise ValueError(f"ambiguous AIPerf runs ({names}) in {base}; set AIPERF_PROFILE_RUN")
++    return candidates[0] if candidates else base
++
++
++def resolve_artifact_dir(result_dir: Path) -> Path:
++    return resolve_profile_dir(result_dir / "aiperf_artifacts")
++
++
++def check_profile_counts(summary: dict, accounting: dict) -> None:
++    """AIPerf metric objects count profiling successes separately from errors."""
++    check_benchmark_id(summary, accounting)
++    successful = accounting["records_profiled"]
++    failed = accounting["records_error_dropped"]
++    for key, count in (
++        ("request_count", successful),
++        ("error_request_count", failed),
++        ("completed_request_count", successful + failed),
++    ):
++        metric = summary.get(key)
++        if (
++            metric is None
++            and key == "error_request_count"
++            and isinstance(summary.get("request_count"), dict)
++        ):
++            metric = {"avg": 0}
++        if metric is None and key == "request_count":
++            raise ValueError("request_count.avg is missing")
++        if metric is not None:
++            value = metric.get("avg") if isinstance(metric, dict) else metric
++            if isinstance(value, bool) or value != count:
++                raise ValueError(f"{key}.avg={value!r}, profiling detail count={count}")
++
++
++def check_benchmark_id(summary: dict, server: dict) -> None:
++    expected, observed = summary.get("benchmark_id"), server.get("benchmark_id")
++    if expected and observed and observed != expected:
++        raise ValueError(
++            f"benchmark_id differs between summary ({expected}) and artifact ({observed})"
++        )
+ 
+ 
+ def load_aggregate(path: Path) -> dict[str, Any]:
+@@ -52,24 +103,47 @@ def load_records_with_accounting(
+         "records_error_dropped": 0,
+         "error_categories": {},
+     }
++    seen = set()
+     with open(path) as f:
+-        for line in f:
++        for line_number, line in enumerate(f, 1):
+             line = line.strip()
+             if not line:
+                 continue
+             obj = json.loads(line)
+             accounting["records_total"] += 1
+-            phase = obj.get("metadata", {}).get("benchmark_phase")
++            if not isinstance(obj, dict) or not isinstance(obj.get("metadata", {}), dict):
++                raise ValueError(f"{path}:{line_number}: invalid profiling row")
++            meta = obj.get("metadata", {})
++            phase = meta.get("benchmark_phase") or "profiling"
++            export_id = meta.get("benchmark_id") or obj.get("benchmark_id")
++            if export_id and accounting.setdefault("benchmark_id", export_id) != export_id:
++                raise ValueError(f"{path}:{line_number}: mixed benchmark_id values")
++            request_id = meta.get("x_request_id")
++            if request_id:
++                if not isinstance(request_id, str):
++                    raise ValueError(f"{path}:{line_number}: invalid x_request_id")
++                key = (phase, meta.get("phase_index"), request_id)
++                if key in seen:
++                    raise ValueError(
++                        f"{path}:{line_number}: duplicate {phase} x_request_id {request_id}"
++                    )
++                seen.add(key)
+             is_warmup = phase is not None and phase != "profiling"
+             error = obj.get("error")
+             if is_warmup:
+                 accounting["records_warmup_dropped"] += 1
++                continue
++            if meta.get("context_overflow_skip") or meta.get("was_cancelled"):
++                key = (
++                    "records_skipped" if meta.get("context_overflow_skip") else "records_cancelled"
++                )
++                accounting[key] = accounting.get(key, 0) + 1
++                continue
+             if error:
+                 accounting["records_error_dropped"] += 1
+                 category = _error_category(error)
+                 categories = accounting["error_categories"]
+                 categories[category] = categories.get(category, 0) + 1
+-            if error or is_warmup:
+                 continue
+             records.append(obj)
+     accounting["records_profiled"] = len(records)
+diff --git a/inferencex-e2e/infx/results/agentic/cache_window.py b/inferencex-e2e/infx/results/agentic/cache_window.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..a05b63d15728cc2662b59e74c1ae6f17d6137d91
+--- /dev/null
++++ b/inferencex-e2e/infx/results/agentic/cache_window.py
+@@ -0,0 +1,282 @@
++"""SGLang token counts for the profiling window. Never infer hits from client metrics."""
++
++from __future__ import annotations
++
++import math
++from typing import Any
++
++
++def _valid(n: Any) -> bool:
++    return (
++        isinstance(n, (int, float))
++        and not isinstance(n, bool)
++        and math.isfinite(n)
++        and 0 <= n < 2**53
++        and int(n) == n
++    )
++
++
++Series = list[dict[str, Any]]
++Metrics = dict[str, dict[str, Any]]
++
++
++def _series(metrics: Metrics, name: str) -> Series:
++    return metrics.get(f"sglang:{name}", {}).get("series", [])
++
++
++def _sum(series: Series) -> float | None:
++    if not series:
++        return None
++    counts = []
++    for row in series:
++        slices = row.get("timeslices")
++        if slices:
++            counts.extend(bucket.get("total") for bucket in slices)
++        else:
++            counts.append(row.get("stats", {}).get("total"))
++    return sum(counts) if all(_valid(n) for n in counts) else None
++
++
++_METER_LABELS = (
++    "model_name",
++    "engine_type",
++    "component",
++    "dynamo_component",
++    "disaggregation_mode",
++    "worker_id",
++    "dp_rank",
++    "tp_rank",
++    "pp_rank",
++    "ep_rank",
++    "moe_ep_rank",
++)
++
++
++def _meter(row: dict[str, Any]) -> tuple[Any, ...]:
++    labels = row.get("labels", {})
++    return (row.get("endpoint_url"), *(labels.get(k) for k in _METER_LABELS))
++
++
++def _span(row: dict[str, Any], deducted: float = 0) -> tuple[int, int, int] | None:
++    """Return start, end and first nonzero bucket end, after a proved warmup carry."""
++    buckets = row.get("timeslices") or []
++    if not buckets:
++        return None
++    start = end = first = None
++    for bucket in buckets:
++        a, b, n = (bucket.get(k) for k in ("start_ns", "end_ns", "total"))
++        if not (type(a) is int and type(b) is int and a < b and _valid(n)):
++            raise ValueError("Invalid SGLang counter bucket")
++        if deducted:
++            if n:
++                if n != deducted:
++                    raise ValueError("Unexpected warmup carry")
++                deducted = 0
++            continue
++        if end is not None and a != end:
++            raise ValueError("Non-contiguous SGLang counter buckets")
++        if start is None:
++            start = a
++        if first is None and n:
++            first = b
++        end = b
++    if start is None or end is None:
++        raise ValueError("Missing profiling window")
++    return start, end, first if first is not None else end
++
++
++def _compatible(prompt: dict[str, Any], hit: dict[str, Any], deducted: float) -> bool:
++    left, right = _span(prompt), _span(hit, deducted)
++    if left is None or right is None:
++        return left is right  # Legacy paired summary counters, no bucket evidence.
++    a, b, first = left
++    c, d, _ = right
++    if b != d:
++        return False
++    # A cold meter can have zero padding before the first request (#439242).
++    # Allow only the first request bucket to straddle the origin of a late meter.
++    if a == c or (
++        a < c < first
++        and first < b
++        and any(x["total"] == 0 and x["end_ns"] <= c for x in prompt["timeslices"])
++    ):
++        return True
++    if deducted:
++        # The crossing slice was accounted for by the independent work identity.
++        return a <= c < b and c <= prompt["timeslices"][0]["end_ns"]
++    return False
++
++
++def _comparable(prompts: Series, hits: Series, deducted: float) -> bool:
++    """Validate individual endpoint budgets before summing token counts."""
++    if not prompts:
++        return False
++    for key in {_meter(r) for r in prompts + hits}:
++        p = [r for r in prompts if _meter(r) == key]
++        h = [r for r in hits if _meter(r) == key]
++        if not p or not h:
++            return False
++        # SGLang exports an inactive non-streaming prompt series next to the active one.
++        active = [r for r in p if _sum([r]) != 0] or p
++        if not all(_compatible(x, y, deducted) for x in active for y in h):
++            return False
++        total = _sum(p)
++        if total is None:
++            return False
++        groups: dict[str, int] = {}
++        for row in h:
++            layer = row.get("labels", {}).get("cache_source", "total")
++            n = _sum([row])
++            if n is None or layer in groups:
++                return False
++            groups[layer] = int(n)
++        reported = groups.pop("total", None)
++        if reported is not None and groups and sum(groups.values()) != reported:
++            return False
++        count = reported if reported is not None else sum(groups.values())
++        if not 0 <= count - deducted <= total:
++            return False
++    return True
++
++
++def _warmup_adjustment(
++    profile: Metrics, warmup: Metrics, prompt: float | None, hits: float | None
++) -> tuple[float, float] | None:
++    """Return (hits, misses) to deduct, zero for no evidence, None for unresolved overlap."""
++    current, previous = [_series(phase, "cached_tokens") for phase in (profile, warmup)]
++    if len(current) != 1 or len(previous) != 1:
++        return (0, 0)
++    row, prior = current[0], previous[0]
++    first = next((b for b in row.get("timeslices", []) if (b.get("total") or 0) > 0), {})
++    boundary = (prior.get("timeslices") or [{}])[-1].get("end_ns")
++    warm_hits = prior.get("stats", {}).get("total")
++    if (
++        boundary is None
++        or first.get("start_ns", boundary) >= boundary
++        or not warm_hits
++        or first.get("total") != warm_hits
++    ):
++        return (0, 0)
++
++    def same_meter(item: dict[str, Any]) -> bool:
++        labels = item.get("labels", {})
++        return (
++            bool(row.get("endpoint_url"))
++            and _meter(item) == _meter(row)
++            and labels.get("engine_type") == "unified"
++            and labels.get("model_name") == row.get("labels", {}).get("model_name")
++        )
++
++    def work(phase: Metrics, mode: str) -> float | None:
++        matching = [
++            r
++            for r in _series(phase, "realtime_tokens")
++            if r.get("endpoint_url") == row.get("endpoint_url")
++            and r.get("labels", {}).get("mode") == mode
++        ]
++        if len(matching) != 1:
++            return None
++        # On a single unified endpoint, realtime_tokens alone can carry explicit rank zero.
++        # Never discard a second worker in order to manufacture this correspondence.
++        labels = matching[0].get("labels", {})
++        base = row.get("labels", {})
++        for key in _METER_LABELS:
++            if labels.get(key) != base.get(key) and not (
++                key.endswith("_rank") and key not in base and labels.get(key) == "0"
++            ):
++                return None
++        # A matching total on a stale worker or an earlier export is not proof of carry.
++        ref = row if phase is profile else prior
++        buckets = matching[0].get("timeslices") or []
++        reference = ref.get("timeslices") or []
++        if not buckets or not reference or buckets[-1].get("end_ns") != reference[-1].get("end_ns"):
++            return None
++        if mode == "prefill_cache" and buckets[0].get("start_ns") != reference[0].get("start_ns"):
++            return None
++        return matching[0].get("stats", {}).get("total")
++
++    miss, warm_miss = (work(p, "prefill_compute") for p in (profile, warmup))
++    if (
++        all(_valid(n) for n in (miss, warm_miss, prompt, hits, warm_hits))
++        and all(same_meter(r) for r in (row, prior, *_series(profile, "prompt_tokens")))
++        and all(r["labels"].get("cache_source") == "device" for r in (row, prior))
++        and first.get("end_ns", 0) >= boundary
++        and hits == row.get("stats", {}).get("total") == work(profile, "prefill_cache")
++        and warm_hits == work(warmup, "prefill_cache")
++        and hits >= warm_hits
++        and miss >= warm_miss
++        and hits - warm_hits + miss - warm_miss == prompt
++    ):
++        return warm_hits, warm_miss
++    return None
++
++
++def reconcile_cache_window(
++    metrics: Metrics,
++    warmup: Metrics,
++    flat: dict[str, Any],
++    nested: dict[str, Any],
++    warnings: list[str],
++) -> None:
++    cached = _series(metrics, "cached_tokens")
++    if not cached:
++        return
++    prompt_rows = _series(metrics, "prompt_tokens")
++    prompt = _sum(prompt_rows)
++    sources = {r.get("labels", {}).get("cache_source", "total") for r in cached}
++    counts = {
++        src: _sum([r for r in cached if r.get("labels", {}).get("cache_source", "total") == src])
++        for src in sources
++    }
++    gpu, host = counts.get("device"), counts.get("host")
++    adjustment = _warmup_adjustment(metrics, warmup, prompt, gpu)
++    tokens = nested["tokens"]
++    if prompt is not None:
++        flat["total_prompt_tokens"] = tokens["prompt_total"] = int(prompt)
++    evidence = {
++        "version": 2,
++        "phase": "profiling",
++        "prompt": prompt,
++        "source": "timeslices"
++        if all(r.get("timeslices") for r in cached + prompt_rows)
++        else "counter",
++        "observed": dict(counts),
++        "status": "observed",
++    }
++    if gpu is not None and adjustment and adjustment[0]:
++        gpu = counts["device"] = gpu - adjustment[0]
++        tokens["prompt_by_source"]["computed"] -= adjustment[1]
++        evidence.update(
++            status="warmup_removed", deducted_hits=adjustment[0], deducted_misses=adjustment[1]
++        )
++    if gpu is None and sources == {"host"}:
++        gpu = 0
++    layers = [value for key, value in counts.items() if key != "total"]
++    total = counts.get("total")
++    if total is None and all(_valid(x) for x in layers):
++        total = sum(layers)
++    try:
++        comparable = _comparable(prompt_rows, cached, evidence.get("deducted_hits", 0))
++    except (ValueError, TypeError, KeyError):
++        comparable = False
++    if not comparable:
++        evidence["meter_conflict"] = True
++    valid = (
++        comparable
++        and prompt
++        and _valid(total)
++        and all(_valid(x) for x in counts.values())
++        and adjustment is not None
++        and total <= prompt
++        and (not layers or sum(layers) == total)
++    )
++    if not valid:
++        evidence["status"] = "unresolved"
++        warnings.append("SGLang cache counters have no consistent profiling denominator or window")
++    nested["cache_window"] = evidence
++    tokens["prompt_by_source"].update(gpu_cache_hit=gpu, cpu_or_external_cache_hit=host, raw=counts)
++    nested["cache"]["cached_tokens_by_source"] = counts
++    for layer, value in (("gpu", gpu), ("cpu", host), ("external", host), ("overall", total)):
++        rate = value / prompt if valid and value is not None else None
++        key = f"{layer}_cache_hit_rate"
++        flat[f"server_{key}"] = nested["cache"][key] = rate
+diff --git a/inferencex-e2e/infx/results/agentic/power_adapter.py b/inferencex-e2e/infx/results/agentic/power_adapter.py
+index 2653f48010e6b9412e86bf4aaa0cff755e189b99..a68be058a0607175749deb0d62b63edd603905d1 100644
+--- a/inferencex-e2e/infx/results/agentic/power_adapter.py
++++ b/inferencex-e2e/infx/results/agentic/power_adapter.py
+@@ -25,7 +25,12 @@ from infx.results.power.audit import audit_summary, power_missing
+ from infx.results.power.common import _write_json_atomic
+ from infx.results.power.multinode import WINDOWS_DIRNAME, run as run_multinode_power
+ 
+-from .artifacts import load_aggregate, load_records, resolve_artifact_dir
++from .artifacts import (
++    check_profile_counts,
++    load_aggregate,
++    load_records_with_accounting,
++    resolve_artifact_dir,
++)
+ 
+ _UTC_OFFSET_RE = re.compile(r"^([+-])(\d{2}):?(\d{2})$")
+ _COMMIT_SHA_RE = re.compile(r"^[0-9a-f]{40}$")
+@@ -77,7 +82,10 @@ def build_power_window(
+     result_dir: Path,
+ ) -> tuple[dict[str, int | float] | None, list[str]]:
+     """Build a strict benchmark window from successful profiling requests."""
+-    artifact_dir = resolve_artifact_dir(result_dir)
++    try:
++        artifact_dir = resolve_artifact_dir(result_dir)
++    except ValueError:
++        return None, ["profile_artifacts_ambiguous"]
+     aggregate_path = artifact_dir / "profile_export_aiperf.json"
+     records_path = artifact_dir / "profile_export.jsonl"
+     if not aggregate_path.is_file() or not records_path.is_file():
+@@ -85,7 +93,9 @@ def build_power_window(
+ 
+     try:
+         aggregate = load_aggregate(aggregate_path)
+-        records = load_records(records_path)
++        records, accounting = load_records_with_accounting(records_path)
++        if isinstance(aggregate, dict) and "request_count" in aggregate:
++            check_profile_counts(aggregate, accounting)
+     except (AttributeError, OSError, json.JSONDecodeError, TypeError, ValueError):
+         return None, ["profile_artifacts_invalid"]
+     if not isinstance(aggregate, dict):
+diff --git a/inferencex-e2e/infx/results/agentic/process_agentic_result.py b/inferencex-e2e/infx/results/agentic/process_agentic_result.py
+index c8c061f06356182b6ad74fabf3b796f185ff772a..45bc505d4c2ef6aa6a858d4d855225e45adb30d6 100644
+--- a/inferencex-e2e/infx/results/agentic/process_agentic_result.py
++++ b/inferencex-e2e/infx/results/agentic/process_agentic_result.py
+@@ -2,6 +2,7 @@
+ 
+ from __future__ import annotations
+ 
++import hashlib
+ import json
+ import os
+ import sys
+@@ -13,6 +14,8 @@ from infx.results.agentic.request_metrics import replayed_trace_ids
+ from infx.results.metadata import run_attempt
+ 
+ from .artifacts import (
++    check_benchmark_id,
++    check_profile_counts,
+     find_server_log_paths,
+     iter_trace_blobs,
+     load_aggregate,
+@@ -33,18 +36,18 @@ def main() -> int:
+     result_dir = Path(os.environ.get("RESULT_DIR", "results"))
+     output_dir = Path(os.environ.get("AGENTIC_OUTPUT_DIR", "."))
+ 
+-    artifact_dir = resolve_artifact_dir(result_dir)
+-    aggregate_path = artifact_dir / "profile_export_aiperf.json"
+-    jsonl_path = artifact_dir / "profile_export.jsonl"
+-    server_metrics_path = artifact_dir / "server_metrics_export.json"
+-
+-    if not jsonl_path.exists():
+-        print(f"ERROR: {jsonl_path} not found", file=sys.stderr)
++    try:
++        artifact_dir = resolve_artifact_dir(result_dir)
++        records, request_accounting = load_records_with_accounting(
++            artifact_dir / "profile_export.jsonl"
++        )
++        aggregate = load_aggregate(artifact_dir / "profile_export_aiperf.json")
++        check_profile_counts(aggregate, request_accounting)
++        server_metrics = load_server_metrics(artifact_dir / "server_metrics_export.json")
++        check_benchmark_id(aggregate, server_metrics)
++    except (ValueError, OSError) as exc:
++        print(f"ERROR: {exc}", file=sys.stderr)
+         return 1
+-
+-    records, request_accounting = load_records_with_accounting(jsonl_path)
+-    aggregate = load_aggregate(aggregate_path) if aggregate_path.exists() else {}
+-    server_metrics = load_server_metrics(server_metrics_path)
+     server_log_paths = find_server_log_paths(result_dir)
+     agg = round_floats(
+         build_result(
+@@ -58,6 +61,20 @@ def main() -> int:
+         )
+     )
+ 
++    # The upload may be unpacked under a different root. Bind by file contents.
++    agg["artifact_sha256"] = {}
++    for name in (
++        "profile_export_aiperf.json",
++        "profile_export.jsonl",
++        "server_metrics_export.json",
++        "server_metrics_export.csv",
++    ):
++        member = artifact_dir / name
++        if member.is_file():
++            with member.open("rb") as stream:
++                agg["artifact_sha256"][name] = hashlib.file_digest(stream, "sha256").hexdigest()
++    if aggregate.get("benchmark_id"):
++        agg["benchmark_id"] = aggregate["benchmark_id"]
+     if (attempt := run_attempt(os.environ)) is not None:
+         agg["run_attempt"] = attempt
+ 
+diff --git a/inferencex-e2e/infx/results/agentic/request_metrics.py b/inferencex-e2e/infx/results/agentic/request_metrics.py
+index 03e3385f68857bcce4352df957fc089ddaa839fc..b2bfb381113e82721c30347bbf47f10d03df7e47 100644
+--- a/inferencex-e2e/infx/results/agentic/request_metrics.py
++++ b/inferencex-e2e/infx/results/agentic/request_metrics.py
+@@ -218,6 +218,9 @@ def compute_workload_stats(
+         "output_actual": _nest_stats("output_tokens_actual", flat),
+         "output_expected": _nest_stats("output_tokens_expected", flat),
+     }
++    if expected:
++        nested["output_expected"]["samples"] = len(expected)
++        nested["output_expected"]["unmatched"] = len(records) - len(expected)
+     return flat, nested
+ 
+ 
+@@ -329,53 +332,76 @@ def compute_request_metrics(
+     return flat, nested
+ 
+ 
+-def _trace_output_lengths(traces: Iterable[dict[str, Any]]) -> dict[str, list[int]]:
+-    """Index trace turns in input order; the last nonempty duplicate wins."""
+-    out: dict[str, list[int]] = {}
+-    for blob in traces:
+-        trace_id = blob.get("id")
+-        if not trace_id:
+-            continue
+-        per_turn: list[int] = []
+-        for req in blob.get("requests", []):
+-            if req.get("type") not in ("n", "s"):
+-                continue
+-            output_length = req.get("output_length")
+-            if output_length is None:
+-                output_length = req.get("out")
+-            per_turn.append(int(output_length or 0))
+-        if per_turn:
+-            out[str(trace_id)] = per_turn
+-
+-    return out
++def _source_id(metadata: dict[str, Any]) -> str | None:
++    source = metadata.get("source_trace_id")
++    if source:
++        return str(source)
++    conversation = metadata.get("conversation_id")
++    return conversation.split("::", 1)[0] if isinstance(conversation, str) else None
+ 
+ 
+ def replayed_trace_ids(records: list[dict[str, Any]]) -> set[str] | None:
+-    """Return the trace ids ``records`` look up, or None when a conversation id is not text."""
+-    conversations = [record.get("metadata", {}).get("conversation_id") for record in records]
+-    if not all(isinstance(conversation, str) for conversation in conversations if conversation):
+-        return None
+-    return {conversation.split("::", 1)[0] for conversation in conversations if conversation}
++    """Limit the dataset scan to original trace ids, including split sessions."""
++    wanted = set()
++    for record in records:
++        meta = record.get("metadata", {})
++        source = _source_id(meta)
++        if source:
++            wanted.add(source)
++        elif meta.get("conversation_id"):
++            return None
++    return wanted
+ 
+ 
+ def _expected_output_lengths(
+     records: list[dict[str, Any]], traces: Iterable[dict[str, Any]]
+ ) -> list[int]:
+-    """Return the trace-declared output length for each record's conversation turn, skipping unmatched ones."""
+-    metadata = _trace_output_lengths(traces)
+-    if not metadata:
+-        return []
+-
+-    expected: list[int] = []
++    """Use original positions before filtering tools, branching or splitting sessions."""
++    positions: dict[str, dict[tuple[int, int | None], int]] = {}
++    legacy: dict[str, list[int | None]] = {}
++    for blob in traces:
++        if not blob.get("id"):
++            continue
++        turns = {}
++        main = []
++        for outer, request in enumerate(blob.get("requests", [])):
++            children = request.get("requests")
++            for i, turn in enumerate(children if isinstance(children, list) else [request]):
++                if turn.get("type") not in ("n", "s"):
++                    continue
++                length = turn.get("output_length")
++                if length is None:
++                    length = turn.get("out")
++                key = (outer, i if children is not None else None)
++                if length is not None:
++                    turns[key] = int(length)
++                if children is None:
++                    main.append(turns.get(key))
++        if turns:
++            source = str(blob["id"])
++            positions[source], legacy[source] = turns, main
++
++    expected = []
+     for record in records:
+-        record_metadata = record.get("metadata", {})
+-        conv_id = record_metadata.get("conversation_id")
+-        trace_id = conv_id.split("::", 1)[0] if conv_id else None
+-        turn_index = record_metadata.get("turn_index")
+-        if trace_id is None or turn_index is None:
++        meta = record.get("metadata", {})
++        source = _source_id(meta)
++        if source not in positions:
++            continue
++        outer, inner = meta.get("source_outer_idx"), meta.get("source_inner_idx")
++        conv = meta.get("conversation_id") or ""
++        child = meta.get("source_kind") == "weka_subagent" or "::sa:" in conv
++        if child and inner is None:
+             continue
+-        turns = metadata.get(trace_id)
+-        if not turns or not 0 <= turn_index < len(turns):
++        if outer is not None or inner is not None:
++            length = positions[source].get((outer, inner))
++        elif "::" in conv or meta.get("source_kind") == "weka_flat":
+             continue
+-        expected.append(turns[int(turn_index)])
++        else:
++            index = meta.get("turn_index")
++            main = legacy[source]
++            if not isinstance(index, int) or not 0 <= index < len(main):
++                continue
++            length = main[index]
++        if length is not None:
++            expected.append(length)
+     return expected
+diff --git a/inferencex-e2e/infx/results/agentic/server_metrics.py b/inferencex-e2e/infx/results/agentic/server_metrics.py
+index ff78e50cb573a559fd50f87fd047261d9fb9ee07..741c8cf88689ac70fa5a7a11f7df128f848a4d8a 100644
+--- a/inferencex-e2e/infx/results/agentic/server_metrics.py
++++ b/inferencex-e2e/infx/results/agentic/server_metrics.py
+@@ -13,6 +13,7 @@ from .backends.base import (
+     apply_profile_totals,
+     empty_server_metrics,
+ )
++from .cache_window import reconcile_cache_window
+ from .common import index_server_metrics
+ 
+ 
+@@ -63,6 +64,8 @@ def compute_server_metrics(
+         )
+     nested["adapter"] = adapter.name
+     adapter.populate(metrics, flat, nested)
++    if adapter.name == "sglang":
++        reconcile_cache_window(metrics, server_metrics.get("warmup_metrics") or {}, flat, nested, warnings)
+ 
+     if framework.lower() == "dynamo-sglang" and adapter.name == "sglang":
+         nested["kv_cache"]["gpu_total_tokens"] = None
+diff --git a/inferencex-e2e/infx/results/agentic/validate_agentic_result.py b/inferencex-e2e/infx/results/agentic/validate_agentic_result.py
+index 6e5a114c48c1785a0058504a5ea23f14098f5cf4..317e819aa75c600cd90f1be20bffb4bdb8cdc8bb 100644
+--- a/inferencex-e2e/infx/results/agentic/validate_agentic_result.py
++++ b/inferencex-e2e/infx/results/agentic/validate_agentic_result.py
+@@ -9,20 +9,13 @@ import sys
+ from pathlib import Path
+ from typing import Any
+ 
+-
+-def _resolve_aggregate_path(artifact_dir: Path) -> Path:
+-    """Find aiperf's aggregate JSON in the direct or per-run artifact layout."""
+-    direct = artifact_dir / "profile_export_aiperf.json"
+-    if direct.is_file():
+-        return direct
+-
+-    if artifact_dir.is_dir():
+-        for child in sorted(artifact_dir.iterdir()):
+-            candidate = child / "profile_export_aiperf.json"
+-            if child.is_dir() and candidate.is_file():
+-                return candidate
+-
+-    return direct
++from .artifacts import (
++    check_benchmark_id,
++    check_profile_counts,
++    load_records_with_accounting,
++    load_server_metrics,
++    resolve_profile_dir,
++)
+ 
+ 
+ def _metric_avg(aggregate: dict[str, Any], name: str) -> float | None:
+@@ -47,7 +40,11 @@ def _metric_avg(aggregate: dict[str, Any], name: str) -> float | None:
+ 
+ def validate_result(artifact_dir: Path, failed_request_threshold: float) -> list[str]:
+     """Return validation errors for an aiperf artifact directory."""
+-    aggregate_path = _resolve_aggregate_path(artifact_dir)
++    try:
++        directory = resolve_profile_dir(artifact_dir)
++    except ValueError as exc:
++        return [str(exc)]
++    aggregate_path = directory / "profile_export_aiperf.json"
+     if not aggregate_path.is_file():
+         return [f"{aggregate_path} not found"]
+ 
+@@ -57,6 +54,18 @@ def validate_result(artifact_dir: Path, failed_request_threshold: float) -> list
+         if not isinstance(aggregate, dict):
+             return [f"{aggregate_path} must contain a JSON object"]
+ 
++        metadata = aggregate.get("metadata") or {}
++        if not isinstance(metadata, dict):
++            return ["metadata must be an object"]
++        if metadata.get("submission_valid") is False or aggregate.get("submission_valid") is False:
++            return [f"submission_valid=false: {metadata.get('submission_invalid_reasons', [])}"]
++        records = directory / "profile_export.jsonl"
++        _, accounting = load_records_with_accounting(records)
++        check_profile_counts(aggregate, accounting)
++        server = directory / "server_metrics_export.json"
++        if aggregate.get("benchmark_id") and server.is_file():
++            check_benchmark_id(aggregate, load_server_metrics(server))
++
+         successes = _metric_avg(aggregate, "request_count")
+         errors = _metric_avg(aggregate, "error_request_count") or 0.0
+         completed = _metric_avg(aggregate, "completed_request_count")
+@@ -67,6 +76,8 @@ def validate_result(artifact_dir: Path, failed_request_threshold: float) -> list
+         return ["request_count.avg is missing"]
+     if completed is None:
+         completed = successes + errors
++    if successes + errors != completed:
++        return ["completed_request_count.avg differs from successes plus errors"]
+     if completed <= 0:
+         return ["aiperf completed zero requests"]
+ 
+diff --git a/inferencex-e2e/infx/tests/results/agentic/test_cache_meter_alignment.py b/inferencex-e2e/infx/tests/results/agentic/test_cache_meter_alignment.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..39e562b2cf6f99c7bf128a1e109e7ad1db938861
+--- /dev/null
++++ b/inferencex-e2e/infx/tests/results/agentic/test_cache_meter_alignment.py
+@@ -0,0 +1,84 @@
++"""Physical sampling boundaries must match before combining SGLang counters."""
++
++import pytest
++
++from infx.results.agentic.server_metrics import compute_server_metrics
++
++
++def _series(endpoint, counts, start=10, **labels):
++    return {
++        "endpoint_url": endpoint,
++        "labels": {"model_name": "m", "engine_type": "unified", **labels},
++        "stats": {"total": sum(counts)},
++        "timeslices": [
++            {
++                "start_ns": (start + i) * 10**9,
++                "end_ns": (start + i + 1) * 10**9,
++                "total": n,
++                "rate": n,
++            }
++            for i, n in enumerate(counts)
++        ],
++    }
++
++
++def _rates(prompts, hits):
++    profile = {
++        "sglang:prompt_tokens": {"series": prompts},
++        "sglang:cached_tokens": {"series": hits},
++    }
++    flat, nested, _ = compute_server_metrics({"metrics": profile}, framework="sglang", records=[])
++    window = nested["cache_window"]
++    if flat["server_gpu_cache_hit_rate"] is None:
++        assert window["status"] == "unresolved"
++        for tier in ("cpu", "external", "overall"):
++            assert flat[f"server_{tier}_cache_hit_rate"] is None
++    return flat["server_gpu_cache_hit_rate"]
++
++
++@pytest.mark.parametrize(
++    "other",
++    [
++        _series("b", [100, 100]),
++        _series("b", [100, 100], 20),
++        _series("a", [100, 100], 20),
++        _series("a", [100, 100], 11),
++        _series("a", [100, 100], model_name="other"),
++        _series("a", [100, 100], engine_type="decode"),
++        _series("a", [100, 100], dp_rank="1"),
++        _series("a", [100, 100, 0]),
++    ],
++)
++def test_reject_incompatible_meters(other):
++    assert _rates([other], [_series("a", [80, 80], cache_source="device")]) is None
++
++
++def test_validate_every_meter_before_reducing():
++    prompts = [_series("a", [100]), _series("b", [200])]
++    device = _series("a", [80], cache_source="device")
++    second = _series("b", [100], cache_source="device")
++    assert _rates(prompts, [second, device]) == 0.6
++    assert _rates(prompts, [device]) is None
++    assert _rates(prompts, [device, second, _series("c", [5], cache_source="host")]) is None
++    assert _rates(prompts, [_series("a", [101], cache_source="device"), second]) is None
++
++
++def test_reject_gaps_partial_host_and_mixed_stats():
++    prompt = _series("a", [100, 100, 100])
++    device = _series("a", [50, 50, 50], cache_source="device")
++    host = _series("a", [10], cache_source="host")
++    assert _rates([prompt], [device, host]) is None
++    del device["timeslices"][1]
++    assert _rates([prompt], [device]) is None
++    del device["timeslices"]
++    assert _rates([prompt], [device]) is None
++
++
++def test_control_and_counter_discontinuities():
++    prompt = _series("a", [100, 100])
++    device = _series("a", [80, 80], cache_source="device")
++    assert _rates([prompt], [device]) == 0.8
++    assert _rates([prompt], [device, device]) is None
++    assert _rates([prompt], [_series("a", [80, -2], cache_source="device")]) is None
++    device["timeslices"][1]["start_ns"] -= 1
++    assert _rates([prompt], [device]) is None
+diff --git a/inferencex-e2e/infx/tests/results/agentic/test_process_agentic_result.py b/inferencex-e2e/infx/tests/results/agentic/test_process_agentic_result.py
+index 6b9dc37ed6fee759b70d1eb2f6fac7ce53724465..e7c2cbe43c49f509c6cb5678fc6a4006aaabebf7 100644
+--- a/inferencex-e2e/infx/tests/results/agentic/test_process_agentic_result.py
++++ b/inferencex-e2e/infx/tests/results/agentic/test_process_agentic_result.py
+@@ -2422,7 +2422,9 @@ def test_builder_uses_explicit_inputs_without_environment_or_file_access(monkeyp
+         "total_tput_tps": 37.5, "output_tput_tps": 12.5, "input_tput_tps": 25.0,
+     }
+     assert second["request_metrics"]["throughput"]["per_gpu"]["total_tput_tps"] == 75.0
+-    assert result["request_metrics"]["tokens"]["output_expected"]["mean"] == 20
++    # The child has no source indices. Its parent's second turn is unrelated.
++    assert result["request_metrics"]["tokens"]["output_expected"]["mean"] == 11
++    assert result["request_metrics"]["tokens"]["output_expected"]["unmatched"] == 1
+     assert second["request_metrics"]["tokens"]["output_expected"] == {}
+     assert result["server_metrics"]["cache"]["gpu_cache_hit_rate"] == 0.25
+     assert result["kv_cache_pool_tokens"] == 2000
+@@ -2596,3 +2598,56 @@ def test_expected_output_tokens_ignore_out_of_range_trace_turns(invalid_turn):
+     _, metrics = compute_request_metrics(records, traces=traces)
+     assert metrics["tokens"]["output_expected"]["mean"] == 20
+     assert metrics["tokens"]["output_expected"]["std"] == 9
++
++
++@pytest.mark.parametrize(
++    ("metadata", "valid", "reasons"),
++    [
++        (
++            {"submission_valid": False, "submission_invalid_reasons": ["run_cancelled"]},
++            False,
++            ["run_cancelled"],
++        ),
++        (
++            {"submission_valid": True, "submission_invalid_reasons": ["prior_reason"]},
++            True,
++            ["prior_reason"],
++        ),
++        ({"submission_invalid_reasons": ["prior_reason"]}, None, ["prior_reason"]),
++        ({"submission_valid": True}, True, []),
++        ({"submission_valid": False}, False, []),
++        ({"submission_valid": None}, None, []),
++        ({"submission_valid": "false", "submission_invalid_reasons": "run_cancelled"}, None, []),
++        (
++            {"submission_valid": 0, "submission_invalid_reasons": ["a", 0, None, "b"]},
++            None,
++            ["a", "b"],
++        ),
++        ({}, None, []),
++        (None, None, []),
++    ],
++)
++def test_agentic_result_carries_harness_verdict(metadata, valid, reasons):
++    row = build_result(
++        [], {"metadata": metadata, "aiperf_version": "0.8"}, {},
++        {"KV_OFFLOADING": "none", "GPU_COUNT": "1"},
++    )
++    assert row["aiperf_version"] == "0.8"
++
++    assert row.get("submission_valid", "absent") is valid
++    assert row.get("submission_invalid_reasons") == reasons
++
++
++def test_invalid_top_level_verdict_cannot_be_restored_by_metadata():
++    row = build_result(
++        [],
++        {
++            "metadata": {"submission_valid": True},
++            "submission_valid": False,
++            "submission_invalid_reasons": ["run_cancelled"],
++        },
++        {},
++        {"KV_OFFLOADING": "none", "GPU_COUNT": "1"},
++    )
++    assert row["submission_valid"] is False
++    assert row["submission_invalid_reasons"] == ["run_cancelled"]
+diff --git a/inferencex-e2e/infx/tests/results/agentic/test_profile_integrity.py b/inferencex-e2e/infx/tests/results/agentic/test_profile_integrity.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..96591fe15e2c1147a4c71af65e69f71865ba6fc3
+--- /dev/null
++++ b/inferencex-e2e/infx/tests/results/agentic/test_profile_integrity.py
+@@ -0,0 +1,196 @@
++"""Publication, attempt selection and server counters on offline AIPerf artifacts."""
++
++import json
++import os
++import subprocess
++import sys
++
++import pytest
++
++from infx.results.agentic.artifacts import (
++    check_profile_counts,
++    load_records_with_accounting,
++    resolve_profile_dir,
++)
++from infx.results.agentic.request_metrics import compute_workload_stats, replayed_trace_ids
++from infx.results.agentic.server_metrics import compute_server_metrics
++from infx.results.agentic.validate_agentic_result import validate_result
++
++
++def write(directory, summary, data):
++    directory.mkdir(parents=True, exist_ok=True)
++    (directory / "profile_export_aiperf.json").write_text(json.dumps(summary))
++    (directory / "profile_export.jsonl").write_text("".join(json.dumps(x) + "\n" for x in data))
++
++
++def request(key, **meta):
++    return {"metadata": {"x_request_id": key, **meta}}
++
++
++@pytest.mark.parametrize("problem", ["missing", "duplicate", "server", "summary", "ambiguous"])
++def test_processor_and_validation_cli_reject_same_inconsistent_attempt(tmp_path, problem):
++    root = tmp_path / "aiperf_artifacts"
++    d = root / "profile_runs/run_0001"
++    summary = {"benchmark_id": "x", "request_count": {"avg": 2}}
++    records = [request("1"), request("2")]
++    if problem == "missing":
++        records.pop()
++    elif problem == "duplicate":
++        records[1] = records[0]
++    elif problem == "summary":
++        summary["completed_request_count"] = {"avg": 3}
++    elif problem == "ambiguous":
++        write(root / "run_2", summary, records)
++    write(d, summary, records)
++    if problem == "server":
++        (d / "server_metrics_export.json").write_text('{"benchmark_id":"y"}')
++    env = dict(
++        os.environ,
++        RESULT_DIR=str(tmp_path),
++        AGENTIC_OUTPUT_DIR=str(tmp_path),
++        RESULT_FILENAME="agg",
++    )
++    for args in (
++        ["process_agentic_result"],
++        ["validate_agentic_result", str(root), "--failed-request-threshold", "0.1"],
++    ):
++        proc = subprocess.run(
++            [sys.executable, "-m", "infx.results.agentic." + args[0], *args[1:]],
++            capture_output=True,
++            text=True,
++            env=env,
++        )
++        assert proc.returncode == 1
++        assert "ERROR:" in proc.stderr and "Traceback" not in proc.stderr
++    assert not (tmp_path / "agg.json").exists()
++
++
++def test_nested_attempt_and_explicit_verdict(tmp_path, monkeypatch):
++    d = tmp_path / "profile_runs/run_0001"
++    summary = {
++        "request_count": {"avg": 1},
++        "metadata": {"submission_valid": False, "submission_invalid_reasons": ["warmup"]},
++    }
++    write(d, summary, [request("1")])
++    assert resolve_profile_dir(tmp_path) == d
++    assert "warmup" in validate_result(tmp_path, 0)[0]
++    write(tmp_path / "run_2", {"request_count": {"avg": 1}}, [request("1")])
++    monkeypatch.setenv("AIPERF_PROFILE_RUN", "run_2")
++    assert validate_result(tmp_path, 0) == []
++
++
++def test_phase_local_ids_and_skipped_rows(tmp_path):
++    detail = [
++        request("a"),
++        request("a", benchmark_phase="warmup") | {"error": "warm"},
++        request("x", context_overflow_skip=True),
++        request("y", was_cancelled=True),
++        request("a", phase_index=2),
++        request("e") | {"error": "failed"},
++    ]
++    write(tmp_path, {}, detail)
++    _, stats = load_records_with_accounting(tmp_path / "profile_export.jsonl")
++    assert (
++        stats["records_error_dropped"]
++        == stats["records_skipped"]
++        == stats["records_cancelled"]
++        == 1
++    )
++    check_profile_counts(
++        {
++            "request_count": {"avg": 2},
++            "completed_request_count": {"avg": 3},
++            "error_request_count": {"avg": 1},
++        },
++        stats,
++    )
++
++
++def test_subagent_uses_original_outer_and_inner_positions():
++    trace = {
++        "id": "A",
++        "requests": [
++            {"type": "n", "out": 10},
++            {"type": "subagent", "requests": [{"type": "tool"}, {"type": "n", "out": 90}]},
++            {"type": "n", "out": 30},
++        ],
++    }
++    rows = [
++        request("a", source_trace_id="A", source_outer_idx=0),
++        request(
++            "b",
++            conversation_id="alias::sa:c",
++            source_trace_id="A",
++            source_outer_idx=1,
++            source_inner_idx=1,
++            turn_index=0,
++        ),
++        request(
++            "c", source_trace_id="A", source_kind="weka_flat", source_outer_idx=2, turn_index=0
++        ),
++        request("d", conversation_id="A::sa:legacy", turn_index=0),
++    ]
++    assert replayed_trace_ids(rows) == {"A"}
++    _, tokens = compute_workload_stats(rows, [trace])
++    assert tokens["output_expected"]["mean"] == pytest.approx(130 / 3)
++    assert tokens["output_expected"]["unmatched"] == 1
++
++
++@pytest.mark.parametrize(
++    "hits, prompt, rates",
++    [
++        ([0, 10], 100, (0, 0.1)),
++        ([20, 0], 100, (0.2, 0)),
++        ([20, 1], 20, (None, None)),
++        ([10], None, (None, None)),
++    ],
++)
++def test_cache_source_zero_and_unknown(hits, prompt, rates):
++    data = {
++        "sglang:cached_tokens": {
++            "series": [
++                {"labels": {"cache_source": source}, "stats": {"total": n}}
++                for source, n in zip(("device", "host"), hits)
++            ]
++        }
++    }
++    if prompt is not None:
++        data["sglang:prompt_tokens"] = {"series": [{"stats": {"total": prompt}}]}
++    flat, _, _ = compute_server_metrics({"metrics": data}, framework="sglang", records=[])
++    assert (flat["server_gpu_cache_hit_rate"], flat["server_cpu_cache_hit_rate"]) == rates
++    assert flat["server_external_cache_hit_rate"] == rates[1]
++
++
++@pytest.mark.parametrize(("warm_miss", "expected"), [(10, 0.8), (11, None)])
++def test_warmup_removal_needs_same_server_and_balanced_work(warm_miss, expected):
++    def series(count, windows, **labels):
++        return {
++            "endpoint_url": "http://engine/metrics",
++            "labels": {"engine_type": "unified", "model_name": "test", **labels},
++            "stats": {"total": count},
++            "timeslices": [
++                {"start_ns": t, "end_ns": t + 1, "total": n, "rate": n} for t, n in windows
++            ],
++        }
++
++    def phase(warm):
++        hits = 30 if warm else 110
++        miss = warm_miss if warm else 30
++        windows = [(8, 30)] if warm else [(1, 0), (8, 30), (10, 80)]
++        return {
++            "sglang:cached_tokens": {"series": [series(hits, windows, cache_source="device")]},
++            "sglang:prompt_tokens": {"series": [series(100, [(10, 100)])]},
++            "sglang:realtime_tokens": {
++                "series": [
++                    series(hits, windows, mode="prefill_cache"),
++                    series(miss, [(8 if warm else 10, miss)], mode="prefill_compute"),
++                ]
++            },
++        }
++
++    flat, nested, _ = compute_server_metrics(
++        {"metrics": phase(False), "warmup_metrics": phase(True)}, framework="sglang", records=[]
++    )
++    assert flat["server_gpu_cache_hit_rate"] == expected
++    assert nested["cache_window"]["observed"]["device"] == 110
++    assert nested["cache_window"]["status"] == ("warmup_removed" if expected else "unresolved")
+diff --git a/inferencex-e2e/infx/tests/results/agentic/test_validate_agentic_result.py b/inferencex-e2e/infx/tests/results/agentic/test_validate_agentic_result.py
+index b1c7028fcf17bca8e80c983a83b43d72e083a335..3fadb25835aa47eeff392501dde9d3d9ac58e3a8 100644
+--- a/inferencex-e2e/infx/tests/results/agentic/test_validate_agentic_result.py
++++ b/inferencex-e2e/infx/tests/results/agentic/test_validate_agentic_result.py
+@@ -14,6 +14,10 @@ def _write_aggregate(tmp_path: Path, aggregate: dict, *, per_run: bool = False)
+     output_dir.mkdir(parents=True)
+     with open(output_dir / "profile_export_aiperf.json", "w") as f:
+         json.dump(aggregate, f)
++    with (output_dir / "profile_export.jsonl").open("w") as output:
++        for metric, row in (("request_count", {}), ("error_request_count", {"error": "failed"})):
++            for _ in range(aggregate.get(metric, {}).get("avg", 0)):
++                print(json.dumps(row), file=output)
+     return artifact_dir
+ 
+ 

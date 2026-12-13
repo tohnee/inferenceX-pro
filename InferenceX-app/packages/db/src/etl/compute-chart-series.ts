@@ -1,3 +1,4 @@
+import { sameSglangMeter, sameSglangWorker, sglangWindowConflict } from './sglang-window';
 import { collectMetricPhases } from './gzip-json-stream';
 import { redactText } from './log-redaction';
 import {
@@ -6,7 +7,7 @@ import {
   type ServerMetricsContext,
 } from './server-metrics-adapters';
 
-export const CHART_SERIES_VERSION = 25;
+export const CHART_SERIES_VERSION = 26;
 
 export interface TimeSeriesPoint {
   t: number;
@@ -78,6 +79,32 @@ export interface RawMetric {
 
 export type MetricsMap = Record<string, RawMetric>;
 
+/** TokenSpeed exports its counters with or without Prometheus' `_total` suffix. */
+const tokenspeedCounter = (stem: string): string[] => [
+  `tokenspeed:${stem}`,
+  `tokenspeed:${stem}_total`,
+];
+const TOKENSPEED_PROMPT_COUNTERS = tokenspeedCounter('prompt_tokens');
+const TOKENSPEED_GENERATION_COUNTERS = tokenspeedCounter('generation_tokens');
+/** Prompt tokens of admitted requests; prefix hits are counted at admission against these. */
+const TOKENSPEED_ADMITTED_COUNTERS = tokenspeedCounter('prefix_prompt_tokens');
+const TOKENSPEED_DEVICE_HIT_COUNTERS = tokenspeedCounter('prefix_device_hit_tokens');
+/** Absent until a Host cache serves a hit. */
+const TOKENSPEED_HOST_HIT_COUNTERS = tokenspeedCounter('prefix_host_hit_tokens');
+/** Admission histogram weighted by prompt tokens, so its sum is Host hit tokens. */
+const TOKENSPEED_HOST_HIT_HISTOGRAM = 'tokenspeed:prefix_host_hit_ratio';
+/** Host pool size by state; its total is zero when no Host cache is configured. */
+const TOKENSPEED_HOST_CACHE_BLOCKS = 'tokenspeed:host_cache_blocks';
+/** Exported by the decode side of a prefill/decode-disaggregated deployment only. */
+const TOKENSPEED_DECODE_ADMISSION_COUNTERS = tokenspeedCounter('decode_prefix_prompt_tokens');
+const TOKENSPEED_PREFILL_COUNTERS = [
+  ...TOKENSPEED_PROMPT_COUNTERS,
+  ...TOKENSPEED_ADMITTED_COUNTERS,
+  ...TOKENSPEED_DEVICE_HIT_COUNTERS,
+  ...TOKENSPEED_HOST_HIT_COUNTERS,
+  TOKENSPEED_HOST_HIT_HISTOGRAM,
+];
+
 export const CHART_METRIC_KEYS = new Set([
   'vllm:kv_cache_usage_perc',
   'vllm:gpu_cache_usage_perc',
@@ -91,6 +118,10 @@ export const CHART_METRIC_KEYS = new Set([
   'tokenspeed:kv_cache_usage_perc',
   'tokenspeed:num_requests_running',
   'tokenspeed:num_requests_waiting',
+  ...TOKENSPEED_PREFILL_COUNTERS,
+  ...TOKENSPEED_GENERATION_COUNTERS,
+  ...TOKENSPEED_DECODE_ADMISSION_COUNTERS,
+  TOKENSPEED_HOST_CACHE_BLOCKS,
   'sglang:token_usage',
   'sglang:cached_tokens',
   'sglang:prompt_tokens',
@@ -152,6 +183,8 @@ export interface PromptTokenTotals {
   bySource: Record<string, number>;
   /** Disaggregated TRT-LLM run whose endpoints carry no role, so the totals count every endpoint. */
   rolesUnidentified?: true;
+  /** TokenSpeed Host cache that is configured, so zero CPU offload hits is a measured zero. */
+  hostCacheConfigured?: true;
   cacheWindowUnresolved?: true;
   removedWarmup?: { hits: number; misses: number };
 }
@@ -192,6 +225,14 @@ export function computeChartDataFromMetricPhases(
   // match the profiling window the run reports its rates over.
   const data = buildChartData(mergePhaseMetrics(profiling, warmup), context);
   if (!context.disagg) reconcileSglangDeviceWindow(data.promptTokenTotals, profiling, warmup);
+  if (
+    (profiling['sglang:cached_tokens'] && data.promptTokenTotals.cacheWindowUnresolved) ||
+    sglangWindowConflict(profiling, data.promptTokenTotals.removedWarmup?.hits)
+  ) {
+    data.promptTokenTotals.cacheWindowUnresolved = true;
+    data.series.prefixCacheHitRate = [];
+    for (const source of data.series.metricSources) source.prefixCacheHitRate = [];
+  }
   return data;
 }
 
@@ -213,12 +254,7 @@ function reconcileSglangDeviceWindow(
   };
   const observed = device(profiling);
   const prior = device(warmup);
-  if (
-    !observed?.endpoint_url ||
-    observed.endpoint_url !== prior?.endpoint_url ||
-    observed.labels?.model_name !== prior.labels?.model_name
-  )
-    return;
+  if (!observed?.endpoint_url || !prior || !sameSglangMeter(observed, prior)) return;
   const firstHit = observed.timeslices?.find((s) => (s.total ?? 0) > 0);
   const boundary = prior.timeslices?.at(-1)?.end_ns;
   if (firstHit?.start_ns === undefined || boundary === undefined || firstHit.start_ns >= boundary)
@@ -241,13 +277,19 @@ function reconcileSglangDeviceWindow(
   // Require the warmup hits and both prefill work counters to close on the prompt total.
   const prefill = (phase: MetricsMap, mode: string) => {
     const series = phase['sglang:realtime_tokens']?.series?.filter(
-      (s) =>
-        s.labels?.mode === mode &&
-        s.labels.engine_type === 'unified' &&
-        s.endpoint_url === observed.endpoint_url &&
-        s.labels.model_name === observed.labels?.model_name,
+      (s) => s.labels?.mode === mode && s.endpoint_url === observed.endpoint_url,
     );
-    return series?.length === 1 ? series[0]?.stats?.total : undefined;
+    const worker = series?.length === 1 ? series[0] : undefined;
+    const reference = (phase === profiling ? observed : prior).timeslices;
+    if (
+      !worker?.timeslices?.length ||
+      !sameSglangWorker(worker, observed) ||
+      worker.timeslices.at(-1)?.end_ns !== reference?.at(-1)?.end_ns
+    )
+      return;
+    if (mode === 'prefill_cache' && worker.timeslices[0]?.start_ns !== reference?.[0]?.start_ns)
+      return;
+    return worker.stats?.total;
   };
   const hits = totals.bySource['cache hit (HBM)'];
   const warmMiss = prefill(warmup, 'prefill_compute');
@@ -796,6 +838,37 @@ function scopeTrtllmDisaggToPrefill(
   return { metrics: scoped, rolesUnidentified: false };
 }
 
+/**
+ * Every TokenSpeed endpoint is its own engine, so its counters are summed across endpoints
+ * that share labels instead of being fused as mirrors. A disaggregated decode engine reports
+ * the transferred prompt again, so prompt and prefix-hit counters skip the endpoints that
+ * export the decode admission counter.
+ */
+function scopeTokenspeedCounters(metrics: MetricsMap): MetricsMap {
+  const decode = new Set<string>();
+  for (const name of TOKENSPEED_DECODE_ADMISSION_COUNTERS) {
+    for (const s of metrics[name]?.series ?? []) {
+      if (s.endpoint_url) decode.add(s.endpoint_url);
+    }
+  }
+  const scoped = { ...metrics };
+  for (const name of [...TOKENSPEED_PREFILL_COUNTERS, ...TOKENSPEED_GENERATION_COUNTERS]) {
+    const series = metrics[name]?.series;
+    if (!series) continue;
+    const servesPrefill = (s: RawSeries): boolean =>
+      TOKENSPEED_GENERATION_COUNTERS.includes(name) ||
+      !s.endpoint_url ||
+      !decode.has(s.endpoint_url);
+    scoped[name] = {
+      series: series.filter(servesPrefill).map((s) => ({
+        ...s,
+        labels: { ...s.labels, metric_endpoint: s.endpoint_url ?? '' },
+      })),
+    };
+  }
+  return scoped;
+}
+
 function buildChartData(
   rawMetrics: MetricsMap,
   context: ServerMetricsContext,
@@ -804,7 +877,7 @@ function buildChartData(
 ): ChartData {
   const { metrics: sourceMetrics, pd: atomPd } = scopeAtomPdToPrefill(rawMetrics);
   const { metrics, rolesUnidentified } = includeMetricSources
-    ? scopeTrtllmDisaggToPrefill(sourceMetrics, context)
+    ? scopeTrtllmDisaggToPrefill(scopeTokenspeedCounters(sourceMetrics), context)
     : { metrics: sourceMetrics, rolesUnidentified: false };
   let startNs = Number.POSITIVE_INFINITY;
   let endNs = 0;
@@ -864,6 +937,7 @@ function buildChartData(
     'atom:prefix_cache_cached_tokens',
     'trtllm_prompt_cached_tokens',
     'trtllm_prompt_cached_tokens_total',
+    ...TOKENSPEED_DEVICE_HIT_COUNTERS,
   );
   const qsSeries = pickSeries(
     'vllm:prefix_cache_queries',
@@ -872,6 +946,7 @@ function buildChartData(
     'atom:prefix_cache_full_tokens',
     'trtllm_prompt_tokens',
     'trtllm_prompt_tokens_total',
+    ...TOKENSPEED_ADMITTED_COUNTERS,
   );
   const hitsOnGrid = summedSeries(hitsSeries, tOf, 'rate', tickS);
   const qsOnGrid = summedSeries(qsSeries, tOf, 'rate', tickS);
@@ -934,6 +1009,7 @@ function buildChartData(
     'atom:prompt_tokens',
     'trtllm_prompt_tokens',
     'trtllm_prompt_tokens_total',
+    ...TOKENSPEED_PROMPT_COUNTERS,
   ];
   const prefixHitCounters = [
     'vllm:prefix_cache_hits',
@@ -941,6 +1017,7 @@ function buildChartData(
     'atom:prefix_cache_cached_tokens',
     'trtllm_prompt_cached_tokens',
     'trtllm_prompt_cached_tokens_total',
+    ...TOKENSPEED_DEVICE_HIT_COUNTERS,
   ];
   const promptCounterTps = counterRate(...promptCounters);
   const decodeTps = counterRate(
@@ -949,6 +1026,7 @@ function buildChartData(
     'atom:generation_tokens',
     'trtllm_generation_tokens',
     'trtllm_generation_tokens_total',
+    ...TOKENSPEED_GENERATION_COUNTERS,
   );
   const prefixCacheHitsTps = counterRate(...prefixHitCounters);
   const trtllmComputedPromptTps = summedSeries(
@@ -1090,12 +1168,17 @@ function buildChartData(
     if (arr.length > 0) promptTokensBySource[source] = arr;
   }
   const prefixCacheHitsTotal = countTotal(pickSeries(...prefixHitCounters));
+  // TokenSpeed hit rates divide by admitted prompt tokens, not by those of ended requests.
+  const admittedSeries = pickSeries(...TOKENSPEED_ADMITTED_COUNTERS);
+  const admittedTps = summedSeries(admittedSeries, tOf, 'rate', tickS);
   const promptTokenTotals: PromptTokenTotals = {
-    prompt: hasPrompt
-      ? countTotal(pickSeries(...promptCounters))
-      : hasTrtCounts
-        ? countTotal(trtMiss, 'sum') + prefixCacheHitsTotal
-        : 0,
+    prompt: admittedSeries
+      ? countTotal(admittedSeries)
+      : hasPrompt
+        ? countTotal(pickSeries(...promptCounters))
+        : hasTrtCounts
+          ? countTotal(trtMiss, 'sum') + prefixCacheHitsTotal
+          : 0,
     prefixCacheHits: prefixCacheHitsTotal,
     bySource: {},
   };
@@ -1103,20 +1186,38 @@ function buildChartData(
   for (const [source, inputs] of promptBySrc) {
     if (observed(inputs)) promptTokenTotals.bySource[source] = countTotal(inputs);
   }
-  if (!hasPrompt && !hasTrtCounts && observed(pickSeries(...prefixHitCounters))) {
+  if (
+    !admittedSeries &&
+    !hasPrompt &&
+    !hasTrtCounts &&
+    observed(pickSeries(...prefixHitCounters))
+  ) {
     promptTokenTotals.cacheWindowUnresolved = true;
   }
   if (Object.keys(promptTokenTotals.bySource).length === 0) {
     if (observed(pickSeries(...prefixHitCounters))) {
       promptTokenTotals.bySource['cache hit (HBM)'] = prefixCacheHitsTotal;
     }
-    if (atomPd) {
+    const offloadSeries = atomPd
+      ? pickSeries('atom:prefix_cache_offload_tokens')
+      : pickSeries(...TOKENSPEED_HOST_HIT_COUNTERS);
+    if (atomPd || offloadSeries) {
+      promptTokenTotals.bySource['cache hit (CPU offload)'] = countTotal(offloadSeries);
+    } else if (
+      metrics[TOKENSPEED_HOST_CACHE_BLOCKS]?.series?.some(
+        (s) =>
+          s.labels?.['state'] === 'total' && s.timeslices?.some((slice) => (slice.avg ?? 0) > 0),
+      )
+    ) {
+      // The Host hit counter has not been created yet, so read the admission histogram.
       promptTokenTotals.bySource['cache hit (CPU offload)'] = countTotal(
-        pickSeries('atom:prefix_cache_offload_tokens'),
+        pickSeries(TOKENSPEED_HOST_HIT_HISTOGRAM),
+        'sum',
       );
+      promptTokenTotals.hostCacheConfigured = true;
     }
     const cached = prefixCacheHitsTps.filter((point) => point.value > 0);
-    const offloadTps = atomPd ? counterRate('atom:prefix_cache_offload_tokens') : [];
+    const offloadTps = summedSeries(offloadSeries, tOf, 'rate', tickS);
     const offloadByT = byT(offloadTps);
     const cachedByT = byT(prefixCacheHitsTps);
     const computed =
@@ -1124,7 +1225,9 @@ function buildChartData(
         ? trtllmComputedPromptTps.filter((point) => point.value > 0)
         : (metrics['atom:prefix_cache_full_tokens']
             ? counterRate('atom:prefix_cache_full_tokens')
-            : promptCounterTps
+            : admittedTps.length > 0
+              ? admittedTps
+              : promptCounterTps
           )
             .map(({ t, value: prompt }) => ({
               t,

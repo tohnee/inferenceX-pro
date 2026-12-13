@@ -5,7 +5,7 @@
 @import '../components/inference/utils/pinnedTooltip.css';
 @plugin '@tailwindcss/typography';
 
-@custom-variant dark (&:is(.dark *, .minecraft *, .csgo *, .gta *, .doom *, .halo *));
+@custom-variant dark (&:is(.dark *, .minecraft *, .csgo *, .gta *));
 @custom-variant minecraft (&:is(.minecraft *));
 /* A viewport too short for a tall figure, such as a phone held sideways. */
 @custom-variant short (@media (max-height: 480px));
@@ -51,7 +51,7 @@
   font-kerning: normal;
 }
 
-:is(.dark, .minecraft, .csgo, .gta, .doom, .halo) .inferencex-wave-wordmark {
+:is(.dark, .minecraft, .csgo, .gta) .inferencex-wave-wordmark {
   --wordmark-blue: #93c5fd;
 }
 
@@ -78,7 +78,7 @@
   --xmas-glow: 0.35;
 }
 
-:is(.dark, .minecraft, .csgo, .gta, .doom, .halo) .inferencex-xmas-wordmark {
+:is(.dark, .minecraft, .csgo, .gta) .inferencex-xmas-wordmark {
   --xmas-red: #f87171;
   --xmas-green: #4ade80;
   --xmas-gold: #fbbf24;
@@ -421,9 +421,7 @@ html[data-inferencex-embed] .autumn-leaves {
 
 .dark,
 .csgo,
-.gta,
-.doom,
-.halo {
+.gta {
   --background: #131416;
   --foreground: #eaebec;
   --card: #18191c;
@@ -465,22 +463,6 @@ html[data-inferencex-embed] .autumn-leaves {
   --overlay-run-5: oklch(0.7 0.22 330);
   --overlay-run-6: oklch(0.72 0.2 230);
   --overlay-run-7: oklch(0.78 0.18 60);
-}
-
-.doom {
-  color-scheme: dark;
-  --background: #140b09;
-  --foreground: #f1e6dc;
-  --card: #1d110d;
-  --card-foreground: #f1e6dc;
-  --popover: #22140f;
-  --popover-foreground: #f1e6dc;
-  --primary: #ff6a2b;
-  --primary-foreground: #140b09;
-  --muted: #33201a;
-  --muted-foreground: #c9b6aa;
-  --accent: #3a2219;
-  --ring: #ffb347;
 }
 
 .csgo {
@@ -546,38 +528,18 @@ html[data-inferencex-embed] .autumn-leaves {
   --radius: 0.125rem;
   --gta-display: var(--font-pricedown), 'Pricedown', Impact, sans-serif;
   --gta-menu: var(--font-chalet-comprime), 'ChaletComprime', 'Arial Narrow', sans-serif;
-}
-.halo {
-  --font-industry: 'Industry';
-  color-scheme: dark;
-  --background: #070d16;
-  --foreground: #e8f1f8;
-  --card: #0c1622;
-  --card-foreground: #e8f1f8;
-  --popover: #0b1520;
-  --popover-foreground: #e8f1f8;
-  --primary: #5ed1ff;
-  --primary-foreground: #04101a;
-  --secondary: #9fd356;
-  --secondary-foreground: #0a1404;
-  --muted: #182635;
-  --muted-foreground: #a9bccb;
-  --accent: #1c2d3e;
-  --accent-foreground: #e8f1f8;
-  --border: #3b5468;
-  --border-alt: #1d2d3c;
-  --input: #3b5468;
-  --ring: #5ed1ff;
-  --sidebar: #0c1622;
-  --sidebar-foreground: #e8f1f8;
-  --sidebar-primary: #5ed1ff;
-  --sidebar-primary-foreground: #04101a;
-  --sidebar-accent: #1c2d3e;
-  --sidebar-accent-foreground: #e8f1f8;
-  --sidebar-border: #3b5468;
-  --sidebar-ring: #5ed1ff;
-  --radius: 0.125rem;
-  --halo-menu: var(--font-industry), 'Industry', 'Arial Narrow', sans-serif;
+  --destructive: #e03232;
+  --chart-grid: rgb(255 255 255 / 0.14);
+  /* Run overlays in radar blip colours: enemy red, friendly blue, mission yellow, purple,
+     green, pink, cyan, orange. All bright enough to read on the black map. */
+  --overlay-run-0: #e85050;
+  --overlay-run-1: #5db6e5;
+  --overlay-run-2: #f0c850;
+  --overlay-run-3: #a98bf0;
+  --overlay-run-4: #72cc72;
+  --overlay-run-5: #f078b4;
+  --overlay-run-6: #4fd6d0;
+  --overlay-run-7: #ffa357;
 }
 .minecraft {
   --font-minecraft: 'Monocraft';
@@ -659,18 +621,177 @@ html[data-inferencex-embed] .autumn-leaves {
   --sidebar-border: #d6d6d6;
   --sidebar-ring: #6965db;
   --radius: 0.5rem;
+  --overlay-run-0: #7a46d2;
+  --overlay-run-1: #137991;
+  --overlay-run-2: #ba3e61;
+  --overlay-run-3: #93620e;
+  --overlay-run-4: #3e7433;
+  --overlay-run-5: #ae4f26;
+  --overlay-run-6: #4167b5;
+  --overlay-run-7: #805075;
 }
+
+/* lego theme tokens: begin */
+.lego {
+  color-scheme: light;
+  --lego-ink: #181716;
+  --background: #eef0f2;
+  --foreground: #181716;
+  --card: #ffffff;
+  --card-foreground: #181716;
+  --popover: #ffffff;
+  --popover-foreground: #181716;
+  --primary: #e3000b;
+  --primary-foreground: #ffffff;
+  --secondary: #006db7;
+  --secondary-foreground: #ffffff;
+  --brand: #c4000a;
+  --brand-fill: #006db7;
+  --muted: #fff6b8;
+  --muted-foreground: #4a4841;
+  --accent: #ffed00;
+  --accent-foreground: #181716;
+  --destructive: #c4000a;
+  --border: #181716;
+  --border-alt: #6c6e68;
+  --chart-grid: #b9bec4;
+  --input: #181716;
+  --ring: #006db7;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #181716;
+  --sidebar-primary: #e3000b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ffed00;
+  --sidebar-accent-foreground: #181716;
+  --sidebar-border: #181716;
+  --sidebar-ring: #006db7;
+  --radius: 0.25rem;
+  /* Run overlays in brick colours: red, dark turquoise, orange, dark purple, green,
+     magenta, blue, reddish brown. All dark enough to read on a white plate. */
+  --overlay-run-0: #c4000a;
+  --overlay-run-1: #008f9b;
+  --overlay-run-2: #d6690b;
+  --overlay-run-3: #4b2f92;
+  --overlay-run-4: #00852b;
+  --overlay-run-5: #a82a7c;
+  --overlay-run-6: #006db7;
+  --overlay-run-7: #7a4a1e;
+}
+
+/* lego theme tokens: end */
+
+/* ghibli theme tokens: begin */
+.ghibli {
+  color-scheme: light;
+  --background: #f3efe1;
+  --foreground: #2f3a34;
+  --card: #fffcf3;
+  --card-foreground: #2f3a34;
+  --popover: #fffcf3;
+  --popover-foreground: #2f3a34;
+  --primary: #3a7451;
+  --primary-foreground: #ffffff;
+  --secondary: #2f6f8f;
+  --secondary-foreground: #ffffff;
+  --brand: var(--primary);
+  --brand-fill: var(--brand);
+  --muted: #e8e3cc;
+  --muted-foreground: #55604f;
+  --accent: #dde8c8;
+  --accent-foreground: #2f3a34;
+  --border: #b3ab88;
+  --border-alt: #cfc7a6;
+  --chart-grid: #ddd4b4;
+  --input: #b3ab88;
+  --ring: #3a7451;
+  --sidebar: #fffcf3;
+  --sidebar-foreground: #2f3a34;
+  --sidebar-primary: #3a7451;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #dde8c8;
+  --sidebar-accent-foreground: #2f3a34;
+  --sidebar-border: #b3ab88;
+  --sidebar-ring: #3a7451;
+  --radius: 0.875rem;
+}
+/* ghibli theme tokens: end */
+
+/* simpsons theme tokens: begin */
+.simpsons {
+  color-scheme: light;
+  --background: #b6e6fc;
+  --foreground: #212339;
+  --card: #fffdf6;
+  --card-foreground: #212339;
+  --popover: #fffdf6;
+  --popover-foreground: #212339;
+  --primary: #204e8f;
+  --primary-foreground: #ffffff;
+  --secondary: #324488;
+  --secondary-foreground: #ffffff;
+  --brand: var(--primary);
+  --brand-fill: var(--brand);
+  --muted: #e1e9eb;
+  --muted-foreground: #43516a;
+  --accent: #fed41d;
+  --accent-foreground: #1a1a1a;
+  --border: #25283a;
+  --border-alt: #47546a;
+  --input: #465267;
+  --ring: #24569e;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1a1a1a;
+  --sidebar-primary: #204e8f;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #fed41d;
+  --sidebar-accent-foreground: #1a1a1a;
+  --sidebar-border: #1a1a1a;
+  --sidebar-ring: #24569e;
+  --radius: 0.75rem;
+}
+/* simpsons theme tokens: end */
+
+/* south-park theme tokens: begin */
+.south-park {
+  color-scheme: light;
+  --background: #e9e9da;
+  --foreground: #21382e;
+  --card: #fffdf2;
+  --card-foreground: #23392f;
+  --popover: #fffbee;
+  --popover-foreground: #263a30;
+  --primary: #245b46;
+  --primary-foreground: #fff9e6;
+  --secondary: #dfe9da;
+  --secondary-foreground: #234a37;
+  --brand: var(--primary);
+  --brand-fill: var(--brand);
+  --muted: #e5eadc;
+  --muted-foreground: #4e5c4d;
+  --accent: #efce76;
+  --accent-foreground: #2c382c;
+  --border: #86917d;
+  --border-alt: #415b48;
+  --input: #7c8876;
+  --ring: #a6402d;
+  --sidebar: #fffbea;
+  --sidebar-foreground: #23392f;
+  --sidebar-primary: #245b46;
+  --sidebar-primary-foreground: #fffbea;
+  --sidebar-accent: #f4d788;
+  --sidebar-accent-foreground: #26392e;
+  --sidebar-border: #677a66;
+  --sidebar-ring: #a6402d;
+  --radius: 0.2rem;
+}
+/* south-park theme tokens: end */
 
 .minecraft .shiki,
 .minecraft .shiki span,
 .csgo .shiki,
 .csgo .shiki span,
 .gta .shiki,
-.gta .shiki span,
-.doom .shiki,
-.doom .shiki span,
-.halo .shiki,
-.halo .shiki span {
+.gta .shiki span {
   color: var(--shiki-dark);
   background-color: var(--shiki-dark-bg);
 }
@@ -762,8 +883,7 @@ html[data-inferencex-skin='vllm'] [data-slot='card'] {
 
 .dark .splash-text,
 .minecraft .splash-text,
-.csgo .splash-text,
-.doom .splash-text {
+.csgo .splash-text {
   color: #ffff00;
   text-shadow: 2px 2px 0px #3f3f00;
 }
@@ -820,8 +940,20 @@ html[data-inferencex-skin='vllm'] [data-slot='card'] {
   button {
     cursor: pointer;
   }
-  :focus {
-    outline: none;
+  /* Leave component focus treatments in control of the cascade. */
+  :where(:focus-visible) {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+    scroll-margin-block-start: 4rem;
+  }
+  /* The desktop navigation clips outlines outside the link box. */
+  :where(header nav a:focus-visible) {
+    outline-offset: -2px;
+  }
+  @media (forced-colors: active) {
+    :where(:focus-visible) {
+      outline-color: Highlight;
+    }
   }
 }
 .custom-scrollbar::-webkit-scrollbar {
@@ -921,37 +1053,14 @@ html[data-inferencex-skin='vllm'] [data-slot='card'] {
 }
 
 /*
- * PowerX on phones (ChartDisplay sets data-powerx-surface): 44 px touch targets on
- * the shared chart chrome without changing the glyphs or the row rhythm, and a 28 px
- * slider thumb. Negative margins keep each target's
- * layout box at the shared ChartLegend size, so legend rows, switches and the header
- * line up with every other chart. Nothing here applies from md up.
+ * PowerX on phones: enlarge inline help and the slider thumb.
+ * ChartLegend owns row and toolbar hit areas across all charts.
  */
 @media (max-width: 767px) {
   [data-powerx-surface] [data-slot='info-help'][data-variant='inline'] {
     width: 2.75rem;
     height: 2.75rem;
     margin: -0.875rem -0.625rem;
-  }
-  [data-powerx-surface] .legend-container [data-testid^='legend-points-'] {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 2.75rem;
-    min-height: 2.75rem;
-    margin-top: -0.75rem;
-    margin-bottom: -0.75rem;
-  }
-  /* The last row's touch target reaches 0.75rem below the row; pad the list to match
-   * so a list that fits doesn't scroll by a few pixels and fade its last row. */
-  [data-powerx-surface] .legend-container ul.custom-scrollbar:has([data-testid^='legend-points-']) {
-    padding-bottom: 0.75rem;
-  }
-  [data-powerx-surface] [data-testid='legend-close-button'],
-  [data-powerx-surface] [data-testid='legend-open-button'] {
-    width: 2.75rem;
-    height: 2.75rem;
-    margin: -0.375rem;
   }
   [data-powerx-surface] .powerx-range {
     appearance: none;
@@ -1187,4 +1296,10 @@ html[data-inferencex-skin='vllm'] [data-slot='card'] {
 }
 .chart-zoom svg:not(.lucide) :is(line, path, polyline, polygon, rect, circle, ellipse) {
   vector-effect: non-scaling-stroke;
+}
+
+/* The Amazon model mark is a black "a" on transparent. On dark themes, flip it
+   to white and rotate the hue back so the smile stays orange. */
+:is(.dark, .minecraft, .csgo, .gta) img[src$='/logos/amazon-color.svg'] {
+  filter: invert(1) hue-rotate(180deg);
 }

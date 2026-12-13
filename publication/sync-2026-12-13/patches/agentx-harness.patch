@@ -1,0 +1,897 @@
+diff --git a/src/aiperf/common/mixins/buffered_jsonl_writer_mixin.py b/src/aiperf/common/mixins/buffered_jsonl_writer_mixin.py
+index 283f86610838cf91ea084f16aa17f8207d3d368c..ee565963e981e352f2277159e0d29be1d3128a47 100644
+--- a/src/aiperf/common/mixins/buffered_jsonl_writer_mixin.py
++++ b/src/aiperf/common/mixins/buffered_jsonl_writer_mixin.py
+@@ -61,6 +61,8 @@ class BufferedJSONLWriterMixin(AIPerfLifecycleMixin, Generic[BaseModelT]):
+         super().__init__(**kwargs)
+         self.output_file = output_file
+         self.lines_written = 0
++        self._write_failure: BaseException | None = None
++        self._failed_batch: list[bytes] = []
+         self._file_handle = None
+         self._file_lock = asyncio.Lock()
+         self._buffer: list[bytes] = []  # Store bytes for binary mode
+@@ -104,6 +106,21 @@ class BufferedJSONLWriterMixin(AIPerfLifecycleMixin, Generic[BaseModelT]):
+             # Binary mode for optimal performance with orjson
+             self._file_handle = await aiofiles.open(self.output_file, mode="wb")
+ 
++    def _record_write_failure(
++        self, error: BaseException, batch: list[bytes] | None = None
++    ) -> None:
++        # A partial write is not safe to append again. Retain the first failed
++        # batch for diagnosis and refuse publication, without unbounded retries.
++        if self._write_failure is None:
++            self._write_failure = error
++            self._failed_batch = batch or []
++
++    def _raise_write_failure(self) -> None:
++        if self._write_failure is not None:
++            raise OSError(
++                f"Incomplete JSONL export: {self.output_file}"
++            ) from self._write_failure
++
+     async def buffered_write(self, record: BaseModelT) -> None:
+         """Write a Pydantic model to the buffer with automatic flushing.
+ 
+@@ -119,6 +136,7 @@ class BufferedJSONLWriterMixin(AIPerfLifecycleMixin, Generic[BaseModelT]):
+         Args:
+             record: A Pydantic BaseModel instance to write
+         """
++        self._raise_write_failure()
+         try:
+             # Serialize to bytes using orjson (faster for large records)
+             # Use exclude_none=True to omit None fields (smaller output)
+@@ -134,22 +152,34 @@ class BufferedJSONLWriterMixin(AIPerfLifecycleMixin, Generic[BaseModelT]):
+                 )
+             )
+ 
+-            buffer_to_flush = None
+-            self._buffer.append(json_bytes)
+-            self.lines_written += 1
++            self._enqueue_jsonl(json_bytes)
++        except Exception as e:
++            self._record_write_failure(e)
++            self.error(f"Failed to write record: {e!r}")
++            raise
+ 
+-            # Check if we need to flush
+-            if len(self._buffer) >= self._batch_size:
+-                buffer_to_flush = self._buffer
+-                self._buffer = []
++    def _enqueue_jsonl(self, json_bytes: bytes) -> None:
++        """Use one flush lifecycle for normal JSON and wire-exact raw payloads."""
++        self._raise_write_failure()
++        self._buffer.append(json_bytes)
++        if len(self._buffer) < self._batch_size:
++            return
++        batch, self._buffer = self._buffer, []
++        try:
++            task = self.execute_async(self._flush_buffer(batch))
++        except Exception as exc:
++            self._record_write_failure(exc, batch)
++            raise
++        self._flush_tasks.add(task)
+ 
+-            if buffer_to_flush:
+-                task = self.execute_async(self._flush_buffer(buffer_to_flush))
+-                self._flush_tasks.add(task)
+-                task.add_done_callback(self._flush_tasks.discard)
++        def done(completed: asyncio.Task) -> None:
++            self._flush_tasks.discard(completed)
++            if completed.cancelled():
++                self._record_write_failure(asyncio.CancelledError(), batch)
++            elif failure := completed.exception():
++                self._record_write_failure(failure, batch)
+ 
+-        except Exception as e:
+-            self.error(f"Failed to write record: {e!r}")
++        task.add_done_callback(done)
+ 
+     async def flush_buffer(self) -> None:
+         """Flush the current internal buffer to disk.
+@@ -175,21 +205,26 @@ class BufferedJSONLWriterMixin(AIPerfLifecycleMixin, Generic[BaseModelT]):
+         if not buffer_to_flush:
+             return
+         async with self._file_lock:
+-            if self._file_handle is None:
+-                self.error(
+-                    f"Tried to flush buffer, but file handle is not open: {self.output_file}"
+-                )
+-                return
+-
+             try:
++                if self._file_handle is None:
++                    raise OSError(f"JSONL file is not open: {self.output_file}")
+                 self.debug(lambda: f"Flushing {len(buffer_to_flush)} records to file")
+                 # Bulk write: join all records and write in one operation
+                 # This is 9-10x faster than line-by-line writes
+                 bulk_data = b"\n".join(buffer_to_flush) + b"\n"
+-                await self._file_handle.write(bulk_data)
++                written = await self._file_handle.write(bulk_data)
++                if isinstance(written, int) and written != len(bulk_data):
++                    raise OSError(
++                        f"Short JSONL write: {written}/{len(bulk_data)} bytes"
++                    )
+                 await self._file_handle.flush()
++                self.lines_written += len(buffer_to_flush)
+                 self._last_flush_monotonic = time.monotonic()
++            except asyncio.CancelledError as exc:
++                self._record_write_failure(exc, buffer_to_flush)
++                raise
+             except Exception as e:
++                self._record_write_failure(e, buffer_to_flush)
+                 self.exception(f"Failed to flush buffer: {e!r}")
+ 
+     @on_start
+@@ -303,6 +338,7 @@ class BufferedJSONLWriterMixin(AIPerfLifecycleMixin, Generic[BaseModelT]):
+         try:
+             await self._flush_buffer(buffer_to_flush)
+         except Exception as e:
++            self._record_write_failure(e, buffer_to_flush)
+             self.error(f"Failed to flush remaining buffer during shutdown: {e}")
+ 
+         async with self._file_lock:
+@@ -311,6 +347,7 @@ class BufferedJSONLWriterMixin(AIPerfLifecycleMixin, Generic[BaseModelT]):
+                     await self._file_handle.close()
+                     self.debug(lambda: f"File handle closed: {self.output_file}")
+                 except Exception as e:
++                    self._record_write_failure(e)
+                     self.exception(f"Failed to close file handle during shutdown: {e}")
+                 finally:
+                     self._file_handle = None
+@@ -351,7 +388,8 @@ class BufferedJSONLWriterMixin(AIPerfLifecycleMixin, Generic[BaseModelT]):
+                     asyncio.gather(*list(self._flush_tasks)),
+                     timeout=Environment.SERVICE.TASK_CANCEL_TIMEOUT_SHORT,
+                 )
+-            except TimeoutError:
++            except TimeoutError as exc:
++                self._record_write_failure(exc)
+                 self.warning(
+                     f"Timeout waiting for {len(self._flush_tasks)} pending flush tasks during shutdown. "
+                     "Cancelling tasks and proceeding with cleanup."
+@@ -372,6 +410,7 @@ class BufferedJSONLWriterMixin(AIPerfLifecycleMixin, Generic[BaseModelT]):
+             f"{self.__class__.__name__}: {self.lines_written} JSONL lines written to {self.output_file}"
+         )
+ 
++        self._raise_write_failure()
+         if self.lines_written == 0:
+             self.debug(f"No lines written, deleting output file: {self.output_file}")
+             self.output_file.unlink(missing_ok=True)
+diff --git a/src/aiperf/common/scenario/base.py b/src/aiperf/common/scenario/base.py
+index f61dfa8576adb1a42fdc03594c02097b1a32ed3d..a2739f2947e597ea4f5a512bce679bf7517ab6da 100644
+--- a/src/aiperf/common/scenario/base.py
++++ b/src/aiperf/common/scenario/base.py
+@@ -7,6 +7,7 @@ from typing import Any
+ from pydantic import ConfigDict, Field
+ 
+ from aiperf.common.enums import CacheBustTarget
++from aiperf.common.finite import FiniteFloat
+ from aiperf.common.models import AIPerfBaseModel
+ from aiperf.plugin.enums import TimingMode
+ 
+@@ -21,7 +22,7 @@ class ScenarioSpec(AIPerfBaseModel):
+         default_factory=dict,
+         description="Defaults for omitted CLI flags, applied before config conversion.",
+     )
+-    environment_defaults: dict[str, dict[str, str | int | float | bool]] = Field(
++    environment_defaults: dict[str, dict[str, str | int | FiniteFloat | bool]] = Field(
+         default_factory=dict,
+         description="Runtime defaults grouped by Environment subsystem; explicit settings win.",
+     )
+diff --git a/src/aiperf/credit/callback_handler.py b/src/aiperf/credit/callback_handler.py
+index 8b7053d31f288216aa4510fd40fc351529b07886..6a3b36df36ec383305680f1d89aa80d1cdf462aa 100644
+--- a/src/aiperf/credit/callback_handler.py
++++ b/src/aiperf/credit/callback_handler.py
+@@ -123,20 +123,20 @@ class CreditCallbackHandler:
+         self._branch_orchestrator = branch_orchestrator
+         self._session_tree_registry = session_tree_registry
+         self._on_warmup_abort = on_warmup_abort
++        self._warmup_abort_delivered = False
+         self._warmup_abort_triggered = False
+         self._phase_handlers: dict[PhaseRuntimeKey, PhaseCallbackContext] = {}
+ 
+     @property
+     def on_warmup_abort(self) -> Callable[[], Awaitable[None]] | None:
+-        """The wired live warmup-abort callback, or None if not enabled.
+-
+-        When non-None, the live path (first terminal warmup failure ->
+-        ProfileCancelCommand) is authoritative and PhaseRunner skips its
+-        teardown ``report_warmup_failures`` raise (which is only a backstop for
+-        the un-wired case).
+-        """
++        """Return the configured warmup cancellation callback."""
+         return self._on_warmup_abort
+ 
++    @property
++    def warmup_abort_delivered(self) -> bool:
++        """True only after successful delivery in this warmup phase."""
++        return self._warmup_abort_delivered
++
+     def _tree_registry_engaged(self, credit: Credit) -> bool:
+         """True when per-tree session-slot accounting owns this credit's slot.
+ 
+@@ -241,6 +241,9 @@ class CreditCallbackHandler:
+             stop_checker: Evaluates stop conditions.
+             strategy: Timing strategy for dispatching next turns.
+         """
++        if phase == CreditPhase.WARMUP:
++            self._warmup_abort_triggered = False
++            self._warmup_abort_delivered = False
+         handle_credit_result = getattr(strategy, "handle_credit_result", None)
+         handle_first_token = getattr(strategy, "handle_first_token", None)
+         key = self._phase_key(phase, phase_index)
+@@ -308,11 +311,14 @@ class CreditCallbackHandler:
+             return
+         self._warmup_abort_triggered = True
+         _logger.warning(
+-            lambda: f"Terminal warmup failure for trace {credit.conversation_id}; "
+-            f"aborting run early (broadcasting ProfileCancelCommand)."
++            lambda: (
++                f"Terminal warmup failure for trace {credit.conversation_id}; "
++                f"aborting run early (broadcasting ProfileCancelCommand)."
++            )
+         )
+         try:
+             await self._on_warmup_abort()
++            self._warmup_abort_delivered = True
+         except Exception as exc:
+             # Mirror the records-side threshold abort: if the broadcast fails,
+             # reset the flag so a later warmup return retries, and the runner's
+@@ -345,16 +351,20 @@ class CreditCallbackHandler:
+         handler = self._phase_handlers.get(key)
+         if not handler:
+             _logger.debug(
+-                lambda: f"Credit return for unregistered phase {phase} key={key}, "
+-                f"credit_id={credit.id}, worker={worker_id}"
++                lambda: (
++                    f"Credit return for unregistered phase {phase} key={key}, "
++                    f"credit_id={credit.id}, worker={worker_id}"
++                )
+             )
+             return
+ 
+         # Late arrivals after phase complete are logged but don't affect counts
+         if handler.lifecycle.is_complete:
+             _logger.warning(
+-                lambda: f"Credit return after phase {phase} key={key} complete, "
+-                f"credit_id={credit.id}, worker={worker_id}"
++                lambda: (
++                    f"Credit return after phase {phase} key={key} complete, "
++                    f"credit_id={credit.id}, worker={worker_id}"
++                )
+             )
+             return
+ 
+@@ -418,9 +428,11 @@ class CreditCallbackHandler:
+                     )
+             except Exception as exc:
+                 _logger.warning(
+-                    lambda exc=exc: f"BranchOrchestrator child-completion "
+-                    f"hook failed for x_correlation_id="
+-                    f"{credit.x_correlation_id}: {exc}"
++                    lambda exc=exc: (
++                        f"BranchOrchestrator child-completion "
++                        f"hook failed for x_correlation_id="
++                        f"{credit.x_correlation_id}: {exc}"
++                    )
+                 )
+ 
+         observe_credit_return = getattr(handler.strategy, "observe_credit_return", None)
+@@ -523,9 +535,11 @@ class CreditCallbackHandler:
+                 )
+             except Exception as exc:
+                 _logger.warning(
+-                    lambda exc=exc: f"BranchOrchestrator on_child_stopped "
+-                    f"hook failed for x_correlation_id="
+-                    f"{credit.x_correlation_id}: {exc}"
++                    lambda exc=exc: (
++                        f"BranchOrchestrator on_child_stopped "
++                        f"hook failed for x_correlation_id="
++                        f"{credit.x_correlation_id}: {exc}"
++                    )
+                 )
+ 
+         # WARMUP terminal-failure handling: accumulate, and live-abort on, a
+@@ -635,7 +649,9 @@ class CreditCallbackHandler:
+             in_flight = handler.progress.in_flight_sessions
+             if in_flight > 0:
+                 _logger.debug(
+-                    lambda: f"Releasing {in_flight} in-flight session slots for phase {phase}"
++                    lambda: (
++                        f"Releasing {in_flight} in-flight session slots for phase {phase}"
++                    )
+                 )
+                 for _ in range(in_flight):
+                     concurrency.release_session_slot(phase)
+@@ -660,8 +676,10 @@ class CreditCallbackHandler:
+ 
+         if not handler:
+             _logger.debug(
+-                lambda: f"TTFT for unregistered phase {phase}, "
+-                f"credit_id={first_token.credit_id}"
++                lambda: (
++                    f"TTFT for unregistered phase {phase}, "
++                    f"credit_id={first_token.credit_id}"
++                )
+             )
+             return
+ 
+diff --git a/src/aiperf/credit/issuer.py b/src/aiperf/credit/issuer.py
+index 86a1c922374b77c437486c04bfbfb93ca6bac53a..782c14ab891ab061918666800b0a064b88cf989f 100644
+--- a/src/aiperf/credit/issuer.py
++++ b/src/aiperf/credit/issuer.py
+@@ -132,6 +132,7 @@ class CreditIssuer:
+         )
+         self._cache_bust_target = cache_bust_target
+         self._issuing_stopped = False
++        self._aborted_sessions: set[str] = set()
+         self._max_tokens_override: int | None = None
+         self._turn_admission: Callable[[TurnToSend], TurnAdmission | bool] | None = None
+         self.replay_gate = ReplayIssueGate(replay_barrier)
+@@ -144,6 +145,8 @@ class CreditIssuer:
+ 
+     def _turn_admission_result(self, turn: TurnToSend) -> TurnAdmission:
+         """Run the optional final admission check."""
++        if turn.x_correlation_id in getattr(self, "_aborted_sessions", ()):
++            return TurnAdmission.REJECT
+         callback = getattr(self, "_turn_admission", None)
+         if callback is None:
+             return TurnAdmission.ADMIT
+@@ -622,21 +625,13 @@ class CreditIssuer:
+         return await self.issue_credit(turn)
+ 
+     async def abort_session(self, x_correlation_id: str) -> None:
+-        """Abort an in-flight session (FORK/SPAWN parent or orphan).
+-
+-        Currently a no-op: the credit-return slot-release path covers every
+-        reachable case under the current orchestrator. This method exists so
+-        the orchestrator's ``hasattr(self._issuer, "abort_session")`` guard
+-        resolves; under ``AIPERF_DAG_FAIL_FAST=true`` the orchestrator calls
+-        this when a child errors and the parent / orphan siblings must be torn
+-        down.
+-
+-        If implemented in the future, the contract is:
+-
+-        - Cancel any in-flight credit for ``x_correlation_id`` (via the router).
+-        - Release the session slot (do NOT release sibling sessions' slots).
+-        - Be idempotent -- orchestrator calls it once per session, but errors
+-          mid-tear-down may re-enter.
+-        - Be exception-safe -- orchestrator does not retry.
+-        """
+-        return None
++        """Block future turns and request targeted cancellation exactly once."""
++        if x_correlation_id in self._aborted_sessions:
++            return
++        self._aborted_sessions.add(x_correlation_id)
++        cancel = getattr(self._credit_router, "cancel_session", None)
++        if cancel is not None:
++            try:
++                await cancel(x_correlation_id)
++            except Exception as exc:
++                _logger.warning(lambda exc=exc: f"Session cancellation failed: {exc!r}")
+diff --git a/src/aiperf/credit/sticky_router.py b/src/aiperf/credit/sticky_router.py
+index b67df8674f0b3de0f939d1c6eb0526c12e8bc6ee..4dd6494d6688e3fba294589ecd22323ae419127c 100644
+--- a/src/aiperf/credit/sticky_router.py
++++ b/src/aiperf/credit/sticky_router.py
+@@ -293,6 +293,7 @@ class StickyCreditRouter(CommunicationMixin):
+         # x_correlation_id. Entries are keyed by the owning root's or SPAWN
+         # child's own id; FORK children route via their parent's key.
+         self._sticky_sessions: dict[str, _StickyEntry] = {}
++        self._credit_sessions: dict[int, str] = {}
+ 
+         self._cancellation_pending: bool = False
+         self._credits_complete: bool = False
+@@ -473,10 +474,29 @@ class StickyCreditRouter(CommunicationMixin):
+                     load.active_sessions -= 1
+                     load.active_session_ids.discard(own_key)
+ 
++        self._credit_sessions[credit.id] = credit.x_correlation_id
+         self._track_credit_sent(worker_id, credit.id)
+ 
+         await self._router_client.send_to(worker_id, credit)
+ 
++    async def cancel_session(self, correlation_id: str) -> None:
++        """Cancel just this session. Worker returns still own credit accounting."""
++        entry = self._sticky_sessions.pop(correlation_id, None)
++        if entry is not None and (load := self._workers.get(entry.worker_id)):
++            load.active_session_ids.discard(correlation_id)
++            load.active_sessions -= 1
++        pending = []
++        for worker in self._workers_cache:
++            ids = {
++                i
++                for i in worker.active_credit_ids
++                if self._credit_sessions.get(i) == correlation_id
++            }
++            if ids:
++                pending.append((worker.worker_id, ids))
++        for worker_id, ids in pending:
++            await self._router_client.send_to(worker_id, CancelCredits(credit_ids=ids))
++
+     async def cancel_all_credits(self) -> None:
+         """Send cancellation requests to all workers with in-flight credits."""
+         # Mark cancellation first, so we suppress warnings for workers that unregister with in-flight credits.
+@@ -534,9 +554,11 @@ class StickyCreditRouter(CommunicationMixin):
+             entry.ref_count += 1
+         else:
+             self.warning(
+-                lambda: f"register_child_routing: parent "
+-                f"{parent_correlation_id!r} has no sticky entry; "
+-                f"child will not co-locate with parent's worker"
++                lambda: (
++                    f"register_child_routing: parent "
++                    f"{parent_correlation_id!r} has no sticky entry; "
++                    f"child will not co-locate with parent's worker"
++                )
+             )
+ 
+     def release_child_routing(self, parent_correlation_id: str) -> None:
+@@ -734,6 +756,7 @@ class StickyCreditRouter(CommunicationMixin):
+         self, worker_id: str, credit_id: int, cancelled: bool, error_reported: bool
+     ) -> None:
+         """Update worker load: decrement in_flight_credits. Lock-free."""
++        self._credit_sessions.pop(credit_id, None)
+         if worker_load := self._workers.get(worker_id):
+             worker_load.active_credit_ids.discard(credit_id)
+ 
+diff --git a/src/aiperf/post_processors/raw_record_writer_processor.py b/src/aiperf/post_processors/raw_record_writer_processor.py
+index c0fb7ec09ec6fbbf43270235aabf2bb81eefbd6f..d824f5a6bc3117a48f6e378c56b077fe51aad20e 100644
+--- a/src/aiperf/post_processors/raw_record_writer_processor.py
++++ b/src/aiperf/post_processors/raw_record_writer_processor.py
+@@ -148,24 +148,13 @@ class RawRecordWriterProcessor(BufferedJSONLWriterMixin[RawRecordInfo]):
+             dumped["payload"] = orjson.Fragment(record.payload_bytes)
+             json_bytes = orjson.dumps(dumped)
+ 
+-            buffer_to_flush = None
+-            self._buffer.append(json_bytes)
+-            self.lines_written += 1
+-            if len(self._buffer) >= self._batch_size:
+-                buffer_to_flush = self._buffer
+-                self._buffer = []
+-            if buffer_to_flush:
+-                # Register the flush task in ``_flush_tasks`` (mirroring the
+-                # parent mixin) so ``_close_file`` awaits it on shutdown.
+-                # Without this the fire-and-forget task lives only in
+-                # ``self.tasks``, which ``_stop_all_tasks`` cancels before the
+-                # file is closed — losing the whole batch on stop.
+-                task = self.execute_async(self._flush_buffer(buffer_to_flush))
+-                self._flush_tasks.add(task)
+-                task.add_done_callback(self._flush_tasks.discard)
+         except Exception as e:
+             self.error(f"Failed to write raw record: {e!r}")
+             self.dropped_record_count += 1
++            return
++
++        # Count records only when the shared writer has flushed the whole batch.
++        self._enqueue_jsonl(json_bytes)
+ 
+     async def observe(self, ctx: RecordObserverContext) -> None:
+         """Write the raw request/response data for a single record."""
+diff --git a/src/aiperf/post_processors/record_export_jsonl_writer.py b/src/aiperf/post_processors/record_export_jsonl_writer.py
+index 3e531043a3dff9a3ba89d947d3daf4f7c0606e55..4e1355fd7e0950875b79d16dd57766b159f0cbc7 100644
+--- a/src/aiperf/post_processors/record_export_jsonl_writer.py
++++ b/src/aiperf/post_processors/record_export_jsonl_writer.py
+@@ -90,7 +90,8 @@ class RecordExportJSONLWriter(
+             # Write using the buffered writer mixin (handles batching and flushing)
+             await self.buffered_write(record_info)
+ 
+-        except Exception as e:  # noqa: BLE001 - per-record; skip bad record and continue
++        except Exception as e:  # noqa: BLE001 - surfaced to RecordsManager at finalize
++            self._record_write_failure(e)
+             self.error(f"Failed to write record metrics: {e}")
+ 
+     async def summarize(self) -> list[MetricResult]:
+diff --git a/src/aiperf/records/records_manager.py b/src/aiperf/records/records_manager.py
+index 03fb7af0e1f802f815a27af0e67d4f4390698aeb..7c72f80399cb66f8aa913cca89aa2acf814fca6b 100644
+--- a/src/aiperf/records/records_manager.py
++++ b/src/aiperf/records/records_manager.py
+@@ -2134,15 +2134,16 @@ class RecordsManager(PullClientMixin, BaseComponentService):
+ 
+         return records_results or None
+ 
+-    async def _finalize_stream_exporters(self) -> None:
++    async def _finalize_stream_exporters(self) -> list[ErrorDetails]:
+         """Flush all stream exporters concurrently; log per-exporter errors.
+ 
+         Without this flush the publish below races partial files — the
+         controller could write the readiness marker while the JSONL/CSV files
+         were still mid-flush.
+         """
++        failures = []
+         if not self._stream_exporters:
+-            return
++            return failures
+         results = await asyncio.gather(
+             *[exporter.finalize() for exporter in self._stream_exporters.values()],
+             return_exceptions=True,
+@@ -2152,6 +2153,11 @@ class RecordsManager(PullClientMixin, BaseComponentService):
+         ):
+             if isinstance(result, BaseException):
+                 self.error(f"Stream exporter {exp_type} finalize failed: {result!r}")
++                if exp_type == StreamExporterType.RECORD_EXPORT:
++                    failures.append(
++                        ErrorDetails(type="RecordExportError", message=str(result))
++                    )
++        return failures
+ 
+     async def _publish_all_results(
+         self,
+@@ -2271,7 +2277,7 @@ class RecordsManager(PullClientMixin, BaseComponentService):
+ 
+         warmup_records_results = await self._summarize_warmup_metric_records()
+ 
+-        await self._finalize_stream_exporters()
++        export_failures = await self._finalize_stream_exporters()
+ 
+         phase_stats = RecordsManager._create_result_stats_for_phase(self, phase)
+         phase_records = await RecordsManager._build_phase_profile_results(
+@@ -2280,6 +2286,12 @@ class RecordsManager(PullClientMixin, BaseComponentService):
+         metric_duration_coverage, fatal_errors = (
+             self._validate_profile_metric_duration_coverage(phase, cancelled)
+         )
++        invalid_reasons = (
++            ["insufficient_profile_metric_coverage"] if fatal_errors else []
++        )
++        if export_failures:
++            invalid_reasons.append("incomplete_record_export")
++            fatal_errors.extend(export_failures)
+         # Cross-accumulator analyzer plugins (e.g. energy efficiency) run after
+         # all accumulators have summarized, reading peers via the SummaryContext.
+         records_results.extend(await self._run_analyzers(summary_ctx))
+@@ -2303,9 +2315,7 @@ class RecordsManager(PullClientMixin, BaseComponentService):
+                     phase, 0
+                 ),
+                 metric_duration_coverage=metric_duration_coverage,
+-                runtime_submission_invalid_reasons=(
+-                    ["insufficient_profile_metric_coverage"] if fatal_errors else []
+-                ),
++                runtime_submission_invalid_reasons=invalid_reasons,
+                 phase_records=phase_records,
+                 pooled_spec_decode_acceptance_histogram=_pooled_spec_decode_histogram(
+                     summary_ctx
+diff --git a/src/aiperf/timing/branch_orchestrator.py b/src/aiperf/timing/branch_orchestrator.py
+index 8d0932782949422295fd7de50eee7b9794d6bd65..ecd84cafd5c30b7923155b182aeea3553069de67 100644
+--- a/src/aiperf/timing/branch_orchestrator.py
++++ b/src/aiperf/timing/branch_orchestrator.py
+@@ -404,6 +404,7 @@ class BranchOrchestrator:
+         # O(live lanes) per drain, which is O(50k) at the 50k target.
+         self._overlap_by_root: dict[str, set[str]] = {}
+         self._fail_fast = Environment.DAG.FAIL_FAST
++        self._aborted_sessions: set[str] = set()
+         self._cleaning_up: bool = False
+         # SPAWN children whose recorded first request starts after the branch
+         # spawn dispatch through the shared replay scheduler (see
+@@ -936,6 +937,10 @@ class BranchOrchestrator:
+         if self._cleaning_up:
+             return False
+ 
++        if credit.x_correlation_id in self._aborted_sessions:
++            # Late worker replies still count as returned but must not fork.
++            return True
++
+         # Warmup is one-shot per trajectory; strategy refuses to advance
+         # child continuation turns. Spawning here leaks _descendant_counts
+         # (children never reach is_final_turn) and wedges
+@@ -1897,8 +1902,7 @@ class BranchOrchestrator:
+             and self._sticky_router is not None
+         ):
+             self._sticky_router.release_child_routing(parent)
+-        if hasattr(self._issuer, "abort_session"):
+-            await self._issuer.abort_session(parent)
++        self._aborted_sessions.update([parent, child_corr, *orphans])
+         self.stats.parents_failed_due_to_child_error += 1
+ 
+         for orphan in orphans:
+@@ -1910,11 +1914,18 @@ class BranchOrchestrator:
+                 and self._sticky_router is not None
+             ):
+                 self._sticky_router.release_child_routing(parent)
+-            if hasattr(self._issuer, "abort_session"):
+-                await self._issuer.abort_session(orphan)
+ 
+         self._descendant_counts.pop(parent, None)
+         self._parent_locks.pop(parent, None)
++        # The gated parent has no further credit return to close its root.
++        # Detach the whole sibling set before yielding to cancellation I/O.
++        if self._session_tree_registry is not None:
++            self._session_tree_registry.on_root_terminal(parent)
++        if parent in self._child_to_join:
++            await self.on_child_errored(parent)
++        if hasattr(self._issuer, "abort_session"):
++            for session in (parent, *orphans):
++                await self._issuer.abort_session(session)
+         self._notify_drain()
+ 
+     def _release_slot(self, parent_x_correlation_id: str) -> None:
+diff --git a/src/aiperf/timing/phase/runner.py b/src/aiperf/timing/phase/runner.py
+index ca3c07797303aabea33c5db8e9fac3a04c619f4e..8eae4af4e8568d181de071b723b5eace54d2e866 100644
+--- a/src/aiperf/timing/phase/runner.py
++++ b/src/aiperf/timing/phase/runner.py
+@@ -684,19 +684,13 @@ class PhaseRunner(TaskManagerMixin):
+         raising it aborts the benchmark via ``run()``'s except handler so PROFILING
+         never starts with a degraded trajectory pool. No-op outside WARMUP.
+ 
+-        In production this is a backstop, not the primary path: when the live
+-        warmup early-abort is wired (``callback_handler.on_warmup_abort`` is not
+-        None), the FIRST terminal failure already broadcast ProfileCancelCommand
+-        and cancelled this runner, so raising here too is unnecessary and would
+-        double-fire. We therefore fire only when the live path is NOT wired (and
+-        the runner was not otherwise cancelled). Gating on ``on_warmup_abort is
+-        None`` -- a synchronous check -- also avoids the race where the async
+-        cancel round-trip has not yet set ``_was_cancelled`` at teardown.
++        A configured callback may still be in flight or have failed to
++        broadcast cancellation. Skip this check only after confirmed delivery.
+         """
+         return (
+             self._config.phase == CreditPhase.WARMUP
+             and getattr(strategy, "report_warmup_failures", None) is not None
+-            and self._callback_handler.on_warmup_abort is None
++            and self._callback_handler.warmup_abort_delivered is not True
+             and not self._was_cancelled
+         )
+ 
+diff --git a/tests/unit/common/mixins/test_buffered_jsonl_writer_mixin.py b/tests/unit/common/mixins/test_buffered_jsonl_writer_mixin.py
+index 117768f49c511152e2c0241c4fefafc64f6ec996..21173daeb4d8a364e0ba1843264b1e26deb9fb79 100644
+--- a/tests/unit/common/mixins/test_buffered_jsonl_writer_mixin.py
++++ b/tests/unit/common/mixins/test_buffered_jsonl_writer_mixin.py
+@@ -391,3 +391,25 @@ class TestBufferedJSONLWriterMixin:
+             lines = [line.strip() for line in f if line.strip()]
+         assert len(lines) == 1
+         assert json.loads(lines[0])["id"] == 7
++
++
++@pytest.mark.asyncio
++@pytest.mark.parametrize("failure", ["flush", "short-write"])
++async def test_writer_retains_failed_batch_and_refuses_publication(tmp_path, failure):
++    from unittest.mock import AsyncMock
++
++    writer = BufferedJSONLWriterMixin[SampleRecord](
++        output_file=tmp_path / "records", batch_size=1
++    )
++    await writer.initialize()
++    handle = writer._file_handle
++    if failure == "flush":
++        handle.flush = AsyncMock(side_effect=OSError("full"))
++    else:
++        handle.write = AsyncMock(return_value=1)
++    await writer.buffered_write(SampleRecord(id=1, value="x"))
++    with pytest.raises(OSError, match="Incomplete JSONL"):
++        await writer._close_file()
++    assert writer.lines_written == 0
++    assert len(writer._failed_batch) == 1
++    assert writer._file_handle is None
+diff --git a/tests/unit/common/scenario/test_scenario_base.py b/tests/unit/common/scenario/test_scenario_base.py
+index 3fb065b90f5dcadad91634664de6b8034e0f9aa1..59b31752073d0af0a6be7296a418ac1524d99324 100644
+--- a/tests/unit/common/scenario/test_scenario_base.py
++++ b/tests/unit/common/scenario/test_scenario_base.py
+@@ -58,3 +58,24 @@ def test_trajectory_warmup_failed_error_lists_trace_ids() -> None:
+     err = TrajectoryWarmupFailedError(["trace_a", "trace_b"])
+     assert "trace_a" in str(err)
+     assert "trace_b" in str(err)
++
++
++@pytest.mark.parametrize("value", [float("inf"), float("-inf"), float("nan")])
++def test_scenario_environment_defaults_reject_non_finite_numbers(value: float) -> None:
++    settings = dict(
++        name="test",
++        timing_mode=TimingMode.REQUEST_RATE,
++        require_ignore_eos=True,
++        require_use_think_time_only=True,
++        forbid_input_truncation=True,
++        require_loader="weka_trace",
++        min_benchmark_duration_seconds=900,
++        inter_turn_delay_cap_seconds=60.0,
++    )
++    valid = {"RECORD": {"LIMIT": 0.0, "ENABLED": False, "BATCH": 3, "MODE": "fast"}}
++    assert (
++        ScenarioSpec(**settings, environment_defaults=valid).environment_defaults
++        == valid
++    )
++    with pytest.raises(ValidationError):
++        ScenarioSpec(**settings, environment_defaults={"RECORD": {"LIMIT": value}})
+diff --git a/tests/unit/credit/test_callback_handler.py b/tests/unit/credit/test_callback_handler.py
+index eabd9b99ed8e48f66b6e19651b3a4658e591692d..3d914624fdd20cb57664daab6c6de8debc03381e 100644
+--- a/tests/unit/credit/test_callback_handler.py
++++ b/tests/unit/credit/test_callback_handler.py
+@@ -1329,6 +1329,7 @@ class TestWarmupEarlyAbort:
+         await early_abort_handler.on_credit_return("worker-1", credit_return)
+ 
+         abort_cb.assert_awaited_once()
++        assert early_abort_handler.warmup_abort_delivered is True
+ 
+     async def test_subsequent_warmup_failures_do_not_refire_abort(
+         self, early_abort_handler, abort_cb, warmup_strategy
+@@ -1391,6 +1392,7 @@ class TestWarmupEarlyAbort:
+         failing_cb.assert_awaited_once()
+         strategy.record_warmup_failure.assert_called_once()
+         assert handler._warmup_abort_triggered is False
++        assert handler.warmup_abort_delivered is False
+ 
+     def test_on_warmup_abort_property(self, mock_concurrency, abort_cb):
+         """The public property exposes the wired callback (None when unwired)."""
+@@ -1429,3 +1431,4 @@ class TestWarmupEarlyAbort:
+ 
+         warmup_strategy.record_warmup_failure.assert_called_once()
+         assert handler._warmup_abort_triggered is False
++        assert handler.warmup_abort_delivered is False
+diff --git a/tests/unit/credit/test_issuer.py b/tests/unit/credit/test_issuer.py
+index 6657bd557ad1ff3febf2c7addbb4e42915c9edfa..b46533f98532acb48021cc79f09b6b502bf4f377 100644
+--- a/tests/unit/credit/test_issuer.py
++++ b/tests/unit/credit/test_issuer.py
+@@ -1087,3 +1087,21 @@ class TestWarmupIsolationMarkerEmission:
+         sent_credit = mock_router.send_credit.call_args.kwargs["credit"]
+         assert sent_credit.cache_bust_marker == "[rid:abc123def456]"
+         assert sent_credit.cache_bust_target == CacheBustTarget.SYSTEM_PREFIX
++
++
++@pytest.mark.asyncio
++async def test_abort_blocks_future_turns_and_cancels_only_once(
++    credit_issuer, mock_router
++):
++    from aiperf.credit.dispatch import TurnAdmission
++
++    mock_router.cancel_session = AsyncMock()
++    await credit_issuer.abort_session("corr-lost")
++    await credit_issuer.abort_session("corr-lost")
++    mock_router.cancel_session.assert_awaited_once_with("corr-lost")
++    assert (
++        credit_issuer._turn_admission_result(make_turn("lost")) == TurnAdmission.REJECT
++    )
++    assert (
++        credit_issuer._turn_admission_result(make_turn("other")) == TurnAdmission.ADMIT
++    )
+diff --git a/tests/unit/credit/test_sticky_router.py b/tests/unit/credit/test_sticky_router.py
+index 9307fee6e2f10f65bbc57d3433e20dfdf7be39dd..23214ec5acf824dff9245bfb406c331c361344fa 100644
+--- a/tests/unit/credit/test_sticky_router.py
++++ b/tests/unit/credit/test_sticky_router.py
+@@ -1401,3 +1401,17 @@ class TestStickyCreditRouterDAGChildren:
+         await send("pre", 1, 3, mode=spawn)
+         await send("pre", 2, 3, mode=spawn)
+         assert _total_active(two_worker_router) == 0
++
++
++@pytest.mark.asyncio
++async def test_targeted_abort_does_not_cancel_other_sessions(two_worker_router, send):
++    worker = await send("lost", 0, 2)
++    await send("other", 0, 2)
++    router = two_worker_router
++    router._router_client.send_to.reset_mock()
++    await router.cancel_session("lost")
++    router._router_client.send_to.assert_awaited_once()
++    destination, request = router._router_client.send_to.await_args.args
++    assert destination == worker
++    assert request.credit_ids == {0}
++    assert "lost" not in router._sticky_sessions and "other" in router._sticky_sessions
+diff --git a/tests/unit/post_processors/test_raw_record_writer_adversarial.py b/tests/unit/post_processors/test_raw_record_writer_adversarial.py
+index 6aa45f48c136997c1548bfc758af3e01827afb40..aecdf1e9e1a85425368fa44a502434fda3a1e916 100644
+--- a/tests/unit/post_processors/test_raw_record_writer_adversarial.py
++++ b/tests/unit/post_processors/test_raw_record_writer_adversarial.py
+@@ -178,7 +178,9 @@ class TestBufferedWritePayloadBytesFastPath:
+         async with raw_record_processor("processor-empty", run_raw) as processor:
+             await processor.buffered_write(record)
+             assert processor.dropped_record_count == 0
+-            assert processor.lines_written == 1
++            assert processor.lines_written == 0
++
++        assert processor.lines_written == 1
+ 
+         line = processor.output_file.read_bytes().splitlines()[0]
+         # Spliced verbatim -> the line is no longer valid JSON.
+@@ -200,7 +202,9 @@ class TestBufferedWritePayloadBytesFastPath:
+         async with raw_record_processor("processor-bad-json", run_raw) as processor:
+             await processor.buffered_write(record)
+             assert processor.dropped_record_count == 0
+-            assert processor.lines_written == 1
++            assert processor.lines_written == 0
++
++        assert processor.lines_written == 1
+ 
+         line = processor.output_file.read_bytes().splitlines()[0]
+         with pytest.raises(orjson.JSONDecodeError):
+@@ -221,7 +225,9 @@ class TestBufferedWritePayloadBytesFastPath:
+         async with raw_record_processor("processor-trunc", run_raw) as processor:
+             await processor.buffered_write(record)
+             assert processor.dropped_record_count == 0
+-            assert processor.lines_written == 1
++            assert processor.lines_written == 0
++
++        assert processor.lines_written == 1
+ 
+         line = processor.output_file.read_bytes().splitlines()[0]
+         with pytest.raises(orjson.JSONDecodeError):
+@@ -334,7 +340,7 @@ class TestBufferedWritePayloadBytesFastPath:
+         run_raw,
+     ):
+         """After ``batch_size`` writes the buffer is drained and scheduled
+-        for async flush; ``lines_written`` increments per-record and the
++        for async flush. Only the completed flush counts and the
+         in-memory ``_buffer`` is emptied.
+         """
+         async with raw_record_processor("processor-flush", run_raw) as processor:
+@@ -347,10 +353,11 @@ class TestBufferedWritePayloadBytesFastPath:
+                     _make_raw_record(payload_bytes=payload_bytes)
+                 )
+ 
+-            assert processor.lines_written == batch_size
++            assert processor.lines_written == 0
+             # Buffer should have been handed off to a flush task
+             assert processor._buffer == []
+ 
++        assert processor.lines_written == batch_size
+         # After stop(), the flush has completed and file has N lines
+         lines = processor.output_file.read_text().splitlines()
+         assert len(lines) == batch_size
+diff --git a/tests/unit/records/test_records_manager_process_results.py b/tests/unit/records/test_records_manager_process_results.py
+index abd09d805320dda871c85cf5937955e4d5d0a7c8..3ea97faf31e0872dba5f3dff5493a92a6334ce8c 100644
+--- a/tests/unit/records/test_records_manager_process_results.py
++++ b/tests/unit/records/test_records_manager_process_results.py
+@@ -574,3 +574,22 @@ class TestProcessResultsServerMetricsFailure:
+             "Failed to process server metrics results" in str(call.args[0])
+             for call in mgr.exception.call_args_list
+         )
++
++
++@pytest.mark.asyncio
++async def test_record_export_failure_marks_submission_invalid():
++    exp = _make_stub_stream_exporter()
++    exp.finalize.side_effect = OSError("flush failed")
++    mgr = _make_manager_mock(
++        accumulators={
++            AccumulatorType.METRIC_RESULTS: _make_summary_accumulator(
++                [_STUB_METRIC_RESULT]
++            )
++        },
++        stream_exporters={StreamExporterType.RECORD_EXPORT: exp},
++    )
++    result = await mgr._process_results(phase=CreditPhase.PROFILING, cancelled=False)
++    assert (
++        "incomplete_record_export" in result.results.runtime_submission_invalid_reasons
++    )
++    assert result.fatal_errors[0].type == "RecordExportError"
+diff --git a/tests/unit/timing/phase/test_runner_agentic_replay_warmup_target.py b/tests/unit/timing/phase/test_runner_agentic_replay_warmup_target.py
+index 3024e0525bf3ad101078e3bc51bc1fbf40d273ff..ddd07cca1f12cb44686c67d91c785880a5671a8c 100644
+--- a/tests/unit/timing/phase/test_runner_agentic_replay_warmup_target.py
++++ b/tests/unit/timing/phase/test_runner_agentic_replay_warmup_target.py
+@@ -300,12 +300,15 @@ class TestWarmupFailureAbortGate:
+         runner._report_warmup_failures(strategy)
+         strategy.report_warmup_failures.assert_called_once()
+ 
+-    async def test_backstop_skipped_when_live_abort_wired(self) -> None:
+-        """When the live early-abort is wired (on_warmup_abort is not None), the teardown backstop must NOT fire and double-abort."""
++    async def test_backstop_skipped_only_after_live_abort_delivery(self) -> None:
++        """A configured broadcast may fail during warmup."""
+         strategy = MagicMock()
+         strategy.report_warmup_failures = MagicMock()
+         runner = self._make_warmup_runner(strategy)
+-        runner._callback_handler.on_warmup_abort = AsyncMock()  # live path wired
++        runner._callback_handler.on_warmup_abort = AsyncMock()
++        runner._callback_handler.warmup_abort_delivered = False
++        assert runner._should_fire_warmup_backstop(strategy) is True
++        runner._callback_handler.warmup_abort_delivered = True
+ 
+         assert runner._should_fire_warmup_backstop(strategy) is False
+ 
+diff --git a/tests/unit/timing/test_branch_orchestrator.py b/tests/unit/timing/test_branch_orchestrator.py
+index 6aa22831477075e690082ef6a3e61cd2cc5cf8f4..3321e257d4f7bd8f185b944e64ac194c2d651f45 100644
+--- a/tests/unit/timing/test_branch_orchestrator.py
++++ b/tests/unit/timing/test_branch_orchestrator.py
+@@ -383,6 +383,19 @@ async def test_child_error_fail_fast_aborts_parent(monkeypatch):
+     }
+     orch._descendant_counts["p"] = 3
+ 
++    from aiperf.common.enums import CreditPhase
++    from aiperf.timing.session_tree import SessionTreeRegistry
++
++    manager = MagicMock()
++    registry = SessionTreeRegistry(manager)
++    registry.open_tree("p", CreditPhase.PROFILING, root_pending=True)
++    registry.register_descendants("p", 2)
++    orch._session_tree_registry = registry
++    orch._child_root = {"c1": "p", "c2": "p"}
++    await orch.on_child_errored("c1")
++    await orch.on_child_errored("c2")
++    assert not registry.has_tree("p")
++    manager.release_session_slot.assert_called_once_with(CreditPhase.PROFILING)
+     await orch.on_child_errored("c1")
+     issuer.dispatch_join_turn.assert_not_awaited()
+     assert orch.stats.parents_failed_due_to_child_error == 1

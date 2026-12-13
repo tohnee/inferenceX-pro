@@ -460,6 +460,37 @@ def test_processor_emits_kv_offload_backend_metadata(
     assert agg["kv_offload_backend"] == metadata
 
 
+@pytest.mark.parametrize(
+    ("pools", "expected"),
+    [
+        ({}, {}),
+        (
+            {"KV_OFFLOAD_DRAM_SIZE": "64GB", "KV_OFFLOAD_NVME_SIZE": "2000GB"},
+            {"kv_offload_dram_gb": 64, "kv_offload_nvme_gb": 2000},
+        ),
+        (
+            {"KV_OFFLOAD_DRAM_SIZE": "160GiB", "KV_OFFLOAD_NVME_SIZE": "2TiB"},
+            {"kv_offload_dram_gb": 172, "kv_offload_nvme_gb": 2199},
+        ),
+    ],
+)
+def test_processor_records_declared_kv_offload_pool_sizes(tmp_path: Path, pools, expected):
+    result_dir = _write_fixture(tmp_path)
+    agg = _run_processor(
+        result_dir,
+        tmp_path / "out",
+        env_overrides={
+            "KV_OFFLOADING": "dram-nvme",
+            "KV_OFFLOAD_BACKEND": "umbp",
+            "KV_OFFLOAD_BACKEND_METADATA": json.dumps({"name": "umbp"}),
+            **pools,
+        },
+    )
+
+    for field in ("kv_offload_dram_gb", "kv_offload_nvme_gb"):
+        assert agg.get(field) == expected.get(field)
+
+
 def test_processor_latency_units_are_seconds(tmp_path: Path):
     """aiperf reports ms; legacy schema is seconds. Verify conversion."""
     result_dir = _write_fixture(tmp_path)
@@ -970,6 +1001,8 @@ def test_processor_handles_missing_server_metrics(tmp_path: Path):
     assert agg["request_metrics"]["cache"]["theoretical_cache_hit_rate"] is None
     assert server_metrics["tokens"]["prompt_total"] == 840
     assert server_metrics["tokens"]["generation_total"] == 275
+    assert agg["request_metrics"]["tokens"]["input"]["total"] == 840
+    assert agg["request_metrics"]["tokens"]["output_actual"]["total"] == 275
     assert server_metrics["tokens"]["requests_completed"] == 5
     _assert_stable_server_metrics_schema(agg)
     assert agg["server_metrics"]["present"] is False
@@ -1183,6 +1216,50 @@ def test_processor_normalizes_tokenspeed_prefix_cache_counters(
         assert cache["external_prefix_cache_queries"] is None
         assert cache["cached_tokens_by_source"] == {"device": 900}
         assert server["tokens"]["prompt_by_source"]["computed"] == 300
+
+
+@pytest.mark.parametrize(
+    ("host_blocks", "host_hit_tokens", "cpu_rate"),
+    [(12283.0, 0.0, 0.0), (12283.0, 120.0, 0.1), (0.0, 0.0, None)],
+)
+def test_processor_reads_tokenspeed_host_hits_from_the_histogram_without_the_counter(
+    tmp_path: Path, host_blocks: float, host_hit_tokens: float, cpu_rate: float | None,
+) -> None:
+    result_dir = _write_fixture(tmp_path)
+    labels = {"dp_rank": "0"}
+    metrics = {
+        f"tokenspeed:{stem}": {
+            "type": "counter", "series": [{"labels": labels, "stats": {"total": total}}],
+        }
+        for stem, total in {
+            "prompt_tokens": 1000.0, "prefix_prompt_tokens": 1200.0,
+            "prefix_device_hit_tokens": 900.0,
+        }.items()
+    }
+    # TokenSpeed exports both of these with the Host cache off, as an empty pool and a zero sum.
+    metrics["tokenspeed:host_cache_blocks"] = {
+        "type": "gauge",
+        "series": [
+            {"labels": {**labels, "state": "total"}, "stats": {"avg": host_blocks, "max": host_blocks}},
+            {"labels": {**labels, "state": "free"}, "stats": {"avg": 0.0, "max": 0.0}},
+        ],
+    }
+    metrics["tokenspeed:prefix_host_hit_ratio"] = {
+        "type": "histogram",
+        "series": [{"labels": labels, "stats": {"count": 1200, "sum": host_hit_tokens}}],
+    }
+    (result_dir / "aiperf_artifacts/server_metrics_export.json").write_text(
+        json.dumps({"metrics": metrics}),
+    )
+
+    agg = _run_processor(result_dir, tmp_path / "out", env_overrides={"FRAMEWORK": "tokenspeed"})
+    cache = agg["server_metrics"]["cache"]
+
+    assert cache["gpu_cache_hit_rate"] == pytest.approx(0.75)
+    assert cache["cpu_cache_hit_rate"] == (None if cpu_rate is None else pytest.approx(cpu_rate))
+    assert cache["external_prefix_cache_hits"] == (None if cpu_rate is None else host_hit_tokens)
+    expected_sources = {"device": 900} if cpu_rate is None else {"device": 900, "host": host_hit_tokens}
+    assert cache["cached_tokens_by_source"] == expected_sources
 
 
 def test_processor_excludes_warmup_phase_records(tmp_path: Path):
